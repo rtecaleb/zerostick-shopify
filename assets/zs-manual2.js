@@ -91,6 +91,14 @@
   };
   function setLink(selector, url, key) {
     $$('a[href="' + selector + '"]').forEach(function (a) {
+      // No store link yet: show the store name as plain bold text (the step
+      // already says to search for "ZeroStick"), so nothing links nowhere.
+      if (url.charAt(0) === '#' && (key === 'appStore' || key === 'playStore')) {
+        var b = document.createElement('b');
+        b.textContent = a.textContent;
+        a.parentNode.replaceChild(b, a);
+        return;
+      }
       a.setAttribute('href', url);
       if (url.charAt(0) === '#') { a.setAttribute('data-m2-ph', key); }
       else if (/^https?:/.test(url)) { a.setAttribute('target', '_blank'); a.setAttribute('rel', 'noopener'); }
