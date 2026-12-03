@@ -1,6 +1,12 @@
 <!doctype html>
 <html class="js" lang="{{ request.locale.iso_code }}">
   <head>
+    {%- liquid
+      assign zs_retired_manual = false
+      if request.page_type == 'page' and page.template_suffix == 'exo-manual' and page.handle != 'exo-manual'
+        assign zs_retired_manual = true
+      endif
+    -%}
     <meta name="google-site-verification" content="OkOhz2igvMmDjxjQScTXkNgIpaBd7pklbnY9uiPZTrU" />
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -18,7 +24,7 @@
     <meta name="theme-color" content="">
     <link rel="canonical" href="{{ canonical_url }}">
     {%- comment -%} Retired EXO manual pages (template page.exo-manual) forward to the current manual; keep them out of search. {%- endcomment -%}
-    {%- if request.page_type == 'page' and page.template_suffix == 'exo-manual' and page.handle != 'exo-manual' -%}
+    {%- if zs_retired_manual -%}
       <meta name="robots" content="noindex, follow">
     {%- endif -%}
 
@@ -43,13 +49,15 @@
     {%- endunless -%}
 
     <title>
-      {{ page_title }}
+      {%- if zs_retired_manual %}ZeroStick EXO manual{% else %}{{ page_title }}{% endif -%}
       {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
       {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
       {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
     </title>
 
-    {% if page_description %}
+    {% if zs_retired_manual %}
+      <meta name="description" content="Set-up guides, how-tos and troubleshooting for the ZeroStick EXO.">
+    {% elsif page_description %}
       <meta name="description" content="{{ page_description | escape }}">
     {% endif %}
 
