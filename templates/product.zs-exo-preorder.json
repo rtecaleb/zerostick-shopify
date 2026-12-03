@@ -5,7 +5,7 @@
       "settings": {
         "eyebrow": "Pre-order now",
         "title": "ZeroStick EXO",
-        "text": "Mouse & keyboard or any controller, on PS5, Xbox and PC. Set up from your phone. It sees the gun in your hands and switches your Scripts for you.",
+        "text": "Mouse & Keyboard or any controller, on PS5, Xbox and PC. Set up from your phone. It sees the gun in your hands and switches your Scripts for you.",
         "cta_label": "Choose your version",
         "cta_url": "#buy",
         "cta2_label": "Supported games",
@@ -20,7 +20,7 @@
     "main": {
       "type": "zs-exo-preorder",
       "settings": {
-        "subtitle": "Mouse & keyboard or any controller, on PS5, Xbox and PC. Set up from your phone.",
+        "subtitle": "Mouse & Keyboard or any controller, on PS5, Xbox and PC. Set up from your phone.",
         "ship_date": "January 1, 2027",
         "ship_short": "Jan 1, 2027",
         "discord_url": "https://discord.gg/qXTrrMYanb",

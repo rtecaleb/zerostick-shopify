@@ -17,6 +17,10 @@
 
     <meta name="theme-color" content="">
     <link rel="canonical" href="{{ canonical_url }}">
+    {%- comment -%} Retired EXO manual pages (template page.exo-manual) forward to the current manual; keep them out of search. {%- endcomment -%}
+    {%- if request.page_type == 'page' and page.template_suffix == 'exo-manual' and page.handle != 'exo-manual' -%}
+      <meta name="robots" content="noindex, follow">
+    {%- endif -%}
 
     {%- comment -%}
       The store shipped with no favicon at all — settings.favicon is unset, so

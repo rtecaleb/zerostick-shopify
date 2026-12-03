@@ -1,11 +1,9 @@
 {% comment %}
-  ZeroStick EXO — device advertisement page (the "Overview" sub-tab).
-
-  Self-contained: styles scoped under .zx-exo, colours from theme tokens.
-  The product image is an inline SVG prototype render (labelled as such —
-  there is no photographable hardware yet). The "GPC Scripts" sub-tab link
-  is guarded on the pages['zerostick-exo-scripts'] object, same pattern as
-  the header tab, so it cannot dead-end before that page exists in admin.
+  ZeroStick EXO: short promo section (legacy template page.zerostick-exo).
+  The live EXO page uses zerostick-exo-v2. This section is kept so the old
+  template still renders, with copy that matches the current launch facts
+  (C:\zsg\overhaul\APP-FACTS.md). Prices are not repeated here; the
+  buttons go to the EXO page and the product page, which carry them.
 {% endcomment %}
 
 <style>
@@ -50,38 +48,22 @@
 </style>
 
 <div class="page-width zx-exo" style="padding-top:3.2rem;padding-bottom:5.6rem;">
-
-  <nav class="zx-tabs" aria-label="ZeroStick EXO pages">
-    <span class="on" aria-current="page">Overview</span>
-    {%- assign zx_scripts = pages['zerostick-exo-scripts'] -%}
-    {%- if zx_scripts != empty and zx_scripts.url != blank -%}
-      <a href="{{ zx_scripts.url }}">GPC Scripts</a>
-    {%- endif -%}
-  </nav>
-
   <div class="zx-hero">
     <div>
-      <p class="zx-eyebrow">EXO for Xbox $139.99 · EXO for PS5 $159.99</p>
+      <p class="zx-eyebrow">Pre-order · Ships January 1, 2027</p>
       <h1>ZeroStick EXO</h1>
-      <p class="zx-lede">The adapter that brings <strong>AI to console
-      players</strong>. Any controller — or mouse &amp; keyboard — on your
-      console, your scripts running on-device, and computer-vision aim help
-      that steadies your last few degrees. All of it set up from your phone.</p>
-      <div class="zx-know">Know the <strong>Cronus Zen</strong> or the
-      <strong>XIM</strong>? That's the category — an adapter between your
-      controller and your console. The EXO is that class of device,
-      <strong>rebuilt for 2026 with AI built in</strong>: it runs your GPC
-      scripts <em>and</em> watches the game to help you aim.</div>
+      <p class="zx-lede">Mouse &amp; Keyboard or any controller, on PS5, Xbox and PC.
+      Set up from the free ZeroStick app on your phone. It sees the gun in your
+      hands and switches your Scripts for you.</p>
       <div class="zx-cta-row">
-        {%- if zx_scripts != empty and zx_scripts.url != blank -%}
-          <a href="{{ zx_scripts.url }}" class="button">See how scripts work</a>
-        {%- endif -%}
+        <a href="/pages/zerostick-exo" class="button">See the ZeroStick EXO</a>
+        <a href="/products/zerostick-exo" class="button button--secondary">Pre-order</a>
         {%- if pages['exo-manual'].url -%}
-          <a href="{{ pages['exo-manual'].url }}" class="button button--secondary">Read the EXO manual</a>
+          <a href="{{ pages['exo-manual'].url }}" class="button button--secondary">Read the manual</a>
         {%- endif -%}
         {%- if section.settings.cta_link != blank -%}
           <a href="{{ section.settings.cta_link }}" class="button button--secondary">
-            {{ section.settings.cta_label | default: 'Get launch updates' | escape }}
+            {{ section.settings.cta_label | default: 'Learn more' | escape }}
           </a>
         {%- endif -%}
       </div>
@@ -92,75 +74,36 @@
     </div>
   </div>
 
-  <div class="zx-vision">
-    <h2 style="margin-top:0">The vision: AI for console players</h2>
-    <p>PC players have had smart software between their hands and their games
-    for years. Console players get whatever the pad in the box does. The EXO
-    changes that: it is a small computer with a neural processor that sits
-    between your controller and your console, sees the game the way you do —
-    through the HDMI picture — and helps in real time.</p>
-    <p><strong>Screen Assist</strong>, its flagship AI feature, watches the
-    game's picture and helps you aim. It runs in <strong>EXO Studio</strong>,
-    our free PC app, with ready-made game packs you switch on and tune with a
-    few sliders. It was built as an accessibility tool first — ZeroStick's
-    founder is a disabled gamer — so every pack has its own limits, every
-    config has stick caps you set, and a kill switch turns it all off
-    instantly. Nothing runs that you didn't switch on.</p>
-  </div>
-
   <h2>The hardware</h2>
   <div class="zx-hw">
     <figure>
       {% render 'zs-exo2-visual', view: 'ports-back', sizes: '(max-width: 749px) 100vw, 50vw' %}
-      <figcaption><strong>Every port labelled.</strong> CONSOLE goes to your console or PC, AUX/POWER
-      powers the EXO, AUTH takes the controller that handles your console's security check, and
-      HDMI IN and OUT pass your game's picture through for AI Scripts and Screen Assist.</figcaption>
-    </figure>
-    <figure>
-      {% render 'zs-exo2-visual', view: 'top', sizes: '(max-width: 749px) 100vw, 50vw' %}
-      <figcaption><strong>Our own board, designed in California.</strong> A dedicated processor for
-      your inputs and scripts, a separate chip that talks to the console, built-in HDMI capture,
-      and Wi-Fi and Bluetooth — all on one board.</figcaption>
+      <figcaption>Every port labelled. CONSOLE goes to your PS5, Xbox or PC. AUX/POWER is optional
+      extra power. AUTH takes the included PS5 auth dongle (PS5 version) or your own genuine Xbox
+      controller (Xbox version); on PC it stays empty. HDMI IN and OUT pass your game's picture
+      through, so the EXO can see which gun you're holding.</figcaption>
     </figure>
   </div>
 
   <h2>What it does</h2>
   <div class="zx-cards">
-    <div class="zx-card"><h3>Any input, any game</h3>
-      <p>Xbox pads, DualSense, mouse &amp; keyboard — the EXO translates them
-      all, with aim tuning designed around reduced mobility and precision.</p></div>
-    <div class="zx-card"><h3>AI aim help</h3>
-      <p>Screen Assist runs in EXO Studio on your PC and works from the game's
-      picture alone — no cloud, no game mods.</p></div>
-    <div class="zx-card"><h3>Runs your GPC scripts</h3>
-      <p>Paste the Cronus-style scripts you already use — rapid fire,
-      anti-recoil, button swaps — checked line by line before they run.</p></div>
+    <div class="zx-card"><h3>Any controller</h3>
+      <p>DualSense, Xbox controllers, 8BitDo and most wired USB pads, on any supported console.</p></div>
+    <div class="zx-card"><h3>Mouse &amp; Keyboard</h3>
+      <p>Aim with your own mouse, with speed in cm/360 and a curve made for each game.</p></div>
+    <div class="zx-card"><h3>Automatic gun detection</h3>
+      <p>With your console's HDMI running through it, the EXO switches each gun's Scripts on for you.</p></div>
+    <div class="zx-card"><h3>Scripts, no code</h3>
+      <p>33 ready-made Scripts, or build your own in the Advanced Script Maker.</p></div>
     <div class="zx-card"><h3>Set up from your phone</h3>
-      <p>Every binding, curve and script lives in the ZeroStick app — on your
-      phone, or inside EXO Studio on your PC.</p></div>
-    <div class="zx-card"><h3>Smart Actions</h3>
-      <p>Turbo, combos and timed sequences on one button — for hands that
-      can't do claw grips and quarter-circle inputs.</p></div>
-    <div class="zx-card"><h3>Fails safe, always</h3>
-      <p>No servers, no logins, script misbehaving — your controller keeps
-      working. That rule is built into the hardware's design, not a
-      promise.</p></div>
+      <p>The free ZeroStick app for iPhone and Android, over Bluetooth. No account.</p></div>
+    <div class="zx-card"><h3>Configs</h3>
+      <p>As many configs as you want, limited only by storage.</p></div>
   </div>
 
-  {%- if section.settings.show_pricing -%}
-    <h2>Pricing</h2>
-    <p><strong>EXO for Xbox — $139.99. EXO for PS5 — $159.99</strong> (the PS5
-    version includes the P5General adapter). The software is free: the app,
-    EXO Studio, bindings, aim tuning, keyboard &amp; mouse play, Smart Actions,
-    GPC scripts and Screen Assist — no subscription and no account.
-    {%- if pages['exo-pricing'].url %} <a href="{{ pages['exo-pricing'].url }}">Why it costs what it does</a>.{%- endif -%}</p>
-  {%- endif -%}
-
-  <p class="zx-fine">Features and specifications may change. The product image above is a design
-  prototype render, not a photograph. GPC script compatibility is provided as
-  an accessibility feature. Cronus Zen and XIM are trademarks of their
-  respective owners, named here only for comparison; ZeroStick is not
-  affiliated with, or endorsed by, either.</p>
+  <p class="zx-fine">Product images are renders of the final design. Follow the rules of each game,
+  event and platform you play on. PlayStation, PS5 and DualSense are trademarks of Sony Interactive
+  Entertainment; Xbox is a trademark of Microsoft. ZeroStick is not affiliated with or endorsed by them.</p>
 </div>
 
 {% schema %}
@@ -171,37 +114,13 @@
     {
       "type": "url",
       "id": "cta_link",
-      "label": "Call-to-action link (hidden when empty)"
+      "label": "Extra button link (hidden when empty)"
     },
     {
       "type": "text",
       "id": "cta_label",
-      "label": "Call-to-action label",
-      "default": "Get launch updates"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_pricing",
-      "label": "Show pricing",
-      "default": true
-    },
-    {
-      "type": "text",
-      "id": "price_monthly",
-      "label": "Monthly price",
-      "default": "$10"
-    },
-    {
-      "type": "text",
-      "id": "price_yearly",
-      "label": "Yearly price",
-      "default": "$99"
-    },
-    {
-      "type": "text",
-      "id": "trial_days",
-      "label": "Trial length (days)",
-      "default": "14"
+      "label": "Extra button label",
+      "default": "Learn more"
     }
   ],
   "presets": [
