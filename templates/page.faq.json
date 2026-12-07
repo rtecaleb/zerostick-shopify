@@ -1,0 +1,282 @@
+{
+  "sections": {
+    "main": {
+      "type": "zs-faq-hub",
+      "blocks": {
+        "group-exo": {
+          "type": "group",
+          "settings": {
+            "heading": "ZeroStick EXO",
+            "anchor": "exo"
+          }
+        },
+        "qa-01": {
+          "type": "qa",
+          "settings": {
+            "question": "What is the ZeroStick EXO?",
+            "answer": "<p>An adapter that sits between your controller (or mouse and keyboard) and your console. You set it up from the free ZeroStick phone app, and it lets you remap any button, tune your aim, run Scripts and play with a mouse and keyboard.</p><p>See the <a href=\"/pages/zerostick-exo\" title=\"ZeroStick EXO\">ZeroStick EXO page</a> for the full tour.</p>"
+          }
+        },
+        "qa-02": {
+          "type": "qa",
+          "settings": {
+            "question": "Who is the EXO for?",
+            "answer": "<p>Anyone, but it is built accessibility-first. Its job is to lower the physical and precision demands of console gaming: play with the controller or mouse and keyboard that suits you, put any action on any button, and use assists whose strength you set yourself.</p>"
+          }
+        },
+        "qa-03": {
+          "type": "qa",
+          "settings": {
+            "question": "Which consoles does it work with?",
+            "answer": "<p>PS5, Xbox Series X|S / Xbox One and PC. Pick the version for your console: the PS5 version includes the PS5 auth dongle; for the Xbox version you plug your own genuine Xbox controller into the AUTH port.</p>"
+          }
+        },
+        "qa-04": {
+          "type": "qa",
+          "settings": {
+            "question": "Which controllers can I use?",
+            "answer": "<p>Plug in a DualSense, DualSense Edge, DualShock 4, Xbox Series or One controller, 8BitDo or most USB pads, with a USB cable. Bluetooth controllers aren't supported at launch.</p>"
+          }
+        },
+        "qa-05": {
+          "type": "qa",
+          "settings": {
+            "question": "Can I use a mouse and keyboard?",
+            "answer": "<p>Yes: your own gaming mouse and keyboard, wired or with their wireless dongle, in the EXO's front ports. A USB hub works if you need more ports.</p>"
+          }
+        },
+        "qa-06": {
+          "type": "qa",
+          "settings": {
+            "question": "Does the EXO have AI aim assist?",
+            "answer": "<p>The EXO's assists are built as an accessibility accommodation, in the same family as a game's own aim assist or an adaptive controller: they lower the precision a game asks of you. You choose every assist and set its strength.</p><p>On the EXO, automatic gun detection reads your console's picture (through HDMI) and switches your setup to the gun you're holding. On a PC, <a href=\"/pages/exo-studio\" title=\"EXO Studio\">EXO Studio</a> and third-party EXO apps can run scripts that read the game's picture.</p><p>Follow the rules of each game, event and platform you play on. Tournament Mode switches every script off in one tap.</p>"
+          }
+        },
+        "qa-07": {
+          "type": "qa",
+          "settings": {
+            "question": "Do I need the phone app?",
+            "answer": "<p>Yes. Everything is set up from the free ZeroStick app on your iPhone or Android phone, over Bluetooth. It needs no account, no PC and no Wi-Fi.</p>"
+          }
+        },
+        "qa-08": {
+          "type": "qa",
+          "settings": {
+            "question": "How do firmware updates work?",
+            "answer": "<p>You update your EXO through the ZeroStick app.</p>"
+          }
+        },
+        "qa-09": {
+          "type": "qa",
+          "settings": {
+            "question": "Is there a subscription?",
+            "answer": "<p>No. The EXO is a one-time purchase, and the ZeroStick app is free. See the current price on the <a href=\"/products/zerostick-exo\" title=\"ZeroStick EXO\">ZeroStick EXO product page</a>.</p>"
+          }
+        },
+        "qa-10": {
+          "type": "qa",
+          "settings": {
+            "question": "Will my device ever be disabled?",
+            "answer": "<p>No. Your EXO and the ZeroStick phone app stay free and are never remotely disabled.</p>"
+          }
+        },
+        "qa-11": {
+          "type": "qa",
+          "settings": {
+            "question": "Will my headset work?",
+            "answer": "<p>On PS5, plug your headset into your DualSense as normal: game sound and your mic run through the EXO. USB headsets plugged into the EXO aren't supported.</p>"
+          }
+        },
+        "qa-12": {
+          "type": "qa",
+          "settings": {
+            "question": "Can I use it at tournaments?",
+            "answer": "<p>Follow the rules of each game, event and platform you play on. Tournament Mode switches every script off in one tap, and keeps your remaps and stick settings.</p>"
+          }
+        },
+        "qa-13": {
+          "type": "qa",
+          "settings": {
+            "question": "What's the warranty on the EXO?",
+            "answer": "<p>[OWNER: write the EXO warranty: length, what it covers, who pays shipping.]</p>"
+          }
+        },
+        "group-pc": {
+          "type": "group",
+          "settings": {
+            "heading": "EXO Studio and PC apps",
+            "anchor": "pc"
+          }
+        },
+        "qa-14": {
+          "type": "qa",
+          "settings": {
+            "question": "What is EXO Studio?",
+            "answer": "<p>The ZeroStick PC app for the EXO. Use it to run PC apps made for the EXO, including apps from our Trusted Developers. See the <a href=\"/pages/exo-studio\" title=\"EXO Studio\">EXO Studio page</a> to download it and get started.</p>"
+          }
+        },
+        "qa-15": {
+          "type": "qa",
+          "settings": {
+            "question": "Do I need a PC?",
+            "answer": "<p>No. The EXO and the phone app work without one. A PC is only needed for EXO Studio and third-party PC apps.</p>"
+          }
+        },
+        "qa-16": {
+          "type": "qa",
+          "settings": {
+            "question": "Do I need a ZeroStick account?",
+            "answer": "<p>Only for PC software. Third-party PC software is free today. A ZeroStick account is required.</p><p>The EXO itself and the ZeroStick phone app don't need an account.</p>"
+          }
+        },
+        "qa-17": {
+          "type": "qa",
+          "settings": {
+            "question": "What are Trusted Developers?",
+            "answer": "<p>Developers who make PC apps for the EXO and whom we have audited. We list their websites and Discords on our <a href=\"/pages/trusted-developers\" title=\"Trusted Developers\">Trusted Developers page</a>. We don't sell or take a cut, and you decide what you install.</p>"
+          }
+        },
+        "qa-18": {
+          "type": "qa",
+          "settings": {
+            "question": "Can two apps control my EXO at once?",
+            "answer": "<p>No. Only one app controls your EXO at a time. If another app wants it, it asks politely, and the app in control decides. A small background helper, the EXO Runtime, keeps the connection.</p>"
+          }
+        },
+        "qa-19": {
+          "type": "qa",
+          "settings": {
+            "question": "I make tools for the Titan Two. Can I support the EXO?",
+            "answer": "<p>Yes. The EXO SDK lets you ship one version for both devices, with Python, JavaScript and C. See the <a href=\"/pages/developers\" title=\"Developers\">Developers page</a>. ZeroStick is not affiliated with ConsoleTuner.</p>"
+          }
+        },
+        "group-sticks": {
+          "type": "group",
+          "settings": {
+            "heading": "TMR sticks and controllers",
+            "anchor": "sticks"
+          }
+        },
+        "qa-20": {
+          "type": "qa",
+          "settings": {
+            "question": "What else does ZeroStick sell?",
+            "answer": "<p>Drift-free sticks and controllers:</p><ul><li><a href=\"/products/zerostick-pro-custom-tmr-hall-effect-joystick-module-compatible-with-ps5-dualsense-edge-tmr-drift-free-magnetic-stick-replacement-1x-high-precision-long-life-design\" title=\"ZeroStick TMR DualSense Edge Module\">ZeroStick TMR DualSense Edge modules</a></li><li>The <a href=\"/products/mail-in-tmr-service\" title=\"Mail-In TMR Service\">Mail-In TMR Service</a></li><li>The <a href=\"/products/zerostick-pro-modified-controller-ps5\" title=\"ZeroStick Pro Modified Controller, PS5\">ZeroStick Pro Modified Controller for PS5</a></li><li>The <a href=\"/products/zerostick-switch-pro-controller-nintendo\" title=\"ZeroStick Nintendo Switch 2 Controller\">ZeroStick Nintendo Switch 2 Controller</a> (Hall effect TMR, wireless)</li></ul>"
+          }
+        },
+        "qa-21": {
+          "type": "qa",
+          "settings": {
+            "question": "Will ZeroStick sticks ever drift?",
+            "answer": "<p>Our sticks use TMR magnetic sensors, which are contactless, so they don't wear into drift the way stock potentiometer sticks do. They're backed by our 5-year stick warranty.</p>"
+          }
+        },
+        "qa-22": {
+          "type": "qa",
+          "settings": {
+            "question": "What is TMR?",
+            "answer": "<p>Tunneling magnetoresistance: a magnetic sensor that reads stick position without any rubbing parts. See <a href=\"/pages/tmr-vs-hall-effect\" title=\"TMR vs Hall effect\">TMR vs Hall effect</a>.</p>"
+          }
+        },
+        "qa-23": {
+          "type": "qa",
+          "settings": {
+            "question": "Do the modules fit a standard DualSense?",
+            "answer": "<p>No. They're for the DualSense Edge only. See <a href=\"/pages/compatibility\" title=\"Compatibility\">compatibility</a>.</p>"
+          }
+        },
+        "qa-24": {
+          "type": "qa",
+          "settings": {
+            "question": "Do I need to calibrate the modules?",
+            "answer": "<p>No. Every module is calibrated and tested before it ships. Calibration stays unlocked if you want to re-tune. See <a href=\"/pages/testing-and-calibration\" title=\"Testing and calibration\">testing and calibration</a>.</p>"
+          }
+        },
+        "qa-25": {
+          "type": "qa",
+          "settings": {
+            "question": "How hard is installation?",
+            "answer": "<p>About a minute, with no tools or soldering. See the <a href=\"/pages/installation-guide\" title=\"Installation guide\">installation guide</a>.</p>"
+          }
+        },
+        "qa-26": {
+          "type": "qa",
+          "settings": {
+            "question": "How does the mail-in service work?",
+            "answer": "<p>We pay shipping both ways. Once your modules arrive, we upgrade them and ship them back within 48 hours, pre-calibrated. We can also ship replacements first with a refundable deposit per module. See the <a href=\"/products/mail-in-tmr-service\" title=\"Mail-In TMR Service\">Mail-In TMR Service</a>.</p>"
+          }
+        },
+        "qa-27": {
+          "type": "qa",
+          "settings": {
+            "question": "What's the warranty on ZeroStick sticks?",
+            "answer": "<p>Every ZeroStick stick is backed by our 5-year stick warranty.</p>"
+          }
+        },
+        "group-support": {
+          "type": "group",
+          "settings": {
+            "heading": "Orders and support",
+            "anchor": "support"
+          }
+        },
+        "qa-28": {
+          "type": "qa",
+          "settings": {
+            "question": "How do I get help?",
+            "answer": "<p>Email <a href=\"mailto:caleb@zerostickgaming.com\" title=\"Email ZeroStick support\">caleb@zerostickgaming.com</a> or use our <a href=\"/pages/contact\" title=\"Contact\">contact page</a>. EXO owners can also read the <a href=\"/pages/exo-manual\" title=\"ZeroStick EXO manual\">ZeroStick EXO manual</a>.</p>"
+          }
+        },
+        "qa-29": {
+          "type": "qa",
+          "settings": {
+            "question": "What is your returns policy?",
+            "answer": "<p>[OWNER: write the returns policy: how many days, condition, who pays return shipping, how to start a return.]</p>"
+          }
+        }
+      },
+      "block_order": [
+        "group-exo",
+        "qa-01",
+        "qa-02",
+        "qa-03",
+        "qa-04",
+        "qa-05",
+        "qa-06",
+        "qa-07",
+        "qa-08",
+        "qa-09",
+        "qa-10",
+        "qa-11",
+        "qa-12",
+        "qa-13",
+        "group-pc",
+        "qa-14",
+        "qa-15",
+        "qa-16",
+        "qa-17",
+        "qa-18",
+        "qa-19",
+        "group-sticks",
+        "qa-20",
+        "qa-21",
+        "qa-22",
+        "qa-23",
+        "qa-24",
+        "qa-25",
+        "qa-26",
+        "qa-27",
+        "group-support",
+        "qa-28",
+        "qa-29"
+      ],
+      "settings": {
+        "lede": "<p>Quick answers about the ZeroStick EXO, EXO Studio, our TMR sticks and controllers, orders and support.</p>",
+        "fine": "<p>PlayStation, PS5, DualSense and DualShock are trademarks of Sony Interactive Entertainment. Xbox is a trademark of Microsoft. Nintendo Switch is a trademark of Nintendo. Titan Two is a product of ConsoleTuner. ZeroStick is not affiliated with or endorsed by them.</p>"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

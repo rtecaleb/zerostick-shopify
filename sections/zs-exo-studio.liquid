@@ -1,0 +1,154 @@
+{% comment %}
+  ==========================================================================
+  EXO Studio page (/pages/exo-studio)
+  --------------------------------------------------------------------------
+  Template: templates/page.exo-studio.json
+  Styles:   assets/zs-exo2.css (shared dark EXO look) + assets/zs-exo2-info.css
+
+  What the page says, top to bottom
+    1. header: what EXO Studio is + the Download button
+    2. numbered steps (one block per step, editable in Customize)
+    3. two plain boxes: the EXO Runtime in one sentence, and the account line
+    4. links on to Trusted Developers and the FAQ
+
+  Placeholder rule (the same idea the EXO landing page uses): a link that is
+  empty or starts with # is not real yet. Shoppers then see a greyed
+  "Download coming soon" label instead of a dead button. Inside the theme
+  editor an amber note says what still has to be filled in.
+
+  Copy rules for this page (owner, 2026-12-06): third-party PC software is
+  free today and needs a ZeroStick account. Say nothing about future prices.
+  ==========================================================================
+{% endcomment %}
+
+{%- liquid
+  assign download_url = section.settings.download_url | strip
+  assign download_ready = true
+  if download_url == blank
+    assign download_ready = false
+  else
+    assign first_char = download_url | slice: 0
+    if first_char == '#'
+      assign download_ready = false
+    endif
+  endif
+  assign trusted_url = section.settings.trusted_url | default: '/pages/trusted-developers'
+  assign faq_url = section.settings.faq_url | default: '/pages/faq'
+-%}
+
+{{ 'zs-exo2.css' | asset_url | stylesheet_tag }}
+{{ 'zs-exo2-info.css' | asset_url | stylesheet_tag }}
+
+<div class="x2 x2i" id="x2i-studio">
+
+  <section class="x2i-hero" aria-labelledby="x2i-studio-title">
+    <div class="x2-aura" aria-hidden="true"></div>
+    <div class="x2-wrap x2-narrow">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="x2-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      <h1 class="x2-h1" id="x2i-studio-title">{{ section.settings.heading | escape }}</h1>
+      {%- if section.settings.lede != blank -%}
+        <div class="x2-lede">{{ section.settings.lede }}</div>
+      {%- endif -%}
+
+      <div class="x2-btns">
+        {%- if download_ready -%}
+          <a class="x2-btn x2-btn--primary x2-btn--lg" href="{{ download_url | escape }}">{{ section.settings.download_label | escape }}</a>
+        {%- else -%}
+          <span class="x2-btn x2-btn--lg x2i-btn-wait" aria-disabled="true">{{ section.settings.download_wait_label | escape }}</span>
+        {%- endif -%}
+        <a class="x2-btn x2-btn--lg" href="#x2i-studio-steps">How to set it up</a>
+      </div>
+      {%- if section.settings.download_note != blank -%}
+        <p class="x2-fine" style="margin-top:1.4rem">{{ section.settings.download_note | escape }}</p>
+      {%- endif -%}
+      {%- if request.design_mode and download_ready == false -%}
+        <p class="x2i-owner"><b>[OWNER]</b> Paste the EXO Studio download link into "Download link" (this section's settings). Until then shoppers see "{{ section.settings.download_wait_label | escape }}".</p>
+      {%- endif -%}
+    </div>
+  </section>
+
+  <section class="x2i-sec" id="x2i-studio-steps" aria-labelledby="x2i-steps-title">
+    <div class="x2-wrap x2-narrow">
+      <h2 class="x2-h2" id="x2i-steps-title">{{ section.settings.steps_heading | escape }}</h2>
+      <ol class="x2i-steps">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'step' -%}
+            <li {{ block.shopify_attributes }}>
+              <div>
+                <h3>{{ block.settings.title | escape }}</h3>
+                {%- if block.settings.text != blank -%}<div>{{ block.settings.text }}</div>{%- endif -%}
+              </div>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ol>
+    </div>
+  </section>
+
+  <section class="x2i-sec" aria-label="The EXO Runtime and your ZeroStick account">
+    <div class="x2-wrap x2-narrow">
+      <div class="x2i-callouts">
+        <div class="x2i-callout">
+          <h2>{{ section.settings.runtime_heading | escape }}</h2>
+          {{ section.settings.runtime_text }}
+        </div>
+        <div class="x2i-callout">
+          <h2>{{ section.settings.account_heading | escape }}</h2>
+          {{ section.settings.account_text }}
+        </div>
+      </div>
+
+      <div class="x2-btns" style="margin-top:3.2rem">
+        <a class="x2-btn" href="{{ trusted_url }}">Browse Trusted Developers</a>
+        <a class="x2-btn" href="{{ faq_url }}">Read the FAQ</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "EXO Studio page",
+  "tag": "section",
+  "class": "zs-exo-studio-section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small label above the title", "default": "EXO Studio" },
+    { "type": "text", "id": "heading", "label": "Title", "default": "EXO Studio for your PC" },
+    { "type": "richtext", "id": "lede", "label": "Intro",
+      "default": "<p>EXO Studio is the ZeroStick PC app for the ZeroStick EXO. Use it to run PC apps made for the EXO, including apps from our Trusted Developers.</p>" },
+    { "type": "header", "content": "Download" },
+    { "type": "text", "id": "download_url", "label": "Download link", "default": "#exo-studio-download-placeholder",
+      "info": "Paste the full download link. While this is empty or starts with #, shoppers see the 'coming soon' label instead of a button." },
+    { "type": "text", "id": "download_label", "label": "Download button text", "default": "Download EXO Studio" },
+    { "type": "text", "id": "download_wait_label", "label": "Text shown before the link is ready", "default": "Download coming soon" },
+    { "type": "text", "id": "download_note", "label": "Small line under the button", "default": "For Windows PCs. Free to download." },
+    { "type": "header", "content": "Steps" },
+    { "type": "text", "id": "steps_heading", "label": "Steps heading", "default": "Get started in five steps" },
+    { "type": "header", "content": "Boxes under the steps" },
+    { "type": "text", "id": "runtime_heading", "label": "Runtime box title", "default": "What is the EXO Runtime?" },
+    { "type": "richtext", "id": "runtime_text", "label": "Runtime box text",
+      "default": "<p>The EXO Runtime is a small helper that runs in the background on your PC and keeps the connection to your EXO, so the apps you use don't each have to.</p>" },
+    { "type": "text", "id": "account_heading", "label": "Account box title", "default": "Do I need an account?" },
+    { "type": "richtext", "id": "account_text", "label": "Account box text",
+      "default": "<p>Third-party PC software is free today. A ZeroStick account is required.</p><p>The EXO itself and the ZeroStick phone app don't need an account.</p>" },
+    { "type": "header", "content": "Links" },
+    { "type": "text", "id": "trusted_url", "label": "Trusted Developers page link", "default": "/pages/trusted-developers" },
+    { "type": "text", "id": "faq_url", "label": "FAQ page link", "default": "/pages/faq" }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Step title" },
+        { "type": "richtext", "id": "text", "label": "Step text" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "EXO Studio page", "blocks": [ { "type": "step" }, { "type": "step" }, { "type": "step" } ] }
+  ]
+}
+{% endschema %}

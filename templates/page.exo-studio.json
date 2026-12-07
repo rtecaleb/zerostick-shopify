@@ -1,0 +1,55 @@
+{
+  "sections": {
+    "main": {
+      "type": "zs-exo-studio",
+      "blocks": {
+        "step-install": {
+          "type": "step",
+          "settings": {
+            "title": "Install EXO Studio",
+            "text": "<p>Download EXO Studio from this page and run the installer on your PC.</p>"
+          }
+        },
+        "step-sign-in": {
+          "type": "step",
+          "settings": {
+            "title": "Sign in with your ZeroStick account",
+            "text": "<p>Open EXO Studio and sign in with your ZeroStick account.</p>"
+          }
+        },
+        "step-plug-in": {
+          "type": "step",
+          "settings": {
+            "title": "Plug your EXO into your PC",
+            "text": "<p>Connect the EXO to your PC with a USB-C cable.</p>"
+          }
+        },
+        "step-run": {
+          "type": "step",
+          "settings": {
+            "title": "Open an EXO app and press Run",
+            "text": "<p>Open a third-party EXO app, for example one from our <a href=\"/pages/trusted-developers\" title=\"Trusted Developers\">Trusted Developers</a>, and press Run.</p>"
+          }
+        },
+        "step-one-at-a-time": {
+          "type": "step",
+          "settings": {
+            "title": "One app at a time",
+            "text": "<p>Only one app controls your EXO at a time. If another app wants it, it asks politely, and the app in control decides.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "step-install",
+        "step-sign-in",
+        "step-plug-in",
+        "step-run",
+        "step-one-at-a-time"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

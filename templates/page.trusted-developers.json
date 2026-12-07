@@ -1,0 +1,48 @@
+{
+  "sections": {
+    "main": {
+      "type": "zs-trusted-developers",
+      "blocks": {
+        "dev-placeholder-1": {
+          "type": "developer",
+          "settings": {
+            "placeholder": true,
+            "name": "Developer name",
+            "makes": "<p>One or two lines about what this developer makes for the EXO.</p>",
+            "website_url": "#website-placeholder",
+            "discord_url": "#discord-placeholder"
+          }
+        },
+        "dev-placeholder-2": {
+          "type": "developer",
+          "settings": {
+            "placeholder": true,
+            "name": "Developer name",
+            "makes": "<p>One or two lines about what this developer makes for the EXO.</p>",
+            "website_url": "#website-placeholder",
+            "discord_url": "#discord-placeholder"
+          }
+        },
+        "dev-placeholder-3": {
+          "type": "developer",
+          "settings": {
+            "placeholder": true,
+            "name": "Developer name",
+            "makes": "<p>One or two lines about what this developer makes for the EXO.</p>",
+            "website_url": "#website-placeholder",
+            "discord_url": "#discord-placeholder"
+          }
+        }
+      },
+      "block_order": [
+        "dev-placeholder-1",
+        "dev-placeholder-2",
+        "dev-placeholder-3"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

@@ -1,0 +1,183 @@
+{% comment %}
+  ==========================================================================
+  FAQ hub (/pages/faq): every ZeroStick product on one page
+  --------------------------------------------------------------------------
+  Template: templates/page.faq.json
+  Styles:   assets/zs-exo2.css (shared dark EXO look, including .x2-faq) +
+            assets/zs-exo2-info.css
+
+  Why a new section and not sections/zs-faq.liquid: this page needs topic
+  groups (with jump links) in the dark EXO look, and Google wants ONE
+  FAQPage block per page. Several zs-faq sections would print several.
+  So this section prints one FAQPage for all of its questions.
+
+  Blocks (all editable in Customize):
+    group  a topic heading (also becomes a jump link at the top)
+    qa     one question and its answer
+
+  Owner placeholders: a question whose question or answer contains the text
+  [OWNER is a gap the owner still has to fill. Those questions show ONLY in
+  the theme editor (amber outline) and are left out of the public page and
+  of the FAQPage data, so a half-written answer can never go live or reach
+  Google. Replace the text, remove the [OWNER part, save: it then shows.
+
+  The answers are visible text inside details elements (no JavaScript), so
+  the FAQPage data always matches what people can read, which Google
+  requires.
+  ==========================================================================
+{% endcomment %}
+
+{{ 'zs-exo2.css' | asset_url | stylesheet_tag }}
+{{ 'zs-exo2-info.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign owner_count = 0
+  for block in section.blocks
+    if block.type == 'qa'
+      if block.settings.question contains '[OWNER' or block.settings.answer contains '[OWNER'
+        assign owner_count = owner_count | plus: 1
+      endif
+    endif
+  endfor
+-%}
+
+<div class="x2 x2i" id="x2i-faq">
+
+  <section class="x2i-hero" aria-labelledby="x2i-faq-title">
+    <div class="x2-aura" aria-hidden="true"></div>
+    <div class="x2-wrap x2-narrow">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="x2-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      <h1 class="x2-h1" id="x2i-faq-title">{{ section.settings.heading | escape }}</h1>
+      {%- if section.settings.lede != blank -%}
+        <div class="x2-lede">{{ section.settings.lede }}</div>
+      {%- endif -%}
+
+      <nav aria-label="FAQ topics">
+        <ul class="x2i-jump">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'group' and block.settings.heading != blank -%}
+              {%- assign gid = block.settings.anchor | default: block.settings.heading | handleize -%}
+              <li><a href="#{{ gid }}">{{ block.settings.heading | escape }}</a></li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      </nav>
+
+      {%- if request.design_mode and owner_count > 0 -%}
+        <p class="x2i-owner"><b>[OWNER]</b> {{ owner_count }} question(s) below still contain an [OWNER ...] placeholder. They have an amber outline, show only here in the editor, and are hidden from shoppers and from Google until you replace the placeholder text.</p>
+      {%- endif -%}
+    </div>
+  </section>
+
+  <section class="x2i-sec" style="padding-top:1rem" aria-label="Questions and answers">
+    <div class="x2-wrap x2-narrow">
+      <div class="x2-faq x2i-faq-wrap">
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when 'group' -%}
+              {%- if block.settings.heading != blank -%}
+                {%- assign gid = block.settings.anchor | default: block.settings.heading | handleize -%}
+                <h2 class="x2i-group" id="{{ gid }}" {{ block.shopify_attributes }}>{{ block.settings.heading | escape }}</h2>
+              {%- endif -%}
+            {%- when 'qa' -%}
+              {%- liquid
+                assign is_owner = false
+                if block.settings.question contains '[OWNER' or block.settings.answer contains '[OWNER'
+                  assign is_owner = true
+                endif
+              -%}
+              {%- if block.settings.question == blank or block.settings.answer == blank -%}{%- continue -%}{%- endif -%}
+              {%- if is_owner and request.design_mode == false -%}{%- continue -%}{%- endif -%}
+              <details {{ block.shopify_attributes }}{% if is_owner %} class="x2i-is-placeholder"{% endif %}>
+                <summary>{{ block.settings.question | escape }}</summary>
+                <div class="x2-faq-a">{{ block.settings.answer }}</div>
+              </details>
+          {%- endcase -%}
+        {%- endfor -%}
+      </div>
+
+      {%- if section.settings.fine != blank -%}
+        <div class="x2-fine" style="margin-top:4rem">{{ section.settings.fine }}</div>
+      {%- endif -%}
+    </div>
+  </section>
+</div>
+
+{%- comment -%}
+  One FAQPage for the whole page. Only complete, public questions go in
+  (no [OWNER placeholders). An empty list is invalid, so nothing is printed
+  when there are no public questions.
+{%- endcomment -%}
+{%- liquid
+  assign faq_count = 0
+  for block in section.blocks
+    if block.type == 'qa' and block.settings.question != blank and block.settings.answer != blank
+      unless block.settings.question contains '[OWNER' or block.settings.answer contains '[OWNER'
+        assign faq_count = faq_count | plus: 1
+      endunless
+    endif
+  endfor
+-%}
+{%- if faq_count > 0 -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {%- assign i = 0 -%}
+    {%- for block in section.blocks -%}
+      {%- if block.type != 'qa' or block.settings.question == blank or block.settings.answer == blank -%}{%- continue -%}{%- endif -%}
+      {%- if block.settings.question contains '[OWNER' or block.settings.answer contains '[OWNER' -%}{%- continue -%}{%- endif -%}
+      {%- assign i = i | plus: 1 -%}
+      {
+        "@type": "Question",
+        "name": {{ block.settings.question | strip_html | json }},
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": {{ block.settings.answer | strip_html | strip_newlines | json }}
+        }
+      }{% unless i == faq_count %},{% endunless %}
+    {%- endfor -%}
+  ]
+}
+</script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "FAQ hub",
+  "tag": "section",
+  "class": "zs-faq-hub-section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small label above the title", "default": "Help" },
+    { "type": "text", "id": "heading", "label": "Title", "default": "Frequently asked questions" },
+    { "type": "richtext", "id": "lede", "label": "Intro" },
+    { "type": "richtext", "id": "fine", "label": "Fine print" }
+  ],
+  "blocks": [
+    {
+      "type": "group",
+      "name": "Topic heading",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading" },
+        { "type": "text", "id": "anchor", "label": "Jump-link id (optional)",
+          "info": "Letters, numbers and dashes. Left empty, it is made from the heading." }
+      ]
+    },
+    {
+      "type": "qa",
+      "name": "Question",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question" },
+        { "type": "richtext", "id": "answer", "label": "Answer",
+          "info": "Lead with the direct answer. Anything containing [OWNER stays hidden from shoppers until you replace it." }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "FAQ hub", "blocks": [ { "type": "group" }, { "type": "qa" }, { "type": "qa" } ] }
+  ]
+}
+{% endschema %}

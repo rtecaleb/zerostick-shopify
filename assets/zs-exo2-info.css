@@ -1,0 +1,122 @@
+/* ==========================================================================
+   ZeroStick info pages: EXO Studio, Trusted Developers, Developers, FAQ
+   --------------------------------------------------------------------------
+   Used by:
+     sections/zs-exo-studio.liquid           (/pages/exo-studio)
+     sections/zs-trusted-developers.liquid   (/pages/trusted-developers)
+     sections/zs-developers.liquid           (/pages/developers)
+     sections/zs-faq-hub.liquid              (/pages/faq)
+   Loaded AFTER assets/zs-exo2.css (the shared dark EXO design system), so the
+   colours, buttons, cards, badges and FAQ look come from there. This file only
+   adds the few pieces these pages need. Every class starts with x2i- so it can
+   never clash with another page. 1rem = 10px in this theme.
+   ========================================================================== */
+
+/* ---------- page header (smaller than the landing page hero) ---------- */
+.x2i-hero{ position:relative; padding:9rem 0 5rem; overflow:hidden; }
+.x2i-hero .x2-wrap{ position:relative; z-index:1; }
+.x2i-hero .x2-h1{ font-size:clamp(3.8rem,6vw,7.2rem); }
+.x2i-hero .x2-lede{ margin-bottom:2.8rem; }
+.x2i-sec{ position:relative; padding:5rem 0; }
+.x2i-sec + .x2i-sec{ padding-top:2rem; }
+.x2i-sec .x2-h2{ font-size:clamp(2.8rem,3.6vw,4.4rem); }
+@media (max-width:599px){
+  .x2i-hero{ padding:6rem 0 3.2rem; }
+  .x2i-sec{ padding:3.6rem 0; }
+}
+
+/* ---------- numbered steps (EXO Studio) ---------- */
+.x2i-steps{ list-style:none; margin:0; padding:0; display:grid; gap:1.2rem; counter-reset:x2i-step; }
+.x2i-steps > li{ counter-increment:x2i-step; position:relative; display:grid; grid-template-columns:4.8rem minmax(0,1fr);
+  gap:1.8rem; align-items:start; padding:2.2rem 2.4rem; border-radius:1.8rem; border:1px solid var(--x-line);
+  background:linear-gradient(180deg,var(--x-card2),var(--x-card)); }
+.x2i-steps > li::before{ content:counter(x2i-step); display:grid; place-items:center; width:4.8rem; height:4.8rem;
+  border-radius:50%; font-size:2rem; font-weight:800; color:#fff;
+  background:linear-gradient(180deg,#45a8f5,#1f7fd0); box-shadow:0 1rem 3rem -1rem rgba(41,141,223,.7); }
+.x2i-steps h3{ margin:.6rem 0 .4rem; font-size:1.9rem; line-height:1.3; font-weight:700; color:var(--x-ink); }
+.x2i-steps p{ margin:0; color:var(--x-soft); }
+@media (max-width:599px){
+  .x2i-steps > li{ grid-template-columns:3.8rem minmax(0,1fr); gap:1.4rem; padding:1.8rem; }
+  .x2i-steps > li::before{ width:3.8rem; height:3.8rem; font-size:1.7rem; }
+}
+
+/* ---------- plain callout box (Runtime sentence, account line, policy) ---------- */
+.x2i-callout{ padding:2.4rem 2.6rem; border-radius:1.8rem; border:1px solid rgba(98,184,255,.28);
+  background:rgba(41,141,223,.08); }
+.x2i-callout h2, .x2i-callout h3{ margin:0 0 .6rem; font-size:1.9rem; line-height:1.3; color:var(--x-ink); }
+.x2i-callout p{ margin:0 0 .8rem; color:var(--x-soft); }
+.x2i-callout p:last-child{ margin:0; }
+.x2i-callouts{ display:grid; gap:1.2rem; grid-template-columns:repeat(2,minmax(0,1fr)); }
+@media (max-width:749px){ .x2i-callouts{ grid-template-columns:1fr; } }
+
+/* ---------- "coming soon" button stand-in (a link that is still a placeholder) ---------- */
+.x2 .x2i-btn-wait{ cursor:default; opacity:.75; }
+.x2 .x2i-btn-wait:hover{ transform:none; border-color:var(--x-line2); }
+
+/* ---------- theme-editor-only owner notes ----------
+   Shown ONLY inside Online Store > Customize (request.design_mode), never to
+   shoppers. They mark the places the owner still has to fill in. */
+.x2i-owner{ margin:1.2rem 0 0; padding:1rem 1.4rem; border-radius:1rem; font-size:1.35rem; line-height:1.5;
+  color:#ffe2a8; background:rgba(246,185,76,.12); border:1px dashed rgba(246,185,76,.6); }
+.x2i-owner b{ color:var(--x-amber); }
+.x2i-is-placeholder{ outline:2px dashed rgba(246,185,76,.7); outline-offset:3px; }
+
+/* ---------- developer cards (Trusted Developers) ---------- */
+.x2i-devs{ display:grid; gap:1.6rem; grid-template-columns:repeat(3,minmax(0,1fr)); }
+@media (max-width:989px){ .x2i-devs{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:599px){ .x2i-devs{ grid-template-columns:1fr; } }
+.x2i-dev{ display:flex; flex-direction:column; gap:1.2rem; }
+.x2i-dev-top{ display:flex; gap:1.4rem; align-items:center; }
+.x2i-dev-logo{ flex:none; width:5.6rem; height:5.6rem; border-radius:1.4rem; overflow:hidden; display:grid; place-items:center;
+  background:rgba(98,184,255,.1); border:1px solid rgba(98,184,255,.22); color:var(--x-blue2); font-size:2.2rem; font-weight:800; }
+.x2i-dev-logo img{ width:100%; height:100%; object-fit:cover; }
+.x2i-dev h3{ margin:0; font-size:2rem; line-height:1.25; color:var(--x-ink); }
+.x2i-dev .x2i-dev-meta{ margin:.2rem 0 0; font-size:1.3rem; color:var(--x-mute); }
+.x2i-dev .x2i-dev-links{ display:flex; flex-wrap:wrap; gap:.8rem; margin-top:auto; padding-top:.4rem; }
+.x2 .x2i-dev .x2-btn{ min-height:4.4rem; padding:0 1.8rem; font-size:1.4rem; }
+.x2i-empty{ padding:3.2rem; text-align:center; border-radius:1.8rem; border:1px dashed var(--x-line2); color:var(--x-soft); }
+.x2i-empty p{ margin:0; }
+
+/* ---------- SDK flow: SDK -> EXO Runtime -> EXO ---------- */
+.x2i-flow{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4.4rem; }
+.x2i-flow > li{ position:relative; padding:2.4rem; border-radius:1.8rem; border:1px solid var(--x-line);
+  background:linear-gradient(180deg,var(--x-card2),var(--x-card)); }
+.x2i-flow > li + li::before{ content:"\2192"; position:absolute; left:-3.4rem; top:50%; translate:0 -50%;
+  font-size:2.6rem; font-weight:700; color:var(--x-blue2); }
+.x2i-flow h3{ margin:0 0 .6rem; font-size:1.9rem; color:var(--x-ink); }
+.x2i-flow p{ margin:0; color:var(--x-soft); font-size:1.5rem; }
+.x2i-flow .x2i-flow-tag{ margin:0 0 1rem; font-size:1.2rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--x-blue2); }
+@media (max-width:899px){
+  .x2i-flow{ grid-template-columns:1fr; gap:3.6rem; }
+  .x2i-flow > li + li::before{ content:"\2193"; left:50%; top:-3.2rem; translate:-50% 0; }
+}
+
+/* ---------- languages row ---------- */
+.x2i-langs{ display:grid; gap:1.6rem; grid-template-columns:repeat(3,minmax(0,1fr)); }
+@media (max-width:899px){ .x2i-langs{ grid-template-columns:1fr; } }
+.x2i-langs .x2-card h3{ display:flex; flex-wrap:wrap; gap:1rem; align-items:center; }
+
+/* ---------- code samples ---------- */
+.x2i-code{ margin:0 0 2rem; border-radius:1.6rem; border:1px solid var(--x-line2); background:#03050a; overflow:hidden; }
+.x2i-code-head{ display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:1rem 1.6rem;
+  border-bottom:1px solid var(--x-line); font-size:1.3rem; font-weight:700; color:var(--x-soft); }
+.x2i-code pre{ margin:0; padding:1.8rem 2rem; overflow-x:auto; font-size:1.4rem; line-height:1.6; color:#dbe8ff;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace; tab-size:4; }
+.x2i-code pre:focus-visible{ outline:2px solid var(--x-blue2); outline-offset:-2px; }
+.x2i-code-note{ margin:0; padding:0 2rem 1.6rem; font-size:1.35rem; color:var(--x-mute); }
+
+/* ---------- link list (docs / downloads) ---------- */
+.x2i-links{ display:flex; flex-wrap:wrap; gap:1.2rem; }
+
+/* ---------- FAQ hub: groups + jump links ---------- */
+.x2i-jump{ display:flex; flex-wrap:wrap; gap:.8rem; margin:0; padding:0; list-style:none; }
+.x2 .x2i-jump a{ display:inline-flex; align-items:center; min-height:4rem; padding:0 1.6rem; border-radius:99rem;
+  border:1px solid var(--x-line2); background:rgba(255,255,255,.04); color:var(--x-ink); text-decoration:none;
+  font-size:1.4rem; font-weight:700; }
+.x2 .x2i-jump a:hover{ border-color:rgba(255,255,255,.3); }
+.x2i-group{ scroll-margin-top:10rem; margin:5.6rem 0 1.8rem; font-size:clamp(2.4rem,3vw,3.2rem); line-height:1.2;
+  font-weight:800; letter-spacing:-.02em; color:var(--x-ink); }
+.x2i-group:first-child{ margin-top:0; }
+.x2i-faq-wrap .x2-faq + .x2i-group{ margin-top:5.6rem; }
+.x2-faq .x2-faq-a a{ color:var(--x-blue2); }
+.x2-faq .x2-faq-a ul, .x2-faq .x2-faq-a ol{ margin:0 0 1rem; padding-left:2.2rem; }

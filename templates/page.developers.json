@@ -1,0 +1,72 @@
+{
+  "sections": {
+    "main": {
+      "type": "zs-developers",
+      "blocks": {
+        "lang-python": {
+          "type": "language",
+          "settings": {
+            "name": "Python",
+            "status": "Early access",
+            "text": "<p>Python 3.8 and newer, with no extra packages. Run your GCV-style worker unchanged with exo.run_gcv(), or use the plain API.</p>"
+          }
+        },
+        "lang-js": {
+          "type": "language",
+          "settings": {
+            "name": "JavaScript",
+            "status": "Early access",
+            "text": "<p>For browsers and Node 22 and newer, with no dependencies. The same plain API as Python.</p>"
+          }
+        },
+        "lang-c": {
+          "type": "language",
+          "settings": {
+            "name": "C",
+            "status": "In progress",
+            "text": "<p>One header, exo.h, for C and anything that can call a DLL (C++, C#, Rust, AutoHotkey). The header is ready; the library is in development.</p>"
+          }
+        },
+        "code-python": {
+          "type": "code",
+          "settings": {
+            "title": "Run an existing GCV-style worker",
+            "lang": "Python",
+            "code": "import exo\nfrom my_script import GCVWorker   # your existing GCV-style worker, unchanged\n\n# Feeds the worker's output to the GPC script running on the EXO.\nexo.run_gcv(GCVWorker, app_id=\"com.example.mytool\")",
+            "note": "Needs the EXO Runtime running and the EXO plugged into the PC. Put the matching GPC script in a slot on the EXO first."
+          }
+        },
+        "code-js": {
+          "type": "code",
+          "settings": {
+            "title": "Start a session and send input",
+            "lang": "JavaScript",
+            "code": "import { connect, BUTTON_16 } from \"./exo.js\";\n\nconst c = await connect({ appId: \"com.example.tool\", appName: \"My Tool\" });\nawait c.start();                    // take control of the EXO\nc.sendInput({ [BUTTON_16]: 100 });  // Titan-style control numbers\nawait c.release();\nawait c.stop();                     // hand control back\nc.close();",
+            "note": "Buttons and triggers go from 0 to 100; sticks from -100 to 100."
+          }
+        }
+      },
+      "block_order": [
+        "lang-python",
+        "lang-js",
+        "lang-c",
+        "code-python",
+        "code-js"
+      ],
+      "settings": {
+        "lede": "<p>Make tools for the Titan Two? Ship one version that runs on both devices: the same GPC scripts, a familiar GCV-style Python API, and the same timing goals.</p>",
+        "how_lede": "<p>Your app never talks to the device directly. It talks to the EXO Runtime on the player's PC, and the Runtime talks to the EXO.</p>",
+        "flow1_text": "<p>Your app, in Python, JavaScript or C, calls the EXO SDK: run a GCV-style worker, or start a session and send input.</p>",
+        "flow2_text": "<p>A small helper that runs in the background on the player's PC and keeps the connection to the EXO. Only one app controls the EXO at a time; others ask politely.</p>",
+        "flow3_text": "<p>The EXO runs your GPC script and sends the result to the console, the same job a Titan Two does.</p>",
+        "players_text": "<p>An EXO, a PC, and a ZeroStick account: players sign in with it in EXO Studio. Third-party PC software is free today.</p>",
+        "yours_text": "<p>You ship and package your app your own way, and licensing stays your business. We never switch off a developer's app remotely. Audited developers can be listed on our Trusted Developers page, where we sell nothing and take no cut.</p>",
+        "code_lede": "<p>Already have a GCV-style worker? Running it on the EXO takes one call. The full API (sessions, input, frames) is in the docs.</p>",
+        "fine": "<p>Titan Two, Gtuner and GCV are names used by ConsoleTuner. ZeroStick is not affiliated with or endorsed by ConsoleTuner. The EXO's GPC and GCV-style support is our own clean-room work, built from public documentation; it aims for the same behaviour and timings, and is not ConsoleTuner software.</p><p>Follow the rules of each game, event and platform your users play on.</p>"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
