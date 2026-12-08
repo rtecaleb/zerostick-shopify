@@ -7,7 +7,7 @@
   Linked from the Developers page (sections/zs-developers.liquid).
 
   A step-by-step guide for developers: how the pieces fit, install, Hello EXO
-  in Python and JavaScript, ensure_ready() and what the PLAYER sees, sending
+  in Python, JavaScript, C, C++ and C#, ensure_ready() and what the PLAYER sees, sending
   input / errors, porting from a Titan Two, getting listed.
   Facts and code come from the EXO SDK repo (D:\esp\exo-sdk: docs/dev/*.md,
   examples/). The player screens are real captures from the 2026-12-08 demo
@@ -39,6 +39,12 @@
 {%- assign sdk_url = section.settings.sdk_url | strip -%}
 {%- assign sdk_ok = true -%}
 {%- if sdk_url == blank -%}{%- assign sdk_ok = false -%}{%- else -%}{%- assign c = sdk_url | slice: 0 -%}{%- if c == '#' -%}{%- assign sdk_ok = false -%}{%- endif -%}{%- endif -%}
+{%- assign sdk_c_url = section.settings.sdk_c_url | strip -%}
+{%- assign sdk_c_ok = true -%}
+{%- if sdk_c_url == blank -%}{%- assign sdk_c_ok = false -%}{%- else -%}{%- assign c = sdk_c_url | slice: 0 -%}{%- if c == '#' -%}{%- assign sdk_c_ok = false -%}{%- endif -%}{%- endif -%}
+{%- assign sdk_net_url = section.settings.sdk_dotnet_url | strip -%}
+{%- assign sdk_net_ok = true -%}
+{%- if sdk_net_url == blank -%}{%- assign sdk_net_ok = false -%}{%- else -%}{%- assign c = sdk_net_url | slice: 0 -%}{%- if c == '#' -%}{%- assign sdk_net_ok = false -%}{%- endif -%}{%- endif -%}
 {%- assign docs_url = section.settings.docs_url | strip -%}
 {%- assign docs_ok = true -%}
 {%- if docs_url == blank -%}{%- assign docs_ok = false -%}{%- else -%}{%- assign c = docs_url | slice: 0 -%}{%- if c == '#' -%}{%- assign docs_ok = false -%}{%- endif -%}{%- endif -%}
@@ -64,9 +70,9 @@
         <a class="x2-btn" href="{{ developers_url }}">Back to Developers</a>
       </div>
       {%- if request.design_mode -%}
-        {%- unless runtime_ok and sdk_ok and docs_ok -%}
+        {%- unless runtime_ok and sdk_ok and sdk_c_ok and sdk_net_ok and docs_ok -%}
           <p class="x2i-owner"><b>[OWNER]</b> Still placeholders in this section's settings:
-            {% unless runtime_ok %}"EXO Runtime download link" {% endunless %}{% unless sdk_ok %}"SDK download link" {% endunless %}{% unless docs_ok %}"Docs link"{% endunless %}.
+            {% unless runtime_ok %}"EXO Runtime download link" {% endunless %}{% unless sdk_ok %}"SDK download link" {% endunless %}{% unless sdk_c_ok %}"C / C++ SDK download link" {% endunless %}{% unless sdk_net_ok %}"C# SDK download link" {% endunless %}{% unless docs_ok %}"Docs link"{% endunless %}.
             Shoppers see "coming soon" for them; nothing broken shows.</p>
         {%- endunless -%}
       {%- endif -%}
@@ -165,6 +171,16 @@
                 {%- else -%}
                   <span class="x2-btn x2i-btn-wait" aria-disabled="true">SDK download coming soon</span>
                 {%- endif -%}
+                {%- if sdk_c_ok -%}
+                  <a class="x2-btn" href="{{ sdk_c_url | escape }}">{{ section.settings.sdk_c_label | escape }}</a>
+                {%- else -%}
+                  <span class="x2-btn x2i-btn-wait" aria-disabled="true">C / C++ SDK coming soon</span>
+                {%- endif -%}
+                {%- if sdk_net_ok -%}
+                  <a class="x2-btn" href="{{ sdk_net_url | escape }}">{{ section.settings.sdk_dotnet_label | escape }}</a>
+                {%- else -%}
+                  <span class="x2-btn x2i-btn-wait" aria-disabled="true">C# SDK coming soon</span>
+                {%- endif -%}
                 {%- if docs_ok -%}
                   <a class="x2-btn" href="{{ docs_url | escape }}">{{ section.settings.docs_label | escape }}</a>
                 {%- endif -%}
@@ -202,6 +218,12 @@
     { "type": "text", "id": "sdk_url", "label": "SDK download link", "default": "#sdk-download-placeholder",
       "info": "While empty or starting with #, shoppers see 'SDK download coming soon'." },
     { "type": "text", "id": "sdk_label", "label": "SDK button text", "default": "Download the EXO SDK" },
+    { "type": "text", "id": "sdk_c_url", "label": "C / C++ SDK download link", "default": "#sdk-c-download-placeholder",
+      "info": "The exo-sdk-c zip. While empty or starting with #, shoppers see 'C / C++ SDK coming soon'." },
+    { "type": "text", "id": "sdk_c_label", "label": "C / C++ SDK button text", "default": "Download the C / C++ SDK" },
+    { "type": "text", "id": "sdk_dotnet_url", "label": "C# SDK download link", "default": "#sdk-dotnet-download-placeholder",
+      "info": "The exo-sdk-dotnet zip. While empty or starting with #, shoppers see 'C# SDK coming soon'." },
+    { "type": "text", "id": "sdk_dotnet_label", "label": "C# SDK button text", "default": "Download the C# SDK" },
     { "type": "text", "id": "docs_url", "label": "Docs link", "default": "#sdk-docs-placeholder",
       "info": "Hidden while empty or starting with #." },
     { "type": "text", "id": "docs_label", "label": "Docs button text", "default": "Read the full docs" },

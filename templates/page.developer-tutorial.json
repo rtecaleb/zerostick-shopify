@@ -43,7 +43,7 @@
           "settings": {
             "title": "Python 3.8 or newer",
             "lang": "Python",
-            "code": "pip install exo_sdk-1.0.0rc1-py3-none-any.whl",
+            "code": "pip install exo_sdk-1.0.0rc2-py3-none-any.whl",
             "note": "The file comes in the SDK download. Once the SDK is on PyPI this becomes: pip install exo-sdk"
           }
         },
@@ -52,17 +52,26 @@
           "settings": {
             "title": "Node 22 or newer, or a web page on the same PC",
             "lang": "JavaScript",
-            "code": "npm install ./zerostick-exo-1.0.0-rc.1.tgz",
+            "code": "npm install ./zerostick-exo-1.0.0-rc.2.tgz",
             "note": "The file comes in the SDK download. Once the SDK is on npm this becomes: npm install @zerostick/exo"
           }
         },
         "code-c": {
           "type": "code",
           "settings": {
-            "title": "C, C++, C#, Rust (exo.dll)",
-            "lang": "C",
-            "code": "#include \"exo.h\"     /* link with exo.lib, ship exo.dll next to your app */",
-            "note": "From exo-sdk-c-1.0.0rc1.zip (include/exo.h, lib/x64, lib/x86). The header is final, but the DLL in this release is a stand-in that answers 'not implemented' to every call. Use Python or JavaScript for now."
+            "title": "C and C++ (exo.dll, Windows x64 and x86)",
+            "lang": "C / C++",
+            "code": "exo-sdk-c-1.0.0rc2.zip\n  include/exo.h       C99 header\n  include/exo.hpp     C++17 wrapper (header only)\n  lib/x64/exo.dll     lib/x64/exo.lib\n  lib/x86/exo.dll     lib/x86/exo.lib\n\nzig cc main.c -I include lib/x64/exo.lib -o hello.exe\ncl main.c /I include lib\\x64\\exo.lib                    (MSVC)",
+            "note": "Copy exo.dll next to your app. Any compiler that can call a C function works: MSVC, MinGW, clang, Zig, and languages like Rust, Go or Delphi through their C interface."
+          }
+        },
+        "code-cs": {
+          "type": "code",
+          "settings": {
+            "title": "C# and .NET (netstandard2.0)",
+            "lang": "C#",
+            "code": "exo-sdk-dotnet-1.0.0rc2.zip\n  lib/net45/ZeroStick.Exo.dll    add a reference, or add src/Exo.cs to your project\n  native/x64/exo.dll             copy next to your exe (native/x86 for 32-bit apps)",
+            "note": "Works on .NET Framework 4.6.1+, .NET Core and .NET 5 to 8."
           }
         },
         "step-hello": {
@@ -70,7 +79,7 @@
           "settings": {
             "title": "Hello EXO",
             "anchor": "hello-exo",
-            "text": "<p>Connect, check that everything is ready, take the EXO, press Cross / A for half a second, let go, and hand it back. Control numbers and units are the Titan Two's: buttons and triggers go from 0 to 100, sticks from -100 to 100. <code>BUTTON_16</code> is Cross / A.</p>",
+            "text": "<p>The same small app in Python, JavaScript, C, C++ and C#. Every one was built and run against a test EXO Runtime before it went on this page.</p><p>Connect, check that everything is ready, take the EXO, press Cross / A for half a second, let go, and hand it back. Control numbers and units are the Titan Two's: buttons and triggers go from 0 to 100, sticks from -100 to 100. <code>BUTTON_16</code> is Cross / A (<code>EXO_BUTTON_16</code> in C, <code>Controls.Button16</code> in C#).</p>",
             "help_label": "What \"app_id\" is for",
             "help": "<p>Pick an id for your app in reverse-domain style, like <code>com.example.mytool</code>. It is used for statistics only. Nothing can refuse or switch off an app by its id.</p>"
           }
@@ -97,6 +106,42 @@
             "picture_alt": "JavaScript code: connect, ensureReady, start, sendInput BUTTON_16 at 100, release, stop, close.",
             "width": 1200,
             "height": 491
+          }
+        },
+        "code-hello-c": {
+          "type": "code",
+          "settings": {
+            "title": "main.c",
+            "lang": "C",
+            "code": "/* Hello EXO in C: make sure the player is ready, take the EXO,\n * press Cross / A for half a second, let go.\n *\n *   zig cc main.c -I include lib/x64/exo.lib -o hello.exe\n *   (MSVC: cl main.c /I include lib\\x64\\exo.lib)\n *   copy lib\\x64\\exo.dll next to hello.exe */\n#include <stdio.h>\n#include <windows.h>\n#include \"exo.h\"\n\nint main(void)\n{\n    exo_client *c;\n    exo_ready r = { 0 };\n\n    r.size = sizeof r;                          /* the struct may grow */\n    printf(\"Hello EXO (exo.dll %s)\\n\", exo_version());\n    if (exo_connect(\"org.example.c-app\", \"C example\", \"1.0\", &c) != EXO_OK) {\n        printf(\"%s\\n\", exo_last_error());      /* the Runtime is not running */\n        return 1;\n    }\n    if (exo_ensure_ready(c, NULL, 1, 900000, &r) != EXO_OK) {\n        printf(\"%s\\n\", r.message);             /* the Runtime's own words */\n        exo_close(c);\n        return 1;\n    }\n    if (exo_start(c) == EXO_OK) {\n        int   ids[] = { EXO_BUTTON_16 };        /* Cross / A */\n        float on[] = { 100.0f };\n        exo_send_controls(c, ids, on, 1);\n        Sleep(500);\n        exo_release(c);                         /* everything neutral */\n        exo_stop(c);\n        printf(\"done\\n\");\n    } else {\n        printf(\"%s\\n\", exo_last_error());\n    }\n    exo_close(c);\n    return 0;\n}",
+            "picture": "dev-tut-code-c.png",
+            "picture_alt": "C code: exo_connect, exo_ensure_ready, exo_start, exo_send_controls EXO_BUTTON_16 at 100, exo_release, exo_stop, exo_close.",
+            "width": 1200,
+            "height": 1341
+          }
+        },
+        "code-hello-cpp": {
+          "type": "code",
+          "settings": {
+            "title": "main.cpp",
+            "lang": "C++",
+            "code": "// Hello EXO in C++17: make sure the player is ready, take the EXO,\n// press Cross / A for half a second, let go.\n//\n//   zig c++ -std=c++17 main.cpp -I include lib/x64/exo.lib -o hello.exe\n//   (MSVC: cl /std:c++17 /EHsc main.cpp /I include lib\\x64\\exo.lib)\n//   copy lib\\x64\\exo.dll next to hello.exe\n#include <chrono>\n#include <cstdio>\n#include <thread>\n#include \"exo.hpp\"\n\nint main()\n{\n    try {\n        exo::Client c(\"org.example.cpp-app\", \"C++ example\", \"1.0\");\n        std::printf(\"Hello EXO (exo.dll %s)\\n\", exo::version().c_str());\n        if (auto r = c.ensure_ready(); !r) {\n            std::printf(\"%s\\n\", r.message.c_str());      // the Runtime's own words\n            return 1;\n        }\n        c.start();\n        c.send_input({{exo::BUTTON_16, 100}});            // Cross / A\n        std::this_thread::sleep_for(std::chrono::milliseconds(500));\n        c.release();                                      // everything neutral\n        c.stop();\n        std::printf(\"done\\n\");\n    } catch (const exo::ExoError& e) {                    // RuntimeNotRunning, AuxBusy...\n        std::printf(\"%s\\n\", e.what());\n        return 1;\n    }\n    return 0;\n}",
+            "picture": "dev-tut-code-cpp.png",
+            "picture_alt": "C++ code: exo::Client, ensure_ready, start, send_input BUTTON_16 at 100, release, stop, and catching exo::ExoError.",
+            "width": 1200,
+            "height": 1107
+          }
+        },
+        "code-hello-cs": {
+          "type": "code",
+          "settings": {
+            "title": "Program.cs",
+            "lang": "C#",
+            "code": "// Hello EXO in C#: make sure the player is ready, take the EXO,\n// press Cross / A for half a second, let go.\n//\n//   dotnet run                            (exo.dll x64 next to the exe)\n//   csc -platform:x64 Program.cs Exo.cs   (no .NET SDK needed)\nusing System;\nusing System.Collections.Generic;\nusing System.Threading;\nusing ZeroStick.Exo;\n\nstatic class Program\n{\n    static int Main()\n    {\n        try\n        {\n            using (var c = new Client(\"org.example.dotnet-app\", \"C# example\", \"1.0\"))\n            {\n                Console.WriteLine(\"Hello EXO (exo.dll \" + Exo.Version + \")\");\n                var r = c.EnsureReady();\n                if (!r.Ready)\n                {\n                    Console.WriteLine(r.Message);             // the Runtime's own words\n                    return 1;\n                }\n                c.Start();\n                var press = new Dictionary<int, float> { { Controls.Button16, 100 } };\n                c.SendInput(press);                           // Cross / A\n                Thread.Sleep(500);\n                c.Release();                                  // everything neutral\n                c.Stop();\n                Console.WriteLine(\"done\");\n            }\n        }\n        catch (ExoException e)                                // RuntimeNotRunning, AuxBusy...\n        {\n            Console.WriteLine(e.Message);\n            return 1;\n        }\n        return 0;\n    }\n}",
+            "picture": "dev-tut-code-cs.png",
+            "picture_alt": "C# code: new Client, EnsureReady, Start, SendInput Button16 at 100, Release, Stop, and catching ExoException.",
+            "width": 1200,
+            "height": 1400
           }
         },
         "step-ready": {
@@ -270,9 +315,13 @@
         "code-pip",
         "code-npm",
         "code-c",
+        "code-cs",
         "step-hello",
         "code-hello-py",
         "code-hello-js",
+        "code-hello-c",
+        "code-hello-cpp",
+        "code-hello-cs",
         "step-ready",
         "fig-run",
         "fig-signin",

@@ -144,6 +144,12 @@ three links as the Developers page; paste the same addresses in both:
 11. **SDK download link** (now `#sdk-download-placeholder`). Shows "SDK
     download coming soon" until you add it.
 12. **Docs link** (now `#sdk-docs-placeholder`). Hidden until you add it.
+13. **C / C++ SDK download link** (now `#sdk-c-download-placeholder`), the
+    `exo-sdk-c-<version>.zip` file. Shows "C / C++ SDK coming soon" until you
+    add it. (Tutorial only.)
+14. **C# SDK download link** (now `#sdk-dotnet-download-placeholder`), the
+    `exo-sdk-dotnet-<version>.zip` file. Shows "C# SDK coming soon" until you
+    add it. (Tutorial only.)
 
 Nothing else on the tutorial needs filling in. Its pictures are theme files
 (`assets/dev-tut-*.png`), so they work without uploading anything.
@@ -208,11 +214,14 @@ write them:
 1. How it works (diagram: your app, the EXO library, the EXO Runtime, the EXO
    over USB; the Runtime looks after the player's account, so apps never see
    passwords, tokens or keys).
-2. Install the Runtime and the SDK (Python wheel, npm package, C header), with
-   the three placeholder buttons above.
-3. Hello EXO in Python and JavaScript: each shown as a code picture, with the
-   text one click away ("Copy the code as text"). The code is the SDK's own
-   getting-started code and was run against a test EXO Runtime before going in.
+2. Install the Runtime and the SDK (Python wheel, npm package, the C / C++
+   zip, the C# zip; all 1.0.0rc2), with the placeholder buttons above.
+3. Hello EXO in Python, JavaScript, C, C++ and C# (stacked, one after the
+   other): each shown as a code picture, with the text one click away ("Copy
+   the code as text"). The code is the SDK's own getting-started code and was
+   run against a test EXO Runtime before going in. The C, C++ and C# code is
+   the SDK's `examples/c_app`, `examples/cpp_app` and `examples/dotnet_app`
+   word for word; the SDK's tests compile and run all three on every test run.
 4. `ensure_ready()` and what the player sees: it says plainly that today the
    EXO needs no subscription. The pictures are real screens from the
    2026-12-08 demo (a local test licence server, the real EXO Runtime, a
@@ -234,9 +243,11 @@ a test screenshot and its caption says so.
 
 Pictures (`assets/`, all under 130 KB):
 `dev-tut-01-how-it-works.png`, `dev-tut-02-hello-python.png`,
-`dev-tut-03-hello-js.png`, `dev-tut-10-app-run.png` ... `dev-tut-18-app-running.png`.
+`dev-tut-03-hello-js.png`, `dev-tut-code-c.png`, `dev-tut-code-cpp.png`,
+`dev-tut-code-cs.png`, `dev-tut-10-app-run.png` ... `dev-tut-18-app-running.png`.
 
 Checks: `shopify theme check` shows nothing for the new files; the template is
 valid JSON and matches the section's schema; rendered locally at 1440 px and
 375 px with no sideways scroll (screenshots in
-`OneDrive\Desktop\ZS CORE\Website\dev-tutorial-2026-12-08`).
+`OneDrive\Desktop\ZS CORE\Website\dev-tutorial-2026-12-08`; the C / C++ / C#
+additions are the `tutorial-c-*.png` files there).
