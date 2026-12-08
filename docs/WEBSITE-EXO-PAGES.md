@@ -1,9 +1,9 @@
-# New website pages: EXO Studio, Trusted Developers, Developers, FAQ
+# New website pages: EXO Studio, Trusted Developers, Developers, Developer tutorial, FAQ
 
 Branch: `web/exo-developers-faq` (NOT live). `main` is the live theme, and
 nothing here has been merged into it. These pages go live only when you say so.
 
-All four pages use the same dark EXO look as the ZeroStick EXO page
+All five pages use the same dark EXO look as the ZeroStick EXO page
 (`assets/zs-exo2.css`), plus one small new stylesheet, `assets/zs-exo2-info.css`.
 They don't change any existing file.
 
@@ -13,6 +13,7 @@ They don't change any existing file.
 | Trusted Developers | `/pages/trusted-developers` | `page.trusted-developers` | `sections/zs-trusted-developers.liquid` |
 | Developers | `/pages/developers` | `page.developers` | `sections/zs-developers.liquid` |
 | FAQ | `/pages/faq` | `page.faq` | `sections/zs-faq-hub.liquid` |
+| Developer tutorial | `/pages/developer-tutorial` | `page.developer-tutorial` | `sections/zs-developer-tutorial.liquid` |
 
 All the text sits in the section settings and blocks, so you edit it in
 **Online Store > Themes > Customize** with no code. The FAQ prints Google's
@@ -36,6 +37,7 @@ FAQ structured data (FAQPage JSON-LD) for every question that's finished.
    - `https://zerostickgaming.com/pages/faq?view=trusted-developers`
    - `https://zerostickgaming.com/pages/faq?view=developers`
    - `https://zerostickgaming.com/pages/faq?view=faq`
+   - `https://zerostickgaming.com/pages/faq?view=developer-tutorial`
 
    These sections don't use the page's own text, so any page works as the host.
 5. To edit the text or links: on the branch theme, click **Customize**. Then
@@ -60,6 +62,12 @@ FAQ structured data (FAQPage JSON-LD) for every question that's finished.
      **`trusted-developers`**. Leave the page content empty. Save, visible.
    - **Developers**: **Add page**, title "Developers", handle `developers`,
      template **`developers`**. Leave the content empty.
+   - **Developer tutorial**: **Add page**, title "EXO developer tutorial".
+     Check that the URL handle is **`developer-tutorial`** (the Developers page
+     links to `/pages/developer-tutorial`), and choose template
+     **`developer-tutorial`**. Leave the page content empty. Save, visible.
+     Search description suggestion: "Build a PC app for the ZeroStick EXO:
+     install, Hello EXO in Python and JavaScript, and what players see."
    - **FAQ**: a page with the handle `faq` **already exists**. It uses the
      `guide` template and has the TMR questions. Change its template to
      **`faq`**. Every TMR question from the old page is already in the new FAQ
@@ -129,6 +137,17 @@ Google until you replace that text.
 6. **Docs link** (now `#sdk-docs-placeholder`). Hidden until you add it.
 7. **EXO Runtime download link** (now `#runtime-download-placeholder`). Hidden until you add it.
 
+**Developer tutorial** (Customize > Developer tutorial section). The same
+three links as the Developers page; paste the same addresses in both:
+10. **EXO Runtime download link** (now `#runtime-download-placeholder`). Shows
+    "EXO Runtime download coming soon" until you add it.
+11. **SDK download link** (now `#sdk-download-placeholder`). Shows "SDK
+    download coming soon" until you add it.
+12. **Docs link** (now `#sdk-docs-placeholder`). Hidden until you add it.
+
+Nothing else on the tutorial needs filling in. Its pictures are theme files
+(`assets/dev-tut-*.png`), so they work without uploading anything.
+
 **FAQ** (Customize > FAQ hub section). These two questions are hidden until you
 write them:
 8. "What's the warranty on the EXO?": `[OWNER: write the EXO warranty: length,
@@ -181,3 +200,43 @@ write them:
   can take keyboard focus so they can scroll. Links that open a new tab say so
   to screen readers. Text colours come from the EXO design system and meet
   contrast on the dark background.
+
+## 7. The developer tutorial (added 2026-12-08)
+
+`/pages/developer-tutorial`: seven steps for developers, in plain English.
+
+1. How it works (diagram: your app, the EXO library, the EXO Runtime, the EXO
+   over USB; the Runtime looks after the player's account, so apps never see
+   passwords, tokens or keys).
+2. Install the Runtime and the SDK (Python wheel, npm package, C header), with
+   the three placeholder buttons above.
+3. Hello EXO in Python and JavaScript: each shown as a code picture, with the
+   text one click away ("Copy the code as text"). The code is the SDK's own
+   getting-started code and was run against a test EXO Runtime before going in.
+4. `ensure_ready()` and what the player sees: it says plainly that today the
+   EXO needs no subscription. The pictures are real screens from the
+   2026-12-08 demo (a local test licence server, the real EXO Runtime, a
+   stand-in app called "Example Aim Tool"). The demo's own folder is
+   `OneDrive\Desktop\ZS CORE\EXO SDK demo 2026-12-08`.
+5. Sending input, letting go (neutral), handling errors (`link_down`,
+   `SubscriptionRequired`, `aux_busy`, `runtime_not_running`).
+6. Porting from Titan Two / Gtuner (a summary of the SDK's porting guide,
+   with the same "not affiliated with ConsoleTuner" fine print as the
+   Developers page).
+7. Getting listed as a Trusted Developer (button to `/pages/trusted-developers`).
+
+Every step's extra detail sits behind a "?" button. The Developers page now
+has a "Read the tutorial" button in its header and its link row (setting
+"Tutorial page link", default `/pages/developer-tutorial`).
+
+No prices, dates or legal terms are on the page. The one time on it is inside
+a test screenshot and its caption says so.
+
+Pictures (`assets/`, all under 130 KB):
+`dev-tut-01-how-it-works.png`, `dev-tut-02-hello-python.png`,
+`dev-tut-03-hello-js.png`, `dev-tut-10-app-run.png` ... `dev-tut-18-app-running.png`.
+
+Checks: `shopify theme check` shows nothing for the new files; the template is
+valid JSON and matches the section's schema; rendered locally at 1440 px and
+375 px with no sideways scroll (screenshots in
+`OneDrive\Desktop\ZS CORE\Website\dev-tutorial-2026-12-08`).

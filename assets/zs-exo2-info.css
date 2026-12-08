@@ -6,6 +6,7 @@
      sections/zs-trusted-developers.liquid   (/pages/trusted-developers)
      sections/zs-developers.liquid           (/pages/developers)
      sections/zs-faq-hub.liquid              (/pages/faq)
+     sections/zs-developer-tutorial.liquid   (/pages/developer-tutorial)
    Loaded AFTER assets/zs-exo2.css (the shared dark EXO design system), so the
    colours, buttons, cards, badges and FAQ look come from there. This file only
    adds the few pieces these pages need. Every class starts with x2i- so it can
@@ -120,3 +121,57 @@
 .x2i-faq-wrap .x2-faq + .x2i-group{ margin-top:5.6rem; }
 .x2-faq .x2-faq-a a{ color:var(--x-blue2); }
 .x2-faq .x2-faq-a ul, .x2-faq .x2-faq-a ol{ margin:0 0 1rem; padding-left:2.2rem; }
+
+/* ---------- developer tutorial (/pages/developer-tutorial) ---------- */
+.x2i-toc{ margin:0 0 4.8rem; padding:2.2rem 2.6rem; border-radius:1.8rem; border:1px solid var(--x-line);
+  background:linear-gradient(180deg,var(--x-card2),var(--x-card)); }
+.x2i-toc h2{ margin:0 0 1rem; font-size:1.3rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--x-blue2); }
+.x2i-toc ol{ margin:0; padding-left:2.2rem; display:grid; gap:.4rem; color:var(--x-mute); }
+.x2 .x2i-toc a{ color:var(--x-ink); text-decoration:none; font-weight:600; }
+.x2 .x2i-toc a:hover{ color:var(--x-blue2); text-decoration:underline; }
+@media (min-width:750px){ .x2i-toc ol{ grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:3.2rem; } }
+
+.x2i-tut{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.6rem 1.6rem; align-items:start; }
+.x2i-tut > *{ grid-column:1 / -1; margin:0; min-width:0; }
+.x2i-tut > .x2i-fig--half{ grid-column:auto; }
+@media (max-width:599px){ .x2i-tut > .x2i-fig--half{ grid-column:1 / -1; } }
+.x2i-tut-step{ scroll-margin-top:10rem; padding-top:4rem; }
+.x2i-tut-step:first-child{ padding-top:0; }
+.x2i-tut-tag{ margin:0 0 .6rem; font-size:1.2rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--x-blue2); }
+.x2i-tut-h2{ margin:0 0 1.2rem; font-size:clamp(2.6rem,3.2vw,3.6rem); line-height:1.12; letter-spacing:-.02em; font-weight:800; color:var(--x-ink); }
+.x2i-tut-text p, .x2i-tut-text li{ color:var(--x-soft); }
+.x2i-tut-text p{ margin:0 0 1.2rem; }
+.x2i-tut-text ul, .x2i-tut-text ol{ margin:0 0 1.2rem; padding-left:2.2rem; }
+.x2i-tut-text li{ margin:0 0 .4rem; }
+.x2i-tut-text code, .x2i-q-body code, .x2i-fig figcaption code, .x2i-callout code{ font-family:ui-monospace,Consolas,monospace; font-size:.92em;
+  padding:.1rem .5rem; border-radius:.5rem; background:rgba(255,255,255,.07); color:#dbe8ff; }
+.x2i-tut-text strong{ color:var(--x-ink); }
+
+/* the "?" help: closed until the reader opens it (owner rule: help behind a ?) */
+.x2i-q{ margin:.4rem 0 0; }
+.x2i-q > summary{ list-style:none; display:inline-flex; align-items:center; gap:.8rem; cursor:pointer;
+  font-size:1.4rem; font-weight:700; color:var(--x-soft); }
+.x2i-q > summary::-webkit-details-marker{ display:none; }
+.x2i-q-dot{ display:inline-grid; place-items:center; width:2.4rem; height:2.4rem; border-radius:50%;
+  border:1px solid var(--x-line2); color:var(--x-blue2); font-size:1.3rem; }
+.x2i-q[open] > summary{ color:var(--x-ink); }
+.x2i-q-body{ margin:1rem 0 0; padding:1.4rem 1.8rem; border-radius:1.2rem; background:rgba(255,255,255,.04);
+  border:1px solid var(--x-line); font-size:1.5rem; color:var(--x-soft); }
+.x2i-q-body p{ margin:0 0 .8rem; } .x2i-q-body p:last-child{ margin:0; }
+
+.x2i-fig{ margin:0; }
+.x2i-fig-frame{ display:grid; place-items:center; padding:2rem; border-radius:1.6rem; border:1px solid var(--x-line);
+  background:radial-gradient(60rem 18rem at 50% 0%,rgba(98,184,255,.08),transparent 70%),#080c16; }
+.x2i-fig-frame img{ display:block; max-width:100%; height:auto; border-radius:.6rem; }
+.x2i-fig-frame--code{ padding:0; background:none; border:0; }
+.x2i-fig-frame--code img{ border-radius:1.6rem; }
+.x2i-fig figcaption{ margin:.8rem .4rem 0; font-size:1.4rem; line-height:1.5; color:var(--x-mute); }
+.x2i-fig figcaption p{ margin:0; }
+.x2i-fig--small{ max-width:48rem; justify-self:center; }
+.x2i-tut-codepic .x2i-codetext{ margin:.8rem 0 0; }
+.x2i-codetext > summary{ cursor:pointer; font-size:1.4rem; font-weight:700; color:var(--x-blue2); }
+.x2i-codetext .x2i-code{ margin:1rem 0 0; }
+.x2i-tut-note{ margin:.6rem .4rem 0; font-size:1.35rem; color:var(--x-mute); }
+.x2i-tut .x2i-code{ margin:0; }
+.x2i-tut-callout{ margin-top:.4rem; }
+.x2i-tut-downloads{ margin:.4rem 0 0; }

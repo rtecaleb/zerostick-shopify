@@ -1,0 +1,302 @@
+{
+  "sections": {
+    "main": {
+      "type": "zs-developer-tutorial",
+      "blocks": {
+        "step-how": {
+          "type": "step",
+          "settings": {
+            "title": "How it works",
+            "anchor": "how-it-works",
+            "text": "<p>Your app never talks to the EXO directly. It calls the <strong>EXO library</strong> (the SDK) for your language. The library talks to the <strong>EXO Runtime</strong>, a small helper that runs in the background on the player's PC. The Runtime talks to the EXO over its USB cable.</p><p>The Runtime also looks after the player's ZeroStick account. Sign-in happens in the player's own browser. Your app never sees a password, a token or a key, and can't ask for one.</p>",
+            "help_label": "More about the Runtime",
+            "help": "<p>The Runtime only listens on the player's own PC. One app drives the EXO at a time: a second app is told which app has it. Stopping, closing your app, or the Runtime shutting down always leaves the controller neutral, so nothing stays pressed.</p>"
+          }
+        },
+        "fig-how": {
+          "type": "figure",
+          "settings": {
+            "asset": "dev-tut-01-how-it-works.png",
+            "alt": "Diagram: your PC app, then the EXO library inside it, then the EXO Runtime on the player's PC, then the ZeroStick EXO over USB. The player's ZeroStick account is handled by the Runtime.",
+            "caption": "<p>Your app, the EXO library, the EXO Runtime, the EXO. The account stays with the Runtime.</p>",
+            "size": "full",
+            "width": 1400,
+            "height": 500
+          }
+        },
+        "step-install": {
+          "type": "step",
+          "settings": {
+            "title": "Install the Runtime and the SDK",
+            "anchor": "install",
+            "text": "<p><strong>Players</strong> install the EXO Runtime once. It starts by itself when they sign in to Windows. <strong>You</strong> add the SDK for your language. It needs no other packages.</p>",
+            "help_label": "Using it from a web page",
+            "help": "<p>A web page can talk to the Runtime only when it is opened from <code>http://localhost</code> or <code>127.0.0.1</code> on the same PC, or from an address the player has allowed in the Runtime's settings.</p>"
+          }
+        },
+        "downloads": {
+          "type": "downloads",
+          "settings": {}
+        },
+        "code-pip": {
+          "type": "code",
+          "settings": {
+            "title": "Python 3.8 or newer",
+            "lang": "Python",
+            "code": "pip install exo_sdk-1.0.0rc1-py3-none-any.whl",
+            "note": "The file comes in the SDK download. Once the SDK is on PyPI this becomes: pip install exo-sdk"
+          }
+        },
+        "code-npm": {
+          "type": "code",
+          "settings": {
+            "title": "Node 22 or newer, or a web page on the same PC",
+            "lang": "JavaScript",
+            "code": "npm install ./zerostick-exo-1.0.0-rc.1.tgz",
+            "note": "The file comes in the SDK download. Once the SDK is on npm this becomes: npm install @zerostick/exo"
+          }
+        },
+        "code-c": {
+          "type": "code",
+          "settings": {
+            "title": "C, C++, C#, Rust (exo.dll)",
+            "lang": "C",
+            "code": "#include \"exo.h\"     /* link with exo.lib, ship exo.dll next to your app */",
+            "note": "From exo-sdk-c-1.0.0rc1.zip (include/exo.h, lib/x64, lib/x86). The header is final, but the DLL in this release is a stand-in that answers 'not implemented' to every call. Use Python or JavaScript for now."
+          }
+        },
+        "step-hello": {
+          "type": "step",
+          "settings": {
+            "title": "Hello EXO",
+            "anchor": "hello-exo",
+            "text": "<p>Connect, check that everything is ready, take the EXO, press Cross / A for half a second, let go, and hand it back. Control numbers and units are the Titan Two's: buttons and triggers go from 0 to 100, sticks from -100 to 100. <code>BUTTON_16</code> is Cross / A.</p>",
+            "help_label": "What \"app_id\" is for",
+            "help": "<p>Pick an id for your app in reverse-domain style, like <code>com.example.mytool</code>. It is used for statistics only. Nothing can refuse or switch off an app by its id.</p>"
+          }
+        },
+        "code-hello-py": {
+          "type": "code",
+          "settings": {
+            "title": "hello_exo.py",
+            "lang": "Python",
+            "code": "import time\nimport exo\n\nc = exo.connect(\"com.example.mytool\", app_name=\"My Tool\", app_version=\"1.0\")\nr = exo.ensure_ready(c)          # signs the player in if the EXO ever needs it (today: never)\nif not r:\n    print(r.message)             # plain words for the player; show them in your UI\nelse:\n    c.start()                    # take the EXO (one app at a time)\n    c.send_input({exo.BUTTON_16: 100})\n    time.sleep(0.5)\n    c.release()                  # everything neutral\n    c.stop()\nc.close()",
+            "picture": "dev-tut-02-hello-python.png",
+            "picture_alt": "Python code: connect, ensure_ready, start, send BUTTON_16 at 100, release, stop, close.",
+            "width": 1200,
+            "height": 580
+          }
+        },
+        "code-hello-js": {
+          "type": "code",
+          "settings": {
+            "title": "hello_exo.mjs",
+            "lang": "JavaScript",
+            "code": "import { connect, ensureReady, BUTTON_16 } from \"@zerostick/exo\";\n\nconst c = await connect({ appId: \"com.example.tool\", appName: \"My Tool\" });\nconst r = await ensureReady({ client: c });\nif (!r.ready) console.log(r.message);\nelse {\n  await c.start();\n  c.sendInput({ [BUTTON_16]: 100 });\n  await c.release(); await c.stop();\n}\nc.close();",
+            "picture": "dev-tut-03-hello-js.png",
+            "picture_alt": "JavaScript code: connect, ensureReady, start, sendInput BUTTON_16 at 100, release, stop, close.",
+            "width": 1200,
+            "height": 491
+          }
+        },
+        "step-ready": {
+          "type": "step",
+          "settings": {
+            "title": "ensure_ready() and what your players see",
+            "anchor": "what-players-see",
+            "text": "<p><strong>Today the EXO needs no subscription.</strong> <code>ensure_ready()</code> answers \"ready\" straight away and asks no server. If ZeroStick ever turns one on, <code>ensure_ready()</code> shows the player the sign-in or renew screen for you. Call it once before you start, and your app keeps working unchanged either way.</p><p>These are real screens from a test run with a subscription switched on, on a test server, with a stand-in app called \"Example Aim Tool\".</p>",
+            "help_label": "Every answer ensure_ready() can give",
+            "help": "<p>The result is true when you can start. If it isn't, show its <code>message</code>: the Runtime writes it, so every app says the same thing. Its <code>state</code> is one of <code>ready</code>, <code>runtime_not_running</code>, <code>no_core</code> (EXO not plugged in), <code>sign_in_required</code>, <code>signing_in</code>, <code>subscription_required</code>, <code>device_limit</code>, <code>update_required</code> or <code>offline</code>.</p><p>If your app skips <code>ensure_ready()</code>, the Runtime still shows the player its own window when <code>start()</code> needs a sign-in or a subscription. Your app only has to show the error's message.</p>"
+          }
+        },
+        "fig-run": {
+          "type": "figure",
+          "settings": {
+            "asset": "dev-tut-10-app-run.png",
+            "alt": "A third-party app window with a Run button and the word Ready.",
+            "caption": "<p>1. The player presses Run in your app.</p>",
+            "size": "small",
+            "width": 357,
+            "height": 308
+          }
+        },
+        "fig-signin": {
+          "type": "figure",
+          "settings": {
+            "asset": "dev-tut-11-browser-sign-in.png",
+            "alt": "A web page titled Connect your PC asking for the player's email and password.",
+            "caption": "<p>2. Not signed in: the SDK opens the player's browser at the ZeroStick sign-in page. The code from the PC is filled in for them.</p>",
+            "size": "half",
+            "width": 476,
+            "height": 491
+          }
+        },
+        "fig-connected": {
+          "type": "figure",
+          "settings": {
+            "asset": "dev-tut-12-browser-connected.png",
+            "alt": "The Connect your PC page saying: Done. Your PC is connected.",
+            "caption": "<p>3. After they press Connect this PC, they go back to your app. They do this once per PC.</p>",
+            "size": "half",
+            "width": 476,
+            "height": 237
+          }
+        },
+        "fig-paused": {
+          "type": "figure",
+          "settings": {
+            "asset": "dev-tut-14-app-paused.png",
+            "alt": "The app showing: PC apps are paused: this needs an EXO AUX subscription. Your controller, the phone app and your configs keep working.",
+            "caption": "<p>4. If a subscription were needed and missing, your app shows the Runtime's own words. Only PC apps pause: the controller, the phone app and configs keep working.</p>",
+            "size": "half",
+            "width": 415,
+            "height": 308
+          }
+        },
+        "fig-renew": {
+          "type": "figure",
+          "settings": {
+            "asset": "dev-tut-15-prompt-renew.png",
+            "alt": "A small ZeroStick EXO window with the buttons Renew and Not now.",
+            "caption": "<p>5. At the same moment the EXO Runtime shows its own small window in the corner of the screen.</p>",
+            "size": "half",
+            "width": 406,
+            "height": 181
+          }
+        },
+        "fig-running": {
+          "type": "figure",
+          "settings": {
+            "asset": "dev-tut-18-app-running.png",
+            "alt": "The app showing Running and a Stop button.",
+            "caption": "<p>6. Once the player has a subscription, Run just works.</p>",
+            "size": "half",
+            "width": 383,
+            "height": 308
+          }
+        },
+        "fig-skip": {
+          "type": "figure",
+          "settings": {
+            "asset": "dev-tut-13-prompt-sign-in.png",
+            "alt": "A small ZeroStick EXO window: PC apps can't control your EXO until you sign in, with Sign in and Not now.",
+            "caption": "<p>If an app skips <code>ensure_ready()</code>, the Runtime still shows this window when the app starts.</p>",
+            "size": "half",
+            "width": 405,
+            "height": 181
+          }
+        },
+        "fig-soon": {
+          "type": "figure",
+          "settings": {
+            "asset": "dev-tut-16-prompt-renew-soon.png",
+            "alt": "A small ZeroStick EXO window saying PC apps keep working until a set time, with Renew and Not now.",
+            "caption": "<p>Running out: the player is warned first, and PC apps keep working until the time shown (this time is from the test).</p>",
+            "size": "half",
+            "width": 410,
+            "height": 181
+          }
+        },
+        "fig-ended": {
+          "type": "figure",
+          "settings": {
+            "asset": "dev-tut-17-prompt-ended.png",
+            "alt": "A small ZeroStick EXO window: PC apps can't control your EXO until the subscription is renewed.",
+            "caption": "<p>After that time: PC apps pause, with a Renew button. Nothing else on the EXO changes.</p>",
+            "size": "half",
+            "width": 406,
+            "height": 181
+          }
+        },
+        "step-input": {
+          "type": "step",
+          "settings": {
+            "title": "Send input, let go, handle errors",
+            "anchor": "input-and-errors",
+            "text": "<p><code>start()</code> takes the EXO. <code>send_input()</code> sets controls by number. <code>release()</code> puts everything back to neutral. <code>stop()</code> hands the EXO back, also neutral. If your app crashes or closes, the Runtime leaves the controller neutral for you.</p><p>The errors worth handling:</p><ul><li><code>SubscriptionRequired</code> (and <code>SignInRequired</code>, a kind of it): show <code>e.data[\"message\"]</code>. The player's controller keeps working.</li><li><code>link_down</code>: the EXO's cable was pulled or the link dropped. The session survives and the Runtime reconnects by itself.</li><li><code>aux_busy</code>: another app is driving the EXO. The error names it.</li><li><code>runtime_not_running</code>: the EXO Runtime isn't installed or isn't running.</li></ul>",
+            "help_label": "Why send_input() errors come as an event",
+            "help": "<p><code>send_input()</code> doesn't wait for an answer, so you can send it every frame. Its problems arrive as an <code>error</code> event, at most one a second, with a <code>code</code> and a <code>message</code>. Calls that wait, like <code>start()</code> and <code>release()</code>, raise the error straight away.</p>"
+          }
+        },
+        "code-input-py": {
+          "type": "code",
+          "settings": {
+            "title": "input_and_errors.py",
+            "lang": "Python",
+            "code": "import time\nimport exo\n\ndef on_error(err):                    # send_input problems arrive here\n    if err[\"code\"] == \"link_down\":\n        print(\"EXO unplugged: the Runtime is reconnecting\")\n    elif err[\"code\"] == \"subscription_required\":\n        print(err[\"message\"])         # the Runtime's words for the player\n\nc = exo.connect(\"com.example.mytool\", app_name=\"My Tool\")\nc.on(\"error\", on_error)\ntry:\n    c.start()                         # take the EXO (one app at a time)\n    for _ in range(50):               # hold Cross / A, left stick right\n        c.send_input({exo.BUTTON_16: 100, exo.STICK_1_X: 60})\n        time.sleep(0.01)\n    c.release()                       # everything back to neutral\n    c.stop()                          # hand the EXO back (neutral too)\nexcept exo.SubscriptionRequired as e: # SignInRequired is one of these\n    print(e.data.get(\"message\") or e.message)\nexcept exo.ExoError as e:             # link_down, aux_busy, ...\n    print(\"Couldn't run:\", e.code, e.message)\nfinally:\n    c.close()                         # also leaves the controller neutral"
+          }
+        },
+        "code-input-js": {
+          "type": "code",
+          "settings": {
+            "title": "input_and_errors.mjs",
+            "lang": "JavaScript",
+            "code": "import { connect, BUTTON_16, STICK_1_X, SubscriptionRequired } from \"@zerostick/exo\";\n\nconst c = await connect({ appId: \"com.example.tool\", appName: \"My Tool\" });\nc.on(\"error\", (err) => {                  // sendInput problems arrive here\n  if (err.code === \"link_down\") console.log(\"EXO unplugged: the Runtime is reconnecting\");\n});\ntry {\n  await c.start();\n  c.sendInput({ [BUTTON_16]: 100, [STICK_1_X]: 60 });\n  await c.release();                      // everything back to neutral\n  await c.stop();\n} catch (e) {\n  if (e instanceof SubscriptionRequired) console.log(e.data.message || e.message);\n  else console.log(\"Couldn't run:\", e.message);   // e.code: link_down, aux_busy, ...\n} finally {\n  c.close();\n}"
+          }
+        },
+        "step-port": {
+          "type": "step",
+          "settings": {
+            "title": "Porting from Titan Two / Gtuner",
+            "anchor": "porting",
+            "text": "<p>The goal is one version of your tool for both devices. Your GCV-style Python worker and your GPC script stay the same; only the few lines that start things change.</p><ul><li>Gtuner running your <code>GCVWorker</code> becomes <code>exo.run_gcv(GCVWorker, app_id=...)</code> in your own app. The class is unchanged.</li><li>The <code>gcvdata</code> bytes (up to 255) reach your GPC script the same way, and <code>gcv_ready()</code> / <code>gcv_read()</code> work the same in GPC.</li><li>Control numbers and units are the same.</li><li>The player puts your <code>.gpc</code> file in a slot once, with EXO Studio or the phone app.</li><li>Ship your app however you like (PyInstaller, Nuitka, .pyc). Licensing stays your business.</li></ul>",
+            "help_label": "Differences worth knowing",
+            "help": "<p>One app drives the EXO at a time; a second app's <code>start()</code> is told which app has it. The player always wins: the EXO limits what a PC app can do while the player is using the controller. Ending is always safe: nothing stays pressed. A Titan has no accounts; the EXO may one day ask the player to sign in once per PC, and <code>ensure_ready()</code> handles that.</p>"
+          }
+        },
+        "code-port": {
+          "type": "code",
+          "settings": {
+            "title": "tracker_app.py",
+            "lang": "Python",
+            "code": "import exo\nfrom tracker import GCVWorker                 # the same file you ship for Gtuner\n\ndef run_on_exo():\n    r = exo.ensure_ready(app_id=\"com.example.tracker\", app_name=\"Tracker\")\n    if not r:\n        return r.message                      # show it to the player\n    stats = exo.run_gcv(GCVWorker, app_id=\"com.example.tracker\", capture={\"device\": 0})\n    return stats.summary()",
+            "note": "The player puts tracker.gpc in a slot (EXO Studio or the phone app) once."
+          }
+        },
+        "step-listed": {
+          "type": "step",
+          "settings": {
+            "title": "Get listed as a Trusted Developer",
+            "anchor": "get-listed",
+            "text": "<p>When your app is ready, apply to be listed on our Trusted Developers page. Audited developers are listed with what they make and links to their own site and Discord. We sell nothing there and take no cut, and we never switch off a developer's app remotely.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "step-how",
+        "fig-how",
+        "step-install",
+        "downloads",
+        "code-pip",
+        "code-npm",
+        "code-c",
+        "step-hello",
+        "code-hello-py",
+        "code-hello-js",
+        "step-ready",
+        "fig-run",
+        "fig-signin",
+        "fig-connected",
+        "fig-paused",
+        "fig-renew",
+        "fig-running",
+        "fig-skip",
+        "fig-soon",
+        "fig-ended",
+        "step-input",
+        "code-input-py",
+        "code-input-js",
+        "step-port",
+        "code-port",
+        "step-listed"
+      ],
+      "settings": {
+        "lede": "<p>From install to a working app: how the pieces fit together, the code, and exactly what your players see.</p>",
+        "fine": "<p>Titan Two, Gtuner and GCV are names used by ConsoleTuner. ZeroStick is not affiliated with or endorsed by ConsoleTuner. The EXO's GPC and GCV-style support is our own clean-room work, built from public documentation; it aims for the same behaviour and timings, and is not ConsoleTuner software.</p><p>The player screens on this page were captured from a test run on a test server. Follow the rules of each game, event and platform your users play on.</p>"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

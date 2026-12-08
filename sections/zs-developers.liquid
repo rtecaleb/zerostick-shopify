@@ -56,6 +56,7 @@
   endif
   assign trusted_url = section.settings.trusted_url | default: '/pages/trusted-developers'
   assign studio_url = section.settings.studio_url | default: '/pages/exo-studio'
+  assign tutorial_url = section.settings.tutorial_url | default: '/pages/developer-tutorial'
 -%}
 
 {{ 'zs-exo2.css' | asset_url | stylesheet_tag }}
@@ -79,6 +80,7 @@
         {%- else -%}
           <span class="x2-btn x2-btn--lg x2i-btn-wait" aria-disabled="true">SDK download coming soon</span>
         {%- endif -%}
+        <a class="x2-btn x2-btn--lg" href="{{ tutorial_url }}">{{ section.settings.tutorial_label | default: 'Read the tutorial' | escape }}</a>
         {%- if docs_ok -%}
           <a class="x2-btn x2-btn--lg" href="{{ docs_url | escape }}">{{ section.settings.docs_label | escape }}</a>
         {%- endif -%}
@@ -168,6 +170,7 @@
 
       <div class="x2i-links" style="margin-top:1.2rem">
         {%- if sdk_ok -%}<a class="x2-btn x2-btn--primary" href="{{ sdk_url | escape }}">{{ section.settings.sdk_label | escape }}</a>{%- endif -%}
+        <a class="x2-btn" href="{{ tutorial_url }}">{{ section.settings.tutorial_label | default: 'Read the tutorial' | escape }}</a>
         {%- if docs_ok -%}<a class="x2-btn" href="{{ docs_url | escape }}">{{ section.settings.docs_label | escape }}</a>{%- endif -%}
         {%- if runtime_ok -%}<a class="x2-btn" href="{{ runtime_url | escape }}">{{ section.settings.runtime_label | escape }}</a>{%- endif -%}
         <a class="x2-btn" href="{{ studio_url }}">About EXO Studio</a>
@@ -200,6 +203,8 @@
     { "type": "text", "id": "runtime_url", "label": "EXO Runtime download link", "default": "#runtime-download-placeholder",
       "info": "Hidden while empty or starting with #." },
     { "type": "text", "id": "runtime_label", "label": "Runtime button text", "default": "Download the EXO Runtime" },
+    { "type": "text", "id": "tutorial_url", "label": "Tutorial page link", "default": "/pages/developer-tutorial" },
+    { "type": "text", "id": "tutorial_label", "label": "Tutorial button text", "default": "Read the tutorial" },
     { "type": "text", "id": "studio_url", "label": "EXO Studio page link", "default": "/pages/exo-studio" },
     { "type": "text", "id": "trusted_url", "label": "Trusted Developers page link", "default": "/pages/trusted-developers" },
     { "type": "header", "content": "Languages" },
