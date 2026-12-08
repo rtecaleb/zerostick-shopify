@@ -39,7 +39,9 @@
         "dev-placeholder-2",
         "dev-placeholder-3"
       ],
-      "settings": {}
+      "settings": {
+        "apply_email": "caleb@zerostickgaming.com"
+      }
     }
   },
   "order": [
