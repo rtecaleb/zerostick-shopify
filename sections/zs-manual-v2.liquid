@@ -49,7 +49,7 @@
   # The app store links aren't known yet either (placeholders start with #).
   assign app_store_url = section.settings.app_store_url | default: '#app-store-placeholder'
   assign play_store_url = section.settings.play_store_url | default: '#play-store-placeholder'
-  assign support_email = section.settings.support_email | default: 'caleb@zerostickgaming.com'
+  assign support_email = section.settings.support_email | default: settings.zs_support_email
   assign preorder_url = section.settings.preorder_url | default: '/products/zerostick-exo'
   assign games_url = section.settings.games_url | default: '/pages/supported-games'
 -%}
@@ -223,7 +223,7 @@
       "type": "text",
       "id": "support_email",
       "label": "Support email",
-      "default": "caleb@zerostickgaming.com"
+      "info": "Leave empty to use the theme's support email (Theme settings > ZeroStick support)."
     },
     {
       "type": "text",

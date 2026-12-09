@@ -1301,6 +1301,21 @@
     ]
   },
   {
+    "name": "ZeroStick support",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "One support email for the whole store: footer, contact page, EXO pages, pre-order page and manual. The FAQ answers and the Trusted Developers apply address are page text; change those in Customize."
+      },
+      {
+        "type": "text",
+        "id": "zs_support_email",
+        "label": "Support email",
+        "default": "caleb@zerostickgaming.com"
+      }
+    ]
+  },
+  {
     "name": "t:settings_schema.social-media.name",
     "settings": [
       {

@@ -897,7 +897,7 @@
         <div class="x2l-help">
           {%- comment -%} discord_url defaults to a placeholder until the real invite link is set in the theme editor. {%- endcomment -%}
           {%- if discord_ready -%}<a class="x2-btn x2-btn--discord" href="{{ discord_url }}" target="_blank" rel="noopener">Join the ZeroStick Discord</a>{%- endif -%}
-          <a class="x2-link" href="mailto:caleb@zerostickgaming.com">Questions? caleb@zerostickgaming.com</a>
+          <a class="x2-link" href="mailto:{{ settings.zs_support_email }}">Questions? {{ settings.zs_support_email }}</a>
         </div>
       </div>
     </div>
@@ -930,7 +930,7 @@
         <details data-reveal><summary>When does it ship, and can I cancel?</summary>
           <div class="x2-faq-a"><p>{{ ship_line }}</p></div></details>
         <details data-reveal><summary>Where can I get help?</summary>
-          <div class="x2-faq-a"><p>Read the <a href="{{ manual_url }}">ZeroStick EXO manual</a>,{% if discord_ready %} join the <a href="{{ discord_url }}" target="_blank" rel="noopener">ZeroStick Discord</a>,{% endif %} or email <a href="mailto:caleb@zerostickgaming.com">caleb@zerostickgaming.com</a>.</p></div></details>
+          <div class="x2-faq-a"><p>Read the <a href="{{ manual_url }}">ZeroStick EXO manual</a>,{% if discord_ready %} join the <a href="{{ discord_url }}" target="_blank" rel="noopener">ZeroStick Discord</a>,{% endif %} or email <a href="mailto:{{ settings.zs_support_email }}">{{ settings.zs_support_email }}</a>.</p></div></details>
       </div>
 
       <div class="x2-fine x2l-fine">

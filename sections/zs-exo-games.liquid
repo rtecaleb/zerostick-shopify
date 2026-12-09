@@ -543,9 +543,9 @@
           <div class="x2-btns">
             {%- comment -%} discord_url: paste the real Discord invite in the section settings {%- endcomment -%}
             {%- if discord_ready -%}<a class="x2-btn x2-btn--discord" href="{{ discord_url | escape }}" target="_blank" rel="noopener">Ask on Discord</a>{%- endif -%}
-            <a class="x2-btn" href="mailto:caleb@zerostickgaming.com?subject=Game%20request">Email us</a>
+            <a class="x2-btn" href="mailto:{{ settings.zs_support_email }}?subject=Game%20request">Email us</a>
           </div>
-          <p class="x2-fine">Or write to <a href="mailto:caleb@zerostickgaming.com">caleb@zerostickgaming.com</a>.</p>
+          <p class="x2-fine">Or write to <a href="mailto:{{ settings.zs_support_email }}">{{ settings.zs_support_email }}</a>.</p>
         </div>
       </div>
     </div>
