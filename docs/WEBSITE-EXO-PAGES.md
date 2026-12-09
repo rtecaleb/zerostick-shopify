@@ -1,7 +1,12 @@
 # New website pages: EXO Studio, Trusted Developers, Developers, Developer tutorial, FAQ
 
-Branch: `web/exo-developers-faq` (NOT live). `main` is the live theme, and
-nothing here has been merged into it. These pages go live only when you say so.
+**Status (checked 2026-12-09): the theme code IS live.** `main` (the live theme)
+already equals `web/exo-developers-faq` (61d6a1a), so all five templates are
+in the live theme. What is NOT done yet is the admin side: shoppers see a
+page only after it is created or switched in **Online Store > Pages** and
+given its template (section 2, step 2), the menu links are added (section 3)
+and the [OWNER] placeholders are filled in (section 4). Skip section 1 and
+section 2 step 1: there is nothing left to preview or merge.
 
 All five pages use the same dark EXO look as the ZeroStick EXO page
 (`assets/zs-exo2.css`), plus one small new stylesheet, `assets/zs-exo2-info.css`.
@@ -21,7 +26,7 @@ FAQ structured data (FAQPage JSON-LD) for every question that's finished.
 
 ---
 
-## 1. Preview the branch without going live
+## 1. Preview the branch without going live (no longer needed: already merged)
 
 1. Shopify admin: **Online Store > Themes**.
 2. Click **Add theme > Connect from GitHub**. Pick the repo
@@ -49,8 +54,8 @@ FAQ structured data (FAQPage JSON-LD) for every question that's finished.
 
 ## 2. Going live (only when you decide)
 
-1. Merge `web/exo-developers-faq` into `main` (on GitHub: open a pull request
-   and merge it). The live theme updates in about a minute.
+1. ~~Merge `web/exo-developers-faq` into `main`.~~ Done: `main` already has it
+   (61d6a1a, checked 2026-12-09).
 2. Create or switch the pages in **Online Store > Pages**:
    - **EXO Studio**: a page with the handle `exo-studio` **already exists**. It
      is one of the retired manual pages and today it forwards to the manual.
@@ -163,6 +168,11 @@ write them:
 9. "What is your returns policy?": `[OWNER: write the returns policy: how many
    days, condition, who pays return shipping, how to start a return.]`
 
+Draft answers for questions 8 and 9 (2026-12-09), matching the app Terms
+(30-day returns, 1-year warranty, shipping both ways for defects), are in
+`docs/drafts/EXO-STORE-POLICIES-DRAFT.md` section 4, together with draft EXO
+refund, warranty and shipping policies for Settings > Policies.
+
 ## 5. Please check these (decisions this copy depends on)
 
 - **The 2026-11-21 store brief is now overridden in places.** That brief
@@ -173,9 +183,10 @@ write them:
   required.", and the FAQ says the EXO and phone app still need no account.
   The live EXO page FAQ still answers "Do I need an account? No." That is
   still true for the device and the app.
-- **Prices**: the FAQ gives no price. It links to the product page, because the
-  live page ($149.99 / $169.99) and the unpublished Reserve page draft
-  ($129.99 / $150) disagree.
+- **Prices**: the FAQ gives no price; it links to the product page. **Settled
+  2026-12-09 (owner): $149.99 Xbox / $169.99 PS5**, as on the live page. The
+  unpublished Reserve page draft (local branch `exo-reserve-page`) still says
+  $129.99 / $150 and must be corrected if it is ever used.
 - **Consoles**: the FAQ uses the live wording, "PS5, Xbox Series X|S / Xbox One
   and PC". The Reserve draft also lists Switch.
 - **AI aim assist answer**: it describes automatic gun detection and PC scripts
