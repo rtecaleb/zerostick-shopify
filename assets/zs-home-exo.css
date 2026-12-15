@@ -153,3 +153,9 @@
   .hero-slide--exo .exo-shot{left:-3%;width:84%;top:8%}
   .hero-slide--exo .exo-phone{right:4%;top:11%;height:36%}
 }
+/* v3 phones (owner): the app phone is small, tucked against the right edge (partly cut off), never over the EXO */
+@media (max-width:767px){
+  .hero-slide--exo .exo-shot{left:-5%;width:84%;top:9%}
+  .hero-slide--exo .exo-phone{right:-7%;left:auto;top:5%;height:31%;padding:3px;border-radius:16px}
+  .hero-slide--exo .exo-phone img{border-radius:13px}
+}
