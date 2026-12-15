@@ -1,0 +1,213 @@
+{% raw %}<div class="wrap wide doc"><aside><details class="sidenav" open><summary>Developer docs</summary><nav aria-label="Developer docs"><ul><li><a href="?view=developers">Overview</a></li><li><a href="?view=dev-add-exo">Add EXO in 5 minutes</a></li><li><a href="?view=dev-why-exo">Why support the EXO</a></li><li><a href="?view=dev-quickstart">Quick start</a></li><li><a href="?view=developer-tutorial" aria-current="page">Tutorial</a></li><li><a href="?view=dev-porting">Porting your scripts</a></li><li><a href="?view=dev-sign-in">Sign-in &amp; accounts</a></li><li><a href="?view=dev-capture-cv">Capture &amp; CV pipeline</a></li><li><a href="?view=dev-api-python">API: Python</a></li><li><a href="?view=dev-api-c">API: C</a></li><li><a href="?view=dev-api-cpp">API: C++</a></li><li><a href="?view=dev-api-js">API: JavaScript</a></li><li><a href="?view=dev-api-gpc-gcv">API: GPC &amp; GCV</a></li><li><a href="?view=dev-packaging">Packaging &amp; distribution</a></li><li><a href="?view=dev-testing">Testing &amp; troubleshooting</a></li><li><a href="?view=dev-test-without-exo">Simulator: test without an EXO</a></li><li><a href="?view=dev-downloads">Downloads &amp; versions</a></li><li><a href="?view=dev-support">Support &amp; apply</a></li><li><a href="?view=trusted-developers">Trusted Developers</a></li></ul></nav></details></aside><main id="top" class="prose"><p class="crumb"><a href="?view=developers">Developers</a> / Tutorial</p><h1>Your first EXO app</h1><div class="lead"><p>From install to a working app: how the pieces fit together, the code, and exactly what your players see.</p></div><nav class="card" aria-label="On this page" style="margin:18px 0 8px"><b>On this page</b><ol><li><a href="#how-it-works">How it works</a></li><li><a href="#install">Install the Runtime and the SDK</a></li><li><a href="#hello-exo">Hello EXO</a></li><li><a href="#what-players-see">ensure_ready() and what your players see</a></li><li><a href="#input-and-errors">Send input, let go, handle errors</a></li><li><a href="#porting">Porting your existing scripts</a></li><li><a href="#get-listed">Get listed as a Trusted Developer</a></li></ol></nav><h2 id="how-it-works"><span class="count">Step 1</span><br>How it works</h2><p>Your app never talks to the EXO directly. It calls the <strong>EXO library</strong> (the SDK) for your language. The library talks to the <strong>EXO Runtime</strong>, a small helper that runs in the background on the player's PC. The Runtime talks to the EXO over its USB cable.</p><p>The Runtime also looks after the player's ZeroStick account. Sign-in happens in the player's own browser. Your app never sees a password, a token or a key, and can't ask for one.</p><details class="help"><summary>More about the Runtime</summary><div class="body"><p>The Runtime only listens on the player's own PC. One app drives the EXO at a time: a second app is told which app has it. Stopping, closing your app, or the Runtime shutting down always leaves the controller neutral, so nothing stays pressed.</p></div></details>
+<figure class="card zsdd-fig zsdd-fig--full" style="margin:12px 0 18px"><img src="{% endraw %}{{ 'dev-tut-01-how-it-works.png' | asset_url }}{% raw %}" alt="Diagram: your PC app, then the EXO library inside it, then the EXO Runtime on the player&#x27;s PC, then the ZeroStick EXO over USB. The player&#x27;s ZeroStick account is handled by the Runtime." width="1400" height="500" loading="lazy" style="border-radius:10px"><figcaption class="count">Your app, the EXO library, the EXO Runtime, the EXO. The account stays with the Runtime.</figcaption></figure>
+<h2 id="install"><span class="count">Step 2</span><br>Install the Runtime and the SDK</h2><p><strong>Players</strong> install the EXO Runtime once. It starts by itself when they sign in to Windows. <strong>You</strong> add the SDK for your language. It needs no other packages.</p><details class="help"><summary>Using it from a web page</summary><div class="body"><p>A web page can talk to the Runtime only when it is opened from <code>http://localhost</code> or <code>127.0.0.1</code> on the same PC, or from an address the player has allowed in the Runtime's settings.</p></div></details>
+<div class="callout"><b class="t">Downloads</b><p>The EXO Runtime and the SDKs for Python, JavaScript, C / C++ and C# are available soon. See <a href="?view=dev-downloads">Downloads &amp; versions</a>.</p></div>
+<div style="margin:14px 0 18px"><div class="codehead"><span>Python 3.8 or newer</span><span>Python</span></div><pre tabindex="0"><code>pip install exo_sdk-1.0.0rc2-py3-none-any.whl</code></pre><p class="count">The file comes in the SDK download. Once the SDK is on PyPI this becomes: pip install exo-sdk</p></div>
+<div style="margin:14px 0 18px"><div class="codehead"><span>Node 22 or newer, or a web page on the same PC</span><span>JavaScript</span></div><pre tabindex="0"><code>npm install ./zerostick-exo-1.0.0-rc.2.tgz</code></pre><p class="count">The file comes in the SDK download. Once the SDK is on npm this becomes: npm install @zerostick/exo</p></div>
+<div style="margin:14px 0 18px"><div class="codehead"><span>C and C++ (exo.dll, Windows x64 and x86)</span><span>C / C++</span></div><pre tabindex="0"><code>exo-sdk-c-1.0.0rc2.zip
+  include/exo.h       C99 header
+  include/exo.hpp     C++17 wrapper (header only)
+  lib/x64/exo.dll     lib/x64/exo.lib
+  lib/x86/exo.dll     lib/x86/exo.lib
+
+zig cc main.c -I include lib/x64/exo.lib -o hello.exe
+cl main.c /I include lib\x64\exo.lib                    (MSVC)</code></pre><p class="count">Copy exo.dll next to your app. Any compiler that can call a C function works: MSVC, MinGW, clang, Zig, and languages like Rust, Go or Delphi through their C interface.</p></div>
+<div style="margin:14px 0 18px"><div class="codehead"><span>C# and .NET (netstandard2.0)</span><span>C#</span></div><pre tabindex="0"><code>exo-sdk-dotnet-1.0.0rc2.zip
+  lib/net45/ZeroStick.Exo.dll    add a reference, or add src/Exo.cs to your project
+  native/x64/exo.dll             copy next to your exe (native/x86 for 32-bit apps)</code></pre><p class="count">Works on .NET Framework 4.6.1+, .NET Core and .NET 5 to 8.</p></div>
+<h2 id="hello-exo"><span class="count">Step 3</span><br>Hello EXO</h2><p>The same small app in Python, JavaScript, C, C++ and C#. Every one was built and run against a test EXO Runtime before it went on this page.</p><p>Connect, check that everything is ready, take the EXO, press Cross / A for half a second, let go, and hand it back. Control numbers and units are the standard GPC set: buttons and triggers go from 0 to 100, sticks from -100 to 100. <code>BUTTON_16</code> is Cross / A (<code>EXO_BUTTON_16</code> in C, <code>Controls.Button16</code> in C#).</p><details class="help"><summary>What &quot;app_id&quot; is for</summary><div class="body"><p>Pick an id for your app in reverse-domain style, like <code>com.example.mytool</code>. It is used for statistics only. Nothing can refuse or switch off an app by its id.</p></div></details>
+<div style="margin:14px 0 18px"><div class="codehead"><span>hello_exo.py</span><span>Python</span></div><pre tabindex="0"><code>import time
+import exo
+
+c = exo.connect(&quot;com.example.mytool&quot;, app_name=&quot;My Tool&quot;, app_version=&quot;1.0&quot;)
+r = exo.ensure_ready(c)          # signs the player in if the EXO ever needs it (today: never)
+if not r:
+    print(r.message)             # plain words for the player; show them in your UI
+else:
+    c.start()                    # take the EXO (one app at a time)
+    c.send_input({exo.BUTTON_16: 100})
+    time.sleep(0.5)
+    c.release()                  # everything neutral
+    c.stop()
+c.close()</code></pre></div>
+<div style="margin:14px 0 18px"><div class="codehead"><span>hello_exo.mjs</span><span>JavaScript</span></div><pre tabindex="0"><code>import { connect, ensureReady, BUTTON_16 } from &quot;@zerostick/exo&quot;;
+
+const c = await connect({ appId: &quot;com.example.tool&quot;, appName: &quot;My Tool&quot; });
+const r = await ensureReady({ client: c });
+if (!r.ready) console.log(r.message);
+else {
+  await c.start();
+  c.sendInput({ [BUTTON_16]: 100 });
+  await c.release(); await c.stop();
+}
+c.close();</code></pre></div>
+<div style="margin:14px 0 18px"><div class="codehead"><span>main.c</span><span>C</span></div><pre tabindex="0"><code>/* Hello EXO in C: make sure the player is ready, take the EXO,
+ * press Cross / A for half a second, let go.
+ *
+ *   zig cc main.c -I include lib/x64/exo.lib -o hello.exe
+ *   (MSVC: cl main.c /I include lib\x64\exo.lib)
+ *   copy lib\x64\exo.dll next to hello.exe */
+#include &lt;stdio.h&gt;
+#include &lt;windows.h&gt;
+#include &quot;exo.h&quot;
+
+int main(void)
+{
+    exo_client *c;
+    exo_ready r = { 0 };
+
+    r.size = sizeof r;                          /* the struct may grow */
+    printf(&quot;Hello EXO (exo.dll %s)\n&quot;, exo_version());
+    if (exo_connect(&quot;org.example.c-app&quot;, &quot;C example&quot;, &quot;1.0&quot;, &amp;c) != EXO_OK) {
+        printf(&quot;%s\n&quot;, exo_last_error());      /* the Runtime is not running */
+        return 1;
+    }
+    if (exo_ensure_ready(c, NULL, 1, 900000, &amp;r) != EXO_OK) {
+        printf(&quot;%s\n&quot;, r.message);             /* the Runtime&#x27;s own words */
+        exo_close(c);
+        return 1;
+    }
+    if (exo_start(c) == EXO_OK) {
+        int   ids[] = { EXO_BUTTON_16 };        /* Cross / A */
+        float on[] = { 100.0f };
+        exo_send_controls(c, ids, on, 1);
+        Sleep(500);
+        exo_release(c);                         /* everything neutral */
+        exo_stop(c);
+        printf(&quot;done\n&quot;);
+    } else {
+        printf(&quot;%s\n&quot;, exo_last_error());
+    }
+    exo_close(c);
+    return 0;
+}</code></pre></div>
+<div style="margin:14px 0 18px"><div class="codehead"><span>main.cpp</span><span>C++</span></div><pre tabindex="0"><code>// Hello EXO in C++17: make sure the player is ready, take the EXO,
+// press Cross / A for half a second, let go.
+//
+//   zig c++ -std=c++17 main.cpp -I include lib/x64/exo.lib -o hello.exe
+//   (MSVC: cl /std:c++17 /EHsc main.cpp /I include lib\x64\exo.lib)
+//   copy lib\x64\exo.dll next to hello.exe
+#include &lt;chrono&gt;
+#include &lt;cstdio&gt;
+#include &lt;thread&gt;
+#include &quot;exo.hpp&quot;
+
+int main()
+{
+    try {
+        exo::Client c(&quot;org.example.cpp-app&quot;, &quot;C++ example&quot;, &quot;1.0&quot;);
+        std::printf(&quot;Hello EXO (exo.dll %s)\n&quot;, exo::version().c_str());
+        if (auto r = c.ensure_ready(); !r) {
+            std::printf(&quot;%s\n&quot;, r.message.c_str());      // the Runtime&#x27;s own words
+            return 1;
+        }
+        c.start();
+        c.send_input({{exo::BUTTON_16, 100}});            // Cross / A
+        std::this_thread::sleep_for(std::chrono::milliseconds(500));
+        c.release();                                      // everything neutral
+        c.stop();
+        std::printf(&quot;done\n&quot;);
+    } catch (const exo::ExoError&amp; e) {                    // RuntimeNotRunning, AuxBusy...
+        std::printf(&quot;%s\n&quot;, e.what());
+        return 1;
+    }
+    return 0;
+}</code></pre></div>
+<div style="margin:14px 0 18px"><div class="codehead"><span>Program.cs</span><span>C#</span></div><pre tabindex="0"><code>// Hello EXO in C#: make sure the player is ready, take the EXO,
+// press Cross / A for half a second, let go.
+//
+//   dotnet run                            (exo.dll x64 next to the exe)
+//   csc -platform:x64 Program.cs Exo.cs   (no .NET SDK needed)
+using System;
+using System.Collections.Generic;
+using System.Threading;
+using ZeroStick.Exo;
+
+static class Program
+{
+    static int Main()
+    {
+        try
+        {
+            using (var c = new Client(&quot;org.example.dotnet-app&quot;, &quot;C# example&quot;, &quot;1.0&quot;))
+            {
+                Console.WriteLine(&quot;Hello EXO (exo.dll &quot; + Exo.Version + &quot;)&quot;);
+                var r = c.EnsureReady();
+                if (!r.Ready)
+                {
+                    Console.WriteLine(r.Message);             // the Runtime&#x27;s own words
+                    return 1;
+                }
+                c.Start();
+                var press = new Dictionary&lt;int, float&gt; { { Controls.Button16, 100 } };
+                c.SendInput(press);                           // Cross / A
+                Thread.Sleep(500);
+                c.Release();                                  // everything neutral
+                c.Stop();
+                Console.WriteLine(&quot;done&quot;);
+            }
+        }
+        catch (ExoException e)                                // RuntimeNotRunning, AuxBusy...
+        {
+            Console.WriteLine(e.Message);
+            return 1;
+        }
+        return 0;
+    }
+}</code></pre></div>
+<h2 id="what-players-see"><span class="count">Step 4</span><br>ensure_ready() and what your players see</h2><p><strong>The EXO needs no subscription. PC programs are free today.</strong> <code>ensure_ready()</code> checks that the EXO Runtime is running, the EXO is plugged in and the player has signed in once on this PC. If something is missing, it shows the player the right screen for you. Call it once before you start.</p><p>These are real screens from a test run on a test server, with a stand-in app called "Example Aim Tool".</p><details class="help"><summary>Every answer ensure_ready() can give</summary><div class="body"><p>The result is true when you can start. If it isn't, show its <code>message</code>: the Runtime writes it, so every app says the same thing. Its <code>state</code> is one of <code>ready</code>, <code>runtime_not_running</code>, <code>no_core</code> (EXO not plugged in), <code>sign_in_required</code>, <code>signing_in</code>, <code>device_limit</code>, <code>update_required</code> or <code>offline</code>. (The SDK also reserves <code>subscription_required</code>; it is never used today.)</p><p>If your app skips <code>ensure_ready()</code>, the Runtime still shows the player its own window when <code>start()</code> needs a sign-in. Your app only has to show the error's message.</p></div></details>
+<figure class="card zsdd-fig zsdd-fig--small" style="margin:12px 0 18px"><img src="{% endraw %}{{ 'dev-tut-10-app-run.png' | asset_url }}{% raw %}" alt="A third-party app window with a Run button and the word Ready." width="357" height="308" loading="lazy" style="border-radius:10px"><figcaption class="count">1. The player presses Run in your app.</figcaption></figure>
+<figure class="card zsdd-fig zsdd-fig--half" style="margin:12px 0 18px"><img src="{% endraw %}{{ 'dev-tut-11-browser-sign-in.png' | asset_url }}{% raw %}" alt="A web page titled Connect your PC asking for the player&#x27;s email and password." width="476" height="491" loading="lazy" style="border-radius:10px"><figcaption class="count">2. Not signed in: the SDK opens the player's browser at the ZeroStick sign-in page. The code from the PC is filled in for them.</figcaption></figure>
+<figure class="card zsdd-fig zsdd-fig--half" style="margin:12px 0 18px"><img src="{% endraw %}{{ 'dev-tut-12-browser-connected.png' | asset_url }}{% raw %}" alt="The Connect your PC page saying: Done. Your PC is connected." width="476" height="237" loading="lazy" style="border-radius:10px"><figcaption class="count">3. After they press Connect this PC, they go back to your app. They do this once per PC.</figcaption></figure>
+<figure class="card zsdd-fig zsdd-fig--half" style="margin:12px 0 18px"><img src="{% endraw %}{{ 'dev-tut-13-prompt-sign-in.png' | asset_url }}{% raw %}" alt="A small ZeroStick EXO window: PC apps can&#x27;t control your EXO until you sign in, with Sign in and Not now." width="405" height="181" loading="lazy" style="border-radius:10px"><figcaption class="count">If an app skips <code>ensure_ready()</code>, the Runtime still shows this window when the app starts.</figcaption></figure>
+<h2 id="input-and-errors"><span class="count">Step 5</span><br>Send input, let go, handle errors</h2><p><code>start()</code> takes the EXO. <code>send_input()</code> sets controls by number. <code>release()</code> puts everything back to neutral. <code>stop()</code> hands the EXO back, also neutral. If your app crashes or closes, the Runtime leaves the controller neutral for you.</p><p>The errors worth handling:</p><ul><li><code>SignInRequired</code>: the player has not signed in on this PC yet. Show <code>e.data["message"]</code>. The player's controller keeps working.</li><li><code>link_down</code>: the EXO's cable was pulled or the link dropped. The session survives and the Runtime reconnects by itself.</li><li><code>aux_busy</code>: another app is driving the EXO. The error names it.</li><li><code>runtime_not_running</code>: the EXO Runtime isn't installed or isn't running.</li></ul><details class="help"><summary>Why send_input() errors come as an event</summary><div class="body"><p><code>send_input()</code> doesn't wait for an answer, so you can send it every frame. Its problems arrive as an <code>error</code> event, at most one a second, with a <code>code</code> and a <code>message</code>. Calls that wait, like <code>start()</code> and <code>release()</code>, raise the error straight away.</p></div></details>
+<div style="margin:14px 0 18px"><div class="codehead"><span>input_and_errors.py</span><span>Python</span></div><pre tabindex="0"><code>import time
+import exo
+
+def on_error(err):                    # send_input problems arrive here
+    if err[&quot;code&quot;] == &quot;link_down&quot;:
+        print(&quot;EXO unplugged: the Runtime is reconnecting&quot;)
+
+c = exo.connect(&quot;com.example.mytool&quot;, app_name=&quot;My Tool&quot;)
+c.on(&quot;error&quot;, on_error)
+try:
+    c.start()                         # take the EXO (one app at a time)
+    for _ in range(50):               # hold Cross / A, left stick right
+        c.send_input({exo.BUTTON_16: 100, exo.STICK_1_X: 60})
+        time.sleep(0.01)
+    c.release()                       # everything back to neutral
+    c.stop()                          # hand the EXO back (neutral too)
+except exo.SignInRequired as e:      # not signed in on this PC yet
+    print(e.data.get(&quot;message&quot;) or e.message)
+except exo.ExoError as e:             # link_down, aux_busy, ...
+    print(&quot;Couldn&#x27;t run:&quot;, e.code, e.message)
+finally:
+    c.close()                         # also leaves the controller neutral</code></pre></div>
+<div style="margin:14px 0 18px"><div class="codehead"><span>input_and_errors.mjs</span><span>JavaScript</span></div><pre tabindex="0"><code>import { connect, BUTTON_16, STICK_1_X, SignInRequired } from &quot;@zerostick/exo&quot;;
+
+const c = await connect({ appId: &quot;com.example.tool&quot;, appName: &quot;My Tool&quot; });
+c.on(&quot;error&quot;, (err) =&gt; {                  // sendInput problems arrive here
+  if (err.code === &quot;link_down&quot;) console.log(&quot;EXO unplugged: the Runtime is reconnecting&quot;);
+});
+try {
+  await c.start();
+  c.sendInput({ [BUTTON_16]: 100, [STICK_1_X]: 60 });
+  await c.release();                      // everything back to neutral
+  await c.stop();
+} catch (e) {
+  if (e instanceof SignInRequired) console.log(e.data.message || e.message);
+  else console.log(&quot;Couldn&#x27;t run:&quot;, e.message);   // e.code: link_down, aux_busy, ...
+} finally {
+  c.close();
+}</code></pre></div>
+<h2 id="porting"><span class="count">Step 6</span><br>Porting your existing scripts</h2><p>Compatible with most GPC scripts written for other GPC2 hardware*. The goal is one version of your tool for every device you support. Your GCV-style Python worker and your GPC script stay the same; only the few lines that start things change.</p><ul><li>Your <code>GCVWorker</code> runs with <code>exo.run_gcv(GCVWorker, app_id=...)</code> in your own app. The class is unchanged.</li><li>The <code>gcvdata</code> bytes (up to 255) reach your GPC script the same way, and <code>gcv_ready()</code> / <code>gcv_read()</code> work the same in GPC.</li><li>Control numbers and units are the same.</li><li>The player puts your <code>.gpc</code> file in a slot once, with EXO Studio or the phone app.</li><li>Ship your app however you like (PyInstaller, Nuitka, .pyc). Licensing stays your business.</li></ul><details class="help"><summary>Differences worth knowing</summary><div class="body"><p>One app drives the EXO at a time; a second app's <code>start()</code> is told which app has it. The player always wins: the EXO limits what a PC app can do while the player is using the controller. Ending is always safe: nothing stays pressed. The player signs in once per PC, and <code>ensure_ready()</code> handles that.</p></div></details>
+<div style="margin:14px 0 18px"><div class="codehead"><span>tracker_app.py</span><span>Python</span></div><pre tabindex="0"><code>import exo
+from tracker import GCVWorker                 # the same file you ship today
+
+def run_on_exo():
+    r = exo.ensure_ready(app_id=&quot;com.example.tracker&quot;, app_name=&quot;Tracker&quot;)
+    if not r:
+        return r.message                      # show it to the player
+    stats = exo.run_gcv(GCVWorker, app_id=&quot;com.example.tracker&quot;, capture={&quot;device&quot;: 0})
+    return stats.summary()</code></pre><p class="count">The player puts tracker.gpc in a slot (EXO Studio or the phone app) once.</p></div>
+<h2 id="get-listed"><span class="count">Step 7</span><br>Get listed as a Trusted Developer</h2><p>When your app is ready, apply to be listed on our Trusted Developers page. Audited developers are listed with what they make and links to their own site and Discord. We sell nothing there and take no cut, and we never switch off a developer's app remotely.</p><nav class="prevnext" aria-label="Previous and next page"><a class="pn prev" href="?view=dev-quickstart"><small>Previous</small>Quick start</a><a class="pn next" href="?view=dev-porting"><small>Next</small>Porting your scripts</a></nav></main></div>{% endraw %}

@@ -7,6 +7,7 @@ Pages link to each other with ?view=<template>, so they work on any host page (e
 {% when 'add-exo' %}{% render 'zs-dd-add-exo' %}
 {% when 'why-exo' %}{% render 'zs-dd-why-exo' %}
 {% when 'quickstart' %}{% render 'zs-dd-quickstart' %}
+{% when 'tutorial' %}{% render 'zs-dd-tutorial' %}
 {% when 'porting' %}{% render 'zs-dd-porting' %}
 {% when 'sign-in' %}{% render 'zs-dd-sign-in' %}
 {% when 'capture-cv' %}{% render 'zs-dd-capture-cv' %}
@@ -50,6 +51,10 @@ Pages link to each other with ?view=<template>, so they work on any host page (e
         {
           "value": "quickstart",
           "label": "Quick start"
+        },
+        {
+          "value": "tutorial",
+          "label": "Tutorial"
         },
         {
           "value": "porting",

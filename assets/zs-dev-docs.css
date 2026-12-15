@@ -215,3 +215,5 @@
 @media (max-width:520px){.zsdd .tbl{font-size:13.5px}.zsdd pre{font-size:12.5px;padding:14px}}
 .zsdd-strip{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;padding:14px 18px;background:#0b0f16;border-bottom:1px solid #2a3546;font:600 14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
 .zsdd-strip a{color:#97a3b6;text-decoration:none}.zsdd-strip a:hover{color:#e8edf5}
+.zsdd .zsdd-fig--half,.zsdd .zsdd-fig--small{max-width:480px}
+.zsdd .zsdd-fig img{display:block;margin:0 auto 8px}
