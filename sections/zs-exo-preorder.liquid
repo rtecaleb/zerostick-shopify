@@ -5,7 +5,7 @@
   - Pre-order that charges at checkout. Xbox version $149.99, PS5 version
     $169.99 (the PS5 version includes the PS5 auth dongle). Prices come from
     the product's variants in Shopify admin, never typed here.
-  - Ships January 1, 2027. US mail-order rule: the ship date is stated next to
+  - Ships January 22, 2027. US mail-order rule: the ship date is stated next to
     the button and in the fine print, with "we'll email you and you can cancel
     for a full refund" if it slips.
   - One-time purchase, no account.
@@ -20,7 +20,7 @@
   - The two big version cards are radio buttons. Picking one copies that
     variant's id into the hidden "id" field of the product form, updates the
     price and the "in the box" list. assets/zs-exo-preorder.js does this.
-  - Every order line carries a visible property "Pre-order: Ships January 1,
+  - Every order line carries a visible property "Pre-order: Ships January 22,
     2027" so it shows in the cart, checkout and order emails.
   - "Pre-order" adds to cart with /cart/add.js and shows a small panel with
     Checkout; without JavaScript the form simply posts to the cart.
@@ -396,8 +396,8 @@
   "settings": [
     { "type": "text", "id": "subtitle", "label": "Line under the title",
       "default": "Mouse & Keyboard or any controller, on PS5, Xbox and PC. Set up from your phone." },
-    { "type": "text", "id": "ship_date", "label": "Ship date (long)", "default": "January 1, 2027" },
-    { "type": "text", "id": "ship_short", "label": "Ship date (short, on the button)", "default": "Jan 1, 2027" },
+    { "type": "text", "id": "ship_date", "label": "Ship date (long)", "default": "January 22, 2027" },
+    { "type": "text", "id": "ship_short", "label": "Ship date (short, on the button)", "default": "Jan 22, 2027" },
     { "type": "text", "id": "discord_url", "label": "Discord invite link", "info": "PLACEHOLDER until the real invite link is known.", "default": "https://discord.gg/qXTrrMYanb" },
     { "type": "text", "id": "support_email", "label": "Support email", "default": "caleb@zerostickgaming.com" },
     { "type": "text", "id": "landing_url", "label": "EXO overview page link", "default": "/pages/zerostick-exo" },
