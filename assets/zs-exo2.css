@@ -394,3 +394,4 @@ html:has(.x2), html:has(.x2) body{ overflow-x:clip; }
 .x2 .x2-navq a{ min-height:4.4rem; min-width:4.4rem; }
 @media (max-width:599px){ .x2 .x2-navq a{ width:4.4rem; } }
 .x2-shot-note, .x2-fine, .x2-game-sub, .x2-photos figcaption, .x2-ports-list b small{ font-size:1.4rem; }
+.x2-off::before, .x2-off::after{ animation-play-state:paused !important; }
