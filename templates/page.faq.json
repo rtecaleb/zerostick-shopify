@@ -146,8 +146,8 @@
         "qa-19": {
           "type": "qa",
           "settings": {
-            "question": "I make tools for the Titan Two. Can I support the EXO?",
-            "answer": "<p>Yes. The EXO SDK lets you ship one version for both devices, with Python, JavaScript and C. See the <a href=\"/pages/developers\" title=\"Developers\">Developers page</a>. ZeroStick is not affiliated with ConsoleTuner.</p>"
+            "question": "I make GPC scripts or PC tools. Can I support the EXO?",
+            "answer": "<p>Yes. The EXO is compatible with most GPC scripts written for the Titan Two*, and the EXO SDK works with Python, JavaScript, C and C++. See the <a href=\"/pages/developers\" title=\"Developers\">Developers page</a>.</p>"
           }
         },
         "group-sticks": {
@@ -272,7 +272,7 @@
       ],
       "settings": {
         "lede": "<p>Quick answers about the ZeroStick EXO, EXO Studio, our TMR sticks and controllers, orders and support.</p>",
-        "fine": "<p>PlayStation, PS5, DualSense and DualShock are trademarks of Sony Interactive Entertainment. Xbox is a trademark of Microsoft. Nintendo Switch is a trademark of Nintendo. Titan Two is a product of ConsoleTuner. ZeroStick is not affiliated with or endorsed by them.</p>"
+        "fine": "<p>PlayStation, PS5, DualSense and DualShock are trademarks of Sony Interactive Entertainment. Xbox is a trademark of Microsoft. Nintendo Switch is a trademark of Nintendo. ZeroStick is not affiliated with or endorsed by them. *Based on our testing. Not affiliated with or endorsed by ConsoleTuner.</p>"
       }
     }
   },

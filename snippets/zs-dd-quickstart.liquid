@@ -1,0 +1,151 @@
+{% raw %}<div class="wrap wide doc"><aside><details class="sidenav" open><summary>Developer docs</summary><nav aria-label="Developer docs"><ul><li><a href="?view=developers">Overview</a></li><li><a href="?view=dev-add-exo">Add EXO in 5 minutes</a></li><li><a href="?view=dev-why-exo">Why support the EXO</a></li><li><a href="?view=dev-quickstart" aria-current="page">Quick start</a></li><li><a href="?view=developer-tutorial">Tutorial</a></li><li><a href="?view=dev-porting">Porting your scripts</a></li><li><a href="?view=dev-sign-in">Sign-in &amp; accounts</a></li><li><a href="?view=dev-capture-cv">Capture &amp; CV pipeline</a></li><li><a href="?view=dev-api-python">API: Python</a></li><li><a href="?view=dev-api-c">API: C</a></li><li><a href="?view=dev-api-cpp">API: C++</a></li><li><a href="?view=dev-api-js">API: JavaScript</a></li><li><a href="?view=dev-api-gpc-gcv">API: GPC &amp; GCV</a></li><li><a href="?view=dev-packaging">Packaging &amp; distribution</a></li><li><a href="?view=dev-testing">Testing &amp; troubleshooting</a></li><li><a href="?view=dev-test-without-exo">Simulator: test without an EXO</a></li><li><a href="?view=dev-downloads">Downloads &amp; versions</a></li><li><a href="?view=dev-support">Support &amp; apply</a></li><li><a href="?view=trusted-developers">Trusted Developers</a></li></ul></nav></details></aside><main id="top" class="prose"><p class="crumb"><a href="?view=developers">Developers</a> / Docs</p><h1>Quick start</h1><p class="lead">Your program talks to the <b>EXO Runtime</b>, a small background program on the player's PC that owns the EXO's link. The SDK connects to it on this PC only; you never open a serial port or handle a password, token or key.</p>
+<pre>your program  --EXO SDK-->  EXO Runtime (this PC)  --USB-->  EXO  -->  console</pre>
+
+<h2 id="need">What you need</h2>
+<ul>
+  <li>A ZeroStick EXO plugged into the PC, and the <b>EXO Runtime</b> installed (<a href="?view=dev-downloads">Downloads</a>). It starts by itself when the player signs in to Windows.</li>
+  <li>One SDK: the Python package (Python 3.8+, no dependencies), the JavaScript package (Node 22+, or a web page served from this PC), or the C SDK zip (<code>exo.dll</code>, <code>exo.h</code>, and <code>exo.hpp</code> for C++17).</li>
+  <li>An EXO account for the player. <b>Signing in is required</b> before your program drives the EXO (<a href="?view=dev-sign-in">Sign-in &amp; accounts</a>).</li>
+</ul>
+
+<h2 id="install">Install the SDK</h2>
+<div class="scroll"><table class="tbl">
+<thead><tr><th>Language</th><th>Install</th></tr></thead>
+<tbody>
+<tr><td>Python</td><td><code>pip install exo_sdk-1.0.0rc5-py3-none-any.whl</code></td></tr>
+<tr><td>JavaScript</td><td><code>npm install ./zerostick-exo-1.0.0-rc.5.tgz</code> (imports: <code>@zerostick/exo</code>, <code>@zerostick/exo/signin</code>)</td></tr>
+<tr><td>C, C++</td><td>Unzip <code>exo-sdk-c-1.0.0rc5.zip</code>: <code>include/</code> (exo.h, exo.hpp, exo_t2.h, exo_t2.hpp), <code>lib/x64</code> and <code>lib/x86</code> (exo.dll + exo.lib)</td></tr>
+</tbody></table></div>
+<p>All three files are on <a href="?view=dev-downloads">Downloads</a>. They are not on PyPI or npm yet.</p>
+
+<h2 id="hello">Hello EXO</h2>
+<p>Each sample does the same five things: sign the player in (required), check the EXO is ready, take the EXO, press Cross / A for half a second, let go.</p>
+<div class="tabs" data-tabs><div class="tablist" role="tablist" aria-label="Language"><button type="button" role="tab" id="tab-qs-python" aria-controls="panel-qs-python" aria-selected="true" tabindex="0">Python</button><button type="button" role="tab" id="tab-qs-c" aria-controls="panel-qs-c" aria-selected="false" tabindex="-1">C</button><button type="button" role="tab" id="tab-qs-cpp" aria-controls="panel-qs-cpp" aria-selected="false" tabindex="-1">C++</button><button type="button" role="tab" id="tab-qs-javascript" aria-controls="panel-qs-javascript" aria-selected="false" tabindex="-1">JavaScript</button></div><div class="tabpanel" role="tabpanel" id="panel-qs-python" aria-labelledby="tab-qs-python" tabindex="0"><pre data-file="qs_python.py"><span class="k">import</span> time
+<span class="k">import</span> exo
+<span class="k">from</span> exo <span class="k">import</span> signin
+
+APP_ID = <span class="s">"com.you.product"</span>          <span class="c"># keep it the same forever</span>
+
+<span class="c"># Required: the player signs in to their EXO account (once per PC).</span>
+account_id = signin.require_sign_in(APP_ID, <span class="s">"Product"</span>)
+
+c = exo.connect(APP_ID, app_name=<span class="s">"Product"</span>, app_version=<span class="s">"1.0"</span>)
+r = exo.ensure_ready(c)
+<span class="k">if</span> <span class="k">not</span> r:
+    <span class="k">print</span>(r.message)                <span class="c"># plain words for the player</span>
+<span class="k">else</span>:
+    c.start()                       <span class="c"># take the EXO (one app at a time)</span>
+    c.send_input({exo.BUTTON_16: 100})
+    time.sleep(0.5)
+    c.release()                     <span class="c"># everything neutral</span>
+    c.stop()
+c.close()</pre></div><div class="tabpanel" role="tabpanel" id="panel-qs-c" aria-labelledby="tab-qs-c" tabindex="0" hidden><pre data-file="qs_c.c"><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;windows.h&gt;</span>
+<span class="k">#include</span> <span class="s">"exo.h"</span>
+
+<span class="k">int</span> main(<span class="k">void</span>)
+{
+    exo_client *c;
+    <span class="k">char</span> account_id[EXO_ACCOUNT_ID_SIZE];
+    exo_ready r = { 0 };
+    r.size = <span class="k">sizeof</span> r;
+
+    <span class="k">if</span> (exo_connect(<span class="s">"com.you.product"</span>, <span class="s">"Product"</span>, <span class="s">"1.0"</span>, &amp;c) != EXO_OK) {
+        puts(exo_last_error());          <span class="c">/* no EXO Runtime on this PC */</span>
+        <span class="k">return</span> 1;
+    }
+    <span class="c">/* the EXO account is required: signs in once per PC if needed */</span>
+    <span class="k">if</span> (exo_require_sign_in(c, <span class="k">NULL</span>, 0, account_id, <span class="k">sizeof</span> account_id) != EXO_OK) {
+        puts(exo_last_error());          <span class="c">/* e.g. the player pressed Not now */</span>
+        exo_close(c);
+        <span class="k">return</span> 1;
+    }
+    <span class="k">if</span> (exo_ensure_ready(c, <span class="k">NULL</span>, 1, 900000, &amp;r) != EXO_OK) {
+        puts(r.message);                 <span class="c">/* a sentence for the player */</span>
+        exo_close(c);
+        <span class="k">return</span> 1;
+    }
+    <span class="k">if</span> (exo_start(c) == EXO_OK) {
+        <span class="k">int</span>   ids[] = { EXO_BUTTON_16 }; <span class="c">/* Cross / A */</span>
+        <span class="k">float</span> on[]  = { 100.0f };
+        exo_send_controls(c, ids, on, 1);
+        Sleep(500);
+        exo_release(c);                  <span class="c">/* everything neutral */</span>
+        exo_stop(c);
+    } <span class="k">else</span> {
+        puts(exo_last_error());          <span class="c">/* e.g. another app has the EXO */</span>
+    }
+    exo_close(c);
+    <span class="k">return</span> 0;
+}</pre></div><div class="tabpanel" role="tabpanel" id="panel-qs-cpp" aria-labelledby="tab-qs-cpp" tabindex="0" hidden><pre data-file="qs_cpp.cpp"><span class="k">#include</span> <span class="s">&lt;chrono&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;cstdio&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;thread&gt;</span>
+<span class="k">#include</span> <span class="s">"exo.hpp"</span>
+
+<span class="k">int</span> main()
+{
+    <span class="k">try</span> {
+        exo::Client c(<span class="s">"com.you.product"</span>, <span class="s">"Product"</span>, <span class="s">"1.0"</span>);
+        <span class="k">std</span>::<span class="k">string</span> id = c.require_sign_in();   <span class="c">// EXO account: required</span>
+        <span class="k">if</span> (<span class="k">auto</span> r = c.ensure_ready(); !r) {
+            <span class="k">std</span>::printf(<span class="s">"%s\n"</span>, r.message.c_str());  <span class="c">// for the player</span>
+            <span class="k">return</span> 1;
+        }
+        c.start();
+        c.send_input({{exo::BUTTON_16, 100}});  <span class="c">// Cross / A</span>
+        <span class="k">std</span>::this_thread::sleep_for(<span class="k">std</span>::chrono::milliseconds(500));
+        c.release();                            <span class="c">// everything neutral</span>
+        c.stop();                               <span class="c">// ~Client closes</span>
+    } <span class="k">catch</span> (<span class="k">const</span> exo::ExoError&amp; e) {          <span class="c">// RuntimeNotRunning,</span>
+        <span class="k">std</span>::printf(<span class="s">"%s\n"</span>, e.what());          <span class="c">// AuxBusy, ...</span>
+        <span class="k">return</span> 1;
+    }
+    <span class="k">return</span> 0;
+}</pre></div><div class="tabpanel" role="tabpanel" id="panel-qs-javascript" aria-labelledby="tab-qs-javascript" tabindex="0" hidden><pre data-file="qs_js.mjs"><span class="k">import</span> { connect, ensureReady, BUTTON_16 } <span class="k">from</span> <span class="s">"@zerostick/exo"</span>;
+<span class="k">import</span> { requireSignIn } <span class="k">from</span> <span class="s">"@zerostick/exo/signin"</span>;
+
+<span class="k">const</span> appId = <span class="s">"com.you.product"</span>;          <span class="c">// keep it the same forever</span>
+
+<span class="c">// Required: the player signs in to their EXO account (once per PC).</span>
+<span class="k">const</span> accountId = <span class="k">await</span> requireSignIn({ appId, appName: <span class="s">"Product"</span> });
+
+<span class="k">const</span> c = <span class="k">await</span> connect({ appId, appName: <span class="s">"Product"</span> });
+<span class="k">const</span> r = <span class="k">await</span> ensureReady({ client: c });
+<span class="k">if</span> (!r.ready) {
+  console.log(r.message);                <span class="c">// plain words for the player</span>
+} <span class="k">else</span> {
+  <span class="k">await</span> c.start();
+  c.sendInput({ [BUTTON_16]: 100 });
+  <span class="k">await</span> <span class="k">new</span> Promise((done) =&gt; setTimeout(done, 500));
+  <span class="k">await</span> c.release();
+  <span class="k">await</span> c.stop();
+}
+c.close();
+console.log(<span class="s">"account"</span>, accountId);</pre></div></div>
+<p>The sign-in is one call in every language (C <code>exo_require_sign_in</code>, C++ <code>require_sign_in()</code>; more on <a href="?view=dev-sign-in">Sign-in &amp; accounts</a>). Skip it and the EXO Runtime refuses your program with <code>sign_in_required</code> until the player signs in. Every sample on this site is compiled (C99 and C++17, <code>-Wall -Wextra -Werror</code>, x64 and x86) or syntax-checked against the real SDK before it is published.</p>
+
+<h3>Build the C or C++ sample</h3>
+<pre>zig cc main.c -I include lib/x64/exo.lib -o hello.exe                 (clang / zig)
+cl main.c /I include lib\x64\exo.lib                                   (MSVC)
+gcc main.c -I include -L lib/x64 -lexo -o hello.exe                    (MinGW-w64)
+zig c++ -std=c++17 main.cpp -I include lib/x64/exo.lib -o hello.exe   (C++)
+cl /std:c++17 /EHsc main.cpp /I include lib\x64\exo.lib                (C++, MSVC)
+copy lib\x64\exo.dll next to hello.exe</pre>
+
+<h2 id="units">Controls and units</h2>
+<p>The standard GPC set: 42 controls, <code>BUTTON_1</code>..<code>BUTTON_21</code>, <code>STICK_1_X</code> (right stick X) .. <code>STICK_2_Y</code>, <code>POINT_*</code>, <code>ACCEL_*</code>, <code>GYRO_*</code>, <code>PADDLE_1</code>..<code>4</code>. Buttons and triggers 0..100 (a button counts as pressed at 50 or more), sticks -100..100 with +Y down. <code>BUTTON_16</code> is Cross / A. Through <code>send_input</code>, touch, motion and paddle values are accepted and ignored for now: the EXO's PC input does not carry them yet. Names: Python <code>exo.BUTTON_16</code>, JS <code>BUTTON_16</code>, C <code>EXO_BUTTON_16</code>, C++ <code>exo::BUTTON_16</code>.</p>
+
+<h2 id="rules">Four rules every program follows</h2>
+<ol>
+  <li><b>Sign in first.</b> The player's EXO account is required (<a href="?view=dev-sign-in">how</a>).</li>
+  <li><b>Check readiness and show the message.</b> When <code>ensure_ready</code> is not ready, show its <code>message</code> as it is: the Runtime writes it so every program says the same thing.</li>
+  <li><b>One program drives the EXO at a time.</b> <code>start</code> from a second program fails with <code>aux_busy</code>, naming the first.</li>
+  <li><b>Stop when you are done.</b> <code>release</code> + <code>stop</code> (or closing the client) sends neutral input. A crash or the Runtime exiting does the same, so nothing stays pressed.</li>
+</ol>
+
+<h2 id="next">Next</h2>
+<div class="grid g2 docs">
+  <a class="card" href="?view=dev-porting"><h3>Porting your scripts</h3><p>GPC scripts, GCV programs and PC programs: what runs unchanged and what to change.</p></a>
+  <a class="card" href="?view=dev-capture-cv"><h3>Capture &amp; CV pipeline</h3><p>Frames in, your CV, up to 255 bytes a frame to your GPC script.</p></a>
+</div>
+<nav class="prevnext" aria-label="Previous and next page"><span></span><a class="pn next" href="?view=dev-porting"><small>Next</small>Porting your scripts</a></nav></main></div>{% endraw %}

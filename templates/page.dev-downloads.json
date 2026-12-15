@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "main": {
+      "type": "zs-dev-docs",
+      "settings": {
+        "doc": "downloads"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

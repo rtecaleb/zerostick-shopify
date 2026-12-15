@@ -251,3 +251,22 @@ valid JSON and matches the section's schema; rendered locally at 1440 px and
 375 px with no sideways scroll (screenshots in
 `OneDrive\Desktop\ZS CORE\Website\dev-tutorial-2026-12-08`; the C / C++ / C#
 additions are the `tutorial-c-*.png` files there).
+
+## 8. Full developer docs (added 2026-12-15, LIVE on main)
+
+The whole developer docs site (`OneDrive\Desktop\ZS CORE\developer-page\`) is now theme
+templates. One section (`sections/zs-dev-docs.liquid`) renders one snippet per docs page
+(`snippets/zs-dd-<page>.liquid`), built by a script from the HTML source, with the docs
+sidebar, code tabs (`assets/zs-dev-docs.js`) and the docs look scoped under `.zsdd`
+(`assets/zs-dev-docs.css`).
+
+- `page.developers` = docs overview (replaces the old `zs-developers` section).
+- `page.dev-<page>` = every other docs page: add-exo, why-exo, quickstart, porting, sign-in,
+  capture-cv, api-python, api-c, api-cpp, api-js, api-gpc-gcv, packaging, testing,
+  test-without-exo (simulator), downloads, support.
+- Docs pages link to each other with `?view=<template>`, so ONE admin page
+  (`/pages/developers`) serves them all, e.g. `/pages/developers?view=dev-quickstart`.
+- Downloads show "Available soon"; no file links. Titan Two is named only in
+  "Compatible with most GPC scripts written for the Titan Two*" with the footnote.
+  Code identifiers (t2py, Titan2, TitanBridge, exo.titan_bridge, import gtuner) stay as API names.
+- The tutorial and Trusted Developers pages get a docs link strip (`snippets/zs-dd-strip.liquid`).

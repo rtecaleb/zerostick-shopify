@@ -1,0 +1,111 @@
+{% comment %}Developer docs (built from ZS CORE/developer-page by build.py). One section, one snippet per docs page.
+Pages link to each other with ?view=<template>, so they work on any host page (e.g. /pages/developers).{% endcomment %}
+{{ 'zs-dev-docs.css' | asset_url | stylesheet_tag }}
+<div class="zsdd" data-doc="{{ section.settings.doc }}">
+{% case section.settings.doc %}
+{% when 'home' %}{% render 'zs-dd-home' %}
+{% when 'add-exo' %}{% render 'zs-dd-add-exo' %}
+{% when 'why-exo' %}{% render 'zs-dd-why-exo' %}
+{% when 'quickstart' %}{% render 'zs-dd-quickstart' %}
+{% when 'porting' %}{% render 'zs-dd-porting' %}
+{% when 'sign-in' %}{% render 'zs-dd-sign-in' %}
+{% when 'capture-cv' %}{% render 'zs-dd-capture-cv' %}
+{% when 'api-python' %}{% render 'zs-dd-api-python' %}
+{% when 'api-c' %}{% render 'zs-dd-api-c' %}
+{% when 'api-cpp' %}{% render 'zs-dd-api-cpp' %}
+{% when 'api-js' %}{% render 'zs-dd-api-js' %}
+{% when 'api-gpc-gcv' %}{% render 'zs-dd-api-gpc-gcv' %}
+{% when 'packaging' %}{% render 'zs-dd-packaging' %}
+{% when 'testing' %}{% render 'zs-dd-testing' %}
+{% when 'test-without-exo' %}{% render 'zs-dd-test-without-exo' %}
+{% when 'downloads' %}{% render 'zs-dd-downloads' %}
+{% when 'support' %}{% render 'zs-dd-support' %}
+{% endcase %}
+<footer class="zsdd-foot"><div class="wrap wide"><p id="zsdd-fn">*Based on our testing. Not affiliated with or endorsed by ConsoleTuner.</p><p>Developer downloads are available soon. PC programs are free today: the EXO needs no subscription.</p></div></footer>
+</div>
+<script src="{{ 'zs-dev-docs.js' | asset_url }}" defer></script>
+{% schema %}
+{
+  "name": "Developer docs",
+  "tag": "section",
+  "class": "zsdd-section",
+  "settings": [
+    {
+      "type": "select",
+      "id": "doc",
+      "label": "Docs page",
+      "options": [
+        {
+          "value": "home",
+          "label": "Overview"
+        },
+        {
+          "value": "add-exo",
+          "label": "Add EXO in 5 minutes"
+        },
+        {
+          "value": "why-exo",
+          "label": "Why support the EXO"
+        },
+        {
+          "value": "quickstart",
+          "label": "Quick start"
+        },
+        {
+          "value": "porting",
+          "label": "Porting your scripts"
+        },
+        {
+          "value": "sign-in",
+          "label": "Sign-in & accounts"
+        },
+        {
+          "value": "capture-cv",
+          "label": "Capture & CV pipeline"
+        },
+        {
+          "value": "api-python",
+          "label": "API: Python"
+        },
+        {
+          "value": "api-c",
+          "label": "API: C"
+        },
+        {
+          "value": "api-cpp",
+          "label": "API: C++"
+        },
+        {
+          "value": "api-js",
+          "label": "API: JavaScript"
+        },
+        {
+          "value": "api-gpc-gcv",
+          "label": "API: GPC & GCV"
+        },
+        {
+          "value": "packaging",
+          "label": "Packaging & distribution"
+        },
+        {
+          "value": "testing",
+          "label": "Testing & troubleshooting"
+        },
+        {
+          "value": "test-without-exo",
+          "label": "Simulator: test without an EXO"
+        },
+        {
+          "value": "downloads",
+          "label": "Downloads & versions"
+        },
+        {
+          "value": "support",
+          "label": "Support & apply"
+        }
+      ],
+      "default": "home"
+    }
+  ]
+}
+{% endschema %}

@@ -1,5 +1,6 @@
 {%- comment -%} ZeroStick homepage — transplanted from zerostickgaming.netlify.app (original work) {%- endcomment -%}
 
+{{ 'zs-home-exo.css' | asset_url | stylesheet_tag }}
 <!-- ── HERO SLIDESHOW ── -->
 <section class="hero-slider">
   <div class="hero-slide active">
@@ -31,9 +32,25 @@
       </picture>
     </a>
   </div>
+  <div class="hero-slide hero-slide--exo">
+    {%- comment -%} ZeroStick EXO banner: rev 3 render (pure black, blended with screen) on a dark Cool Blue stage. Styles: assets/zs-home-exo.css {%- endcomment -%}
+    <div class="exo-stage" aria-hidden="true"><span class="exo-glow exo-glow--a"></span><span class="exo-glow exo-glow--b"></span><span class="exo-floor"></span></div>
+    <picture class="exo-shot">
+      <source type="image/webp" sizes="(max-width: 767px) 100vw, 60vw"
+        srcset="{{ 'zs-banner-exo-640.webp' | asset_url }} 640w, {{ 'zs-banner-exo-1000.webp' | asset_url }} 1000w, {{ 'zs-banner-exo-1500.webp' | asset_url }} 1500w">
+      <img src="{{ 'zs-banner-exo-1000.jpg' | asset_url }}" alt="ZeroStick EXO controller adapter with its glowing EXO logo" width="1000" height="515" loading="lazy" decoding="async">
+    </picture>
+    <div class="exo-copy">
+      <p class="exo-eyebrow">ZeroStick EXO</p>
+      <h2 class="exo-title">Any controller. <span>Any console.</span></h2>
+      <p class="exo-sub">Play your way with the controller or mouse and keyboard you already own, set up from your phone. Ships January&nbsp;22,&nbsp;2027.</p>
+      <a href="/pages/zerostick-exo" class="exo-btn">Learn more about the EXO</a>
+    </div>
+  </div>
   <div class="hero-dots">
-    <button class="hero-dot active" data-i="0"></button>
-    <button class="hero-dot" data-i="1"></button>
+    <button class="hero-dot active" data-i="0" aria-label="Slide 1"></button>
+    <button class="hero-dot" data-i="1" aria-label="Slide 2"></button>
+    <button class="hero-dot" data-i="2" aria-label="Slide 3"></button>
   </div>
 </section>
 
@@ -72,13 +89,23 @@
         <p>A genuine PS5 controller, rebuilt the ZeroStick way. TMR sticks installed, calibrated, and backed by our 5 year stick warranty.</p>
         <span class="btn m-btn-disabled">Coming Soon</span>
       </div>
-      <div class="m-duo-card">
+      <div class="m-duo-card m-duo-card--exo">
+        <a href="/pages/zerostick-exo" class="m-duo-link">
+          <div class="m-duo-img"><picture><source type="image/webp" srcset="{{ 'zs-exo-card.webp' | asset_url }}"><img src="{{ 'zs-exo-card.jpg' | asset_url }}" alt="ZeroStick EXO" width="800" height="800" loading="lazy"></picture><span class="m-soon-badge">Coming Soon</span></div>
+          <h3>ZeroStick EXO</h3>
+          <p>Any controller or mouse and keyboard, on any console, set up from your phone. Ships January&nbsp;22,&nbsp;2027.</p>
+          <span class="btn m-btn-view">Learn More</span>
+        </a>
+      </div>
+      <div class="m-duo-card m-duo-row">
         {%- assign dsep = all_products['zerostick-pro-custom-tmr-hall-effect-joystick-module-compatible-with-ps5-dualsense-edge-tmr-drift-free-magnetic-stick-replacement-1x-high-precision-long-life-design'] -%}
-        <a href="{{ dsep.url }}" class="m-duo-link">
-          <div class="m-duo-img">{% if dsep.featured_image %}<img src="{{ dsep.featured_image | image_url: width: 500 }}" alt="ZeroStick DSE Module">{% endif %}</div>
-          <h3>DSE Modules</h3>
-          <p>Drop-in TMR stick modules for your DualSense Edge. Swap them in minutes. Magnetic sensing, zero drift, calibrated out of the box.</p>
-          <span class="btn m-btn-view">View Options</span>
+        <a href="{{ dsep.url }}" class="m-duo-link m-duo-row-link">
+          <div class="m-duo-img m-duo-row-img">{% if dsep.featured_image %}<img src="{{ dsep.featured_image | image_url: width: 600 }}" alt="ZeroStick DSE Module">{% endif %}</div>
+          <div class="m-duo-row-body">
+            <h3>DSE Modules</h3>
+            <p>Drop-in TMR stick modules for your DualSense Edge. Swap them in minutes. Magnetic sensing, zero drift, calibrated out of the box.</p>
+            <span class="btn m-btn-view">View Options</span>
+          </div>
         </a>
       </div>
 
