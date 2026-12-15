@@ -135,3 +135,14 @@
 .m-duo-card--8k .m-duo-img{background:#0b0f1a}
 .m-duo-card--8k .m-duo-img img,.m-duo-card--exo .m-duo-img img{object-fit:contain}
 @media (min-width:768px){.m-duo-h{font-size:26px;margin-bottom:18px}.m-duo-h--soon{margin-top:48px}}
+/* v2.1: phone overlaps only the EXO's front-left corner; the device is never cut off */
+.hero-slide--exo .exo-shot{width:52%;right:1.5%}
+.hero-slide--exo .exo-phone{left:42%;height:70%;bottom:6%}
+@media (max-width:1100px) and (min-width:768px){
+  .hero-slide--exo .exo-shot{width:48%;right:1%}
+  .hero-slide--exo .exo-phone{left:44%;height:76%;bottom:9%}
+}
+@media (max-width:767px){
+  .hero-slide--exo .exo-shot{left:-6%;width:88%;top:9%}
+  .hero-slide--exo .exo-phone{right:5%;top:5%;height:41%}
+}
