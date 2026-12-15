@@ -6,9 +6,9 @@
       You keep one version of your product, your customers and your income. We give you the tools and stay out of the way.</p>
     <p class="zsdd-compat">Compatible with most GPC scripts written for the Titan Two<a href="#zsdd-fn" class="zsdd-fnref" aria-label="footnote">*</a></p>
 <div class="cta">
-      <a class="btn primary" href="?view=dev-add-exo">Add EXO support in 5 minutes</a>
-      <a class="btn ghost" href="?view=dev-why-exo">Why support the EXO</a>
-      <a class="btn ghost" href="?view=dev-porting">Read the porting guide</a>
+      <a class="btn primary" href="/pages/developers?view=dev-add-exo">Add EXO support in 5 minutes</a>
+      <a class="btn ghost" href="/pages/developers?view=dev-why-exo">Why support the EXO</a>
+      <a class="btn ghost" href="/pages/developers?view=dev-porting">Read the porting guide</a>
     </div>
 
     <div class="stats" role="list">
@@ -157,9 +157,9 @@
         <p>Grab frames with the capture code you already use, run your own C or C++ vision on them, and <code>exo_send_gcv</code> /
            <code>send_gcv</code> passes up to 255 bytes a frame to your GPC script on the EXO. The script reads them with the same
            <code>gcv_ready()</code> and <code>gcv_read()</code> it already uses with GCV, so it runs unchanged. You can also send controller values
-           straight from your program. See the C and C++ tabs under <a href="#start">Get started</a> and <a href="?view=dev-capture-cv">Capture &amp; CV pipeline</a>.</p>
+           straight from your program. See the C and C++ tabs under <a href="#start">Get started</a> and <a href="/pages/developers?view=dev-capture-cv">Capture &amp; CV pipeline</a>.</p>
         <p>Already drive a GPC device from C or C++ with t2py-style calls (<code>sendgvc</code>)? <code>exo_t2.h</code> and <code>exo_t2.hpp</code> keep the same calls:
-           <a href="?view=dev-porting#pc-programs">Porting: PC programs</a>.</p>
+           <a href="/pages/developers?view=dev-porting#pc-programs">Porting: PC programs</a>.</p>
       </div>
       <details class="help">
         <summary>What "pixel-identical" means here</summary>
@@ -187,7 +187,7 @@
           <div class="codehead" style="margin-top:14px"><span>Python</span><span>exo.signin</span></div>
 <pre><span class="k">from</span> exo <span class="k">import</span> signin
 account_id = signin.require_sign_in(<span class="s">"com.yourstudio.product"</span>, <span class="s">"Product"</span>)</pre>
-          <p style="color:var(--muted);font-size:14px;margin:10px 0 0">C and C++: <code>exo_require_sign_in()</code> / <code>require_sign_in()</code> do the same (<a href="?view=dev-sign-in#c">Sign-in</a>). The EXO Runtime itself refuses a program that skips it. Every step: <a href="?view=dev-sign-in">Sign-in &amp; accounts</a>.</p>
+          <p style="color:var(--muted);font-size:14px;margin:10px 0 0">C and C++: <code>exo_require_sign_in()</code> / <code>require_sign_in()</code> do the same (<a href="/pages/developers?view=dev-sign-in#c">Sign-in</a>). The EXO Runtime itself refuses a program that skips it. Every step: <a href="/pages/developers?view=dev-sign-in">Sign-in &amp; accounts</a>.</p>
         </div>
         <div class="card">
           <ul class="ticks">
@@ -211,7 +211,7 @@ account_id = signin.require_sign_in(<span class="s">"com.yourstudio.product"</sp
           <h2 style="font-size:26px">A directory, not a marketplace</h2>
           <p>EXO Studio has a Trusted Developers list: your name, what you make, and links to your website and Discord. Nothing more.
              No checkout, no ratings, no fees. We review every developer listed and add them by hand.</p>
-          <p><a href="?view=dev-support#apply">Ask to be listed</a></p>
+          <p><a href="/pages/developers?view=dev-support#apply">Ask to be listed</a></p>
         </div>
         <div class="card promise">
           <span class="tag ac">Our promises to you</span>
@@ -353,16 +353,16 @@ r = exo.ensure_ready(app_id=APP_ID, app_name=<span class="s">"Product"</span>)
         <span class="k">return</span> 1;
     }
     <span class="k">return</span> 0;
-}</pre></div></div><p class="note">C and C++: ship <code>exo.dll</code>, include <code>exo.h</code> or the header-only <code>exo.hpp</code>; no Python in your program or installer. The GPC partner script is on <a href="?view=dev-capture-cv">Capture &amp; CV pipeline</a>.</p>
+}</pre></div></div><p class="note">C and C++: ship <code>exo.dll</code>, include <code>exo.h</code> or the header-only <code>exo.hpp</code>; no Python in your program or installer. The GPC partner script is on <a href="/pages/developers?view=dev-capture-cv">Capture &amp; CV pipeline</a>.</p>
           <div class="card" style="margin-top:14px">
             <h3>Documentation</h3>
             <ul class="ticks">
-              <li><a href="?view=dev-quickstart">Quick start: Python, C, C++, JavaScript</a></li>
-              <li><a href="?view=dev-porting">Porting your scripts: scripts, CV programs, PC programs</a></li>
-              <li><a href="?view=dev-sign-in">Sign-in &amp; accounts</a></li>
-              <li><a href="?view=dev-capture-cv">Capture &amp; CV pipeline</a></li>
-              <li><a href="?view=dev-api-c">API reference: Python, C, C++, JavaScript, GPC &amp; GCV</a></li>
-              <li><a href="?view=dev-packaging">Packaging</a>, <a href="?view=dev-testing">testing</a> and <a href="?view=dev-downloads">downloads</a></li>
+              <li><a href="/pages/developers?view=dev-quickstart">Quick start: Python, C, C++, JavaScript</a></li>
+              <li><a href="/pages/developers?view=dev-porting">Porting your scripts: scripts, CV programs, PC programs</a></li>
+              <li><a href="/pages/developers?view=dev-sign-in">Sign-in &amp; accounts</a></li>
+              <li><a href="/pages/developers?view=dev-capture-cv">Capture &amp; CV pipeline</a></li>
+              <li><a href="/pages/developers?view=dev-api-c">API reference: Python, C, C++, JavaScript, GPC &amp; GCV</a></li>
+              <li><a href="/pages/developers?view=dev-packaging">Packaging</a>, <a href="/pages/developers?view=dev-testing">testing</a> and <a href="/pages/developers?view=dev-downloads">downloads</a></li>
               <li>EXO Studio download: available at launch</li>
             </ul>
           </div>
@@ -378,7 +378,7 @@ r = exo.ensure_ready(app_id=APP_ID, app_name=<span class="s">"Product"</span>)
         <h2>Bringing a product over?</h2>
         <p class="sub" style="margin:0 auto 24px">Tell us what you make. We will help you test it on the EXO and, if you would like, consider you for the Trusted Developers list.</p>
         <div class="cta" style="justify-content:center">
-          <a class="btn primary" href="?view=dev-support#apply">Apply as a developer</a>
+          <a class="btn primary" href="/pages/developers?view=dev-support#apply">Apply as a developer</a>
         </div>
       </div>
     </div>

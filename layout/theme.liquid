@@ -24,7 +24,7 @@
     <meta name="theme-color" content="">
     <link rel="canonical" href="{{ canonical_url }}">
     {%- comment -%} Retired EXO manual pages (template page.exo-manual) forward to the current manual; keep them out of search. {%- endcomment -%}
-    {%- if zs_retired_manual -%}
+    {%- if zs_retired_manual or page.template_suffix == 'zerostick-exo-scripts' -%}
       <meta name="robots" content="noindex, follow">
     {%- endif -%}
 
@@ -57,6 +57,8 @@
 
     {% if zs_retired_manual %}
       <meta name="description" content="Set-up guides, how-tos and troubleshooting for the ZeroStick EXO.">
+    {% elsif request.page_type == 'page' and page.template_suffix == 'zerostick-exo-scripts' %}
+      <meta name="description" content="Scripts on the ZeroStick EXO: see the ZeroStick EXO page.">
     {% elsif request.page_type == 'page' and page.template_suffix == 'exo-studio' %}
       {%- comment -%} The admin body of the EXO Studio page names other products; never show it {%- endcomment -%}
       <meta name="description" content="EXO Studio is the free ZeroStick PC app for the ZeroStick EXO. Use it to run PC apps made for the EXO, including apps from our Trusted Developers.">

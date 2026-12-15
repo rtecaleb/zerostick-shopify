@@ -422,3 +422,35 @@ body:has(.x2l) .site-header{ position:relative; }
   .x2-js .x2l-xp-cap{ position:relative; opacity:1; transform:none; pointer-events:auto; }
   .x2l-xp-bar{ display:none; }
 }
+
+/* ===== mobile audit 2026-12-15 ===== */
+/* 2: the hero copy stays fully visible below desktop (no scroll fade / sink) */
+@media (max-width:989px){
+  .x2l-hero-copy{ opacity:1 !important; transform:none !important; }
+  .x2l-hero-move{ transform:none !important; }
+}
+/* 3: phones show the three hardware stills stacked, no pinned scroll */
+@media (max-width:767px){
+  .x2-js .x2l-xp{ height:auto; }
+  .x2-js .x2l-xp-stage{ position:relative; top:auto; height:auto; padding:2.4rem 0; }
+  .x2l-xp-art{ max-height:none; }
+  .x2l-xp-art .l1, .x2l-xp-art .l2{ display:none; }
+  .x2l-xp-art .l3{ opacity:1 !important; transform:none !important; }
+  .x2l-xp-caps{ min-height:0; display:grid; gap:3.2rem; }
+  .x2-js .x2l-xp-cap{ position:relative; opacity:1; transform:none; pointer-events:auto; }
+  .x2l-xp-bar{ display:none; }
+}
+/* 6: the two app phones fit the column */
+@media (max-width:599px){
+  .x2l-phones{ height:44rem; }
+  .x2l-phones .x2-phone{ width:min(18rem,44vw); }
+  .x2l-phones .p-back{ left:3%; }
+  .x2l-phones .p-front{ right:3%; top:4rem; }
+}
+/* 7: the "Set up from your phone" chip sits under the model, off the ports */
+@media (max-width:599px){ .x2l-chip--b{ right:2%; top:auto; bottom:1%; } }
+/* 12: the version buttons stay on one line at 360-375 */
+@media (max-width:399px){ .x2l-ver .x2-btn--lg{ padding:0 1.6rem; font-size:1.6rem; white-space:nowrap; } }
+/* 14: body lists and notes at 14 px or more */
+.x2l-legend, .x2l-trust, .x2l-segs li, .x2l-pads li, .x2l-note, .x2l-scan-cap{ font-size:1.4rem; }
+.x2l-trust a.x2-link, .x2l a.x2-link{ display:inline-block; padding:1.2rem 0; }

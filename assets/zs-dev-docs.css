@@ -219,3 +219,20 @@
 .zsdd .zsdd-fig img{display:block;margin:0 auto 8px}
 .zsdd :not(pre)>code{overflow-wrap:anywhere}
 .zsdd .prose .tbl.api td:first-child code{white-space:normal;overflow-wrap:anywhere}
+/* ===== mobile audit 2026-12-15: tables become stacked rows on phones, tabs wrap at 44 px ===== */
+@media (max-width:599px){
+  .zsdd .tbl,.zsdd .tbl tbody,.zsdd .tbl tr,.zsdd .tbl td{display:block;width:100%}
+  .zsdd .tbl thead{display:none}
+  .zsdd .tbl tr{border-bottom:1px solid var(--line);padding:8px 0}
+  .zsdd .tbl tr:last-child{border-bottom:0}
+  .zsdd .tbl td{border:0;padding:4px 14px}
+  .zsdd .tbl.has-labels td[data-label]::before{content:attr(data-label);display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+  .zsdd .tbl td code{white-space:normal;overflow-wrap:anywhere;word-break:normal}
+  .zsdd .tbl td.n{white-space:normal}
+  .zsdd .scroll{overflow:visible}
+  .zsdd .zsdd-soon{white-space:nowrap;display:inline-block;margin:4px 0 0}
+  .zsdd .tablist{width:auto;flex-wrap:wrap;overflow:visible}
+  .zsdd .tablist [role=tab]{min-height:44px}
+}
+.zsdd-strip a{display:inline-block;padding:12px 4px}
+.zsdd-strip{padding-top:4px;padding-bottom:4px}

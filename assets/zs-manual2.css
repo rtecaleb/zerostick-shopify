@@ -693,3 +693,10 @@ html:has(.m2), html:has(.m2) body{ overflow-x:clip; }
 .m2-gpath h3{ margin:0 0 .6rem; }
 .m2-gpath ol{ margin:0; padding-left:2rem; }
 .m2-gpath p{ margin:.8rem 0 0; }
+
+/* mobile audit 2026-12-15: 44 px copy-link taps, readable chips */
+@media (max-width:767px){
+  .m2-anchor{ position:relative; }
+  .m2-anchor::after{ content:""; position:absolute; inset:-.8rem; }
+  .m2-chip-k{ font-size:1.2rem; }
+}

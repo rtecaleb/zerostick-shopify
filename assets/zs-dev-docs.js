@@ -32,3 +32,15 @@
   /* the docs list starts folded on narrow screens */
   var sn = document.querySelector('.zsdd .sidenav');
   if (sn && window.matchMedia('(max-width:900px)').matches) sn.removeAttribute('open');
+
+/* phones: stacked table rows carry their column name (mobile audit 2026-12-15) */
+(function () {
+  document.querySelectorAll('.zsdd .tbl').forEach(function (t) {
+    var hs = Array.prototype.map.call(t.querySelectorAll('thead th'), function (th) { return th.textContent.trim(); });
+    if (!hs.length) return;
+    t.classList.add('has-labels');
+    t.querySelectorAll('tbody tr').forEach(function (tr) {
+      Array.prototype.forEach.call(tr.children, function (td, i) { if (hs[i]) td.setAttribute('data-label', hs[i]); });
+    });
+  });
+})();

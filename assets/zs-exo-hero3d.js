@@ -99,11 +99,13 @@
       mvReady().then(function () { mv.setAttribute('src', mv.getAttribute('data-src')); });
     }
 
-    if (reduce) {
-      // poster only until the visitor asks for the model
+    var phone = window.matchMedia && window.matchMedia('(max-width: 767px)').matches;
+    if (reduce || phone) {
+      // poster only until the visitor asks for the model (phones: saves ~0.6 MB)
       stage.classList.add('is-still');
       var b = stage.querySelector('[data-h3d-load]');
       if (b) b.addEventListener('click', start);
+      if (phone) stage.addEventListener('pointerdown', start, { once: true });
     } else if ('IntersectionObserver' in window) {
       var io = new IntersectionObserver(function (es) {
         es.forEach(function (e) { if (e.isIntersecting) { start(); io.unobserve(stage); } });

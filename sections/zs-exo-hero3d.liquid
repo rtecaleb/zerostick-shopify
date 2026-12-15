@@ -89,6 +89,15 @@
     border:1px solid var(--x-line2); background:rgba(255,255,255,.04); color:var(--x-ink); }
   .h3d-chip[aria-pressed="true"]{ border-color:var(--x-blue2); color:var(--x-blue2); }
   .h3d-note{ text-align:center; margin:1rem 0 0; font-size:1.2rem; color:var(--x-mute); }
+  .h3d-stage.is-still:not(.is-live) .h3d-load{ display:none; }
+  .h3d-sw button{ position:relative; }
+  .h3d-sw button::after{ content:""; position:absolute; inset:-.9rem; border-radius:50%; }
+  .h3d-note, .h3d-sw > span{ font-size:1.4rem; }
+  /* phones (mobile audit 2026-12-15): one clear call to action, the buy box follows right after */
+  @media (max-width:767px){
+    .h3d .x2-quick, .h3d-copy > .x2-lede, .h3d-copy .x2-btns:not(.x2-quick) .x2-btn:not(.x2-btn--primary){ display:none; }
+    .h3d-sw button{ width:3.2rem; height:3.2rem; }
+  }
   @media (max-width:989px){
     .h3d{ padding:2.4rem 0 4rem; }
     .h3d-grid{ grid-template-columns:1fr; gap:1.6rem; }

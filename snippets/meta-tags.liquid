@@ -9,6 +9,9 @@
     assign og_description = 'Set-up guides, how-tos and troubleshooting for the ZeroStick EXO.'
   endif
 
+  if request.page_type == 'page' and page.template_suffix == 'zerostick-exo-scripts'
+    assign og_description = 'Scripts on the ZeroStick EXO: see the ZeroStick EXO page.'
+  endif
   if request.page_type == 'page' and page.template_suffix == 'exo-studio'
     assign og_description = 'EXO Studio is the free ZeroStick PC app for the ZeroStick EXO. Use it to run PC apps made for the EXO, including apps from our Trusted Developers.'
   endif

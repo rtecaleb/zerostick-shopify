@@ -150,7 +150,18 @@
     mvReady().then(function () { if (!mv.getAttribute('src')) mv.setAttribute('src', mv.dataset.src); });
   }
   var stages = document.querySelectorAll('.x2 [data-x2-model]');
-  if (stages.length) {
+  // Phones: the poster is shown and the ~0.6 MB model downloads only when the
+  // visitor touches the stage (or a port control next to it).
+  var phone = window.matchMedia && window.matchMedia('(max-width: 767px)').matches;
+  if (stages.length && phone) {
+    stages.forEach(function (s) {
+      var woke = false;
+      function w() { if (!woke) { woke = true; wakeStage(s); } }
+      s.addEventListener('pointerdown', w, { once: true });
+      var box = s.closest('[data-x2-ports]');
+      if (box) box.querySelectorAll('.x2-ports-flip button, .x2-ports-list li').forEach(function (c) { c.addEventListener('click', w); });
+    });
+  } else if (stages.length) {
     if ('IntersectionObserver' in window) {
       var mo = new IntersectionObserver(function (entries) {
         entries.forEach(function (e) {
@@ -272,4 +283,17 @@
       vo.observe(v);
     } else wake();
   });
+})();
+
+/* ---------- off-screen animations pause (mobile audit 2026-12-15) ----------
+   Port dots, flow pulses, marquees and the scan sweep only run while their
+   block is on screen. CSS: .x2-off *{ animation-play-state:paused } */
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  var els = document.querySelectorAll('.x2 .x2-stage, .x2 .x2-marquee, .x2 .x2l-flow, .x2 .x2l-scan, .x2 .x2-ports');
+  if (!els.length) return;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { e.target.classList.toggle('x2-off', !e.isIntersecting); });
+  });
+  els.forEach(function (el) { el.classList.add('x2-off'); io.observe(el); });
 })();

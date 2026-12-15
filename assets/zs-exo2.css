@@ -373,3 +373,24 @@ html:has(.x2), html:has(.x2) body{ overflow-x:clip; }
   .x2-colours-pick{ gap:.5rem; }
   .x2-colours-pick button span{ font-size:1.1rem; }
 }
+
+/* ===== mobile audit 2026-12-15 ===== */
+/* 17: muted text reaches 4.5:1 on the cards and page */
+.x2{ --x-mute:rgba(238,243,250,.6); }
+.x2-ports-list li.is-dim{ opacity:.8; }
+/* 13: port dots get a 44 px touch area; they pause off screen */
+.x2-hot{ position:relative; }
+.x2-hot::after{ content:""; position:absolute; inset:-.8rem; border-radius:50%; }
+@media (max-width:599px){ .x2-stage--ports{ aspect-ratio:4/3; } }
+/* 16: animations pause while their block is off screen (class set in zs-exo2.js) */
+.x2-off, .x2-off *, .x2-off *::before, .x2-off *::after{ animation-play-state:paused !important; }
+/* 4: the sticky nav fits at 360-375 (the store header above already says ZeroStick) */
+@media (max-width:399px){
+  .x2l .x2l-nav-name{ display:none; }
+  .x2-navq{ flex:0 0 auto; overflow:visible; }
+  .x2l .x2l-nav .x2-btn{ margin-left:auto; }
+}
+/* 14: 44 px taps for the nav quick links; readable small text */
+.x2 .x2-navq a{ min-height:4.4rem; min-width:4.4rem; }
+@media (max-width:599px){ .x2 .x2-navq a{ width:4.4rem; } }
+.x2-shot-note, .x2-fine, .x2-game-sub, .x2-photos figcaption, .x2-ports-list b small{ font-size:1.4rem; }

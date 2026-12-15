@@ -322,7 +322,7 @@
             <rect class="halo" x="100" y="164" width="160" height="110" rx="24"/>
             <rect class="body" x="100" y="164" width="160" height="110" rx="24" fill="url(#x2l-exo-grad-m)"/>
             <text x="180" y="218" font-size="30" text-anchor="middle" letter-spacing="2">EXO</text>
-            <text class="sub" x="180" y="244" font-size="12" text-anchor="middle">Translates · runs Scripts</text></g>
+            <text class="sub" x="180" y="244" font-size="12" text-anchor="middle">Runs your Scripts</text></g>
           <g class="node" style="--nd:1s"><rect x="8" y="190" width="70" height="60" rx="14"/>
             <use href="#x2l-i-phone" class="ic" x="31" y="196" width="24" height="24"/><text x="43" y="238" font-size="12" text-anchor="middle">App</text></g>
           <g class="node" style="--nd:.8s"><rect x="100" y="368" width="160" height="64" rx="16"/>
@@ -835,7 +835,8 @@
       background:linear-gradient(160deg,rgba(41,141,223,.14),rgba(94,231,255,.03)),var(--x-card); color:var(--x-ink); text-decoration:none; transition:border-color .2s, transform .2s; }
     .x2l-guidegrid a:hover, .x2l-guidegrid a:focus-visible{ border-color:rgba(98,184,255,.55); transform:translateY(-2px); }
     .x2l-guidegrid b{ font-size:1.8rem; }
-    .x2l-guidegrid b::after{ content:" \2192"; color:var(--x-blue2); }
+    .x2l-guidegrid b::after{ content:"\00a0\2192"; color:var(--x-blue2); }
+    .x2l-guidegrid a:last-child:nth-child(odd){ grid-column:1 / -1; }
     .x2l-guidegrid span{ font-size:1.4rem; color:var(--x-soft); line-height:1.4; }
     @media (max-width:699px){ .x2l-guidegrid{ grid-template-columns:1fr 1fr; gap:.9rem; } .x2l-guidegrid a{ padding:1.4rem; } .x2l-guidegrid b{ font-size:1.6rem; } }
   </style>

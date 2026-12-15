@@ -1,11 +1,11 @@
-{% raw %}<div class="wrap wide doc"><aside><details class="sidenav" open><summary>Developer docs</summary><nav aria-label="Developer docs"><ul><li><a href="?view=developers">Overview</a></li><li><a href="?view=dev-add-exo">Add EXO in 5 minutes</a></li><li><a href="?view=dev-why-exo">Why support the EXO</a></li><li><a href="?view=dev-quickstart" aria-current="page">Quick start</a></li><li><a href="?view=developer-tutorial">Tutorial</a></li><li><a href="?view=dev-porting">Porting your scripts</a></li><li><a href="?view=dev-sign-in">Sign-in &amp; accounts</a></li><li><a href="?view=dev-capture-cv">Capture &amp; CV pipeline</a></li><li><a href="?view=dev-api-python">API: Python</a></li><li><a href="?view=dev-api-c">API: C</a></li><li><a href="?view=dev-api-cpp">API: C++</a></li><li><a href="?view=dev-api-js">API: JavaScript</a></li><li><a href="?view=dev-api-gpc-gcv">API: GPC &amp; GCV</a></li><li><a href="?view=dev-packaging">Packaging &amp; distribution</a></li><li><a href="?view=dev-testing">Testing &amp; troubleshooting</a></li><li><a href="?view=dev-test-without-exo">Simulator: test without an EXO</a></li><li><a href="?view=dev-downloads">Downloads &amp; versions</a></li><li><a href="?view=dev-support">Support &amp; apply</a></li><li><a href="?view=trusted-developers">Trusted Developers</a></li></ul></nav></details></aside><main id="top" class="prose"><p class="crumb"><a href="?view=developers">Developers</a> / Docs</p><h1>Quick start</h1><p class="lead">Your program talks to the <b>EXO Runtime</b>, a small background program on the player's PC that owns the EXO's link. The SDK connects to it on this PC only; you never open a serial port or handle a password, token or key.</p>
+{% raw %}<div class="wrap wide doc"><aside><details class="sidenav" open><summary>Developer docs</summary><nav aria-label="Developer docs"><ul><li><a href="/pages/developers">Overview</a></li><li><a href="/pages/developers?view=dev-add-exo">Add EXO in 5 minutes</a></li><li><a href="/pages/developers?view=dev-why-exo">Why support the EXO</a></li><li><a href="/pages/developers?view=dev-quickstart" aria-current="page">Quick start</a></li><li><a href="/pages/developer-tutorial">Tutorial</a></li><li><a href="/pages/developers?view=dev-porting">Porting your scripts</a></li><li><a href="/pages/developers?view=dev-sign-in">Sign-in &amp; accounts</a></li><li><a href="/pages/developers?view=dev-capture-cv">Capture &amp; CV pipeline</a></li><li><a href="/pages/developers?view=dev-api-python">API: Python</a></li><li><a href="/pages/developers?view=dev-api-c">API: C</a></li><li><a href="/pages/developers?view=dev-api-cpp">API: C++</a></li><li><a href="/pages/developers?view=dev-api-js">API: JavaScript</a></li><li><a href="/pages/developers?view=dev-api-gpc-gcv">API: GPC &amp; GCV</a></li><li><a href="/pages/developers?view=dev-packaging">Packaging &amp; distribution</a></li><li><a href="/pages/developers?view=dev-testing">Testing &amp; troubleshooting</a></li><li><a href="/pages/developers?view=dev-test-without-exo">Simulator: test without an EXO</a></li><li><a href="/pages/developers?view=dev-downloads">Downloads &amp; versions</a></li><li><a href="/pages/developers?view=dev-support">Support &amp; apply</a></li><li><a href="/pages/trusted-developers">Trusted Developers</a></li></ul></nav></details></aside><main id="top" class="prose"><p class="crumb"><a href="/pages/developers">Developers</a> / Docs</p><h1>Quick start</h1><p class="lead">Your program talks to the <b>EXO Runtime</b>, a small background program on the player's PC that owns the EXO's link. The SDK connects to it on this PC only; you never open a serial port or handle a password, token or key.</p>
 <pre>your program  --EXO SDK-->  EXO Runtime (this PC)  --USB-->  EXO  -->  console</pre>
 
 <h2 id="need">What you need</h2>
 <ul>
-  <li>A ZeroStick EXO plugged into the PC, and the <b>EXO Runtime</b> installed (<a href="?view=dev-downloads">Downloads</a>). It starts by itself when the player signs in to Windows.</li>
+  <li>A ZeroStick EXO plugged into the PC, and the <b>EXO Runtime</b> installed (<a href="/pages/developers?view=dev-downloads">Downloads</a>). It starts by itself when the player signs in to Windows.</li>
   <li>One SDK: the Python package (Python 3.8+, no dependencies), the JavaScript package (Node 22+, or a web page served from this PC), or the C SDK zip (<code>exo.dll</code>, <code>exo.h</code>, and <code>exo.hpp</code> for C++17).</li>
-  <li>An EXO account for the player. <b>Signing in is required</b> before your program drives the EXO (<a href="?view=dev-sign-in">Sign-in &amp; accounts</a>).</li>
+  <li>An EXO account for the player. <b>Signing in is required</b> before your program drives the EXO (<a href="/pages/developers?view=dev-sign-in">Sign-in &amp; accounts</a>).</li>
 </ul>
 
 <h2 id="install">Install the SDK</h2>
@@ -16,7 +16,7 @@
 <tr><td>JavaScript</td><td><code>npm install ./zerostick-exo-1.0.0-rc.5.tgz</code> (imports: <code>@zerostick/exo</code>, <code>@zerostick/exo/signin</code>)</td></tr>
 <tr><td>C, C++</td><td>Unzip <code>exo-sdk-c-1.0.0rc5.zip</code>: <code>include/</code> (exo.h, exo.hpp, exo_t2.h, exo_t2.hpp), <code>lib/x64</code> and <code>lib/x86</code> (exo.dll + exo.lib)</td></tr>
 </tbody></table></div>
-<p>All three files are on <a href="?view=dev-downloads">Downloads</a>. They are not on PyPI or npm yet.</p>
+<p>All three files are on <a href="/pages/developers?view=dev-downloads">Downloads</a>. They are not on PyPI or npm yet.</p>
 
 <h2 id="hello">Hello EXO</h2>
 <p>Each sample does the same five things: sign the player in (required), check the EXO is ready, take the EXO, press Cross / A for half a second, let go.</p>
@@ -122,7 +122,7 @@ c.close()</pre></div><div class="tabpanel" role="tabpanel" id="panel-qs-c" aria-
 }
 c.close();
 console.log(<span class="s">"account"</span>, accountId);</pre></div></div>
-<p>The sign-in is one call in every language (C <code>exo_require_sign_in</code>, C++ <code>require_sign_in()</code>; more on <a href="?view=dev-sign-in">Sign-in &amp; accounts</a>). Skip it and the EXO Runtime refuses your program with <code>sign_in_required</code> until the player signs in. Every sample on this site is compiled (C99 and C++17, <code>-Wall -Wextra -Werror</code>, x64 and x86) or syntax-checked against the real SDK before it is published.</p>
+<p>The sign-in is one call in every language (C <code>exo_require_sign_in</code>, C++ <code>require_sign_in()</code>; more on <a href="/pages/developers?view=dev-sign-in">Sign-in &amp; accounts</a>). Skip it and the EXO Runtime refuses your program with <code>sign_in_required</code> until the player signs in. Every sample on this site is compiled (C99 and C++17, <code>-Wall -Wextra -Werror</code>, x64 and x86) or syntax-checked against the real SDK before it is published.</p>
 
 <h3>Build the C or C++ sample</h3>
 <pre>zig cc main.c -I include lib/x64/exo.lib -o hello.exe                 (clang / zig)
@@ -137,7 +137,7 @@ copy lib\x64\exo.dll next to hello.exe</pre>
 
 <h2 id="rules">Four rules every program follows</h2>
 <ol>
-  <li><b>Sign in first.</b> The player's EXO account is required (<a href="?view=dev-sign-in">how</a>).</li>
+  <li><b>Sign in first.</b> The player's EXO account is required (<a href="/pages/developers?view=dev-sign-in">how</a>).</li>
   <li><b>Check readiness and show the message.</b> When <code>ensure_ready</code> is not ready, show its <code>message</code> as it is: the Runtime writes it so every program says the same thing.</li>
   <li><b>One program drives the EXO at a time.</b> <code>start</code> from a second program fails with <code>aux_busy</code>, naming the first.</li>
   <li><b>Stop when you are done.</b> <code>release</code> + <code>stop</code> (or closing the client) sends neutral input. A crash or the Runtime exiting does the same, so nothing stays pressed.</li>
@@ -145,7 +145,7 @@ copy lib\x64\exo.dll next to hello.exe</pre>
 
 <h2 id="next">Next</h2>
 <div class="grid g2 docs">
-  <a class="card" href="?view=dev-porting"><h3>Porting your scripts</h3><p>GPC scripts, GCV programs and PC programs: what runs unchanged and what to change.</p></a>
-  <a class="card" href="?view=dev-capture-cv"><h3>Capture &amp; CV pipeline</h3><p>Frames in, your CV, up to 255 bytes a frame to your GPC script.</p></a>
+  <a class="card" href="/pages/developers?view=dev-porting"><h3>Porting your scripts</h3><p>GPC scripts, GCV programs and PC programs: what runs unchanged and what to change.</p></a>
+  <a class="card" href="/pages/developers?view=dev-capture-cv"><h3>Capture &amp; CV pipeline</h3><p>Frames in, your CV, up to 255 bytes a frame to your GPC script.</p></a>
 </div>
-<nav class="prevnext" aria-label="Previous and next page"><span></span><a class="pn next" href="?view=dev-porting"><small>Next</small>Porting your scripts</a></nav></main></div>{% endraw %}
+<nav class="prevnext" aria-label="Previous and next page"><span></span><a class="pn next" href="/pages/developers?view=dev-porting"><small>Next</small>Porting your scripts</a></nav></main></div>{% endraw %}
