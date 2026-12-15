@@ -161,7 +161,7 @@
           "type": "qa",
           "settings": {
             "question": "What else does ZeroStick sell?",
-            "answer": "<p>Drift-free sticks and controllers:</p><ul><li><a href=\"/products/zerostick-pro-custom-tmr-hall-effect-joystick-module-compatible-with-ps5-dualsense-edge-tmr-drift-free-magnetic-stick-replacement-1x-high-precision-long-life-design\" title=\"ZeroStick TMR DualSense Edge Module\">ZeroStick TMR DualSense Edge modules</a></li><li>The <a href=\"/products/mail-in-tmr-service\" title=\"Mail-In TMR Service\">Mail-In TMR Service</a></li><li>The <a href=\"/products/zerostick-pro-modified-controller-ps5\" title=\"ZeroStick Pro Modified Controller, PS5\">ZeroStick Pro Modified Controller for PS5</a></li><li>The <a href=\"/products/zerostick-switch-pro-controller-nintendo\" title=\"ZeroStick Nintendo Switch 2 Controller\">ZeroStick Nintendo Switch 2 Controller</a> (Hall effect TMR, wireless)</li></ul>"
+            "answer": "<p>Drift-free sticks and controllers:</p><ul><li><a href=\"/products/zerostick-pro-custom-tmr-hall-effect-joystick-module-compatible-with-ps5-dualsense-edge-tmr-drift-free-magnetic-stick-replacement-1x-high-precision-long-life-design\" title=\"ZeroStick TMR DualSense Edge Module\">ZeroStick TMR DualSense Edge modules</a></li><li>The <a href=\"/products/zerostick-pro-modified-controller-ps5\" title=\"ZeroStick Pro Modified Controller, PS5\">ZeroStick Pro Modified Controller for PS5</a></li><li>The <a href=\"/products/zerostick-switch-pro-controller-nintendo\" title=\"ZeroStick Nintendo Switch 2 Controller\">ZeroStick Nintendo Switch 2 Controller</a> (Hall effect TMR, wireless)</li></ul>"
           }
         },
         "qa-21": {
@@ -197,13 +197,6 @@
           "settings": {
             "question": "How hard is installation?",
             "answer": "<p>About a minute, with no tools or soldering. See the <a href=\"/pages/installation-guide\" title=\"Installation guide\">installation guide</a>.</p>"
-          }
-        },
-        "qa-26": {
-          "type": "qa",
-          "settings": {
-            "question": "How does the mail-in service work?",
-            "answer": "<p>We pay shipping both ways. Once your modules arrive, we upgrade them and ship them back within 48 hours, pre-calibrated. We can also ship replacements first with a refundable deposit per module. See the <a href=\"/products/mail-in-tmr-service\" title=\"Mail-In TMR Service\">Mail-In TMR Service</a>.</p>"
           }
         },
         "qa-27": {
@@ -264,7 +257,6 @@
         "qa-23",
         "qa-24",
         "qa-25",
-        "qa-26",
         "qa-27",
         "group-support",
         "qa-28",

@@ -1,37 +1,96 @@
-/* Home: ZeroStick EXO hero slide + coming-soon card. Dark stage, soft Cool Blue (#6f9bff) light. */
+/* Home: ZeroStick EXO hero slide (first slide) + Modules slide CTA + coming-soon card.
+   Dark stage, soft Cool Blue (#6f9bff) light. The EXO logo light copies the app's exo-rgb.js (owner 2026-12-15). */
 .hero-slide--exo{background:#05070c;overflow:hidden;color:#e8edf5}
 .hero-slide--exo .exo-stage{position:absolute;inset:0;pointer-events:none;
   background:radial-gradient(120% 90% at 68% 40%,#0f1830 0%,#070a12 55%,#04060a 100%)}
-.hero-slide--exo .exo-glow{position:absolute;border-radius:50%;filter:blur(10px)}
+.hero-slide--exo .exo-glow{position:absolute;border-radius:50%}
 .hero-slide--exo .exo-glow--a{width:62%;aspect-ratio:1;left:38%;top:-8%;background:radial-gradient(closest-side,rgba(111,155,255,.30),rgba(111,155,255,0))}
 .hero-slide--exo .exo-glow--b{width:40%;aspect-ratio:1;left:66%;top:28%;background:radial-gradient(closest-side,rgba(163,113,247,.14),rgba(163,113,247,0))}
 .hero-slide--exo .exo-floor{position:absolute;left:30%;right:-5%;bottom:6%;height:22%;
   background:radial-gradient(50% 50% at 50% 50%,rgba(111,155,255,.18),rgba(111,155,255,0))}
-.hero-slide--exo .exo-shot{position:absolute;right:1%;top:50%;width:58%;transform:translateY(-50%);display:block;mix-blend-mode:screen}
-.hero-slide--exo .exo-shot img{width:100%;height:auto;object-fit:contain;animation:none!important;transform:none!important}
-.hero-slide--exo .exo-copy{position:absolute;left:6%;top:50%;transform:translateY(-50%);max-width:36%;z-index:2}
+.hero-slide--exo .exo-shot{position:absolute;right:1%;top:50%;width:58%;aspect-ratio:1000/515;transform:translateY(-50%);mix-blend-mode:screen;overflow:hidden}
+.hero-slide--exo .exo-shot picture{display:block;width:100%;height:100%}
+.hero-slide--exo .exo-shot img{display:block;width:100%;height:100%;object-fit:fill;animation:none!important;transform:none!important}
+
+/* ---- the logo light (exo-rgb.js, same colours, timing and breath) ---- */
+.exr{position:absolute;inset:0;pointer-events:none;contain:paint}
+.exr .exr-lt{position:absolute;inset:0;overflow:hidden;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:100% 100%;mask-size:100% 100%}
+.exr .exr-logo{-webkit-mask-image:url(zs-exo-rgb-logo.webp);mask-image:url(zs-exo-rgb-logo.webp);opacity:.96}
+.exr .exr-glowl{-webkit-mask-image:url(zs-exo-rgb-glow.webp);mask-image:url(zs-exo-rgb-glow.webp);opacity:.5}
+.exr .exr-flow{position:absolute;inset:0;background:#ff3d6e}
+.exr .exr-flow+.exr-flow{width:150%;right:auto;transform:translate3d(66.667%,0,0);will-change:transform}
+.exr .exr-h1{background:linear-gradient(90deg,rgba(0,0,0,0),#ffb03d 33%)}
+.exr .exr-h2{background:linear-gradient(90deg,rgba(0,0,0,0),#f6ff4a 33%)}
+.exr .exr-h3{background:linear-gradient(90deg,rgba(0,0,0,0),#3dff8b 33%)}
+.exr .exr-h4{background:linear-gradient(90deg,rgba(0,0,0,0),#3de2ff 33%)}
+.exr .exr-h5{background:linear-gradient(90deg,rgba(0,0,0,0),#6f9bff 33%)}
+.exr .exr-h6{background:linear-gradient(90deg,rgba(0,0,0,0),#b56dff 33%)}
+.exr .exr-h7{background:linear-gradient(90deg,rgba(0,0,0,0),#ff3d6e 33%)}
+.exr .exr-logo .exr-flow{filter:saturate(.8) brightness(1.15)}
+.exr .exr-h1{animation:exr-fk1 17.5s linear infinite}
+.exr .exr-h2{animation:exr-fk2 17.5s linear infinite}
+.exr .exr-h3{animation:exr-fk3 17.5s linear infinite}
+.exr .exr-h4{animation:exr-fk4 17.5s linear infinite}
+.exr .exr-h5{animation:exr-fk5 17.5s linear infinite}
+.exr .exr-h6{animation:exr-fk6 17.5s linear infinite}
+.exr .exr-h7{animation:exr-fk7 17.5s linear infinite}
+.exr .exr-logo{animation:exr-breathe-l 2.5s ease-in-out infinite}
+.exr .exr-glowl{animation:exr-breathe-g 2.5s ease-in-out infinite}
+.exr .exr-flow,.exr .exr-lt{animation-delay:var(--exr-d,0s)}
+/* paused: off screen, hidden tab (script) or an inactive slide (CSS); re-phased to the clock when it returns */
+.exr.exr-paused .exr-flow,.exr.exr-paused .exr-lt,.hero-slide:not(.active) .exr .exr-flow,.hero-slide:not(.active) .exr .exr-lt{animation-name:none!important}
+@keyframes exr-fk1{0%{transform:translate3d(66.667%,0,0)}0.00%{transform:translate3d(66.667%,0,0)}8.57%{transform:translate3d(-33.333%,0,0)}100%{transform:translate3d(-33.333%,0,0)}}
+@keyframes exr-fk2{0%{transform:translate3d(66.667%,0,0)}14.29%{transform:translate3d(66.667%,0,0)}22.86%{transform:translate3d(-33.333%,0,0)}100%{transform:translate3d(-33.333%,0,0)}}
+@keyframes exr-fk3{0%{transform:translate3d(66.667%,0,0)}28.57%{transform:translate3d(66.667%,0,0)}37.14%{transform:translate3d(-33.333%,0,0)}100%{transform:translate3d(-33.333%,0,0)}}
+@keyframes exr-fk4{0%{transform:translate3d(66.667%,0,0)}42.86%{transform:translate3d(66.667%,0,0)}51.43%{transform:translate3d(-33.333%,0,0)}100%{transform:translate3d(-33.333%,0,0)}}
+@keyframes exr-fk5{0%{transform:translate3d(66.667%,0,0)}57.14%{transform:translate3d(66.667%,0,0)}65.71%{transform:translate3d(-33.333%,0,0)}100%{transform:translate3d(-33.333%,0,0)}}
+@keyframes exr-fk6{0%{transform:translate3d(66.667%,0,0)}71.43%{transform:translate3d(66.667%,0,0)}80.00%{transform:translate3d(-33.333%,0,0)}100%{transform:translate3d(-33.333%,0,0)}}
+@keyframes exr-fk7{0%{transform:translate3d(66.667%,0,0)}85.71%{transform:translate3d(66.667%,0,0)}94.29%{transform:translate3d(-33.333%,0,0)}100%{transform:translate3d(-33.333%,0,0)}}
+@keyframes exr-breathe-l{0%{opacity:.5}55%{opacity:1}100%{opacity:.5}}
+@keyframes exr-breathe-g{0%{opacity:.22}55%{opacity:.85}100%{opacity:.22}}
+@media (prefers-reduced-motion:reduce){.exr .exr-flow,.exr .exr-lt{animation:none!important}.exr .exr-logo{opacity:.85}.exr .exr-glowl{opacity:.35}}
+
+/* ---- copy: a full-slide layer so the button's stretched link covers the whole banner ---- */
+.hero-slide--exo .exo-copy{position:absolute;inset:0;z-index:2;display:flex;align-items:center;padding:0 0 0 6%}
+.hero-slide--exo .exo-copy-in{max-width:36%}
 .hero-slide--exo .exo-eyebrow{margin:0 0 12px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#6f9bff!important}
 .hero-slide--exo .exo-title{margin:0 0 14px;font-size:clamp(30px,3.9vw,58px);line-height:1.05;font-weight:800;letter-spacing:-.02em;color:#fff!important}
-.hero-slide--exo .exo-title span{display:block;background:linear-gradient(135deg,#6f9bff 0%,#6f9bff 55%,#a371f7 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero-slide--exo .exo-sub{margin:0 0 24px;font-size:clamp(15px,1.25vw,18px);line-height:1.5;color:#c9d2df!important;max-width:44ch}
-.hero-slide--exo .exo-btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:12px;background:#6f9bff;color:#04120f!important;
-  font-weight:700;font-size:16px;text-decoration:none;box-shadow:0 8px 30px rgba(111,155,255,.35);transition:transform .12s ease,box-shadow .2s ease}
-.hero-slide--exo .exo-btn:hover{transform:translateY(-1px);box-shadow:0 10px 36px rgba(111,155,255,.5)}
-.hero-slide--exo .exo-btn:active{transform:scale(.97)}
+.hero-slide--exo .exo-title span{background:linear-gradient(135deg,#6f9bff 0%,#6f9bff 55%,#a371f7 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-slide--exo .exo-sub{margin:0 0 12px;font-size:clamp(15px,1.25vw,18px);line-height:1.5;color:#c9d2df!important;max-width:44ch}
+.hero-slide--exo .exo-small{margin:0 0 22px;font-size:13px;font-weight:600;letter-spacing:.04em;color:#97a3b6!important}
+.hero-cta,.hero-slide--exo .exo-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:12px;background:#6f9bff;color:#04120f!important;
+  font-weight:700;font-size:16px;text-decoration:none!important;box-shadow:0 8px 30px rgba(111,155,255,.35);transition:transform .12s ease,box-shadow .2s ease}
+.hero-cta:hover,.hero-slide--exo .exo-btn:hover{transform:translateY(-1px);box-shadow:0 10px 36px rgba(111,155,255,.5)}
+.hero-cta:active,.hero-slide--exo .exo-btn:active{transform:scale(.97)}
+.hero-cta:focus-visible,.hero-slide--exo .exo-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+/* the whole banner is the button's link (one link per slide, no nesting) */
+.hero-stretch::after{content:"";position:absolute;inset:0;z-index:1;cursor:pointer}
+.hero-slide--link{cursor:pointer}
+.hero-slider .hero-dots{z-index:5}
+
+/* ---- Modules slide: Shop now ---- */
+.hero-cta-wrap{position:absolute;inset:0;z-index:2;pointer-events:none}
+.hero-cta-wrap .hero-cta{pointer-events:auto}
+.hero-cta-wrap--dse{display:flex;align-items:flex-end;justify-content:flex-end;padding:0 6% 15% 0}
+
 @media (max-width:1100px) and (min-width:768px){
-  .hero-slide--exo .exo-copy{max-width:44%;left:5%}
+  .hero-slide--exo .exo-copy-in{max-width:44%}
+  .hero-slide--exo .exo-copy{padding-left:5%}
   .hero-slide--exo .exo-sub{display:none}
 }
 @media (max-width:767px){ /* slider is 2:3 portrait here */
   .hero-slide--exo .exo-glow--a{width:130%;left:-15%;top:2%}
   .hero-slide--exo .exo-glow--b{width:90%;left:30%;top:20%}
-  .hero-slide--exo .exo-floor{left:-10%;right:-10%;top:44%;bottom:auto;height:16%}
-  .hero-slide--exo .exo-shot{left:-4%;right:-4%;width:108%;top:10%;transform:none}
-  .hero-slide--exo .exo-copy{left:22px;right:22px;top:auto;bottom:56px;transform:none;max-width:none;text-align:center}
-  .hero-slide--exo .exo-title{font-size:32px}
-  .hero-slide--exo .exo-title span{display:inline}
-  .hero-slide--exo .exo-sub{font-size:15px;margin:0 auto 20px}
-  .hero-slide--exo .exo-btn{width:100%;justify-content:center}
+  .hero-slide--exo .exo-floor{left:-10%;right:-10%;top:36%;bottom:auto;height:16%}
+  .hero-slide--exo .exo-shot{left:-4%;right:auto;width:108%;top:5%;transform:none}
+  .hero-slide--exo .exo-copy{align-items:flex-end;padding:0 22px 52px;text-align:center}
+  .hero-slide--exo .exo-copy-in{max-width:none;width:100%}
+  .hero-slide--exo .exo-eyebrow{margin-bottom:8px}
+  .hero-slide--exo .exo-title{font-size:34px;margin-bottom:10px}
+  .hero-slide--exo .exo-sub{font-size:15px;margin:0 auto 8px;max-width:34ch}
+  .hero-slide--exo .exo-small{margin-bottom:16px}
+  .hero-slide--exo .exo-btn{width:100%}
+  .hero-cta-wrap--dse{justify-content:center;padding:0 0 26%}
 }
 .m-duo-card--exo .m-duo-img{background:#000}
 .m-duo-card--exo .m-duo-img img{object-fit:contain}

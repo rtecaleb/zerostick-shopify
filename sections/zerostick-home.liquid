@@ -3,23 +3,32 @@
 {{ 'zs-home-exo.css' | asset_url | stylesheet_tag }}
 <!-- ── HERO SLIDESHOW ── -->
 <section class="hero-slider">
-  <div class="hero-slide active">
-    <img src="{{ 'zs-hero-1.jpg' | asset_url }}" alt="" />
-    <div class="hero-content">
-      <h2>Built for Players Who Don't Settle</h2>
-      <p>Modified controllers with TMR technology — upgraded for speed, precision, and zero drift.</p>
-      <a href="/collections/all" class="btn btn-white">Shop Now</a>
+  <div class="hero-slide hero-slide--exo hero-slide--link active">
+    {%- comment -%} ZeroStick EXO banner (first slide, above the fold). The device is the rev 3 render with the logo
+      UNLIT; the light is drawn on top exactly like the app's exo-rgb.js: one colour at a time, each new colour sweeps in
+      from the right, 2.5 s per colour (17.5 s cycle), logo opacity breathes .5-1, glow .22-.85. Masks
+      (zs-exo-rgb-logo/glow.webp) are cut from the same render and framing. Only transform/opacity animate.
+      Styles: assets/zs-home-exo.css {%- endcomment -%}
+    <div class="exo-stage" aria-hidden="true"><span class="exo-glow exo-glow--a"></span><span class="exo-glow exo-glow--b"></span><span class="exo-floor"></span></div>
+    <div class="exo-shot">
+      <picture>
+        <source type="image/webp" sizes="(max-width: 767px) 108vw, 58vw"
+          srcset="{{ 'zs-banner-exo-unlit-640.webp' | asset_url }} 640w, {{ 'zs-banner-exo-unlit-1000.webp' | asset_url }} 1000w, {{ 'zs-banner-exo-unlit-1500.webp' | asset_url }} 1500w">
+        <img src="{{ 'zs-banner-exo-unlit-1000.jpg' | asset_url }}" alt="ZeroStick EXO controller adapter with its logo lit" width="1000" height="515" fetchpriority="high" decoding="async">
+      </picture>
+      <span class="exr" aria-hidden="true"><span class="exr-lt exr-glowl"><span class="exr-flow exr-h0"></span><span class="exr-flow exr-h1"></span><span class="exr-flow exr-h2"></span><span class="exr-flow exr-h3"></span><span class="exr-flow exr-h4"></span><span class="exr-flow exr-h5"></span><span class="exr-flow exr-h6"></span><span class="exr-flow exr-h7"></span></span><span class="exr-lt exr-logo"><span class="exr-flow exr-h0"></span><span class="exr-flow exr-h1"></span><span class="exr-flow exr-h2"></span><span class="exr-flow exr-h3"></span><span class="exr-flow exr-h4"></span><span class="exr-flow exr-h5"></span><span class="exr-flow exr-h6"></span><span class="exr-flow exr-h7"></span></span></span>
     </div>
+    <div class="exo-copy"><div class="exo-copy-in">
+      <p class="exo-eyebrow">ZeroStick EXO</p>
+      <h2 class="exo-title">It sees <span>your game.</span></h2>
+      <p class="exo-sub">Built-in AI reads your screen and switches to the right weapon profile the moment you swap guns. Any controller. Any console.</p>
+      <p class="exo-small">Pre-order &middot; Ships January&nbsp;22,&nbsp;2027</p>
+      <a href="/pages/zerostick-exo" class="exo-btn hero-stretch">Learn more about the EXO</a>
+    </div></div>
   </div>
-  <div class="hero-slide hero-slide--banner">
-    <a href="/products/zerostick-pro-custom-tmr-hall-effect-joystick-module-compatible-with-ps5-dualsense-edge-tmr-drift-free-magnetic-stick-replacement-1x-high-precision-long-life-design" class="hero-banner-link" aria-label="Shop ZeroStick DualSense Edge Modules">
+  <div class="hero-slide hero-slide--banner hero-slide--link">
+    <div class="hero-banner-link">
       {%- comment -%} Desktop gets the wide 12:5-ish banner; phones (<=767px) get the 2:3 portrait cut {%- endcomment -%}
-      {%- comment -%}
-        WebP first, PNG fallback. The mobile PNG was 1.9MB and is the phone LCP;
-        the WebP is 61KB with the same rounded-corner transparency. Explicit
-        dimensions prevent layout shift, and fetchpriority beats the slider JS
-        to the punch since this is the largest paint on the page.
-      {%- endcomment -%}
       <picture>
         <source media="(max-width: 767px)" type="image/webp" srcset="{{ 'zs-banner-dse-mobile.webp' | asset_url }}">
         <source media="(max-width: 767px)" srcset="{{ 'zs-banner-dse-mobile.png' | asset_url }}">
@@ -28,29 +37,16 @@
           src="{{ 'zs-banner-dse.png' | asset_url }}"
           alt="ZeroStick TMR replacement stick modules for the PS5 DualSense Edge"
           width="1752" height="725"
-          fetchpriority="high" decoding="async" />
+          loading="lazy" decoding="async" />
       </picture>
-    </a>
-  </div>
-  <div class="hero-slide hero-slide--exo">
-    {%- comment -%} ZeroStick EXO banner: rev 3 render (pure black, blended with screen) on a dark Cool Blue stage. Styles: assets/zs-home-exo.css {%- endcomment -%}
-    <div class="exo-stage" aria-hidden="true"><span class="exo-glow exo-glow--a"></span><span class="exo-glow exo-glow--b"></span><span class="exo-floor"></span></div>
-    <picture class="exo-shot">
-      <source type="image/webp" sizes="(max-width: 767px) 100vw, 60vw"
-        srcset="{{ 'zs-banner-exo-640.webp' | asset_url }} 640w, {{ 'zs-banner-exo-1000.webp' | asset_url }} 1000w, {{ 'zs-banner-exo-1500.webp' | asset_url }} 1500w">
-      <img src="{{ 'zs-banner-exo-1000.jpg' | asset_url }}" alt="ZeroStick EXO controller adapter with its glowing EXO logo" width="1000" height="515" loading="lazy" decoding="async">
-    </picture>
-    <div class="exo-copy">
-      <p class="exo-eyebrow">ZeroStick EXO</p>
-      <h2 class="exo-title">Any controller. <span>Any console.</span></h2>
-      <p class="exo-sub">Play your way with the controller or mouse and keyboard you already own, set up from your phone. Ships January&nbsp;22,&nbsp;2027.</p>
-      <a href="/pages/zerostick-exo" class="exo-btn">Learn more about the EXO</a>
+    </div>
+    <div class="hero-cta-wrap hero-cta-wrap--dse">
+      <a href="/products/zerostick-pro-custom-tmr-hall-effect-joystick-module-compatible-with-ps5-dualsense-edge-tmr-drift-free-magnetic-stick-replacement-1x-high-precision-long-life-design" class="hero-cta hero-stretch">Shop now<span class="visually-hidden"> ZeroStick DualSense Edge Modules</span></a>
     </div>
   </div>
   <div class="hero-dots">
-    <button class="hero-dot active" data-i="0" aria-label="Slide 1"></button>
-    <button class="hero-dot" data-i="1" aria-label="Slide 2"></button>
-    <button class="hero-dot" data-i="2" aria-label="Slide 3"></button>
+    <button class="hero-dot active" data-i="0" aria-label="Slide 1: ZeroStick EXO"></button>
+    <button class="hero-dot" data-i="1" aria-label="Slide 2: DualSense Edge Modules"></button>
   </div>
 </section>
 
@@ -194,20 +190,31 @@
 
 
 <script>
+  /* EXO logo light: re-phase to the wall clock when it (re)appears; pause off screen / hidden tab */
+  (function(){
+    var el=document.querySelector('.exr'); if(!el) return;
+    var out=false;
+    function upd(){ var off=out||document.hidden; if(!off) el.style.setProperty('--exr-d','-'+((Date.now()%17500)/1000).toFixed(3)+'s'); el.classList.toggle('exr-paused',off); }
+    window.zsExr=upd; upd();
+    document.addEventListener('visibilitychange',upd);
+    if('IntersectionObserver' in window) new IntersectionObserver(function(es){ out=!es[0].isIntersecting; upd(); }).observe(el);
+  })();
   (function(){
     var slides=document.querySelectorAll('.hero-slide'), dots=document.querySelectorAll('.hero-dot'), cur=0;
-    function go(n){ if(!slides.length) return; slides[cur].classList.remove('active'); dots[cur].classList.remove('active'); cur=n; slides[cur].classList.add('active'); dots[cur].classList.add('active'); }
+    function go(n){ if(!slides.length) return; slides[cur].classList.remove('active'); dots[cur].classList.remove('active'); cur=n; slides[cur].classList.add('active'); dots[cur].classList.add('active'); if(window.zsExr) window.zsExr(); }
     dots.forEach(function(d){ d.addEventListener('click', function(){ go(+d.dataset.i); }); });
     if(slides.length) setInterval(function(){ go((cur+1)%slides.length); }, 5000);
 
     /* Swipe the hero banner left/right on touch screens */
-    var hs=document.querySelector('.hero-slider'), tx=null;
+    var hs=document.querySelector('.hero-slider'), tx=null, swiped=0;
     if(hs){
+      hs.addEventListener('click', function(e){ if(Date.now()-swiped<600 && e.target.closest('a')){ e.preventDefault(); e.stopPropagation(); } }, true);
       hs.addEventListener('touchstart', function(e){ tx=e.touches[0].clientX; }, {passive:true});
       hs.addEventListener('touchend', function(e){
         if(tx===null) return;
         var dx=e.changedTouches[0].clientX - tx; tx=null;
         if(Math.abs(dx)<40) return;                       /* ignore tiny moves */
+        swiped=Date.now();                                /* a swipe must not open the banner link */
         go(dx<0 ? (cur+1)%slides.length : (cur-1+slides.length)%slides.length);
       }, {passive:true});
     }
