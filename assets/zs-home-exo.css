@@ -159,3 +159,8 @@
   .hero-slide--exo .exo-phone{right:-7%;left:auto;top:5%;height:31%;padding:3px;border-radius:16px}
   .hero-slide--exo .exo-phone img{border-radius:13px}
 }
+/* v4 phones (owner): phone fully on screen with a right margin; EXO a little smaller so they never overlap */
+@media (max-width:767px){
+  .hero-slide--exo .exo-shot{left:-4%;width:74%;top:10%}
+  .hero-slide--exo .exo-phone{right:4%;left:auto;top:6%;height:30%}
+}
