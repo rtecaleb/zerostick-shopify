@@ -95,3 +95,5 @@
 .m-duo-card--exo .m-duo-img{background:#000}
 .m-duo-card--exo .m-duo-img img{object-fit:contain}
 .m-duo-card--exo picture{display:block;width:100%;height:100%}
+.hero-slide--exo .exo-shot{clip-path:inset(3px)}
+@media (max-width:767px){.hero-cta-wrap--dse{padding-bottom:19%}}
