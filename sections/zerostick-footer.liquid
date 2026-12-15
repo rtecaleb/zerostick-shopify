@@ -25,10 +25,11 @@
   .zs-footer .footer-grid { grid-template-columns: 2fr 1fr 1fr 1fr; }
   .zs-footer .footer-grid.has-resources { grid-template-columns: 2fr 1fr 1fr 1fr 1fr; }
   @media (max-width: 989px) {
-    .zs-footer .footer-grid { grid-template-columns: 1fr 1fr; }
+    .zs-footer .footer-grid, .zs-footer .footer-grid.has-resources { grid-template-columns: 1fr 1fr; }
+    .zs-footer .footer-brand { grid-column: 1 / -1; }
   }
   @media (max-width: 599px) {
-    .zs-footer .footer-grid { grid-template-columns: 1fr; }
+    .zs-footer .footer-grid, .zs-footer .footer-grid.has-resources { grid-template-columns: 1fr 1fr; gap: 28px 20px; }
   }
   .zs-footer .footer-col ul { list-style: none; margin: 0; padding: 0; }
   .zs-footer .footer-col li { margin-bottom: 8px; }

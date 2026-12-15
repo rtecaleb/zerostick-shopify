@@ -119,7 +119,7 @@ img, svg, video, canvas { max-width: 100%; }
 /* Match footer darkness to the navbar so the white logo reads crisply (was a lighter gray) */
 footer, .footer { background: var(--zs-ink) !important; }
 /* footer logo keeps its real 2171:441 ratio at every width (owner 2026-12-15: it was stretched) */
-footer .footer-brand img.zs-footer-logo { display:block; width: 226px !important; max-width: 100% !important; height: auto !important; aspect-ratio: 2171 / 441; object-fit: contain; }
+footer .footer-brand img.zs-footer-logo { display:block; width: 360px !important; max-width: 100% !important; height: auto !important; aspect-ratio: 2171 / 441; object-fit: contain; }
 
 /* Our custom footer uses brand-blue headings + links */
 footer .footer-col h4 { color: var(--zs-brand) !important; }
@@ -684,3 +684,5 @@ body.template-cart .cart-item__totals { order: 4 !important; text-align: right !
 @media (max-width: 749px) {
   body.template-cart .cart-item__totals.small-hide { display: none !important; }
 }
+
+@media (max-width: 599px) { footer .footer-brand img.zs-footer-logo { width: 260px !important; } }
