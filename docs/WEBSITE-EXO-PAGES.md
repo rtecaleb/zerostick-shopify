@@ -270,3 +270,6 @@ sidebar, code tabs (`assets/zs-dev-docs.js`) and the docs look scoped under `.zs
   "Compatible with most GPC scripts written for the Titan Two*" with the footnote.
   Code identifiers (t2py, Titan2, TitanBridge, exo.titan_bridge, import gtuner) stay as API names.
 - The tutorial and Trusted Developers pages get a docs link strip (`snippets/zs-dd-strip.liquid`).
+- 2026-12-15: `page.developer-tutorial` now uses `zs-dev-docs` too (snippet `zs-dd-tutorial`). The old
+  `zs-developer-tutorial` section template never rendered live (Shopify refused it); that section file is now unused.
+- Home: third hero slide `.hero-slide--exo` and the EXO coming-soon card (`assets/zs-home-exo.css`, `zs-banner-exo-*`, `zs-exo-card.*`), both link `/pages/zerostick-exo`.
