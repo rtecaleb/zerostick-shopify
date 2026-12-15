@@ -211,7 +211,7 @@
   "settings": [
     { "type": "text", "id": "eyebrow", "label": "Small label above the title", "default": "EXO SDK tutorial" },
     { "type": "text", "id": "heading", "label": "Title", "default": "Your first EXO app" },
-    { "type": "richtext", "id": "lede", "label": "Intro" },
+    { "type": "html", "id": "lede", "label": "Intro" },
     { "type": "header", "content": "Links" },
     { "type": "text", "id": "runtime_url", "label": "EXO Runtime download link", "default": "#runtime-download-placeholder",
       "info": "While empty or starting with #, shoppers see 'EXO Runtime download coming soon'." },
@@ -230,7 +230,7 @@
     { "type": "text", "id": "docs_label", "label": "Docs button text", "default": "Read the full docs" },
     { "type": "text", "id": "developers_url", "label": "Developers page link", "default": "/pages/developers" },
     { "type": "text", "id": "trusted_url", "label": "Trusted Developers page link", "default": "/pages/trusted-developers" },
-    { "type": "richtext", "id": "fine", "label": "Fine print" }
+    { "type": "html", "id": "fine", "label": "Fine print" }
   ],
   "blocks": [
     {
@@ -239,9 +239,9 @@
       "settings": [
         { "type": "text", "id": "title", "label": "Title", "default": "Step" },
         { "type": "text", "id": "anchor", "label": "Link name (for #links)", "info": "Lower case, no spaces, e.g. install. Leave empty to use an automatic one." },
-        { "type": "richtext", "id": "text", "label": "Text" },
+        { "type": "html", "id": "text", "label": "Text" },
         { "type": "text", "id": "help_label", "label": "Help button text", "default": "More about this" },
-        { "type": "richtext", "id": "help", "label": "Extra help (behind the ?)", "info": "Optional. Hidden until the reader opens it." }
+        { "type": "html", "id": "help", "label": "Extra help (behind the ?)", "info": "Optional. Hidden until the reader opens it." }
       ]
     },
     {
@@ -253,7 +253,7 @@
         { "type": "number", "id": "width", "label": "Theme file width (pixels)", "info": "The picture's real size, so the page doesn't jump while it loads." },
         { "type": "number", "id": "height", "label": "Theme file height (pixels)" },
         { "type": "text", "id": "alt", "label": "Describe the picture (for screen readers)" },
-        { "type": "richtext", "id": "caption", "label": "Caption" },
+        { "type": "html", "id": "caption", "label": "Caption" },
         { "type": "select", "id": "size", "label": "Width", "default": "full",
           "options": [ { "value": "full", "label": "Full width" }, { "value": "half", "label": "Half (two side by side)" }, { "value": "small", "label": "Small, centred" } ] }
       ]
@@ -279,7 +279,7 @@
       "name": "Highlighted box",
       "settings": [
         { "type": "text", "id": "title", "label": "Title" },
-        { "type": "richtext", "id": "text", "label": "Text" }
+        { "type": "html", "id": "text", "label": "Text" }
       ]
     },
     {
