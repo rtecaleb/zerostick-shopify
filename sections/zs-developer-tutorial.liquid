@@ -165,22 +165,22 @@
                 {%- if runtime_ok -%}
                   <a class="x2-btn x2-btn--primary" href="{{ runtime_url | escape }}">{{ section.settings.runtime_label | escape }}</a>
                 {%- else -%}
-                  <span class="x2-btn x2i-btn-wait" aria-disabled="true">EXO Runtime download coming soon</span>
+                  <span class="x2-btn x2i-btn-wait" aria-disabled="true">EXO Runtime download available at launch</span>
                 {%- endif -%}
                 {%- if sdk_ok -%}
                   <a class="x2-btn" href="{{ sdk_url | escape }}">{{ section.settings.sdk_label | escape }}</a>
                 {%- else -%}
-                  <span class="x2-btn x2i-btn-wait" aria-disabled="true">SDK download coming soon</span>
+                  <span class="x2-btn x2i-btn-wait" aria-disabled="true">SDK download available at launch</span>
                 {%- endif -%}
                 {%- if sdk_c_ok -%}
                   <a class="x2-btn" href="{{ sdk_c_url | escape }}">{{ section.settings.sdk_c_label | escape }}</a>
                 {%- else -%}
-                  <span class="x2-btn x2i-btn-wait" aria-disabled="true">C / C++ SDK coming soon</span>
+                  <span class="x2-btn x2i-btn-wait" aria-disabled="true">C / C++ SDK available at launch</span>
                 {%- endif -%}
                 {%- if sdk_net_ok -%}
                   <a class="x2-btn" href="{{ sdk_net_url | escape }}">{{ section.settings.sdk_dotnet_label | escape }}</a>
                 {%- else -%}
-                  <span class="x2-btn x2i-btn-wait" aria-disabled="true">C# SDK coming soon</span>
+                  <span class="x2-btn x2i-btn-wait" aria-disabled="true">C# SDK available at launch</span>
                 {%- endif -%}
                 {%- if docs_ok -%}
                   <a class="x2-btn" href="{{ docs_url | escape }}">{{ section.settings.docs_label | escape }}</a>
@@ -223,7 +223,7 @@
       "info": "The exo-sdk-c zip. While empty or starting with #, shoppers see 'C / C++ SDK coming soon'." },
     { "type": "text", "id": "sdk_c_label", "label": "C / C++ SDK button text", "default": "Download the C / C++ SDK" },
     { "type": "text", "id": "sdk_dotnet_url", "label": "C# SDK download link", "default": "#sdk-dotnet-download-placeholder",
-      "info": "The exo-sdk-dotnet zip. While empty or starting with #, shoppers see 'C# SDK coming soon'." },
+      "info": "The exo-sdk-dotnet zip. While empty or starting with #, shoppers see 'C# SDK available at launch'." },
     { "type": "text", "id": "sdk_dotnet_label", "label": "C# SDK button text", "default": "Download the C# SDK" },
     { "type": "text", "id": "docs_url", "label": "Docs link", "default": "#sdk-docs-placeholder",
       "info": "Hidden while empty or starting with #." },

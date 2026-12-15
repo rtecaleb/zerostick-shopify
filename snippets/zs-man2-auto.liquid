@@ -4,13 +4,12 @@
   --------------------------------------------------------------------------
   Rendered by sections/zs-manual-v2.liquid with render zs-man2-auto.
   Pages: automatic gun detection (the AI Scripts screen), per-gun Scripts,
-  and NBA 2K27 Auto green.
+  (NBA 2K27 Auto green removed: post-launch).
 
   Rules baked in (from C:\zsg\overhaul\BRIEF.md and APP-FACTS.md):
   - In our own words say "automatic gun detection". Say "AI Scripts" only
     when pointing at the screen or row with that label.
-  - Ready: Black Ops II and MW4. In progress: Warzone, Black Ops 7, Apex
-    Legends, Fortnite, Rust, Battlefield 6, Counter-Strike 2.
+  - Gun detection: MW4, Warzone, Fortnite, Apex Legends (launch lineup, D1120).
   - No rarity page, no hero or operator detection, no accuracy numbers.
   - Auto green "helps with shot timing". Never quote a green rate.
   Facts: app source (read-only) auto-actions.js, weapon-live.js,
@@ -24,14 +23,14 @@
     <p class="m2-crumb">Smart Features</p>
     <h1>Automatic gun detection</h1>
     <p class="m2-get">The EXO sees which gun you're holding and switches that gun's Scripts on for you.</p>
-    <div class="m2-badges"><span class="x2-badge x2-badge--ready">Ready: Black Ops II, MW4</span><span class="x2-badge x2-badge--progress">In progress: 7 more games</span><span class="m2-time">8 min</span></div>
+    <div class="m2-badges"><span class="x2-badge x2-badge--ready">MW4, Warzone, Fortnite, Apex Legends</span><span class="m2-time">8 min</span></div>
   </header>
 
   <section class="m2-sec" id="p-auto-gun-detection--how-it-works">
     <h2>How it works</h2>
     <ul>
       <li>Your console's picture goes through the EXO on its way to the TV.</li>
-      <li>The EXO reads the held gun's name from the game's HUD. In Fortnite, Rust and Counter-Strike 2 it reads the gun's icon.</li>
+      <li>The EXO reads the held gun's name from the game's HUD. In Fortnite it reads the gun's icon in the hotbar.</li>
       <li>Each gun can have its own Scripts. They switch on when that gun is out, and pause when no gun is out.</li>
       <li>It all runs on the EXO, not on your phone.</li>
     </ul>
@@ -53,15 +52,10 @@
     <h2>Which games</h2>
     <div class="m2-table"><table class="m2-settings"><thead><tr><th>Game</th><th>Status</th><th>Reads</th></tr></thead>
     <tbody>
-      <tr><td data-label="Game">Call of Duty: Black Ops II</td><td data-label="Status"><span class="x2-badge x2-badge--ready">Ready</span></td><td data-label="Reads">Gun name</td></tr>
-      <tr><td data-label="Game">Call of Duty: Modern Warfare 4</td><td data-label="Status"><span class="x2-badge x2-badge--ready">Ready</span></td><td data-label="Reads">Gun name, plus instant swap and pickup detection</td></tr>
-      <tr><td data-label="Game">Call of Duty: Warzone</td><td data-label="Status"><span class="x2-badge x2-badge--progress">In progress</span></td><td data-label="Reads">Gun name; holds your gun while you plate up</td></tr>
-      <tr><td data-label="Game">Call of Duty: Black Ops 7</td><td data-label="Status"><span class="x2-badge x2-badge--progress">In progress</span></td><td data-label="Reads">Gun name</td></tr>
-      <tr><td data-label="Game">Apex Legends</td><td data-label="Status"><span class="x2-badge x2-badge--progress">In progress</span></td><td data-label="Reads">Gun name</td></tr>
-      <tr><td data-label="Game">Battlefield 6</td><td data-label="Status"><span class="x2-badge x2-badge--progress">In progress</span></td><td data-label="Reads">Gun name (after a swap)</td></tr>
-      <tr><td data-label="Game">Fortnite</td><td data-label="Status"><span class="x2-badge x2-badge--progress">In progress</span></td><td data-label="Reads">Gun icon</td></tr>
-      <tr><td data-label="Game">Rust</td><td data-label="Status"><span class="x2-badge x2-badge--progress">In progress</span></td><td data-label="Reads">Gun icon</td></tr>
-      <tr><td data-label="Game">Counter-Strike 2</td><td data-label="Status"><span class="x2-badge x2-badge--progress">In progress</span></td><td data-label="Reads">Gun icon</td></tr>
+      <tr><td data-label="Game">Call of Duty: Modern Warfare 4</td><td data-label="Status"><span class="x2-badge x2-badge--ready">Available</span></td><td data-label="Reads">Gun name, plus instant swap and pickup detection</td></tr>
+      <tr><td data-label="Game">Call of Duty: Warzone</td><td data-label="Status"><span class="x2-badge x2-badge--ready">Available</span></td><td data-label="Reads">Gun name; holds your gun while you plate up</td></tr>
+      <tr><td data-label="Game">Fortnite</td><td data-label="Status"><span class="x2-badge x2-badge--ready">Available</span></td><td data-label="Reads">Hotbar icon</td></tr>
+      <tr><td data-label="Game">Apex Legends</td><td data-label="Status"><span class="x2-badge x2-badge--ready">Available</span></td><td data-label="Reads">Gun name</td></tr>
     </tbody></table></div>
     <p>Other games don't have gun detection. Their Scripts still work: switch them on and off yourself. <a href="#p-games">Game support</a></p>
   </section>
@@ -329,131 +323,4 @@
 </article>
 
 
-<article class="m2-page" id="p-auto-nba2k27-auto-green" data-group="Smart Features" data-title="NBA 2K27 Auto green" data-time="5 min">
-  <header class="m2-head">
-    <p class="m2-crumb">Smart Features</p>
-    <h1>NBA 2K27 Auto green</h1>
-    <p class="m2-get">Auto green watches your shot meter and lets go of shoot for you. It helps with shot timing.</p>
-    <div class="m2-badges"><span class="x2-badge x2-badge--progress">In progress</span><span class="x2-badge x2-badge--plain">Controller</span><span class="m2-time">5 min</span></div>
-  </header>
 
-  <section class="m2-sec" id="p-auto-nba2k27-auto-green--how-it-works">
-    <h2>How it works</h2>
-    <ul>
-      <li>On an NBA 2K27 config, the EXO reads 2K's shot meter from the HDMI picture.</li>
-      <li>You hold shoot as normal. The EXO lets go at the right moment.</li>
-      <li>It learns your timing over your first shots, and re-learns if your setup changes.</li>
-      <li>It works with button shooting and Pro stick shooting.</li>
-    </ul>
-    <p>On NBA configs, <b>Auto green</b> takes the place of the AI Scripts row in Settings, and of the weapon card on HOME.</p>
-  </section>
-
-  <section class="m2-sec" id="p-auto-nba2k27-auto-green--before-you-start">
-    <h2>Before you start</h2>
-    <ul>
-      <li>HDMI goes through the EXO: console › <b>HDMI IN</b>, <b>HDMI OUT</b> › TV. <a href="#p-platforms-hdmi">Connect HDMI</a></li>
-      <li>You have a config made for <b>NBA 2K27</b>. <a href="#p-app-new-config">Make a new config</a></li>
-    </ul>
-  </section>
-
-  <section class="m2-sec" id="p-auto-nba2k27-auto-green--turn-it-on">
-    <h2>1. Turn it on</h2>
-    <ol class="m2-steps">
-      <li>On HOME, tap <b>Settings</b>, then <b>Auto green</b>.</li>
-      <li>Switch on <b>Auto green</b> ("Lets go of shoot in the green").</li>
-      <li>Read the <b>Auto green is on</b> sheet and tap <b>Got it</b>.</li>
-    </ol>
-    <figure class="m2-fig">
-      <img src="{{ 'exo2-ann-nba-menu.webp' | asset_url }}" width="786" height="792" loading="lazy" alt="An NBA 2K27 config's settings menu: Device, Aim, Mappings and A: Auto green, On, lets go of shoot in the green.">
-      <figcaption>Figure AUTO-NBA.1 — Settings menu, NBA 2K27 config</figcaption>
-    </figure>
-    <table class="m2-legend"><thead><tr><th>Letter</th><th>Name</th><th>What it does</th></tr></thead>
-    <tbody><tr><td><span class="m2-letter">A</span></td><td><b>Auto green</b></td><td>Opens Auto green. Says <b>On</b> when it's switched on.</td></tr></tbody></table>
-    <figure class="m2-fig">
-      <img src="{{ 'man2-nba-page.webp' | asset_url }}" width="700" height="1518" loading="lazy"
-        alt="The Auto green page. 1: the Auto green switch, on. 2: Ready, just shoot normally, with a help button. 3: the Build 1 chip under Your build.">
-      <figcaption>Figure AUTO-NBA.2 — Settings › Auto green</figcaption>
-    </figure>
-    <table class="m2-legend"><thead><tr><th>No.</th><th>Name</th><th>What it does</th></tr></thead><tbody>
-      <tr><td><span class="m2-letter m2-letter--num">1</span></td><td><b>Auto green</b></td><td>Switch on to let the EXO let go of shoot for you.</td></tr>
-      <tr><td><span class="m2-letter m2-letter--num">2</span></td><td><b>Status</b></td><td>Learning your timing, then Ready.</td></tr>
-      <tr><td><span class="m2-letter m2-letter--num">3</span></td><td><b>Your build</b></td><td>Pick the player build you're using.</td></tr>
-    </tbody></table>
-  </section>
-
-  <section class="m2-sec" id="p-auto-nba2k27-auto-green--set-it-up">
-    <h2>2. Tell it how you shoot</h2>
-    <ol class="m2-steps">
-      <li>Under <b>Shooting with</b>, switch on the ways you shoot: <b>Square / button shooting</b> ("Hold shoot, your Core lets go") and / or <b>Pro stick shooting</b> ("Pull the right stick down and hold").</li>
-      <li>Under <b>Your meter</b>, pick <b>NBA 2K27 (white meter)</b>.</li>
-      <li>Under <b>Your build</b>, tap the slot for the player build you're using. Tap <b>Rename</b> to name it.</li>
-    </ol>
-    <figure class="m2-fig">
-      <img src="{{ 'exo2-ann-nba-shot-2.webp' | asset_url }}" width="786" height="1289" loading="lazy" alt="The Auto green screen. A: the Auto green switch, lets go of shoot in the green, switched on. B: Learning your timing, 3 of 8 shots, just shoot normally. C: Last shot, Green. Below: Shooting with, Square or button shooting and Pro stick shooting, both on.">
-      <figcaption>Figure AUTO-NBA.3 — Auto green, learning</figcaption>
-    </figure>
-    <table class="m2-legend"><thead><tr><th>Letter</th><th>Name</th><th>What it does</th></tr></thead>
-    <tbody>
-      <tr><td><span class="m2-letter">A</span></td><td><b>Auto green</b></td><td>Turns it on or off.</td></tr>
-      <tr><td><span class="m2-letter">B</span></td><td><b>Learning your timing</b></td><td>How far it is through learning. Just shoot normally.</td></tr>
-      <tr><td><span class="m2-letter">C</span></td><td><b>Last shot</b></td><td>How your last shot was timed: Green, early or late.</td></tr>
-    </tbody></table>
-    <figure class="m2-fig">
-      <img src="{{ 'man2-nba-builds.webp' | asset_url }}" width="700" height="1518" loading="lazy"
-        alt="Your build: Build 1 learned, Sniper learning 9 of 25, Build 3 empty. 1: the build chips. 2: Rename. 3: Start this build over.">
-      <figcaption>Figure AUTO-NBA.4 — Auto green › Your build</figcaption>
-    </figure>
-    <table class="m2-legend"><thead><tr><th>No.</th><th>Name</th><th>What it does</th></tr></thead><tbody>
-      <tr><td><span class="m2-letter m2-letter--num">1</span></td><td><b>Builds</b></td><td>Each build learns its own timing. Tap one to switch.</td></tr>
-      <tr><td><span class="m2-letter m2-letter--num">2</span></td><td><b>Rename</b></td><td>Rename the build.</td></tr>
-      <tr><td><span class="m2-letter m2-letter--num">3</span></td><td><b>Start this build over</b></td><td>Forget its timing and learn again.</td></tr>
-    </tbody></table>
-    <aside class="m2-call m2-call--tip"><p class="m2-call-label">Tip</p><p>Each build keeps its own learning. If the app asks, save the config once so the EXO keeps that build's learning.</p></aside>
-  </section>
-
-  <section class="m2-sec" id="p-auto-nba2k27-auto-green--let-it-learn">
-    <h2>3. Let it learn</h2>
-    <ol class="m2-steps">
-      <li>Play and shoot as you normally do.</li>
-      <li>Watch the status: "Learning your timing: N of M shots - just shoot normally".</li>
-      <li>When it says <b>Ready</b>, it's using your timing.</li>
-    </ol>
-    <p>If your setup changes, it says "Your setup changed, re-learning". Just keep shooting.</p>
-    <figure class="m2-fig">
-      <img src="{{ 'exo2-ann-nba-home-card.webp' | asset_url }}" width="786" height="485" loading="lazy" alt="HOME on an NBA 2K27 config. Above: the EXO Core card, Connected, PS5 Mode. A: the Auto green card, On, Learning your timing, 3 of 8 shots, just shoot normally.">
-      <figcaption>Figure AUTO-NBA.5 — HOME, Auto green card</figcaption>
-    </figure>
-    <table class="m2-legend"><thead><tr><th>Letter</th><th>Name</th><th>What it does</th></tr></thead>
-    <tbody><tr><td><span class="m2-letter">A</span></td><td><b>Auto green</b> card</td><td>Shows the status on HOME. Tap it to open Auto green.</td></tr></tbody></table>
-    <figure class="m2-fig">
-      <img src="{{ 'man2-nba-home-ready.webp' | asset_url }}" width="700" height="1518" loading="lazy"
-        alt="HOME on an NBA 2K27 config. 1: the Auto green card, on, Ready, just shoot normally.">
-      <figcaption>Figure AUTO-NBA.6 — HOME, Auto green ready</figcaption>
-    </figure>
-    <table class="m2-legend"><thead><tr><th>No.</th><th>Name</th><th>What it does</th></tr></thead><tbody>
-      <tr><td><span class="m2-letter m2-letter--num">1</span></td><td><b>Auto green card</b></td><td>Ready means it's timing your shots. Just shoot normally.</td></tr>
-    </tbody></table>
-  </section>
-
-  <section class="m2-sec" id="p-auto-nba2k27-auto-green--fair-play">
-    <h2>Limits and fair play</h2>
-    <ul>
-      <li>Auto green needs the game picture. With no picture it says "No game picture: connect your console through your Core".</li>
-      <li>If both shooting ways are off, it can't help: turn one on.</li>
-      <li>It helps with shot timing. Your shot selection and defence still matter.</li>
-    </ul>
-    <aside class="m2-call m2-call--note"><p class="m2-call-label">Note</p><p>Follow the rules of each game, event and platform you play on. Tournament Mode switches every script off in one tap.</p></aside>
-  </section>
-
-  <section class="m2-sec" id="p-auto-nba2k27-auto-green--check-it-worked">
-    <h2>Check it worked</h2>
-    <aside class="m2-call m2-call--check"><p class="m2-call-label">Check it worked</p>
-      <p>You're set when all of these are true:</p>
-      <ul>
-        <li><b>App:</b> the HOME Auto green card says <b>ON</b> and "Learning your timing" or "Ready".</li>
-        <li><b>App:</b> after a shot, Auto green shows a <b>Last shot</b> line.</li>
-        <li><b>Game:</b> when you hold shoot, the shot is released for you.</li>
-      </ul>
-      <p>Not seeing one? <a href="#p-help">Fix a problem</a></p></aside>
-  </section>
-</article>
