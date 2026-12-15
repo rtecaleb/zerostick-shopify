@@ -127,3 +127,11 @@
   .hero-cta-wrap--dse{padding-bottom:17%}
   .hero-cta-back{padding:8px;gap:6px}
 }
+
+/* ===== product rows: for sale first, then coming soon ===== */
+.m-duo-h{max-width:1040px;margin:0 auto 14px;font-size:20px;font-weight:800;letter-spacing:.02em;text-transform:uppercase;color:#fff}
+.m-duo-h--soon{margin-top:34px}
+.m-soon-badge--pre{background:#6f9bff!important;color:#04120f!important}
+.m-duo-card--8k .m-duo-img{background:#0b0f1a}
+.m-duo-card--8k .m-duo-img img,.m-duo-card--exo .m-duo-img img{object-fit:contain}
+@media (min-width:768px){.m-duo-h{font-size:26px;margin-bottom:18px}.m-duo-h--soon{margin-top:48px}}

@@ -96,7 +96,7 @@
         .then(function (item) {
           addBtn.classList.remove('is-loading');
           if (!toast) { location.href = '/cart'; return; }
-          toast.querySelector('[data-xp-toast-title]').textContent = 'Pre-order added: ' + (item.variant_title || item.title);
+          toast.querySelector('[data-xp-toast-title]').textContent = 'Pre-order added: ' + (function(t){ return /ps5|playstation/i.test(t) ? 'PS5 / PC' : (/xbox/i.test(t) ? 'Xbox / PC' : t); })(item.variant_title || item.title);
           toast.querySelector('[data-xp-toast-sub]').textContent = 'Ships ' + (item.properties && item.properties['Pre-order'] ? item.properties['Pre-order'].replace(/^Ships /, '') : '');
           toast.classList.add('is-on');
           clearTimeout(hideTimer);

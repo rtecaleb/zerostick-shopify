@@ -54,7 +54,7 @@
     endif
   endif
   # Per-version pre-order links: open the product page with that version
-  # already picked (?variant=id), so "PS5 version" really adds the PS5 one.
+  # already picked (?variant=id), so "PS5 / PC version" really adds the PS5 one.
   assign preorder_xbox_url = preorder_url
   assign preorder_ps5_url = preorder_url
   assign exo_product = all_products['zerostick-exo']
@@ -777,14 +777,14 @@
             <li>1 × HDMI cable</li>
             <li>1 × USB-C to USB-A power cable</li>
             <li>1 × braided USB-C to USB-A controller cable</li>
-            <li>PS5 version: the included PS5 auth dongle</li>
+            <li>PS5 / PC version: the included PS5 auth dongle</li>
           </ul>
         </div>
         <div class="x2-card need" data-reveal style="--d:.08s">
           <h3 class="x2-h3">You'll also need</h3>
           <ul>
             <li>A second HDMI cable from the EXO to your TV (or reuse your console's)</li>
-            <li>Xbox version: your own genuine Xbox controller, plugged into AUTH</li>
+            <li>Xbox / PC version: your own genuine Xbox controller, plugged into AUTH</li>
             <li>The free ZeroStick app on your iPhone or Android phone</li>
           </ul>
         </div>
@@ -849,24 +849,24 @@
         <p class="x2-lede">Pick your console. One-time purchase, no account. You're charged when you place your pre-order.</p>
         <div class="x2l-versions">
           <div class="x2l-ver">
-            <h3>Xbox version</h3>
+            <h3>Xbox / PC</h3>
             <p class="amt">$149.99</p>
             <ul>
               <li>Works with Xbox Series X|S / Xbox One and PC</li>
               <li>Plug your own genuine Xbox controller into AUTH</li>
               <li>HDMI cable, power cable and braided controller cable</li>
             </ul>
-            <a class="x2-btn x2-btn--primary x2-btn--lg" href="{{ preorder_xbox_url }}">Pre-order Xbox version</a>
+            <a class="x2-btn x2-btn--primary x2-btn--lg" href="{{ preorder_xbox_url }}">Pre-order Xbox / PC</a>
           </div>
           <div class="x2l-ver">
-            <h3>PS5 version</h3>
+            <h3>PS5 / PC</h3>
             <p class="amt">$169.99</p>
             <ul>
               <li>Works with PS5 and PC</li>
               <li>Includes the PS5 auth dongle</li>
               <li>HDMI cable, power cable and braided controller cable</li>
             </ul>
-            <a class="x2-btn x2-btn--primary x2-btn--lg" href="{{ preorder_ps5_url }}">Pre-order PS5 version</a>
+            <a class="x2-btn x2-btn--primary x2-btn--lg" href="{{ preorder_ps5_url }}">Pre-order PS5 / PC</a>
           </div>
         </div>
         <p class="x2l-ship">{{ ship_line }}</p>
@@ -891,7 +891,7 @@
       </div>
       <div class="x2-faq" style="margin-top:3.2rem">
         <details data-reveal><summary>Which consoles does it work with?</summary>
-          <div class="x2-faq-a"><p>PS5, Xbox Series X|S / Xbox One and PC. Pick the version for your console: the PS5 version includes the PS5 auth dongle; for the Xbox version you plug your own genuine Xbox controller into the AUTH port.</p></div></details>
+          <div class="x2-faq-a"><p>PS5, Xbox Series X|S / Xbox One and PC. Pick the version for your console: the PS5 / PC version includes the PS5 auth dongle; for the Xbox / PC version you plug your own genuine Xbox controller into the AUTH port.</p></div></details>
         <details data-reveal><summary>Do I need an account?</summary>
           <div class="x2-faq-a"><p>No. It's a one-time purchase. The ZeroStick app is free and needs no account.</p></div></details>
         <details data-reveal><summary>Do I need a PC to set it up?</summary>
@@ -913,7 +913,7 @@
       </div>
 
       <div class="x2-fine x2l-fine">
-        <p><b>Pre-orders.</b> {{ ship_line }} Prices: Xbox version $149.99, PS5 version $169.99 (includes the PS5 auth dongle). You're charged when you place your pre-order. One-time purchase.</p>
+        <p><b>Pre-orders.</b> {{ ship_line }} Prices: Xbox / PC version $149.99, PS5 / PC version $169.99 (includes the PS5 auth dongle). You're charged when you place your pre-order. One-time purchase.</p>
         <p><b>Fair play.</b> Follow the rules of each game, event and platform you play on. Tournament Mode switches every script off in one tap.</p>
         <p><b>Game support.</b> Automatic gun detection needs your console's HDMI to run through the EXO.</p>
         <p><b>Pictures.</b> Product images and the 3D model are renders of the final design. The logo lights in your config's colour. App screens are real captures of the ZeroStick app and may change before launch.</p>

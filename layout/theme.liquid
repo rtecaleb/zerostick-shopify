@@ -57,6 +57,9 @@
 
     {% if zs_retired_manual %}
       <meta name="description" content="Set-up guides, how-tos and troubleshooting for the ZeroStick EXO.">
+    {% elsif request.page_type == 'page' and page.template_suffix == 'exo-studio' %}
+      {%- comment -%} The admin body of the EXO Studio page names other products; never show it {%- endcomment -%}
+      <meta name="description" content="EXO Studio is the free ZeroStick PC app for the ZeroStick EXO. Use it to run PC apps made for the EXO, including apps from our Trusted Developers.">
     {% elsif page_description %}
       <meta name="description" content="{{ page_description | escape }}">
     {% endif %}

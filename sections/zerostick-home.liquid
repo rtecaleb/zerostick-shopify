@@ -82,22 +82,18 @@
     <img src="{{ 'zs-why-zerostick.png' | asset_url }}" alt="Why choose ZeroStick: TMR technology out of the box on every controller, interchangeable thumbsticks, smart buttons and trigger add ons" loading="lazy">
   </section>
 
-  <!-- M4. PRODUCT DUO -->
+  <!-- M4. PRODUCTS: for sale now first, then coming soon (owner 2026-12-15) -->
   <section class="m-duo">
+    <h2 class="m-duo-h">Shop now</h2>
     <div class="m-duo-grid">
-      <div class="m-duo-card">
-        {%- assign ps5p = all_products['zerostick-pro-modified-controller-ps5'] -%}
-        <div class="m-duo-img">{% if ps5p.featured_image %}<img src="{{ ps5p.featured_image | image_url: width: 500 }}" alt="ZeroStick Pro PS5 Controller">{% endif %}<span class="m-soon-badge">Coming Soon</span></div>
-        <h3>ZeroStick Pro PS5</h3>
-        <p>A genuine PS5 controller, rebuilt the ZeroStick way. TMR sticks installed, calibrated, and backed by our 5 year stick warranty.</p>
-        <span class="btn m-btn-disabled">Coming Soon</span>
-      </div>
-      <div class="m-duo-card m-duo-card--exo">
-        <a href="/pages/zerostick-exo" class="m-duo-link">
-          <div class="m-duo-img"><picture><source type="image/webp" srcset="{{ 'zs-exo-card.webp' | asset_url }}"><img src="{{ 'zs-exo-card.jpg' | asset_url }}" alt="ZeroStick EXO" width="800" height="800" loading="lazy"></picture><span class="m-soon-badge">Coming Soon</span></div>
-          <h3>ZeroStick EXO</h3>
-          <p>Any controller or mouse and keyboard, on any console, set up from your phone. Ships January&nbsp;22,&nbsp;2027.</p>
-          <span class="btn m-btn-view">Learn More</span>
+      <div class="m-duo-card m-duo-row m-duo-card--exo">
+        <a href="/products/zerostick-exo" class="m-duo-link m-duo-row-link">
+          <div class="m-duo-img m-duo-row-img"><picture><source type="image/webp" srcset="{{ 'zs-exo-card.webp' | asset_url }}"><img src="{{ 'zs-exo-card.jpg' | asset_url }}" alt="ZeroStick EXO" width="800" height="800" loading="lazy"></picture><span class="m-soon-badge m-soon-badge--pre">Pre-order</span></div>
+          <div class="m-duo-row-body">
+            <h3>ZeroStick EXO</h3>
+            <p>Any controller or mouse and keyboard, on any console, set up from your phone. Built-in AI switches your weapon profile when you swap guns. PS5&nbsp;/&nbsp;PC and Xbox&nbsp;/&nbsp;PC versions. Ships January&nbsp;22,&nbsp;2027.</p>
+            <span class="btn m-btn-view">Pre-order</span>
+          </div>
         </a>
       </div>
       <div class="m-duo-card m-duo-row">
@@ -112,7 +108,7 @@
         </a>
       </div>
 
-      <!-- Nintendo row: full-width card under the duo -->
+      <!-- Nintendo row -->
       <div class="m-duo-card m-duo-row">
         {%- assign swp = all_products['zerostick-switch-pro-controller-nintendo'] -%}
         <a href="{{ swp.url }}" class="m-duo-link m-duo-row-link">
@@ -134,6 +130,21 @@
         </a>
       </div>
     </div>
+
+    <h2 class="m-duo-h m-duo-h--soon">Coming soon</h2>
+    <div class="m-duo-grid">
+      <div class="m-duo-card m-duo-row m-duo-card--8k">
+        <a href="/pages/8k-controllers" class="m-duo-link m-duo-row-link">
+          {%- comment -%} No photo of the finished 8K pad exists yet: this is the real render of its controller board {%- endcomment -%}
+          <div class="m-duo-img m-duo-row-img"><picture><source type="image/webp" srcset="{{ 'zs-8k-card.webp' | asset_url }}"><img src="{{ 'zs-8k-card.jpg' | asset_url }}" alt="The ZeroStick 8K controller board (render)" width="800" height="600" loading="lazy"></picture><span class="m-soon-badge">Coming Soon</span></div>
+          <div class="m-duo-row-body">
+            <h3>ZeroStick 8K Controller</h3>
+            <p>Native 8,000&nbsp;Hz polling, TMR sticks and remappable back paddles, in a DualSense shell. Built for PC.</p>
+            <span class="btn m-btn-view">Learn More</span>
+          </div>
+        </a>
+      </div>
+    </div>
   </section>
 
   <!-- M5. REVIEWS (swipe left/right) -->
@@ -151,14 +162,6 @@
     </div>
   </section>
 
-  <!-- M6. VIDEO (placeholder) -->
-  <section class="m-video">
-    <div class="m-video-box">
-      <div class="m-video-play">&#9654;</div>
-      <p>See ZeroStick in action</p>
-      <span>Video coming soon</span>
-    </div>
-  </section>
 
 </div><!-- /.m-only -->
 
