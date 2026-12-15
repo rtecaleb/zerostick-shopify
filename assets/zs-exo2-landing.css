@@ -454,3 +454,5 @@ body:has(.x2l) .site-header{ position:relative; }
 /* 14: body lists and notes at 14 px or more */
 .x2l-legend, .x2l-trust, .x2l-segs li, .x2l-pads li, .x2l-note, .x2l-scan-cap{ font-size:1.4rem; }
 .x2l-trust a.x2-link, .x2l a.x2-link{ display:inline-block; padding:1.2rem 0; }
+@media (max-width:599px){ .x2l-chip--b{ display:none; } }
+@media (max-width:767px){ .x2l-xp-caps{ padding:0 1.6rem; } }
