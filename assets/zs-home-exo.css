@@ -76,11 +76,6 @@
 /* ===== EXO slide + Modules CTA geometry: ONE set per breakpoint (consolidated 2026-12-15; edit here only) ===== */
 /* desktop (>1100) */
 .hero-slide--exo .exo-shot{width:52%;right:1.5%;clip-path:inset(3px)}
-.hero-slide--exo .exo-phone{position:absolute;z-index:1;left:42%;bottom:6%;height:70%;aspect-ratio:420/910;
-  padding:6px;background:#0b0c10;border-radius:30px;
-  box-shadow:0 0 0 1px #30343d,0 0 0 2px #0b0c10,0 26px 50px rgba(0,0,0,.6),0 6px 14px rgba(0,0,0,.4)}
-.hero-slide--exo .exo-phone picture,.hero-slide--exo .exo-phone img{display:block;width:100%;height:100%}
-.hero-slide--exo .exo-phone img{object-fit:cover;object-position:top;border-radius:24px}
 .hero-cta-back{pointer-events:auto;display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px;
   background:rgba(6,8,16,.84);border:1px solid rgba(255,255,255,.10);border-radius:20px;
   box-shadow:0 10px 30px rgba(0,0,0,.45)} /* no backdrop-filter: it would trap the stretched link inside the panel */
@@ -96,9 +91,7 @@
   .hero-slide--exo .exo-small{margin-bottom:14px}
   .hero-slide--exo .exo-btn{min-height:44px;font-size:15px;padding:0 18px}
   .hero-slide--exo .exo-shot{width:45%;right:1%}
-  .hero-slide--exo .exo-phone{left:auto;right:47%;bottom:auto;top:50%;transform:translateY(-50%);height:74%;padding:4px;border-radius:20px}
-  .hero-slide--exo .exo-phone img{border-radius:16px}
-  .hero-cta-back{padding:8px;gap:6px;border-radius:16px}
+      .hero-cta-back{padding:8px;gap:6px;border-radius:16px}
   .hero-cta-back .hero-cta{min-height:44px;font-size:15px}
 }
 @media (max-width:899px) and (min-width:768px){
@@ -111,9 +104,7 @@
   .hero-slide--exo .exo-glow--b{width:90%;left:30%;top:20%}
   .hero-slide--exo .exo-floor{left:-10%;right:-10%;top:30%;bottom:auto;height:16%}
   .hero-slide--exo .exo-shot{left:-4%;right:auto;width:74%;top:10%;transform:none}
-  .hero-slide--exo .exo-phone{left:auto;right:4%;top:6%;bottom:auto;height:30%;padding:3px;border-radius:16px}
-  .hero-slide--exo .exo-phone img{border-radius:13px}
-  .hero-slide--exo .exo-copy{align-items:flex-end;padding:0 22px 46px;text-align:center}
+      .hero-slide--exo .exo-copy{align-items:flex-end;padding:0 22px 46px;text-align:center}
   .hero-slide--exo .exo-copy-in{max-width:none;width:100%}
   .hero-slide--exo .exo-eyebrow{margin-bottom:8px}
   .hero-slide--exo .exo-title{font-size:34px;margin-bottom:10px}
@@ -139,3 +130,24 @@
 .hero-dot{width:24px!important;height:24px!important;padding:8px!important;background-clip:content-box!important;box-sizing:border-box}
 .hero-dots{gap:2px!important}
 @media (min-width:768px){.m-story{padding:44px 32px!important}}
+
+/* ===== v6 (owner 2026-12-15): zoomed app crop under the EXO, centred on it; no phone frame ===== */
+.hero-slide--exo .exo-crop{position:absolute;z-index:1;aspect-ratio:960/592;border-radius:14px;overflow:hidden;
+  box-shadow:0 0 0 1px rgba(255,255,255,.08),0 18px 40px rgba(0,0,0,.55),0 0 46px rgba(111,155,255,.16)}
+.hero-slide--exo .exo-crop img{display:block;width:100%;height:100%;object-fit:cover;animation:none!important}
+/* desktop: EXO upper right, crop centred under it */
+.hero-slide--exo .exo-shot{width:46%;right:3%;top:3%;transform:none}
+.hero-slide--exo .exo-crop{width:24%;left:auto;right:14%;bottom:5%}
+@media (max-width:1100px) and (min-width:768px){
+  .hero-slide--exo .exo-shot{width:48%;right:2%;top:2%}
+  .hero-slide--exo .exo-crop{width:25%;right:13.5%;bottom:5%;border-radius:10px}
+}
+@media (max-width:767px){
+  .hero-slide--exo .exo-shot{left:9%;right:auto;width:82%;top:1.5%}
+  .hero-slide--exo .exo-crop{width:52%;left:24%;right:auto;top:27%;bottom:auto;border-radius:10px}
+  .hero-slide--exo .exo-copy{padding-bottom:40px}
+  .hero-slide--exo .exo-title{font-size:30px;margin-bottom:8px}
+  .hero-slide--exo .exo-sub{font-size:14px;line-height:1.45;max-width:36ch;margin-bottom:6px}
+  .hero-slide--exo .exo-small{margin-bottom:12px}
+  .hero-slide--exo .exo-eyebrow{margin-bottom:6px}
+}
