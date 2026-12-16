@@ -19,8 +19,9 @@
         <a href="/account/login" class="nav-icon-btn" title="Account">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
         </a>
-        <a href="/cart" class="nav-icon-btn" title="Cart">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <a href="{{ routes.cart_url }}" class="nav-icon-btn nav-cart" title="Cart" aria-label="Cart, {{ cart.item_count }} item{% unless cart.item_count == 1 %}s{% endunless %}" data-zs-cart-link>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="nav-cart-count" data-zs-cart-count{% if cart.item_count == 0 %} hidden{% endif %}>{{ cart.item_count }}</span>
         </a>
       </div>
     </div>
@@ -93,3 +94,35 @@
   "settings": []
 }
 {% endschema %}
+
+{%- comment -%} Live cart count: refreshes after any cart change on the page (theme events or our own fetches) {%- endcomment -%}
+<style>
+  .nav-cart{position:relative}
+  .nav-cart-count{position:absolute;top:3px;right:1px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;
+    background:#6f9bff;color:#04120f;font:800 11px/18px system-ui,sans-serif;text-align:center;box-shadow:0 0 0 2px #0d1117;pointer-events:none}
+  .nav-cart-count[hidden]{display:none}
+</style>
+<script>
+  (function(){
+    function paint(n){
+      document.querySelectorAll('[data-zs-cart-count]').forEach(function(el){ el.textContent = n > 99 ? '99+' : n; el.hidden = !n; });
+      document.querySelectorAll('[data-zs-cart-link]').forEach(function(a){ a.setAttribute('aria-label','Cart, '+n+' item'+(n===1?'':'s')); });
+    }
+    var t;
+    function refresh(){ clearTimeout(t); t=setTimeout(function(){
+      fetch('/cart.js',{credentials:'same-origin',headers:{'Accept':'application/json'}}).then(function(r){return r.json()}).then(function(c){ paint(c.item_count); }).catch(function(){});
+    },150); }
+    var f = window.fetch;
+    window.fetch = function(input, init){
+      var p = f.apply(this, arguments);
+      try {
+        var u = typeof input === 'string' ? input : (input && input.url) || '';
+        if (/\/cart\/(add|change|update|clear)/.test(u)) p.then(refresh, refresh);
+      } catch(e){}
+      return p;
+    };
+    if (typeof subscribe === 'function' && typeof PUB_SUB_EVENTS !== 'undefined') subscribe(PUB_SUB_EVENTS.cartUpdate, refresh);
+    document.addEventListener('cart:updated', refresh);
+    window.addEventListener('pageshow', function(e){ if (e.persisted) refresh(); });
+  })();
+</script>

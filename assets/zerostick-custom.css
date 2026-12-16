@@ -686,3 +686,9 @@ body.template-cart .cart-item__totals { order: 4 !important; text-align: right !
 }
 
 @media (max-width: 599px) { footer .footer-brand img.zs-footer-logo { width: 260px !important; } }
+
+/* Cart (owner bug 2026-12-15): the mobile-only total cell (dl/dd of item options) overlapped the
+   quantity cell on desktop and swallowed taps on the remove button. Keep the controls on top. */
+body.template-cart td.cart-item__quantity { position: relative !important; z-index: 2 !important; }
+body.template-cart td.cart-item__totals { position: relative; z-index: 1; }
+body.template-cart cart-remove-button a, body.template-cart cart-remove-button button { min-width: 44px !important; min-height: 44px !important; }
