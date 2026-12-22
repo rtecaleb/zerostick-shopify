@@ -2,8 +2,13 @@
   "sections": {
     "main": {
       "type": "zerostick-exo-v3",
-      "settings": {}
+      "settings": {
+        "pictures_ready": "none",
+        "discord_url": "https://discord.gg/qXTrrMYanb"
+      }
     }
   },
-  "order": ["main"]
+  "order": [
+    "main"
+  ]
 }
