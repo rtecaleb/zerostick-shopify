@@ -56,6 +56,8 @@ Your worker stays as it is. Start it from a small file of your own.
 @code port_worker.py
 @end
 
+@info For a GCV worker, `exo-check` may print `capture={"device": 0}`. The standard Runtime does not open capture cards. Pass your own pictures with `frames=`, as above.
+
 `is_present()` answers quickly, never asks the player to sign in and changes nothing.
 
 ## 3. Your script {#script}

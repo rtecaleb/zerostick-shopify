@@ -137,6 +137,7 @@ stats = exo.run_gcv(GCVWorker, app_id=<span class="s">"</span><span class="s">co
                     frames=exo.no_capture(fps=60), max_frames=120)
 print(stats.summary())</pre>
 </div></div>
+<div class="callout "><p>For a GCV worker, <code>exo-check</code> may print <code>capture={&quot;device&quot;: 0}</code>. The standard Runtime does not open capture cards. Pass your own pictures with <code>frames=</code>, as above.</p></div>
 <p><code>is_present()</code> answers quickly, never asks the player to sign in and changes nothing.</p>
 <h2 id="script">3. Your script</h2>
 <p>The <code>.gpc</code> that reads your data is the same file. The EXO takes the <strong>source</strong>, or a file made with <a href="/pages/developers?view=dev-packaging#exo-gpc">exo-gpc</a>. It does not take scripts compiled for other devices. Put it in a slot once with EXO Studio or the EXO app, or from your program with <code>install_gpc(source, 1)</code>.</p>

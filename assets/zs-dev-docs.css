@@ -290,3 +290,5 @@
 .zsdd .prose>ul,.zsdd .prose .tabpanel>ul{list-style:disc}
 .zsdd .prose>ul>li::marker{color:#8fa0b8}
 @media (max-width:760px){.zsdd .hero{padding-bottom:40px}}
+.zsdd .zsdd-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:16px 0}
+.zsdd .zsdd-row figure{margin:0}

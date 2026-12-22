@@ -15,9 +15,13 @@ If your program skips that, the player still gets a small sign-in window from th
 
 ## What the player sees {#player}
 
-@pic dev-docs-signin-gate-intro.png|1280|800|A dark window titled Sign in with your EXO account, with a Not now button and a Sign in button.|1. Your program asks. The player presses Sign in.
-@pic dev-docs-signin-gate-waiting.png|1280|800|A window titled Finish signing in in your browser, showing a short code and a Cancel button.|2. The browser opens. The code is for people who approve on a phone.
-@pic dev-docs-signin-gate-done.png|1280|800|A window that says You're signed in.|3. Done, for every EXO program on this PC.
+<div class="zsdd-row">
+
+@pic zs-dev-signin-1.webp|0|0|A dark window titled Sign in with your EXO account, with a Not now button and a Sign in button.|1. Your program asks. The player presses Sign in.
+@pic zs-dev-signin-2.webp|0|0|A window titled Finish signing in in your browser, showing a short code and a Cancel button.|2. The browser opens. The code is for people who approve on a phone.
+@pic zs-dev-signin-3.webp|0|0|A window that says You're signed in.|3. Done, for every EXO program on this PC.
+
+</div>
 
 These windows are what a web page or an Electron app shows. A Python, Node, C, C++ or C# program gets the same browser page, and can show the code in its own window.
 

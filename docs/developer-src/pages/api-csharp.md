@@ -47,7 +47,7 @@ A `Feedback` has `Actual` and `Val` (42 numbers each), `Led`, `LedRgb`, `Ffb` an
 | `InstallGpc(source, slot)`, `Flush()` | install a script; drop waiting reports |
 | `Reopen()`, `Cancel()` | connect again in place; wake every waiting read |
 
-`ZeroStick.Exo.T2py` has the t2py names: `T2.Init`, `T2.LastError`, `T2.PackValues`, `T2.Shutdown` and `Titan2`. Add `T2py.cs` to your project for them.
+`ZeroStick.Exo.T2py` has the t2py names: `T2.Init`, `T2.LastError`, `T2.PackValues`, `T2.Shutdown` and `Titan2`, in the same DLL.
 
 Other functions: `Exo.EnsureReady(appId)`, `Exo.Version`, `Exo.OpenUrl(url)`.
 

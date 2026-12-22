@@ -50,11 +50,11 @@ Two files with the same name in one folder. EXO Studio opens the `.py` and finds
 1. Open **Vision** and choose a picture: your capture device, a video file or a practice source.
 2. Open `red_finder.py`. Studio finds the script beside it.
 3. Press **Send and run**.
-4. Look at **Data to the Core**: every byte you send, read the way the script reads it.
+4. Turn on **Advanced** and look at **Data and timing**: every byte you send, read the way the script reads it.
 
 No EXO? In the Device panel choose **Use the simulator**.
 
-@pic zs-studio-vision-adv.webp|1600|1000|EXO Studio's Vision page with a picture, a vision script and its two side panels.|Vision, with the script's data and timing beside the picture.
+@pic zs-studio-vision-adv.webp|0|0|EXO Studio's Vision page before anything runs: the picture in the middle, the script and its partner beside it, and the data sent to the EXO below.|Vision with Advanced on. The script, its partner and the data they share sit beside the picture.
 
 ### Or start from a template
 

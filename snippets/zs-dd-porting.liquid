@@ -253,7 +253,7 @@ t2 = t2py.Titan2()
 
 <span class="k">with</span> TitanBridge(app_id=<span class="s">"</span><span class="s">com.example.mytool</span><span class="s">"</span>) <span class="k">as</span> t:
     t.install_gpc(open(<span class="s">"</span><span class="s">bridge.gpc</span><span class="s">"</span>).read(), 1)    <span class="c"># your receiver, once</span>
-    t.send(lx=30, ly=-10)
+    t.send(lx=30)
     tap(t, <span class="s">"</span><span class="s">A</span><span class="s">"</span>, 0.12)</pre>
 <p>Your receiver reads the same bytes as before: 0xAA, the command, four signed stick bytes, two button bytes and two trigger bytes. No receiver? <code>TitanBridge(mode=&quot;input&quot;)</code> sends the values as controller input.</p>
 <h2 id="differences">What is different on the EXO</h2>

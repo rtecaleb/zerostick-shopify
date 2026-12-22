@@ -123,6 +123,8 @@ def pic(line):
     name, w, h, alt, cap = [x.strip() for x in line.split("|")]
     if not os.path.isfile(os.path.join(THEME, "assets", name)):
         return ""
+    from PIL import Image
+    w, h = Image.open(os.path.join(THEME, "assets", name)).size       # the file's own size
     return ('<figure class="zsdd-fig"><img src="{%% endraw %%}{{ \'%s\' | asset_url }}{%% raw %%}" width="%s" height="%s" '
             'alt="%s" loading="lazy"><figcaption>%s</figcaption></figure>' % (name, w, h, html.escape(alt), html.escape(cap)))
 

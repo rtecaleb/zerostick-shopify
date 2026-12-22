@@ -19,6 +19,8 @@ Tell us what it does and how it talks to its device today. We will help you test
 
 ## Trusted Developers {#apply}
 
+@pic zs-studio-developers.webp|0|0|EXO Studio's Developers page, saying that no developers are listed yet.|The same list inside EXO Studio.
+
 [Trusted Developers](@trusted) is a list of links, on this site and inside EXO Studio: your name, what you make, your website and your Discord. There is no shop, no payment and no fee.
 
 To be listed, send us:
@@ -27,9 +29,8 @@ To be listed, send us:
 - your program's name and app id
 - one line about what it does
 - your website and Discord links
-- a way for us to try it
 
-We look at whether it does what it says and does nothing harmful, such as collecting players' data or hiding other software.
+We check who you are before we list you. We do not rate your work, sell it or control it.
 
 **Not listed?** Your program works just the same. The Runtime and the SDK never read the list. If a listing is taken down, only the link goes away.
 

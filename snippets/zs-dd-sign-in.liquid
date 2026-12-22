@@ -4,9 +4,11 @@
 <p>If your program skips that, the player still gets a small sign-in window from the Runtime when your program starts. Until they sign in, start answers <code>sign_in_required</code> and nothing you send reaches the EXO.</p>
 <div class="callout ok"><p>Your program never sees a password, an email address or a token. Playing with the EXO itself needs no account at all.</p></div>
 <h2 id="player">What the player sees</h2>
-<figure class="zsdd-fig"><img src="{% endraw %}{{ 'dev-docs-signin-gate-intro.png' | asset_url }}{% raw %}" width="1280" height="800" alt="A dark window titled Sign in with your EXO account, with a Not now button and a Sign in button." loading="lazy"><figcaption>1. Your program asks. The player presses Sign in.</figcaption></figure>
-<figure class="zsdd-fig"><img src="{% endraw %}{{ 'dev-docs-signin-gate-waiting.png' | asset_url }}{% raw %}" width="1280" height="800" alt="A window titled Finish signing in in your browser, showing a short code and a Cancel button." loading="lazy"><figcaption>2. The browser opens. The code is for people who approve on a phone.</figcaption></figure>
-<figure class="zsdd-fig"><img src="{% endraw %}{{ 'dev-docs-signin-gate-done.png' | asset_url }}{% raw %}" width="1280" height="800" alt="A window that says You&#x27;re signed in." loading="lazy"><figcaption>3. Done, for every EXO program on this PC.</figcaption></figure>
+<div class="zsdd-row">
+<figure class="zsdd-fig"><img src="{% endraw %}{{ 'zs-dev-signin-1.webp' | asset_url }}{% raw %}" width="500" height="360" alt="A dark window titled Sign in with your EXO account, with a Not now button and a Sign in button." loading="lazy"><figcaption>1. Your program asks. The player presses Sign in.</figcaption></figure>
+<figure class="zsdd-fig"><img src="{% endraw %}{{ 'zs-dev-signin-2.webp' | asset_url }}{% raw %}" width="500" height="360" alt="A window titled Finish signing in in your browser, showing a short code and a Cancel button." loading="lazy"><figcaption>2. The browser opens. The code is for people who approve on a phone.</figcaption></figure>
+<figure class="zsdd-fig"><img src="{% endraw %}{{ 'zs-dev-signin-3.webp' | asset_url }}{% raw %}" width="500" height="360" alt="A window that says You&#x27;re signed in." loading="lazy"><figcaption>3. Done, for every EXO program on this PC.</figcaption></figure>
+</div>
 <p>These windows are what a web page or an Electron app shows. A Python, Node, C, C++ or C# program gets the same browser page, and can show the code in its own window.</p>
 <h2 id="lasts">When it ends</h2>
 <ul>

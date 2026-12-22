@@ -161,8 +161,12 @@
 <td>once at the start, then every millisecond</td>
 </tr>
 <tr>
-<td><code>combo_run</code>, <code>combo_stop</code>, <code>combo_running</code></td>
-<td>start and stop a combo, and ask if it runs. Combos run before <code>main</code></td>
+<td><code>combo_run(A)</code>, <code>combo_stop(A)</code></td>
+<td>start and stop a combo. Combos run before <code>main</code></td>
+</tr>
+<tr>
+<td><code>combo_running(A)</code></td>
+<td>ask if it runs. Needs <code>#include &lt;titanone.gph&gt;</code> at the top</td>
 </tr>
 <tr>
 <td><code>wait(ms)</code></td>
@@ -255,8 +259,12 @@
 <td>the eight slots</td>
 </tr>
 <tr>
-<td><code>ffb_set</code>, <code>ffb_get</code>, <code>led_set</code>, <code>led_get</code></td>
-<td>rumble and lights</td>
+<td><code>ffb_set(FFB_1, v, ms)</code>, <code>ffb_get(FFB_1, &amp;ms)</code></td>
+<td>rumble, motors <code>FFB_1</code> to <code>FFB_4</code></td>
+</tr>
+<tr>
+<td><code>led_set(LED_1, v, ms)</code>, <code>led_get(LED_1, &amp;ms)</code></td>
+<td>lights, <code>LED_1</code> to <code>LED_4</code></td>
 </tr>
 <tr>
 <td><code>printf(&quot;...&quot;)</code></td>
@@ -267,7 +275,7 @@
 <td>an EXO Studio macro beside the script</td>
 </tr>
 <tr>
-<td><code>key_set</code>, <code>mouse_set</code></td>
+<td><code>key_set(key, v)</code>, <code>mouse_set(axis, v)</code></td>
 <td>keyboard and mouse output</td>
 </tr>
 </tbody>

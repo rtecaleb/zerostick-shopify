@@ -40,6 +40,8 @@ Save this as `hello`, with your language's ending.
 
 ## 3. Run it {#run}
 
+The commands in these pages are for **Command Prompt**: open Start, type `cmd`, press Enter. PowerShell needs `.\` before a program's name.
+
 @tabset run
 @tab Python
 ```sh

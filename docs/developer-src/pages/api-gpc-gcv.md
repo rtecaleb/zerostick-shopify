@@ -35,7 +35,8 @@ A console gets only what its own controller has.
 | Function | What it does |
 |---|---|
 | `init { }`, `main { }` | once at the start, then every millisecond |
-| `combo_run`, `combo_stop`, `combo_running` | start and stop a combo, and ask if it runs. Combos run before `main` |
+| `combo_run(A)`, `combo_stop(A)` | start and stop a combo. Combos run before `main` |
+| `combo_running(A)` | ask if it runs. Needs `#include <titanone.gph>` at the top |
 | `wait(ms)` | in a combo. `wait(0)` is one pass |
 | `call(Other)` | runs another combo, then carries on two passes after it ends |
 | `system_time()`, `elapsed_time()` | milliseconds |
@@ -67,10 +68,11 @@ With nothing sent yet, reads give 0. Later they keep the last frame.
 |---|---|
 | `pmem_load()`, `pmem_read`, `pmem_write`, `pmem_save()` | 128 bytes for each slot, saved with the config |
 | `mslot_get()`, `mslot_load(n)`, `mslot_check(n)` | the eight slots |
-| `ffb_set`, `ffb_get`, `led_set`, `led_get` | rumble and lights |
+| `ffb_set(FFB_1, v, ms)`, `ffb_get(FFB_1, &ms)` | rumble, motors `FFB_1` to `FFB_4` |
+| `led_set(LED_1, v, ms)`, `led_get(LED_1, &ms)` | lights, `LED_1` to `LED_4` |
 | `printf("...")` | text, shown in EXO Studio |
 | `macro_run("Dodge.gmk")`, `macro_stop()` | an EXO Studio macro beside the script |
-| `key_set`, `mouse_set` | keyboard and mouse output |
+| `key_set(key, v)`, `mouse_set(axis, v)` | keyboard and mouse output |
 
 Text that starts with `GCMD:ComputerVision.Start`, `.Stop` or `.PY:` controls the vision half in EXO Studio. `SPEECH:` is read aloud.
 

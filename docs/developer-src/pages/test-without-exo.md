@@ -16,6 +16,8 @@ Both are on [Downloads](@downloads).
 
 ## Run your program {#run}
 
+Use Command Prompt: open Start, type `cmd`, press Enter.
+
 1. **Stop the Runtime** if it is running. It is waiting for a real EXO.
 
 ```sh
