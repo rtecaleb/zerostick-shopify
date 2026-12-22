@@ -22,6 +22,10 @@
 -%}
 {{ 'zs-home-exo.css' | asset_url | stylesheet_tag }}
 {{ 'zs-refresh.css' | asset_url | stylesheet_tag }}
+{%- comment -%} Motion layer (branch web/motion-1221): the "how it connects" drawing, rise-in, hover and press. See assets/zs-motion.css. {%- endcomment -%}
+{{ 'zs-motion.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'zs-motion.js' | asset_url }}" defer></script>
+{% render 'zs-motion-illo', kind: 'sprite' %}
 
 <div class="zh">
 
@@ -50,15 +54,34 @@
     </div>
   </section>
 
+  {%- comment -%} 1b. HOW IT CONNECTS: the home page's one big moment. The drawing completes as you scroll
+       (data-zm-progress, assets/zs-motion.js). Words are the same claims as the EXO page. Shows complete
+       without JavaScript and with reduced motion. {%- endcomment -%}
+  <section class="zm-connect" data-zm-progress aria-labelledby="zm-connect-h">
+    <div class="zh-wrap">
+      <p class="zh-eyebrow">How the EXO works</p>
+      <h2 class="zh-h2" id="zm-connect-h">Plug in what you love. Play where you want.</h2>
+      <p class="zm-lede">The EXO sits between your controls and your console. It turns whatever you plug in into the controller your console expects.</p>
+      {% render 'zs-motion-illo', kind: 'connect' %}
+      <ol class="zm-steps">
+        <li style="--a:.02"><b>Plug in your controls</b><span>Any controller, or a mouse and keyboard, over USB.</span></li>
+        <li style="--a:.46"><b>Set it up from your phone</b><span>The free ZeroStick app for iPhone and Android, over Bluetooth.</span></li>
+        <li style="--a:.58"><b>Your console sees a controller</b><span>Works with PS5, Xbox Series X|S / Xbox One and PC.</span></li>
+        <li style="--a:.9"><b>HDMI passes through</b><span>From your console, through the EXO, to your TV. Needed for automatic gun detection.</span></li>
+      </ol>
+      <p class="zm-more"><a href="/pages/zerostick-exo" class="zh-btn">See how it works</a></p>
+    </div>
+  </section>
+
   {%- comment -%} 2. ONE LINE + WHY: real text, three points. {%- endcomment -%}
   <section class="zh-sec zh-why">
     <div class="zh-wrap">
       <p class="zh-eyebrow">Why ZeroStick</p>
       <h2 class="zh-h2">We built the last controller you'll need.</h2>
       <ul class="zh-points">
-        <li><b>Drift-free TMR sticks</b><span>On every model, out of the box.</span></li>
-        <li><b>Thumbsticks swap 1:1</b><span>With DualSense Edge OEM modules.</span></li>
-        <li><b>Smart buttons and triggers</b><span>As add-ons, when you want them.</span></li>
+        <li data-zm-reveal style="--i:0"><b>Drift-free TMR sticks</b><span>On every model, out of the box.</span></li>
+        <li data-zm-reveal style="--i:1"><b>Thumbsticks swap 1:1</b><span>With DualSense Edge OEM modules.</span></li>
+        <li data-zm-reveal style="--i:2"><b>Smart buttons and triggers</b><span>As add-ons, when you want them.</span></li>
       </ul>
     </div>
   </section>
@@ -69,7 +92,7 @@
       <p class="zh-eyebrow">Shop</p>
       <h2 class="zh-h2">Pick your upgrade.</h2>
       <ul class="zh-grid">
-        <li class="zh-card zh-card--exo">
+        <li class="zh-card zh-card--exo" data-zm-reveal style="--i:0">
           <a href="/products/zerostick-exo">
             <span class="zh-card-img"><picture><source type="image/webp" srcset="{{ 'zs-banner-exo-640.webp' | asset_url }}"><img src="{{ 'zs-banner-exo-1000.jpg' | asset_url }}" alt="ZeroStick EXO" width="1000" height="515" loading="lazy"></picture></span>
             <span class="zh-badge zh-badge--pre">Pre-order</span>
@@ -78,7 +101,7 @@
             <span class="zh-btn zh-btn--primary">Pre-order</span>
           </a>
         </li>
-        <li class="zh-card">
+        <li class="zh-card" data-zm-reveal style="--i:1">
           <a href="{{ dsep.url | default: '/collections/all' }}">
             <span class="zh-card-img zh-card-img--sq">{% if dsep.featured_image %}<img src="{{ dsep.featured_image | image_url: width: 600 }}" alt="ZeroStick DSE Module" width="600" height="600" loading="lazy">{% endif %}</span>
             <b class="zh-card-t">DSE Modules</b>
@@ -86,7 +109,7 @@
             <span class="zh-btn">View options</span>
           </a>
         </li>
-        <li class="zh-card">
+        <li class="zh-card" data-zm-reveal style="--i:2">
           <a href="{{ swp.url | default: '/collections/all' }}">
             <span class="zh-card-img zh-card-img--sq">{% if swp.featured_image %}<img src="{{ swp.featured_image | image_url: width: 600 }}" alt="ZeroStick Nintendo Switch 2 Controller" width="600" height="600" loading="lazy">{% endif %}</span>
             <b class="zh-card-t">Nintendo Switch 2</b>
@@ -94,7 +117,7 @@
             <span class="zh-btn">Shop Nintendo</span>
           </a>
         </li>
-        <li class="zh-card">
+        <li class="zh-card" data-zm-reveal style="--i:3">
           <a href="/pages/8k-controllers">
             <span class="zh-card-img zh-card-img--sq"><picture><source type="image/webp" srcset="{{ 'zs-8k-card.webp' | asset_url }}"><img src="{{ 'zs-8k-card.jpg' | asset_url }}" alt="The ZeroStick 8K controller board (render from its design)" width="1200" height="900" loading="lazy"></picture></span>
             <span class="zh-badge">Coming soon · PC only</span>
@@ -109,7 +132,7 @@
 
   {%- comment -%} 4. DSE band (was the second hero slide). Same banner art and link. Inside .zh-wrap so its edges line up
        with the shop cards. The banner files have a grey strip baked into their last rows; zs-refresh.css crops it off. {%- endcomment -%}
-  <section class="zh-dse"><div class="zh-wrap">
+  <section class="zh-dse" data-zm-reveal><div class="zh-wrap">
     <a class="zh-dse-link" href="{{ dsep.url | default: '/products/zerostick-pro-custom-tmr-hall-effect-joystick-module-compatible-with-ps5-dualsense-edge-tmr-drift-free-magnetic-stick-replacement-1x-high-precision-long-life-design' }}">
       <picture>
         <source media="(max-width: 767px)" type="image/webp" srcset="{{ 'zs-banner-dse-mobile.webp' | asset_url }}">

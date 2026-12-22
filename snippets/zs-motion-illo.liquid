@@ -1,0 +1,226 @@
+{%- comment -%}
+  ZeroStick illustrations, one drawing style (branch web/motion-1221).
+
+  Every drawing on the site that is not a photo or a real app screenshot comes
+  from this file, so they all look like one family:
+    - thin rounded outlines in ice blue (the text colour of the page)
+    - dark panel fills, one accent colour (blue), cyan for Bluetooth and the
+      gun reader, violet for HDMI (same colours as the EXO page legend)
+    - flat, front-on shapes. The console, TV, pad, mouse and keyboard are
+      generic shapes on purpose: no real product is copied.
+
+  Usage:
+    render 'zs-motion-illo', kind: 'sprite'    once per page, before any other kind
+    render 'zs-motion-illo', kind: 'connect'   how it connects (home page)
+    render 'zs-motion-illo', kind: 'gun'       gun detection, made-up scene
+    render 'zs-motion-illo', kind: 'phone'     phone setup over Bluetooth
+    render 'zs-motion-illo', kind: 'access'    controls that fit you
+
+  Styles and movement: assets/zs-motion.css. Scroll link: assets/zs-motion.js.
+  Without JavaScript, and with reduced motion, every drawing shows complete
+  and still.
+{%- endcomment -%}
+
+{%- if kind == 'sprite' -%}
+  {%- comment -%} The device shapes, drawn once and reused. Hidden; other drawings point at them. {%- endcomment -%}
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="zm-exo-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b3a63"/><stop offset="1" stop-color="#0b1730"/></linearGradient>
+    </defs>
+    <symbol id="zm-pad" viewBox="0 0 160 100">
+      <path class="zm-f" d="M44 14h72c16 0 28 10 32 26l8 34c3 12-4 22-15 22-8 0-13-5-18-12l-8-12H45l-8 12c-5 7-10 12-18 12C8 96 1 86 4 74l8-34c4-16 16-26 32-26z"/>
+      <path class="zm-o" d="M42 42h12M48 36v12"/>
+      <circle class="zm-o" cx="64" cy="59" r="6"/><circle class="zm-o" cx="96" cy="59" r="6"/>
+      <circle class="zm-o" cx="112" cy="33" r="3.5"/><circle class="zm-o" cx="102" cy="43" r="3.5"/><circle class="zm-o" cx="112" cy="53" r="3.5"/>
+      <circle class="zm-af" cx="122" cy="43" r="4"/>
+    </symbol>
+    <symbol id="zm-mouse" viewBox="0 0 50 80">
+      <rect class="zm-f" x="4" y="4" width="42" height="72" rx="21"/>
+      <path class="zm-o zm-d" d="M25 4v10M25 28v6"/>
+      <rect class="zm-af" x="22" y="15" width="6" height="12" rx="3"/>
+    </symbol>
+    <symbol id="zm-kb" viewBox="0 0 150 60">
+      <rect class="zm-f" x="3" y="3" width="144" height="54" rx="10"/>
+      <path class="zm-keys" d="M17 18h116M17 30h116"/>
+      <path class="zm-keys zm-keys--bar" d="M50 43h50"/>
+      <path class="zm-keys" d="M17 43h18M115 43h18"/>
+    </symbol>
+    <symbol id="zm-console" viewBox="0 0 80 170">
+      <rect class="zm-f" x="6" y="4" width="68" height="162" rx="12"/>
+      <path class="zm-o zm-a" d="M24 30h32"/>
+      <path class="zm-o zm-d" d="M24 52h32M24 62h32M24 72h32"/>
+      <circle class="zm-af" cx="40" cy="142" r="4"/>
+    </symbol>
+    <symbol id="zm-tv" viewBox="0 0 180 130">
+      <rect class="zm-f" x="4" y="4" width="172" height="100" rx="10"/>
+      <path class="zm-o zm-d" d="M16 88l32-34 22 20 28-30 40 44"/>
+      <circle class="zm-o zm-d" cx="142" cy="32" r="8"/>
+      <path class="zm-o" d="M90 104v20M66 124h48"/>
+    </symbol>
+    <symbol id="zm-phone" viewBox="0 0 60 104">
+      <rect class="zm-f" x="4" y="4" width="52" height="96" rx="11"/>
+      <path class="zm-o zm-d" d="M24 13h12M14 40h32M14 58h32M14 76h32"/>
+      <circle class="zm-af" cx="34" cy="40" r="4"/><circle class="zm-af" cx="22" cy="58" r="4"/><circle class="zm-af" cx="38" cy="76" r="4"/>
+    </symbol>
+    <symbol id="zm-exo" viewBox="0 0 240 152">
+      <rect class="zm-exo-body" x="3" y="3" width="234" height="146" rx="22" fill="url(#zm-exo-fill)"/>
+      <rect class="zm-o zm-d" x="14" y="14" width="212" height="124" rx="14"/>
+      <circle class="zm-o zm-a" cx="66" cy="76" r="22"/><circle class="zm-af" cx="66" cy="76" r="7"/>
+      <text class="zm-t zm-t--exo" x="104" y="90">EXO</text>
+    </symbol>
+  </svg>
+
+{%- elsif kind == 'connect' -%}
+  {%- comment -%}
+    HOW IT CONNECTS. The lines draw themselves as the page scrolls: the scroll
+    script writes --zp (0 to 1) on the parent, and each line and device has its
+    own window (--a = where it starts, --s = how long it takes). With no script
+    --zp stays 1, so the whole picture shows.
+    Two drawings: a wide one for tablets and computers, a tall one for phones.
+  {%- endcomment -%}
+  <svg class="zm-illo zm-connect-d" viewBox="0 0 1200 440" role="img" aria-labelledby="zm-con-t zm-con-d">
+    <title id="zm-con-t">How the ZeroStick EXO connects</title>
+    <desc id="zm-con-d">Your controller, mouse and keyboard plug into the EXO over USB. The EXO plugs into your PS5, Xbox or PC as a controller. The console's HDMI goes into the EXO and out to your TV. The ZeroStick phone app talks to the EXO over Bluetooth.</desc>
+    <path class="zm-ln" pathLength="1" style="--a:.05;--s:.28" d="M226 95C340 95 380 190 480 196"/>
+    <path class="zm-ln" pathLength="1" style="--a:.1;--s:.28" d="M262 298C350 298 390 250 480 246"/>
+    <path class="zm-ln" pathLength="1" style="--a:.42;--s:.18" d="M720 196H880"/>
+    <path class="zm-ln zm-ln--bt" pathLength="1" style="--a:.36;--s:.12" d="M600 110V144"/>
+    <path class="zm-ln zm-ln--hdmi" pathLength="1" style="--a:.62;--s:.15" d="M880 250H720"/>
+    <path class="zm-ln zm-ln--hdmi" pathLength="1" style="--a:.76;--s:.2" d="M600 296C600 410 1090 420 1090 284"/>
+    <circle class="zm-dot" r="6" style="offset-path:path('M226 95C340 95 380 190 480 196L880 196')"/>
+    <text class="zm-t zm-tag" x="800" y="184" text-anchor="middle">USB</text>
+    <text class="zm-t zm-tag zm-tag--hdmi" x="800" y="274" text-anchor="middle">HDMI IN</text>
+    <text class="zm-t zm-tag zm-tag--hdmi" x="845" y="412" text-anchor="middle">HDMI OUT</text>
+    <text class="zm-t zm-tag zm-tag--bt" x="614" y="132">BLUETOOTH</text>
+    <g class="zm-node" style="--a:0;--s:.06">
+      <use href="#zm-pad" x="50" y="40" width="176" height="110"/>
+      <text class="zm-t" x="138" y="176" text-anchor="middle">Controller</text>
+    </g>
+    <g class="zm-node" style="--a:.04;--s:.06">
+      <use href="#zm-kb" x="30" y="268" width="165" height="66"/><use href="#zm-mouse" x="212" y="258" width="50" height="80"/>
+      <text class="zm-t" x="146" y="364" text-anchor="middle">Mouse and keyboard</text>
+    </g>
+    <g class="zm-node zm-node--exo" style="--a:.3;--s:.1">
+      <rect class="zm-halo" x="472" y="136" width="256" height="168" rx="30"/>
+      <use href="#zm-exo" x="480" y="144" width="240" height="152"/>
+    </g>
+    <g class="zm-node" style="--a:.46;--s:.08">
+      <use href="#zm-phone" x="570" y="6" width="60" height="104"/>
+      <text class="zm-t" x="644" y="52">ZeroStick app</text><text class="zm-t zm-t--sub" x="644" y="72">iPhone and Android</text>
+    </g>
+    <g class="zm-node" style="--a:.58;--s:.08">
+      <use href="#zm-console" x="880" y="120" width="80" height="170"/>
+      <text class="zm-t" x="920" y="106" text-anchor="middle">PS5 · Xbox · PC</text>
+    </g>
+    <g class="zm-node" style="--a:.92;--s:.08">
+      <use href="#zm-tv" x="1000" y="150" width="180" height="130"/>
+      <text class="zm-t" x="1090" y="136" text-anchor="middle">TV or monitor</text>
+    </g>
+  </svg>
+
+  <svg class="zm-illo zm-connect-m" viewBox="0 0 360 566" role="img" aria-labelledby="zm-conm-t">
+    <title id="zm-conm-t">How the ZeroStick EXO connects: controller, mouse and keyboard over USB into the EXO; the EXO plays into your PS5, Xbox or PC; HDMI from the console goes through the EXO to your TV; the phone app connects over Bluetooth.</title>
+    <path class="zm-ln" pathLength="1" style="--a:.05;--s:.28" d="M94 132C94 180 125 170 125 212"/>
+    <path class="zm-ln" pathLength="1" style="--a:.1;--s:.28" d="M262 132C262 180 205 170 205 212"/>
+    <path class="zm-ln" pathLength="1" style="--a:.42;--s:.18" d="M110 332C110 370 72 362 72 400"/>
+    <path class="zm-ln zm-ln--bt" pathLength="1" style="--a:.36;--s:.12" d="M306 270H260"/>
+    <path class="zm-ln zm-ln--hdmi" pathLength="1" style="--a:.62;--s:.15" d="M104 460C165 460 165 400 165 332"/>
+    <path class="zm-ln zm-ln--hdmi" pathLength="1" style="--a:.76;--s:.2" d="M220 332C220 380 265 372 265 420"/>
+    <circle class="zm-dot" r="5" style="offset-path:path('M94 132C94 180 125 170 125 212L110 332C110 370 72 362 72 400')"/>
+    <text class="zm-t zm-tag" x="50" y="370" text-anchor="middle">USB</text>
+    <text class="zm-t zm-tag zm-tag--hdmi" x="174" y="404">HDMI IN</text>
+    <text class="zm-t zm-tag zm-tag--hdmi" x="274" y="380">HDMI OUT</text>
+    <g class="zm-node" style="--a:0;--s:.06">
+      <use href="#zm-pad" x="30" y="20" width="128" height="80"/>
+      <text class="zm-t" x="94" y="122" text-anchor="middle">Controller</text>
+    </g>
+    <g class="zm-node" style="--a:.04;--s:.06">
+      <use href="#zm-kb" x="190" y="36" width="104" height="42"/><use href="#zm-mouse" x="304" y="26" width="34" height="54"/>
+      <text class="zm-t" x="262" y="122" text-anchor="middle">Mouse and keyboard</text>
+    </g>
+    <g class="zm-node zm-node--exo" style="--a:.3;--s:.1">
+      <rect class="zm-halo" x="64" y="206" width="202" height="132" rx="24"/>
+      <use href="#zm-exo" x="70" y="212" width="190" height="120"/>
+    </g>
+    <g class="zm-node" style="--a:.46;--s:.08">
+      <use href="#zm-phone" x="306" y="230" width="46" height="80"/>
+      <text class="zm-t" x="354" y="222" text-anchor="end">ZeroStick app</text>
+    </g>
+    <g class="zm-node" style="--a:.58;--s:.08">
+      <use href="#zm-console" x="40" y="400" width="64" height="136"/>
+      <text class="zm-t" x="72" y="558" text-anchor="middle">PS5 · Xbox · PC</text>
+    </g>
+    <g class="zm-node" style="--a:.92;--s:.08">
+      <use href="#zm-tv" x="190" y="420" width="150" height="108"/>
+      <text class="zm-t" x="265" y="552" text-anchor="middle">TV or monitor</text>
+    </g>
+  </svg>
+
+{%- elsif kind == 'gun' -%}
+  {%- comment -%}
+    GUN DETECTION, shown with a made-up scene. No real game, map or gun: the
+    names VANTA-5 and ORBIT-9 are invented. Every few seconds the gun in the
+    corner changes, the reader box notices, and the Scripts chip follows.
+    Slow cross-fades only, nothing flashes. Still picture with reduced motion.
+  {%- endcomment -%}
+  <figure class="zm-gun" data-zm-play>
+    <svg class="zm-illo" viewBox="0 0 560 384" role="img" aria-labelledby="zm-gun-t zm-gun-d">
+      <title id="zm-gun-t">How automatic gun detection works</title>
+      <desc id="zm-gun-d">A made-up game picture. The EXO reads the gun name shown in the corner of the screen. When the gun changes, the Scripts for the new gun switch on.</desc>
+      <rect class="zm-f" x="10" y="10" width="540" height="300" rx="18"/>
+      <path class="zm-o zm-d" d="M11 196l79-44 60 24 80-54 70 48 70-30 80 40 99-32M11 244h538M120 244l-60 65M440 244l60 65M280 244v65"/>
+      <rect class="zm-o zm-d" x="96" y="176" width="44" height="68" rx="4"/><rect class="zm-o zm-d" x="404" y="196" width="60" height="48" rx="4"/>
+      <path class="zm-o" d="M280 152v12M280 188v12M256 176h12M292 176h12"/><circle class="zm-af" cx="280" cy="176" r="2.5"/>
+      <rect class="zm-hud" x="374" y="232" width="158" height="62" rx="10"/>
+      <g class="zm-gA">
+        <path class="zm-gunshape" d="M386 250h44v-4h10v4h26v5h-22l-3 4h-8l-2 9h-9l2-9h-18l-6 8h-10l3-12z"/>
+        <text class="zm-t zm-t--hud" x="386" y="286">VANTA-5</text><text class="zm-t zm-t--sub" x="520" y="286" text-anchor="end">30 | 90</text>
+      </g>
+      <g class="zm-gB">
+        <path class="zm-gunshape" d="M386 248h42v6h-12l-2 13h-9l2-13h-9l-3 6h-8z"/>
+        <text class="zm-t zm-t--hud" x="386" y="286">ORBIT-9</text><text class="zm-t zm-t--sub" x="520" y="286" text-anchor="end">25 | 75</text>
+      </g>
+      <rect class="zm-read" x="366" y="224" width="174" height="78" rx="14"/>
+      <text class="zm-t zm-tag zm-tag--bt" x="453" y="214" text-anchor="middle">THE EXO READS THIS</text>
+      <path class="zm-ln zm-ln--bt zm-ln--still" d="M453 302v28"/>
+      <rect class="zm-chip" x="300" y="330" width="250" height="44" rx="22"/>
+      <circle class="zm-chip-dot" cx="324" cy="352" r="5"/>
+      <text class="zm-t zm-gA zm-gA--late" x="340" y="357">Scripts for VANTA-5: on</text>
+      <text class="zm-t zm-gB zm-gB--late" x="340" y="357">Scripts for ORBIT-9: on</text>
+    </svg>
+    <figcaption>Illustration. The game picture and gun names are made up.</figcaption>
+  </figure>
+
+{%- elsif kind == 'phone' -%}
+  {%- comment -%} PHONE SETUP: the phone talks to the EXO over Bluetooth. Decorative: the heading beside it says the same. {%- endcomment -%}
+  <svg class="zm-illo zm-phone" viewBox="0 0 420 220" aria-hidden="true" focusable="false" data-zm-play>
+    <use href="#zm-phone" x="34" y="16" width="108" height="188"/>
+    <path class="zm-o zm-wave" style="--i:0" d="M168 84q20 26 0 52"/>
+    <path class="zm-o zm-wave" style="--i:1" d="M190 68q32 42 0 84"/>
+    <path class="zm-o zm-wave" style="--i:2" d="M212 52q44 58 0 116"/>
+    <g class="zm-node--exo"><rect class="zm-halo" x="258" y="60" width="154" height="100" rx="20"/><use href="#zm-exo" x="262" y="64" width="146" height="92"/></g>
+  </svg>
+
+{%- elsif kind == 'access' -%}
+  {%- comment -%}
+    CONTROLS THAT FIT YOU: any button can do any job (remap), and the app can
+    show bigger text. Left: three kinds of control. Middle: the jobs they do.
+    One link at a time lights up, slowly.
+  {%- endcomment -%}
+  <svg class="zm-illo zm-access" viewBox="0 0 420 220" role="img" aria-labelledby="zm-acc-t" data-zm-play>
+    <title id="zm-acc-t">Any button can be remapped to any action, and the app can show bigger text.</title>
+    <path class="zm-o zm-d" d="M88 50C150 50 150 110 212 110M88 110C150 110 150 170 212 170M88 170C150 170 150 50 212 50"/>
+    <path class="zm-o zm-a zm-link" style="--i:0" d="M88 50C150 50 150 110 212 110"/>
+    <path class="zm-o zm-a zm-link" style="--i:1" d="M88 110C150 110 150 170 212 170"/>
+    <path class="zm-o zm-a zm-link" style="--i:2" d="M88 170C150 170 150 50 212 50"/>
+    <circle class="zm-f" cx="60" cy="50" r="26"/><circle class="zm-o zm-a" cx="60" cy="50" r="15"/>
+    <rect class="zm-f" x="36" y="86" width="48" height="48" rx="11"/><rect class="zm-o zm-d" x="45" y="94" width="30" height="28" rx="6"/>
+    <rect class="zm-f" x="42" y="146" width="36" height="50" rx="18"/><path class="zm-o zm-d" d="M52 162h16"/>
+    <circle class="zm-f" cx="232" cy="50" r="20"/><path class="zm-o" d="M223 54l9-9 9 9"/>
+    <circle class="zm-f" cx="232" cy="110" r="20"/><circle class="zm-o" cx="232" cy="110" r="7"/><path class="zm-o" d="M232 97v5M232 118v5M219 110h5M240 110h5"/>
+    <circle class="zm-f" cx="232" cy="170" r="20"/><path class="zm-o" d="M224 162l8 8-8 8M233 162l8 8-8 8"/>
+    <text class="zm-t zm-t--aa" x="296" y="150" font-size="30">A</text>
+    <path class="zm-o zm-d" d="M322 138h14M330 132l6 6-6 6"/>
+    <text class="zm-t zm-t--aa" x="344" y="150" font-size="72">A</text>
+  </svg>
+{%- endif -%}

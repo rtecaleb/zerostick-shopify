@@ -112,6 +112,10 @@
 {{ 'zs-refresh.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'zs-exo2.js' | asset_url }}" defer></script>
 <script src="{{ 'zs-exo2-landing.js' | asset_url }}" defer></script>
+{%- comment -%} Motion layer (branch web/motion-1221): port tour, drawings, press states, page transitions. See assets/zs-motion.css. {%- endcomment -%}
+{{ 'zs-motion.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'zs-motion.js' | asset_url }}" defer></script>
+{% render 'zs-motion-illo', kind: 'sprite' %}
 
 {%- comment -%} Small icons reused below, drawn once (hidden) and referenced with <use>. {%- endcomment -%}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -386,10 +390,13 @@
   {%- endcomment -%}
   <section class="x2-sec zr-app" id="app">
     <div class="x2-wrap">
-      <div class="zr-head">
+      <div class="zm-headrow">
+        <div class="zr-head">
         <p class="x2-eyebrow" data-reveal>The ZeroStick app</p>
         <h2 class="x2-h2" data-reveal style="--d:.06s">Your whole setup.<br><span class="x2-grad">In your pocket.</span></h2>
         <p class="x2-lede" data-reveal style="--d:.12s">Free for iPhone and Android, over Bluetooth. No account, no Wi-Fi, no PC.</p>
+      </div>
+        <div data-reveal="right">{% render 'zs-motion-illo', kind: 'phone' %}</div>
       </div>
       <ol class="zr-rail" aria-label="What you do in the app">
         <li class="zr-card"><p class="zr-num">01 · Connect</p><h3 class="x2-h3">Pair once. Done.</h3><p>Open the app and tap Connect. Next time it reconnects by itself.</p>
@@ -432,6 +439,7 @@
             <li class="is-ready">Fortnite <span class="x2-badge x2-badge--ready">Available</span></li>
             <li class="is-ready">Apex Legends <span class="x2-badge x2-badge--ready">Available</span></li>
           </ul>
+          <div data-reveal style="--d:.24s">{% render 'zs-motion-illo', kind: 'gun' %}</div>
         </div>
         <div data-reveal="right">
           <figure class="x2l-scan" style="margin:0 auto">
@@ -506,6 +514,17 @@
         </article>
       </div>
       <p class="x2-notice x2-notice--blue x2l-fair" data-reveal><svg aria-hidden="true"><use href="#x2l-i-info"/></svg><span><b>Fair play.</b> Follow the rules of each game, event and platform you play on. Tournament Mode switches every script off in one tap.</span></p>
+      {%- comment -%} Controls that fit you: wording from the manual's Accessibility setup page (labels there are still to be
+           checked against the new app, same as the manual). Drawing: snippets/zs-motion-illo.liquid. {%- endcomment -%}
+      <div class="zm-fit" data-reveal style="margin-top:3.2rem">
+        {% render 'zs-motion-illo', kind: 'access' %}
+        <div>
+          <p class="zr-num">Accessibility</p>
+          <h3 class="x2-h3">Controls that fit you.</h3>
+          <p>Remap any button. Ready-made Scripts such as Hold any button for me or Auto sprint take work off your hands. In the app, one tap makes everything bigger and clearer.</p>
+          <a class="x2-link" href="{{ manual_url }}#access">Accessibility setup</a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -559,11 +578,10 @@
         <div class="x2-center">
           <p class="x2-eyebrow" data-reveal>Ports</p>
           <h2 class="x2-h2" data-reveal style="--d:.06s">What plugs in where.</h2>
-          <p class="x2-lede" data-reveal style="--d:.12s">Hover or tap a dot (or a row) to see what each port does. Drag to turn the EXO.</p>
+          <p class="x2-lede" data-reveal style="--d:.12s">Scroll, and the EXO turns to each port. Drag it to look around.</p>
         </div>
-        <div data-reveal>
-          {% render 'zs-exo2-visual', view: 'ports' %}
-        </div>
+        {%- comment -%} The EXO page's one big moment: the scroll-linked port tour (snippets/zs-motion-ports.liquid). {%- endcomment -%}
+        {% render 'zs-motion-ports' %}
       </div>
 
       <h3 class="x2-h3" style="margin:8rem 0 2rem" data-reveal>Tech specs</h3>
