@@ -140,7 +140,7 @@ c.close()</pre>
 <li><strong>Nothing found?</strong> Send nothing: <code>None</code>, <code>null</code>, or <code>exo_send_gcv(c, NULL, 0)</code>. <code>gcv_ready()</code> stays false and <code>gcv_read()</code> keeps the last frame.</li>
 <li><strong>Stopped sending?</strong> The script still sees the last frame. If it should let go, count the time since <code>gcv_ready()</code> in the script.</li>
 <li><strong>Nothing holds your script back.</strong> What it writes goes out as written. If you want limits, write them.</li>
-<li><strong>No vision needed?</strong> Send controller values with <code>send_input</code> and skip the script.</li>
+<li><strong>No vision needed?</strong> Send controller values with <code>send_input</code>, at least every 100 ms, and skip the script.</li>
 </ul>
 <h2 id="install">Install the script from your program</h2>
 <p><code>install_gpc(source, 1)</code> compiles it with EXO's own compiler, saves it in slot 1 of the player's active config and runs it. The other slots and the script's saved values stay. Rather not ship the source? <a href="/pages/developers?view=dev-packaging#exo-gpc">Compile it when you build</a>.</p>

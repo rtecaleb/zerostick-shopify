@@ -184,7 +184,19 @@
 </ul>
 <h2 id="t2py">t2py</h2>
 <p>Your script reads up to twelve <code>fix32</code> values: the first at <code>gcv_read(0)</code>, the next at 4, and so on.</p>
-<div class="tabs" data-tabs><div class="tablist" role="tablist" aria-label="Language"><button type="button" role="tab" id="tab-t2-python" aria-controls="panel-t2-python" aria-selected="true" tabindex="0">Python</button><button type="button" role="tab" id="tab-t2-c" aria-controls="panel-t2-c" aria-selected="false" tabindex="-1">C</button><button type="button" role="tab" id="tab-t2-cpp" aria-controls="panel-t2-cpp" aria-selected="false" tabindex="-1">C++</button><button type="button" role="tab" id="tab-t2-csharp" aria-controls="panel-t2-csharp" aria-selected="false" tabindex="-1">C#</button></div><div class="tabpanel" role="tabpanel" id="panel-t2-python" aria-labelledby="tab-t2-python"><p class="codename">port_t2.py</p><pre tabindex="0" role="region" aria-label="Code: port_t2.py" data-copy data-file="port_t2.py"><span class="k">from</span> exo <span class="k">import</span> t2py                          <span class="c"># was: import t2py</span>
+<div class="tabs" data-tabs><div class="tablist" role="tablist" aria-label="Language"><button type="button" role="tab" id="tab-t2-gpc" aria-controls="panel-t2-gpc" aria-selected="true" tabindex="0">GPC</button><button type="button" role="tab" id="tab-t2-python" aria-controls="panel-t2-python" aria-selected="false" tabindex="-1">Python</button><button type="button" role="tab" id="tab-t2-c" aria-controls="panel-t2-c" aria-selected="false" tabindex="-1">C</button><button type="button" role="tab" id="tab-t2-cpp" aria-controls="panel-t2-cpp" aria-selected="false" tabindex="-1">C++</button><button type="button" role="tab" id="tab-t2-csharp" aria-controls="panel-t2-csharp" aria-selected="false" tabindex="-1">C#</button></div><div class="tabpanel" role="tabpanel" id="panel-t2-gpc" aria-labelledby="tab-t2-gpc"><p class="codename">port_t2.gpc</p><pre tabindex="0" role="region" aria-label="Code: port_t2.gpc" data-copy data-file="port_t2.gpc"><span class="c">// Twelve fix32 values a frame: value 0 at byte 0, value 1 at byte 4, and so on.</span>
+fix32 flag;
+fix32 dx;
+
+main {
+    <span class="k">if</span> (gcv_ready()) {
+        gcv_read(0, &amp;flag);
+        gcv_read(4, &amp;dx);
+    }
+    <span class="k">if</span> (flag == 1.0) {
+        set_val(STICK_1_X, clamp(get_actual(STICK_1_X) + dx, -100.0, 100.0));
+    }
+}</pre></div><div class="tabpanel" role="tabpanel" id="panel-t2-python" aria-labelledby="tab-t2-python" hidden><p class="codename">port_t2.py</p><pre tabindex="0" role="region" aria-label="Code: port_t2.py" data-copy data-file="port_t2.py"><span class="k">from</span> exo <span class="k">import</span> t2py                          <span class="c"># was: import t2py</span>
 
 t2py.init(<span class="s">"</span><span class="s">com.example.mytool</span><span class="s">"</span>)               <span class="c"># new: the sign-in, once per PC</span>
 
@@ -249,16 +261,32 @@ t2 = t2py.Titan2()
 </ul>
 <h2 id="bridge">A Python bridge class</h2>
 <p>For programs with a <code>TitanBridge</code> class and a <code>tap</code> function that send stick and button values.</p>
-<p class="codename">port_bridge.py</p><pre tabindex="0" role="region" aria-label="Code: port_bridge.py" data-copy data-file="port_bridge.py"><span class="k">from</span> exo.titan_bridge <span class="k">import</span> TitanBridge, tap      <span class="c"># was: your own bridge module</span>
+<div class="tabs" data-tabs><div class="tablist" role="tablist" aria-label="Language"><button type="button" role="tab" id="tab-bridge-python" aria-controls="panel-bridge-python" aria-selected="true" tabindex="0">Python</button><button type="button" role="tab" id="tab-bridge-gpc" aria-controls="panel-bridge-gpc" aria-selected="false" tabindex="-1">GPC</button></div><div class="tabpanel" role="tabpanel" id="panel-bridge-python" aria-labelledby="tab-bridge-python"><p class="codename">port_bridge.py</p><pre tabindex="0" role="region" aria-label="Code: port_bridge.py" data-copy data-file="port_bridge.py"><span class="k">from</span> exo.titan_bridge <span class="k">import</span> TitanBridge, tap      <span class="c"># was: your own bridge module</span>
 
 <span class="k">with</span> TitanBridge(app_id=<span class="s">"</span><span class="s">com.example.mytool</span><span class="s">"</span>) <span class="k">as</span> t:
     t.install_gpc(open(<span class="s">"</span><span class="s">bridge.gpc</span><span class="s">"</span>).read(), 1)    <span class="c"># your receiver, once</span>
     t.send(lx=30)
-    tap(t, <span class="s">"</span><span class="s">A</span><span class="s">"</span>, 0.12)</pre>
+    tap(t, <span class="s">"</span><span class="s">A</span><span class="s">"</span>, 0.12)</pre></div><div class="tabpanel" role="tabpanel" id="panel-bridge-gpc" aria-labelledby="tab-bridge-gpc" hidden><p class="codename">bridge.gpc</p><pre tabindex="0" role="region" aria-label="Code: bridge.gpc" data-copy data-file="bridge.gpc"><span class="c">// A receiver for the bridge's report: byte 0 = 0xAA, byte 1 = command,</span>
+<span class="c">// bytes 2-5 = left X, left Y, right X, right Y (int8), byte 6 = buttons.</span>
+uint8 command, buttons;
+int8 lx;
+
+main {
+    <span class="k">if</span> (gcv_ready() &amp;&amp; gcv_read(0) == 0xAA) {
+        gcv_read(1, &amp;command);
+        gcv_read(2, &amp;lx);
+        gcv_read(6, &amp;buttons);
+    }
+    <span class="k">if</span> (command == 1) {
+        set_val(STICK_2_X, clamp(get_actual(STICK_2_X) + (fix32)lx, -100.0, 100.0));
+        <span class="k">if</span> (buttons &amp; 1) set_val(BUTTON_16, 100.0);     <span class="c">// A</span>
+    }
+}</pre></div></div>
 <p>Your receiver reads the same bytes as before: 0xAA, the command, four signed stick bytes, two button bytes and two trigger bytes. No receiver? <code>TitanBridge(mode=&quot;input&quot;)</code> sends the values as controller input.</p>
 <h2 id="differences">What is different on the EXO</h2>
 <ul>
 <li><strong>One program at a time.</strong> A second one gets <code>aux_busy</code> with the first one's name.</li>
+<li><strong><code>send_input</code> lasts 100 ms.</strong> Send again to keep holding. Vision data for a script has no such limit.</li>
 <li><strong><code>send_input</code> adds to the player.</strong> It never lets go of what they hold, and a stick they move is theirs. What a GPC script writes is not limited.</li>
 <li><strong>The player signs in once.</strong> <a href="/pages/developers?view=dev-sign-in">Player sign-in</a></li>
 <li><strong>Eight slots in every config</strong>, and as many configs as fit in 6 MB.</li>

@@ -79,7 +79,7 @@ In C the calls are `exo_hid_open`, `exo_hid_write`, `exo_hid_read`, `exo_hid_rea
 
 Your script reads up to twelve `fix32` values: the first at `gcv_read(0)`, the next at 4, and so on.
 
-@tabs t2 port_t2.py port_t2.c port_t2.cpp port_t2.cs
+@tabs t2 port_t2.gpc port_t2.py port_t2.c port_t2.cpp port_t2.cs
 
 - The bytes and the 20 ms pause are the same. The EXO adds one limit: at most one frame each millisecond.
 - `upload` does not upload, as in t2py 0.1.1. Use `install_gpc`, Studio or the app.
@@ -89,13 +89,14 @@ Your script reads up to twelve `fix32` values: the first at `gcv_read(0)`, the n
 
 For programs with a `TitanBridge` class and a `tap` function that send stick and button values.
 
-@code port_bridge.py
+@tabs bridge port_bridge.py bridge.gpc
 
 Your receiver reads the same bytes as before: 0xAA, the command, four signed stick bytes, two button bytes and two trigger bytes. No receiver? `TitanBridge(mode="input")` sends the values as controller input.
 
 ## What is different on the EXO {#differences}
 
 - **One program at a time.** A second one gets `aux_busy` with the first one's name.
+- **`send_input` lasts 100 ms.** Send again to keep holding. Vision data for a script has no such limit.
 - **`send_input` adds to the player.** It never lets go of what they hold, and a stick they move is theirs. What a GPC script writes is not limited.
 - **The player signs in once.** [Player sign-in](@sign-in)
 - **Eight slots in every config**, and as many configs as fit in 6 MB.

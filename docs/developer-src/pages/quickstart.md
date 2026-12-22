@@ -88,7 +88,7 @@ hello.exe
 
 **The first time**, your browser opens the EXO sign-in page. Sign in and approve. This happens once on each PC, and you wrote no code for it.
 
-Then Cross / A is held for two seconds and your program prints:
+Then Cross / A is held for about two seconds and your program prints:
 
 ```out
 done
@@ -115,6 +115,7 @@ Every other message is on [Errors and reconnecting](@testing).
 
 - **Control numbers.** `BUTTON_16` is Cross / A. There are 42 controls. Buttons and triggers go from 0 to 100, sticks from -100 to 100, and down is positive. [The full list](@api-gpc-gcv#controls)
 - **Your app id.** Pick `com.yourname.yourapp` and never change it. The player's id in your program is made from it.
+- **Input lasts 100 milliseconds.** To hold a button, send it again about every 20. If your program freezes, the EXO lets go by itself.
 - **The player comes first.** Your input is added to theirs. It cannot let go of a button they hold, and a stick they are moving stays theirs.
 - **Ending is safe.** Stop, close or crash: the EXO lets go of everything you pressed.
 

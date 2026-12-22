@@ -25,7 +25,7 @@ Calls give a promise. The three `send` calls and `notify` do not wait.
 | Call | What it does |
 |---|---|
 | `await c.start()`, `await c.stop()` | take the EXO, give it back |
-| `c.sendInput({ [BUTTON_16]: 100 })` | hold these controls. An array of up to 42 works too |
+| `c.sendInput({ [BUTTON_16]: 100 })` | press these controls. Lasts 100 ms: send again to keep holding. An array of up to 42 works too |
 | `await c.release()` | let go of everything |
 | `c.sendGcv(bytes)` | one frame of data for the script, at most 255 bytes. `null` = nothing this frame |
 | `await c.installGpc({ source, slot, name, run, dialect })` | compile, save in slot 1 to 8, run |

@@ -20,7 +20,7 @@ pip install exo_sdk-1.0.0rc8-py3-none-any.whl
 | Call | What it does |
 |---|---|
 | `c.start()`, `c.stop()` | take the EXO, give it back |
-| `c.send_input({control: value})` | hold these controls. A list of up to 42 values works too. Never waits |
+| `c.send_input({control: value})` | press these controls. Lasts 100 ms: send again to keep holding. A list of up to 42 values works too. Never waits |
 | `c.release()` | let go of everything |
 | `c.send_gcv(data)` | one frame of data for the script, at most 255 bytes. `None` = nothing this frame. Never waits |
 | `c.install_gpc(source, slot, name=None, run=True, dialect="auto")` | compile, save in slot 1 to 8, run |

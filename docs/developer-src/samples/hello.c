@@ -21,8 +21,10 @@ int main(void)
         return 1;
     }
     if (exo_start(c) == EXO_OK) {             /* one program at a time */
-        exo_send_controls(c, &id, &on, 1);    /* hold Cross / A */
-        Sleep(2000);
+        for (int i = 0; i < 100; i++) {       /* about two seconds */
+            exo_send_controls(c, &id, &on, 1);  /* lasts 100 ms: keep sending */
+            Sleep(20);
+        }
         exo_release(c);                       /* let go of everything */
         exo_stop(c);
         puts("done");

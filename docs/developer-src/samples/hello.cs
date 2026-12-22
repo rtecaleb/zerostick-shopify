@@ -18,8 +18,12 @@ static class Program
                     return 1;
                 }
                 c.Start();                                // one program at a time
-                c.SendInput(new Dictionary<int, float> { { Controls.Button16, 100 } });
-                Thread.Sleep(2000);                       // Cross / A is held
+                for (int i = 0; i < 100; i++)             // about two seconds
+                {
+                    // Cross / A. Lasts 100 ms: keep sending
+                    c.SendInput(new Dictionary<int, float> { { Controls.Button16, 100 } });
+                    Thread.Sleep(20);
+                }
                 c.Release();                              // let go of everything
                 c.Stop();
                 Console.WriteLine("done");

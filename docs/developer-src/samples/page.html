@@ -13,8 +13,8 @@
       const ready = await ensureReady({ client: c });
       if (!ready.ready) { says(ready.message); c.close(); return; }
       await c.start();
-      c.sendInput({ [BUTTON_16]: 100 });
-      setTimeout(async () => { await c.release(); await c.stop(); c.close(); says("done"); }, 500);
+      const hold = setInterval(() => c.sendInput({ [BUTTON_16]: 100 }), 20);   // lasts 100 ms: keep sending
+      setTimeout(async () => { clearInterval(hold); await c.release(); await c.stop(); c.close(); says("done"); }, 1000);
     } catch (e) {
       says(e.message);
     }

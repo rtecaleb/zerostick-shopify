@@ -47,7 +47,7 @@
 </tr>
 <tr>
 <td><code>c.sendInput({ [BUTTON_16]: 100 })</code></td>
-<td>hold these controls. An array of up to 42 works too</td>
+<td>press these controls. Lasts 100 ms: send again to keep holding. An array of up to 42 works too</td>
 </tr>
 <tr>
 <td><code>await c.release()</code></td>
@@ -158,8 +158,8 @@
       <span class="k">const</span> ready = <span class="k">await</span> ensureReady({ client: c });
       <span class="k">if</span> (!ready.ready) { says(ready.message); c.close(); <span class="k">return</span>; }
       <span class="k">await</span> c.start();
-      c.sendInput({ [BUTTON_16]: 100 });
-      setTimeout(<span class="k">async</span> () =&gt; { <span class="k">await</span> c.release(); <span class="k">await</span> c.stop(); c.close(); says(<span class="s">"done"</span>); }, 500);
+      <span class="k">const</span> hold = setInterval(() =&gt; c.sendInput({ [BUTTON_16]: 100 }), 20);   <span class="c">// lasts 100 ms: keep sending</span>
+      setTimeout(<span class="k">async</span> () =&gt; { clearInterval(hold); <span class="k">await</span> c.release(); <span class="k">await</span> c.stop(); c.close(); says(<span class="s">"done"</span>); }, 1000);
     } <span class="k">catch</span> (e) {
       says(e.message);
     }

@@ -38,8 +38,8 @@ Calls give `EXO_OK` (0) or a negative `EXO_E_...` number.
 | Call | What it does |
 |---|---|
 | `exo_start(c)`, `exo_stop(c)`, `exo_join(c, token)` | take the EXO, give it back, join a session |
-| `exo_send_controls(c, ids, values, n)` | hold these controls. Never waits |
-| `exo_send_input(c, values, n)` | the first n controls. Never waits |
+| `exo_send_controls(c, ids, values, n)` | press these controls. Lasts 100 ms: send again to keep holding. Never waits |
+| `exo_send_input(c, values, n)` | the same for the first n controls |
 | `exo_release(c)` | let go of everything |
 | `exo_send_gcv(c, data, len)` | one frame of data for the script, at most `EXO_GCV_MAX` bytes. `NULL` = nothing this frame. Never waits |
 

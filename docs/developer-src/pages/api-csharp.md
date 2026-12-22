@@ -11,7 +11,7 @@ Reference `lib/net45/ZeroStick.Exo.dll`, or add the project in `src`. Put the ma
 | `new Client(appId, appName, appVersion, port, timeoutMs)` | connects. Use it in a `using` |
 | `EnsureReady(interactive, ms)`, `EnsureReadyAsync(...)` | signs the player in if needed and checks the EXO. Gives a `Readiness` with `Ready`, `Message` and `State` |
 | `Start()`, `Stop()`, `Join(token)` | take the EXO, give it back, join a session |
-| `SendInput(dictionary)`, `SendInput(float[])` | hold these controls. Never waits |
+| `SendInput(dictionary)`, `SendInput(float[])` | press these controls. Lasts 100 ms: send again to keep holding. Never waits |
 | `Release()` | let go of everything |
 | `SendGcv(bytes)` | one frame of data for the script, at most 255 bytes. `null` = nothing this frame. Never waits |
 | `InstallGpc(source, slot, name, noRun)` | compile, save in slot 1 to 8, run |

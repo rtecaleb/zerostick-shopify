@@ -99,7 +99,7 @@ Your program gets its own pictures, with the capture code you use today: OpenCV,
 - **Nothing found?** Send nothing: `None`, `null`, or `exo_send_gcv(c, NULL, 0)`. `gcv_ready()` stays false and `gcv_read()` keeps the last frame.
 - **Stopped sending?** The script still sees the last frame. If it should let go, count the time since `gcv_ready()` in the script.
 - **Nothing holds your script back.** What it writes goes out as written. If you want limits, write them.
-- **No vision needed?** Send controller values with `send_input` and skip the script.
+- **No vision needed?** Send controller values with `send_input`, at least every 100 ms, and skip the script.
 
 ## Install the script from your program {#install}
 

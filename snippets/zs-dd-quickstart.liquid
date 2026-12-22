@@ -26,8 +26,9 @@ c = exo.connect(APP_ID, app_name=<span class="s">"</span><span class="s">Hello E
 ready = exo.ensure_ready(c)         <span class="c"># the player signs in here, once per PC</span>
 <span class="k">if</span> ready:
     c.start()                       <span class="c"># take the EXO: one program at a time</span>
-    c.send_input({exo.BUTTON_16: 100})   <span class="c"># hold Cross / A</span>
-    time.sleep(2)
+    <span class="k">for</span> _ in range(100):            <span class="c"># two seconds</span>
+        c.send_input({exo.BUTTON_16: 100})   <span class="c"># Cross / A. Lasts 100 ms: keep sending</span>
+        time.sleep(0.02)
     c.release()                     <span class="c"># let go of everything</span>
     c.stop()
     print(<span class="s">"</span><span class="s">done</span><span class="s">"</span>)
@@ -41,8 +42,10 @@ c.close()</pre></div><div class="tabpanel" role="tabpanel" id="panel-hello-javas
 <span class="k">const</span> ready = <span class="k">await</span> ensureReady({ client: c });   <span class="c">// the player signs in here, once per PC</span>
 <span class="k">if</span> (ready.ready) {
   <span class="k">await</span> c.start();                          <span class="c">// take the EXO: one program at a time</span>
-  c.sendInput({ [BUTTON_16]: 100 });        <span class="c">// hold Cross / A</span>
-  <span class="k">await</span> new Promise((done) =&gt; setTimeout(done, 2000));
+  <span class="k">for</span> (<span class="k">let</span> i = 0; i &lt; 100; i++) {           <span class="c">// about two seconds</span>
+    c.sendInput({ [BUTTON_16]: 100 });      <span class="c">// Cross / A. Lasts 100 ms: keep sending</span>
+    <span class="k">await</span> new Promise((done) =&gt; setTimeout(done, 20));
+  }
   <span class="k">await</span> c.release();                        <span class="c">// let go of everything</span>
   <span class="k">await</span> c.stop();
   console.log(<span class="s">"done"</span>);
@@ -72,8 +75,10 @@ c.close();</pre></div><div class="tabpanel" role="tabpanel" id="panel-hello-c" a
         <span class="k">return</span> 1;
     }
     <span class="k">if</span> (exo_start(c) == EXO_OK) {             <span class="c">/* one program at a time */</span>
-        exo_send_controls(c, &amp;id, &amp;on, 1);    <span class="c">/* hold Cross / A */</span>
-        Sleep(2000);
+        <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; 100; i++) {       <span class="c">/* about two seconds */</span>
+            exo_send_controls(c, &amp;id, &amp;on, 1);  <span class="c">/* lasts 100 ms: keep sending */</span>
+            Sleep(20);
+        }
         exo_release(c);                       <span class="c">/* let go of everything */</span>
         exo_stop(c);
         puts(<span class="s">"</span><span class="s">done</span><span class="s">"</span>);
@@ -97,8 +102,10 @@ c.close();</pre></div><div class="tabpanel" role="tabpanel" id="panel-hello-c" a
             <span class="k">return</span> 1;
         }
         c.start();                                <span class="c">// one program at a time</span>
-        c.send_input({{exo::BUTTON_16, 100}});    <span class="c">// hold Cross / A</span>
-        std::this_thread::sleep_for(std::chrono::seconds(2));
+        <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; 100; i++) {           <span class="c">// about two seconds</span>
+            c.send_input({{exo::BUTTON_16, 100}});    <span class="c">// Cross / A. Lasts 100 ms: keep sending</span>
+            std::this_thread::sleep_for(std::chrono::milliseconds(20));
+        }
         c.release();                              <span class="c">// let go of everything</span>
         c.stop();
         std::puts(<span class="s">"</span><span class="s">done</span><span class="s">"</span>);
@@ -127,8 +134,12 @@ c.close();</pre></div><div class="tabpanel" role="tabpanel" id="panel-hello-c" a
                     <span class="k">return</span> 1;
                 }
                 c.Start();                                <span class="c">// one program at a time</span>
-                c.SendInput(<span class="k">new</span> Dictionary&lt;<span class="k">int</span>, <span class="k">float</span>&gt; { { Controls.Button16, 100 } });
-                Thread.Sleep(2000);                       <span class="c">// Cross / A is held</span>
+                <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; 100; i++)             <span class="c">// about two seconds</span>
+                {
+                    <span class="c">// Cross / A. Lasts 100 ms: keep sending</span>
+                    c.SendInput(<span class="k">new</span> Dictionary&lt;<span class="k">int</span>, <span class="k">float</span>&gt; { { Controls.Button16, 100 } });
+                    Thread.Sleep(20);
+                }
                 c.Release();                              <span class="c">// let go of everything</span>
                 c.Stop();
                 Console.WriteLine(<span class="s">"done"</span>);
@@ -164,7 +175,7 @@ copy native\x64\exo.dll .
 hello.exe</pre>
 </div></div>
 <p><strong>The first time</strong>, your browser opens the EXO sign-in page. Sign in and approve. This happens once on each PC, and you wrote no code for it.</p>
-<p>Then Cross / A is held for two seconds and your program prints:</p>
+<p>Then Cross / A is held for about two seconds and your program prints:</p>
 <pre class="out" tabindex="0" role="region" aria-label="What it prints">done</pre>
 <p>With the simulated EXO, its window shows the press as it happens:</p>
 <pre class="out" tabindex="0" role="region" aria-label="What it prints">[SIM    12.3s] no script running | CV 0/s | feedback 0/s | console gets: BUTTON_16 100 (player 0)</pre>
@@ -200,6 +211,7 @@ hello.exe</pre>
 <ul>
 <li><strong>Control numbers.</strong> <code>BUTTON_16</code> is Cross / A. There are 42 controls. Buttons and triggers go from 0 to 100, sticks from -100 to 100, and down is positive. <a href="/pages/developers?view=dev-api-gpc-gcv#controls">The full list</a></li>
 <li><strong>Your app id.</strong> Pick <code>com.yourname.yourapp</code> and never change it. The player's id in your program is made from it.</li>
+<li><strong>Input lasts 100 milliseconds.</strong> To hold a button, send it again about every 20. If your program freezes, the EXO lets go by itself.</li>
 <li><strong>The player comes first.</strong> Your input is added to theirs. It cannot let go of a button they hold, and a stick they are moving stays theirs.</li>
 <li><strong>Ending is safe.</strong> Stop, close or crash: the EXO lets go of everything you pressed.</li>
 </ul>

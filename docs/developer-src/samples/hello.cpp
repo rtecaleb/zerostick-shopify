@@ -13,8 +13,10 @@ int main()
             return 1;
         }
         c.start();                                // one program at a time
-        c.send_input({{exo::BUTTON_16, 100}});    // hold Cross / A
-        std::this_thread::sleep_for(std::chrono::seconds(2));
+        for (int i = 0; i < 100; i++) {           // about two seconds
+            c.send_input({{exo::BUTTON_16, 100}});    // Cross / A. Lasts 100 ms: keep sending
+            std::this_thread::sleep_for(std::chrono::milliseconds(20));
+        }
         c.release();                              // let go of everything
         c.stop();
         std::puts("done");

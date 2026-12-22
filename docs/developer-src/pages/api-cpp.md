@@ -12,7 +12,7 @@ Include `exo.hpp`, link `exo.lib`, and put `exo.dll` beside your program.
 | `exo::Client c(exo::Client::Options{...})` | the same with a port and a time limit |
 | `c.ensure_ready(interactive, ms)` | signs the player in if needed and checks the EXO. Gives a `Readiness`: true when ready, with `message` and `state` |
 | `c.start()`, `c.stop()`, `c.join(token)` | take the EXO, give it back, join a session |
-| `c.send_input({{exo::BUTTON_16, 100}})` | hold these controls. A `std::map`, `std::array` or `std::vector` works too. Never waits |
+| `c.send_input({{exo::BUTTON_16, 100}})` | press these controls. Lasts 100 ms: send again to keep holding. A `std::map`, `std::array` or `std::vector` works too. Never waits |
 | `c.release()` | let go of everything |
 | `c.send_gcv(bytes)` | a `std::vector<uint8_t>` of at most 255 bytes. `std::nullopt` = nothing this frame. Never waits |
 | `c.install_gpc(source, slot, options)` | compile, save in slot 1 to 8, run |

@@ -99,10 +99,12 @@ c.close();</pre></div><div class="tabpanel" role="tabpanel" id="panel-ship-c" ar
 {
     <span class="k">static</span> <span class="k">unsigned</span> <span class="k">char</span> bytes[262144];
     exo_gpc_install job = { 0 };
+    exo_ready ready = { 0 };
     exo_client *c;
     <span class="k">FILE</span> *f = fopen(<span class="s">"</span><span class="s">receiver.exogpc</span><span class="s">"</span>, <span class="s">"</span><span class="s">rb</span><span class="s">"</span>);
 
     <span class="k">if</span> (!f) { puts(<span class="s">"</span><span class="s">receiver.exogpc is not here</span><span class="s">"</span>); <span class="k">return</span> 1; }
+    ready.size = <span class="k">sizeof</span> ready;
     job.size = <span class="k">sizeof</span> job;
     job.compiled = bytes;
     job.compiled_len = fread(bytes, 1, <span class="k">sizeof</span> bytes, f);
@@ -113,7 +115,7 @@ c.close();</pre></div><div class="tabpanel" role="tabpanel" id="panel-ship-c" ar
         puts(exo_last_error());
         <span class="k">return</span> 1;
     }
-    <span class="k">if</span> (exo_ensure_ready(c, NULL, 1, 900000, NULL) != EXO_OK || exo_start(c) != EXO_OK
+    <span class="k">if</span> (exo_ensure_ready(c, NULL, 1, 900000, &amp;ready) != EXO_OK || exo_start(c) != EXO_OK
         || exo_install_gpc_ex(c, &amp;job, NULL) != EXO_OK)
         puts(exo_last_error());
     <span class="k">else</span>
