@@ -56,3 +56,25 @@
 .zm-pdp-wide img{ aspect-ratio:16/9; }
 .zm-pdp-grid figcaption{ margin-top:.6rem; font-size:1.4rem; color:#9aa4b5; }
 @media (max-width:749px){ .zm-pdp-grid{ grid-template-columns:1fr; } .zm-pdp-big{ grid-row:auto; } }
+
+/* EXO hero: room between the words and the picture; the renders note sits under the buttons */
+.zm-hero-note{ margin-top:1.8rem; }
+@media (min-width:990px){
+  .x2l-hero-grid{ gap:6.4rem; }
+  .x2l-hero-copy .x2-lede{ max-width:38ch; }
+  .x2l .x2l-hero .x2l-hero-copy .x2-h1{ font-size:clamp(4rem,5vw,7.2rem); }
+}
+
+/* Home DSE band, calm dark version (replaces the purple banner art; old rules in zs-refresh.css are overridden here) */
+.zh-dse-link.zm-dse{ aspect-ratio:auto; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.6fr); align-items:center; background:#0b0d12; border:1px solid rgba(255,255,255,.08); }
+.zm-dse .zm-dse-pic{ display:block; order:2; }
+.zm-dse .zm-dse-pic img{ display:block; width:100%; max-width:100%; height:auto; margin:0; aspect-ratio:3/2; object-fit:cover; }
+.zm-dse .zh-dse-cta{ position:static; order:1; flex-direction:column; align-items:flex-start; gap:1.6rem; padding:3.2rem; background:none; border:0; box-shadow:none; backdrop-filter:none; }
+.zm-dse .zh-dse-cta > span:first-child{ display:block; font-size:clamp(2.2rem,2.4vw,3.2rem); font-weight:800; line-height:1.15; color:#fff; }
+@media (hover:hover){ .zh-dse-link.zm-dse:hover{ box-shadow:0 2.4rem 6rem -2.4rem rgba(69,168,245,.35); } }
+@media (max-width:767px){
+  .zh-dse-link.zm-dse{ aspect-ratio:auto; grid-template-columns:1fr; }
+  .zm-dse .zm-dse-pic{ order:1; }
+  .zm-dse .zh-dse-cta{ order:2; position:static; align-items:stretch; text-align:center; padding:2rem; }
+  .zm-dse .zh-dse-cta > span:first-child{ display:block; font-size:2rem; }
+}

@@ -50,7 +50,7 @@
     <div class="zm-hero-copy"><div class="zm-hero-in">
       <p class="zm-hero-eyebrow">ZeroStick EXO · Pre-order</p>
       <h1 class="zm-hero-title">It sees <span>your game.</span></h1>
-      <p class="zm-hero-sub">Built-in AI reads your screen and switches to the right weapon profile the moment you swap guns. Any controller. PS5, Xbox and PC.</p>
+      <p class="zm-hero-sub">Built-in AI reads your screen and changes to the right weapon profile when you swap guns. Any controller. PS5, Xbox and PC.</p>
       <div class="zh-ctas">
         <a href="/products/zerostick-exo" class="zh-btn zh-btn--primary">Pre-order</a>
         <a href="/pages/zerostick-exo" class="zh-btn">See how it works</a>
@@ -138,15 +138,11 @@
     </div>
   </section>
 
-  {%- comment -%} 4. DSE band (was the second hero slide). Same banner art and link. Inside .zh-wrap so its edges line up
-       with the shop cards. The banner files have a grey strip baked into their last rows; zs-refresh.css crops it off. {%- endcomment -%}
+  {%- comment -%} 4. DSE band. Calm dark version (2026-12-22): render dse-modules-black from site-media, same link and text.
+       The old purple banner markup and CSS are kept in C:\zsg\overhaul\removed\. Styles: assets/zs-media.css (.zm-dse). {%- endcomment -%}
   <section class="zh-dse" data-zm-reveal><div class="zh-wrap">
-    <a class="zh-dse-link" href="{{ dsep.url | default: '/products/zerostick-pro-custom-tmr-hall-effect-joystick-module-compatible-with-ps5-dualsense-edge-tmr-drift-free-magnetic-stick-replacement-1x-high-precision-long-life-design' }}">
-      <picture>
-        <source media="(max-width: 767px)" type="image/webp" srcset="{{ 'zs-banner-dse-mobile.webp' | asset_url }}">
-        <source type="image/webp" srcset="{{ 'zs-banner-dse.webp' | asset_url }}">
-        <img src="{{ 'zs-banner-dse.png' | asset_url }}" alt="ZeroStick TMR replacement stick modules for the PS5 DualSense Edge" width="1752" height="725" loading="lazy" decoding="async">
-      </picture>
+    <a class="zh-dse-link zm-dse" href="{{ dsep.url | default: '/products/zerostick-pro-custom-tmr-hall-effect-joystick-module-compatible-with-ps5-dualsense-edge-tmr-drift-free-magnetic-stick-replacement-1x-high-precision-long-life-design' }}">
+      <span class="zm-dse-pic">{% render 'zs-media-pic', name: 'dse-modules-black', w: 1600, h: 1067, sizes: '(max-width: 767px) 100vw, 62vw', alt: 'ZeroStick Pro TMR stick module for the PS5 DualSense Edge next to its box, on a dark studio backdrop' %}</span>
       <span class="zh-dse-cta"><span>Drift-free TMR stick modules</span><span class="zh-btn zh-btn--primary">Shop DSE Modules</span></span>
     </a>
   </div></section>

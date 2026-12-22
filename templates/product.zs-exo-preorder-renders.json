@@ -1,7 +1,7 @@
 {
   "sections": {
     "hero3d": {
-      "type": "zs-exo-hero3d",
+      "type": "zs-exo-hero3d-preview",
       "settings": {
         "eyebrow": "Pre-order now",
         "title": "ZeroStick EXO",
