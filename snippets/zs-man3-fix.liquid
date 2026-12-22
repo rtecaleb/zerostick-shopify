@@ -33,11 +33,14 @@
   <section class="m3-fix" id="fix--app">
     <h2>The app can't find my EXO</h2>
     <dl>
-      <dt>Likely cause</dt><dd>The EXO has no power, Bluetooth is off, or the phone didn't pick ZeroStick EXO.</dd>
+      <dt>Likely cause</dt><dd>The EXO has no power, Bluetooth is off, the phone didn't pick ZeroStick EXO, or the pairing window has closed. A new phone can pair only during the first 2 minutes after the EXO powers on.</dd>
       <dt>Fix</dt><dd><ol>
         <li>Check the EXO logo is lit. If not, check the CONSOLE cable goes to a console or PC that's on.</li>
-        <li>Turn on Bluetooth, and allow the ZeroStick app to use it in your phone's settings.</li>
-        <li>Bring the phone close. Tap <b>Connect</b> and choose <b>ZeroStick EXO</b>.</li></ol></dd>
+        <li>Allow the ZeroStick app to use Bluetooth in your phone's settings.</li>
+        <li>Turn Bluetooth on.</li>
+        <li>Stay close to the EXO.</li>
+        <li>Unplug the EXO, then plug it back in. This opens a new 2-minute pairing window.</li>
+        <li>Try again: tap <b>Connect</b> and choose <b>ZeroStick EXO</b>.</li></ol></dd>
       <dt>Fixed when</dt><dd>HOME says <b>Connected</b>.</dd>
     </dl>
     {% render 'zs-man3-shot', id: 'FX-01', ready: ready, screen: 'Your EXO was not found nearby', show: 'Try again and Use a different EXO', kind: 'crop' %}

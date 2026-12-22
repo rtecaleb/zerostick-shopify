@@ -78,3 +78,23 @@
   .zm-dse .zh-dse-cta{ order:2; position:static; align-items:stretch; text-align:center; padding:2rem; }
   .zm-dse .zh-dse-cta > span:first-child{ display:block; font-size:2rem; }
 }
+
+/* EXO hero chips sit in bands above and below the render, never on the product (round 3) */
+.x2l .x2l-hero-vis{ padding:5.6rem 0; }
+.x2l .x2l-hero-vis .x2l-chip--a{ left:0; right:auto; top:0; bottom:auto; }
+.x2l .x2l-hero-vis .x2l-chip--b{ right:0; left:auto; top:0; bottom:auto; }
+.x2l .x2l-hero-vis .x2l-chip--c{ left:0; right:auto; top:auto; bottom:0; }
+@media (max-width:599px){
+  .x2l .x2l-hero-vis{ padding:4.4rem 0 1rem; }
+  .x2l .x2l-hero-vis .x2l-chip--a, .x2l .x2l-hero-vis .x2l-chip--b{ top:.4rem; }
+}
+
+/* DSE band: the render fades into the dark card, no hard edge (round 3) */
+.zm-dse .zm-dse-pic img{
+  -webkit-mask-image:radial-gradient(ellipse 62% 72% at 56% 52%, #000 58%, transparent 100%);
+          mask-image:radial-gradient(ellipse 62% 72% at 56% 52%, #000 58%, transparent 100%); }
+@media (max-width:767px){
+  .zm-dse .zm-dse-pic img{
+    -webkit-mask-image:radial-gradient(ellipse 70% 70% at 50% 48%, #000 60%, transparent 100%);
+            mask-image:radial-gradient(ellipse 70% 70% at 50% 48%, #000 60%, transparent 100%); }
+}
