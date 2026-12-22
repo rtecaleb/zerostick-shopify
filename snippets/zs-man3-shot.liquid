@@ -1,25 +1,23 @@
 {%- comment -%}
-  One app picture in the new manual (v3), or its grey placeholder.
+  One app picture in the new manual (v3), or nothing while the picture is not ready.
 
   Every picture has an id from C:\zsg\overhaul\manual-redesign\PICTURE-LIST.md
   (for example ST-04). The real file is a theme asset named man3-<id>.webp in
   lower case (man3-st-04.webp).
 
-  While the id is NOT in the section setting "Pictures ready", a grey box of the
-  same shape shows the id, the screen and the size, so nothing old or broken is
-  ever shown. Add the id to "Pictures ready" once the file is uploaded and the
-  real picture appears.
+  While the id is NOT in the section setting "Pictures ready", nothing is printed:
+  no box and no "coming soon" text. Upload the file first, then add the id.
 
   Parameters
     id      picture id, e.g. 'ST-04'
     ready   the comma list from the section setting (passed down by each page)
-    screen  which app screen and state (shown in the placeholder)
-    show    what must be visible or highlighted (for the photographer)
+    screen  which app screen and state (the alt text when no alt is given)
+    show    what must be visible or highlighted (a note for the photographer, never printed)
     alt     alt text for the real picture
     kind    'phone' = full phone screen 1080 x 2340 (default)
             'crop'  = part of a screen 1080 x 1350
             'strip' = a short strip 1080 x 720
-    pending true when the screen is changing in the app (mouse feel, accessibility)
+    pending true when the screen is changing in the app (a note, never printed)
 {%- endcomment -%}
 {%- liquid
   assign kind = kind | default: 'phone'
@@ -39,16 +37,9 @@
     endif
   endfor
 -%}
+{%- comment -%} A picture that is not ready prints nothing at all for customers. {%- endcomment -%}
+{%- if is_ready -%}
 <figure class="m3-shot m3-shot--{{ kind }}" data-shot-id="{{ id }}">
-  {%- if is_ready -%}
-    <img src="{{ file | asset_url }}" width="{{ w }}" height="{{ h }}" loading="lazy" decoding="async" alt="{{ alt | default: screen | escape }}">
-  {%- else -%}
-    <div class="m3-ph" style="aspect-ratio:{{ w }}/{{ h }}" role="img" aria-label="Picture coming soon: {{ screen | escape }}">
-      <span class="m3-ph-id">{{ id }}</span>
-      <span class="m3-ph-screen">{{ screen }}</span>
-      {%- if show != blank -%}<span class="m3-ph-show">{{ show }}</span>{%- endif -%}
-      <span class="m3-ph-size">{{ w }} × {{ h }} · {{ file }}</span>
-      {%- if pending -%}<span class="m3-ph-pending">New app UI: picture pending</span>{%- endif -%}
-    </div>
-  {%- endif -%}
+  <img src="{{ file | asset_url }}" width="{{ w }}" height="{{ h }}" loading="lazy" decoding="async" alt="{{ alt | default: screen | escape }}">
 </figure>
+{%- endif -%}
