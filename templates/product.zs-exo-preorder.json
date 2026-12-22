@@ -1,7 +1,7 @@
 {
   "sections": {
     "hero3d": {
-      "type": "zs-exo-hero3d",
+      "type": "zs-exo-hero3d-preview",
       "settings": {
         "eyebrow": "Pre-order now",
         "title": "ZeroStick EXO",
@@ -29,7 +29,17 @@
         "games_url": "/pages/supported-games",
         "show_fcc_notice": false
       }
+    },
+    "renders": {
+      "type": "zs-exo-renders",
+      "settings": {
+        "heading": "A closer look"
+      }
     }
   },
-  "order": ["hero3d", "main"]
+  "order": [
+    "hero3d",
+    "renders",
+    "main"
+  ]
 }
