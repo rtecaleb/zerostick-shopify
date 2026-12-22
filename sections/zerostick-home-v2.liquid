@@ -12,8 +12,8 @@
   - "Why ZeroStick" is real text instead of a picture of text (readable,
     searchable, sharp on every screen).
   - Same layout on phones and computers (no separate phone-only copy).
-  - Product names, prices, links, the ship date and the review quotes are the
-    same as the live page.
+  - Product names, prices, links and the ship date are the same as the live page.
+  - No reviews band: the live quotes could not be traced to real customers (REVIEWS.md).
   Styles: assets/zs-home-exo.css (hero, unchanged) + assets/zs-refresh.css (.zh).
 {%- endcomment -%}
 {%- liquid
@@ -107,8 +107,9 @@
     </div>
   </section>
 
-  {%- comment -%} 4. DSE band (was the second hero slide). Same banner art and link. {%- endcomment -%}
-  <section class="zh-dse">
+  {%- comment -%} 4. DSE band (was the second hero slide). Same banner art and link. Inside .zh-wrap so its edges line up
+       with the shop cards. The banner files have a grey strip baked into their last rows; zs-refresh.css crops it off. {%- endcomment -%}
+  <section class="zh-dse"><div class="zh-wrap">
     <a class="zh-dse-link" href="{{ dsep.url | default: '/products/zerostick-pro-custom-tmr-hall-effect-joystick-module-compatible-with-ps5-dualsense-edge-tmr-drift-free-magnetic-stick-replacement-1x-high-precision-long-life-design' }}">
       <picture>
         <source media="(max-width: 767px)" type="image/webp" srcset="{{ 'zs-banner-dse-mobile.webp' | asset_url }}">
@@ -117,21 +118,11 @@
       </picture>
       <span class="zh-dse-cta"><span>Drift-free TMR stick modules</span><span class="zh-btn zh-btn--primary">Shop DSE Modules</span></span>
     </a>
-  </section>
+  </div></section>
 
-  {%- comment -%} 5. REVIEWS: the same quotes as the live page; swipe on phones, three across on computers. {%- endcomment -%}
-  <section class="zh-sec zh-reviews">
-    <div class="zh-wrap">
-      <p class="zh-eyebrow">Reviews</p>
-      <h2 class="zh-h2">What players are saying.</h2>
-      <ul class="zh-rev">
-        <li><span class="zh-stars" aria-label="5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span><b>Best controller I've ever used.</b><p>Zero drift after months of daily use. The rear buttons changed how I play.</p><small>Verified Buyer</small></li>
-        <li><span class="zh-stars" aria-label="5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span><b>Game changer.</b><p>Smart triggers make such a difference in FPS games. Worth every penny.</p><small>Verified Buyer</small></li>
-        <li><span class="zh-stars" aria-label="5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span><b>10/10, no complaints.</b><p>Fast shipping, insane quality. Never going back to a stock controller.</p><small>Verified Buyer</small></li>
-        <li><span class="zh-stars" aria-label="5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span><b>Amazing build quality.</b><p>Feels premium and responsive &mdash; exactly what I needed for ranked.</p><small>Verified Buyer</small></li>
-      </ul>
-    </div>
-  </section>
+  {%- comment -%} 5. REVIEWS: left out on purpose. The four quotes on the live home could not be traced to a real
+       customer (no review app, no product reviews; they came with the 2026-06 homepage transplant). See
+       C:\zsg\overhaul\manual-redesign\REVIEWS.md. The .zh-rev styles stay in zs-refresh.css for real reviews later. {%- endcomment -%}
 
   {%- comment -%} 6. TRUST ROW: the live ticker's points, standing still (easier to read, no motion). {%- endcomment -%}
   <ul class="zh-trust">

@@ -40,6 +40,15 @@
 .m3-chips a{ flex:none; display:inline-flex; align-items:center; min-height:3.6rem; padding:0 1.4rem; border-radius:99rem;
   border:1px solid var(--x-line2); color:var(--x-soft) !important; text-decoration:none; font-size:1.4rem; font-weight:600; white-space:nowrap; }
 .m3-chips a[aria-current="page"]{ color:#fff !important; background:var(--x-blue); border-color:var(--x-blue); }
+/* Phones: the chips scroll sideways. A fade and an arrow at the right edge show there is more;
+   both go away once the row is scrolled to its end (zs-manual3.js sets .is-end). */
+.m3-chips{ position:relative; -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 5.6rem),transparent); mask-image:linear-gradient(90deg,#000 calc(100% - 5.6rem),transparent); }
+.m3-chips.is-end{ -webkit-mask-image:none; mask-image:none; }
+.m3-chipwrap{ position:relative; }
+.m3-chipmore{ position:absolute; right:.6rem; top:0; bottom:1.2rem; display:flex; align-items:center; pointer-events:none; }
+.m3-chipmore::before{ content:"\2192"; display:grid; place-items:center; width:3.2rem; height:3.2rem; border-radius:50%;
+  background:var(--x-blue); color:#fff; font-size:1.8rem; font-weight:800; line-height:1; box-shadow:0 0 0 .4rem var(--m3-bar); }
+.m3-chipwrap.is-end .m3-chipmore{ display:none; }
 .m3-chips .m3-chip-fix{ border-color:rgba(246,185,76,.45); color:var(--x-amber) !important; }
 
 /* ---------- pages ---------- */
@@ -171,16 +180,23 @@
 
 /* ---------- wider screens: more room, same single reading column ---------- */
 @media (min-width:750px){
+  /* wide screens: every chip visible, wrapping onto a second line if needed */
+  .m3-chips{ flex-wrap:wrap; overflow:visible; -webkit-mask-image:none; mask-image:none; }
+  .m3-chipmore{ display:none; }
   .m3-main{ padding:4.8rem 2.4rem 8rem; }
   .m3-h1{ font-size:4.4rem; }
   .m3-hero .m3-h1{ font-size:5.6rem; }
   .m3-step{ padding:3.2rem; }
   .m3-step > h2{ font-size:2.2rem; }
-  .m3-tasks{ grid-template-columns:repeat(3,1fr); }
+  /* ten task cards: 2 columns = 5 full rows (3 columns left Settings alone on the last row) */
   .m3-symptoms{ grid-template-columns:1fr 1fr; }
   .m3-symptoms > div:last-child{ grid-column:1 / -1; }
   .m3-fix{ padding:3.2rem; }
   .m3-shot--phone{ max-width:32rem; }
+}
+@media (min-width:990px){
+  /* computers: the chip row may run wider than the reading column, so all 12 fit on two centred lines */
+  .m3-chips{ max-width:120rem; justify-content:center; }
 }
 @media (prefers-reduced-motion:reduce){ .m3 *{ scroll-behavior:auto !important; transition:none !important; } }
 

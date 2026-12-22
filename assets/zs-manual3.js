@@ -92,6 +92,14 @@
 
   /* ---- 1. router ---- */
   var chips = [].slice.call(root.querySelectorAll('.m3-chips a'));
+  /* chip row: drop the "more" fade/arrow once it is scrolled to the end (or everything fits) */
+  var chipRow = root.querySelector('.m3-chips'), chipWrap = root.querySelector('.m3-chipwrap');
+  function chipEnd() {
+    if (!chipRow) return;
+    var end = chipRow.scrollLeft + chipRow.clientWidth >= chipRow.scrollWidth - 4;
+    chipRow.classList.toggle('is-end', end); if (chipWrap) chipWrap.classList.toggle('is-end', end);
+  }
+  if (chipRow) { chipRow.addEventListener('scroll', chipEnd, { passive: true }); window.addEventListener('resize', chipEnd); }
   function route() {
     var id = decodeURIComponent((location.hash || '#home').slice(1)) || 'home';
     var mapped = mapOld(id);
@@ -103,6 +111,7 @@
     chips.forEach(function (c) { var on = c.getAttribute('href') === '#' + page.id; if (on) { c.setAttribute('aria-current', 'page'); var bar = c.parentNode; bar.scrollLeft = c.offsetLeft - (bar.clientWidth - c.offsetWidth) / 2; } else c.removeAttribute('aria-current'); });
     document.title = (page.getAttribute('data-title') || 'Manual') + ' · ZeroStick EXO manual';
     buildJumps();
+    chipEnd();
     if (target && target !== page) {
       var cons = target.getAttribute('data-console');
       if (cons && root.getAttribute('data-console') !== cons) setConsole(cons);

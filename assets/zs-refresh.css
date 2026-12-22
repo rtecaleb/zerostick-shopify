@@ -10,6 +10,9 @@
 
 /* ---------------- EXO page v3 ---------------- */
 .zr h1, .zr h2, .zr h3{ text-transform:none; }
+.zr .x2l-flow text{ letter-spacing:normal; text-transform:none; }
+.zr .x2l-legend li{ max-width:100%; text-align:left; }
+.zr .x2l-legend i{ flex:none; }
 .zr .x2-sec{ padding:9.6rem 0; }
 .zr .x2-sec--tight{ padding:4.8rem 0; }
 .zr .x2-h1, .zr.x2l .x2l-hero .x2-h1{ font-size:clamp(4rem,6.4vw,8rem); }
@@ -87,9 +90,17 @@
 .zh-badge--pre{ color:#fff; background:var(--zh-blue); }
 
 /* DSE band */
-.zh-dse{ padding:0 2.4rem; }
-.zh-dse-link{ position:relative; display:block; max-width:122rem; margin:0 auto; border-radius:2.4rem; overflow:hidden; text-decoration:none; }
-.zh-dse-link img{ display:block; width:100%; height:auto; }
+/* The banner art has dead edges baked in: desktop file 1752 x 725 has a black strip on the left (x 0-41)
+   and a grey strip at the bottom (y 704-725); the phone file 900 x 1350 has a black strip on the left (x 0-14)
+   and dark last rows. The frame takes the size of the art without them and the picture is shifted to hide them,
+   so the banner's edges line up with the shop cards above. */
+.zh-dse-link{ position:relative; display:block; aspect-ratio:1710/703; border-radius:2.4rem; overflow:hidden; text-decoration:none; background:#0d0b1e; }
+.zh-dse-link picture{ display:block; }
+.zh-dse-link img{ display:block; max-width:none; width:102.457%; height:auto; margin-left:-2.457%; }
+@media (max-width:767px){   /* same breakpoint as the phone <source> */
+  .zh-dse-link{ aspect-ratio:885/1344; }
+  .zh-dse-link img{ width:101.695%; margin-left:-1.695%; }
+}
 .zh-dse-cta{ position:absolute; right:2.4rem; bottom:2.4rem; display:flex; align-items:center; gap:1.6rem; padding:1.2rem 1.2rem 1.2rem 2rem; border-radius:99rem;
   background:rgba(5,7,13,.78); color:#fff; font-weight:700; font-size:1.5rem; }
 
@@ -121,7 +132,6 @@
   .zh-badge{ position:static; justify-self:start; }
   .zh-card-t{ font-size:1.8rem; }
   .zh-card-p{ font-size:1.4rem; }
-  .zh-dse{ padding:0 1.6rem; }
   .zh-dse-cta{ left:1.2rem; right:1.2rem; bottom:1.2rem; justify-content:center; padding:.8rem; }
   .zh-dse-cta > span:first-child{ display:none; }
   .zh-dse-cta .zh-btn{ width:100%; }
