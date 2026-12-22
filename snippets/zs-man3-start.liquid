@@ -1,0 +1,119 @@
+{%- comment -%}
+  Manual v3, page 1: Start here (#start).
+  Steps marked data-console="ps5|xbox|pc" show only for the console picked at the
+  top (assets/zs-manual3.js). Without JavaScript every step shows, labelled.
+  Numbers come from a CSS counter, so hidden steps never leave a gap.
+  Pictures: zs-man3-shot (app, ids ST-xx) and zs-man3-hw / zs-exo2-visual (kept photoreal renders).
+{%- endcomment -%}
+<article class="m3-page" id="start" data-title="Start here" data-time="10 min">
+  <header class="m3-head">
+    <p class="m3-crumb">Start here</p>
+    <h1 class="m3-h1">Plug in, connect, pick your game</h1>
+    <p class="m3-get">At the end, your EXO is playing your first config on your console.</p>
+    <p class="m3-meta"><span>10 min</span><span>PS5 · Xbox · PC</span></p>
+  </header>
+
+  <div class="m3-console" role="group" aria-label="Your console" data-m3-console>
+    <p class="m3-console-k">I play on</p>
+    <button type="button" data-c="ps5" aria-pressed="true">PS5</button>
+    <button type="button" data-c="xbox" aria-pressed="false">Xbox</button>
+    <button type="button" data-c="pc" aria-pressed="false">PC</button>
+  </div>
+
+  <nav class="m3-jump" aria-label="Steps on this page" data-m3-jump></nav>
+
+  <ol class="m3-steps">
+    <li class="m3-step" id="start--box">
+      <h2>Check what's in the box</h2>
+      <p>The ZeroStick EXO, 1 HDMI cable, 1 USB-C to USB-A power cable and 1 braided USB-C to USB-A controller cable. The PS5 version also has the included PS5 auth dongle.</p>
+      <figure class="m3-hw">{% render 'zs-exo2-visual', view: 'hero', sizes: '(max-width: 699px) 92vw, 60rem' %}</figure>
+    </li>
+
+    <li class="m3-step" id="start--front">
+      <h2>Plug your controls into the front</h2>
+      <p>Mouse, keyboard or controller go into the front: 1 USB-C and 3 USB-A. Any front port works. A wireless dongle counts too.</p>
+      <figure class="m3-hw">{% render 'zs-exo2-visual', view: 'ports-front', sizes: '(max-width: 699px) 92vw, 60rem' %}</figure>
+    </li>
+
+    <li class="m3-step" id="start--auth-ps5" data-console="ps5">
+      <h2><span class="m3-for">PS5</span> Plug the PS5 auth dongle into AUTH</h2>
+      <p>Put the included PS5 auth dongle into <b>AUTH</b>, the USB-A port on the back. Leave it there whenever you play on PS5.</p>
+      {% render 'zs-man3-hw', port: 'auth', alt: 'The AUTH port on the back of the ZeroStick EXO' %}
+    </li>
+    <li class="m3-step" id="start--auth-xbox" data-console="xbox">
+      <h2><span class="m3-for">Xbox</span> Plug a genuine Xbox controller into AUTH</h2>
+      <p>Plug a licensed, genuine Xbox controller into <b>AUTH</b> with its USB cable. It signs the EXO in. The controller you play with goes in the front.</p>
+      {% render 'zs-man3-hw', port: 'auth', alt: 'The AUTH port on the back of the ZeroStick EXO' %}
+    </li>
+    <li class="m3-step" id="start--auth-pc" data-console="pc">
+      <h2><span class="m3-for">PC</span> Leave AUTH empty</h2>
+      <p>A PC needs nothing in <b>AUTH</b>. Windows sees the EXO as a controller.</p>
+      {% render 'zs-man3-hw', port: 'auth', alt: 'The AUTH port on the back of the ZeroStick EXO, left empty for PC' %}
+    </li>
+
+    <li class="m3-step" id="start--console">
+      <h2>Connect CONSOLE to your console or PC</h2>
+      <p>Run the cable from <b>CONSOLE</b> on the back to a USB port on your PS5, Xbox or PC. The EXO powers up and the logo lights.</p>
+      {% render 'zs-man3-hw', port: 'console', alt: 'The CONSOLE port on the back of the ZeroStick EXO' %}
+      <aside class="m3-tip"><b>Tip</b> AUX/POWER is for optional extra power and the USB cable to a PC for EXO Studio and pass-through. You don't need it to play.</aside>
+    </li>
+
+    <li class="m3-step" id="start--hdmi">
+      <h2>Optional: run HDMI through the EXO</h2>
+      <p>Console into <b>HDMI IN</b>, TV into <b>HDMI OUT</b>. You need this for automatic gun detection. You can add it later.</p>
+      {% render 'zs-man3-hw', port: 'hdmi', alt: 'HDMI IN and HDMI OUT on the back of the ZeroStick EXO' %}
+    </li>
+
+    <li class="m3-step" id="start--app">
+      <h2>Get the ZeroStick app</h2>
+      <p>Install the free ZeroStick app from the App Store or Google Play. No account needed. Open it.</p>
+      {% render 'zs-man3-shot', id: 'ST-01', ready: ready, screen: 'First launch: Connect to your ZeroStick', show: 'The Connect button, highlighted', kind: 'phone' %}
+    </li>
+
+    <li class="m3-step" id="start--connect">
+      <h2>Tap Connect and pick ZeroStick EXO</h2>
+      <p>Tap <b>Connect</b>. Your phone lists nearby devices: choose <b>ZeroStick EXO</b>. Keep the phone near the EXO. A new phone can pair during the first 2 minutes after the EXO powers on. Not listed? Check Bluetooth is on, stay close, unplug the EXO, plug it back in and try again.</p>
+      {% render 'zs-man3-shot', id: 'ST-02', ready: ready, screen: 'Connecting to your EXO… progress screen', show: 'Progress bar mid-way; no system pairing sheet', kind: 'crop' %}
+    </li>
+
+    <li class="m3-step" id="start--terms">
+      <h2>Agree to the terms (first time only)</h2>
+      <p>Tick the box and tap <b>Continue</b>. HOME opens and shows your EXO as connected.</p>
+      {% render 'zs-man3-shot', id: 'ST-03', ready: ready, screen: 'Welcome to ZeroStick EXO: terms ticked', show: 'Tick box and Continue lit; no draft legal dates', kind: 'phone' %}
+    </li>
+
+    <li class="m3-step" id="start--game">
+      <h2>Make a config: pick your game</h2>
+      <p>Tap <b>⋮</b> at the top right, then <b>Your configs</b>, then <b>New config</b>. Search for your game or pick it from the list.</p>
+      {% render 'zs-man3-shot', id: 'ST-04', ready: ready, screen: 'New config, step 1 of 4: pick the game', show: 'Search box and a launch game row (e.g. Call of Duty: Modern Warfare 4) highlighted', kind: 'phone' %}
+    </li>
+
+    <li class="m3-step" id="start--where">
+      <h2>Pick where it plays</h2>
+      <p>Tap <b>PlayStation 5</b>, <b>Xbox</b> or <b>PC</b>. You can change it later in the Device tab.</p>
+      {% render 'zs-man3-shot', id: 'ST-05', ready: ready, screen: 'New config, step 2 of 4: where does it play?', show: 'Only the PS5, Xbox and PC tiles; PS5 auth dongle brand covered', kind: 'crop' %}
+    </li>
+
+    <li class="m3-step" id="start--input">
+      <h2>Pick how you play</h2>
+      <p>Tap <b>Mouse</b> or <b>Controller</b>. Mouse players then set their mouse DPI and the game's frame rate.</p>
+      {% render 'zs-man3-shot', id: 'ST-06', ready: ready, screen: 'New config, step 3 of 4: how you play', show: 'Mouse and Controller tiles highlighted', kind: 'crop' %}
+    </li>
+
+    <li class="m3-step" id="start--name">
+      <h2>Name it, pick a colour, create it</h2>
+      <p>Type a name, pick a colour and tap <b>Create config</b>. The EXO logo lights up in that colour.</p>
+      {% render 'zs-man3-shot', id: 'ST-07', ready: ready, screen: 'New config, step 4 of 4: name and colour', show: 'Name field, colour row and the Create config button', kind: 'phone' %}
+    </li>
+  </ol>
+
+  <aside class="m3-check" id="start--check">
+    <h2>Check it worked</h2>
+    {% render 'zs-man3-shot', id: 'ST-08', ready: ready, screen: 'HOME, connected, new config playing', show: 'EXO card: Connected and PS5 Mode (or Xbox Mode / PC Mode); device pictures at the top', kind: 'crop' %}
+    <ul>
+      <li><b>App:</b> HOME says <b>Connected</b> and <span data-console="ps5">PS5 Mode</span><span data-console="xbox">Xbox Mode</span><span data-console="pc">PC Mode</span>.</li>
+      <li><b>Console:</b> your controls move around the menus.</li>
+    </ul>
+    <p>Not working? <a href="#fix--wont-connect">It won't connect</a></p>
+  </aside>
+</article>

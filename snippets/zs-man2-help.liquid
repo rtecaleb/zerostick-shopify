@@ -85,13 +85,14 @@
   <section class="m2-sec m2-symptom" id="p-help-app-connection--cant-find-exo">
     <h2>The app can't find my EXO</h2>
     <dl class="m2-fix">
-      <dt>Likely cause</dt><dd>The EXO has no power, Bluetooth is off, or the phone didn't get to pick ZeroStick EXO.</dd>
+      <dt>Likely cause</dt><dd>The EXO has no power, Bluetooth is off, the phone didn't get to pick ZeroStick EXO, or the pairing window has closed. A new phone can pair only during the first 2 minutes after the EXO powers on.</dd>
       <dt>Fix</dt><dd><ol class="m2-steps">
         <li>Check the EXO logo is lit. If not, make sure the CONSOLE cable goes to a console or PC that's switched on.</li>
-        <li>Turn on Bluetooth on your phone.</li>
         <li>Allow the ZeroStick app to use Bluetooth in your phone's settings.</li>
-        <li>Move your phone close to the EXO.</li>
-        <li>In the app, tap <b>Connect</b> and choose <b>ZeroStick EXO</b> in the list.</li>
+        <li>Turn Bluetooth on.</li>
+        <li>Stay close to the EXO.</li>
+        <li>Unplug the EXO, then plug it back in. This opens a new 2-minute pairing window.</li>
+        <li>Try again: tap <b>Connect</b> and choose <b>ZeroStick EXO</b>.</li>
       </ol>
     <figure class="m2-fig">
       <img src="{{ 'man2-gs-not-found.webp' | asset_url }}" width="700" height="742" loading="lazy"
@@ -194,7 +195,7 @@
   <section class="m2-sec m2-symptom" id="p-help-ps5--controller-not-working">
     <h2>Nothing happens on my PS5</h2>
     <dl class="m2-fix">
-      <dt>Likely cause</dt><dd>The config is set to another console, the auth dongle isn't in AUTH, or a cable is loose.</dd>
+      <dt>Likely cause</dt><dd>The config is set to another console, the PS5 auth dongle isn't in AUTH, or a cable is loose.</dd>
       <dt>Fix</dt><dd><ol class="m2-steps">
         <li>Check HOME's EXO card says <b>PS5 Mode</b>. If not, see <a href="#p-help-ps5--wrong-mode">the wrong mode</a>.</li>
         <li>Check the PS5 auth dongle is in <b>AUTH</b>.</li>
@@ -239,14 +240,14 @@
     <dl class="m2-fix">
       <dt>Likely cause</dt><dd>The PS5 auth dongle is missing, loose or in the wrong port.</dd>
       <dt>Fix</dt><dd><ol class="m2-steps">
-        <li>Unplug the dongle.</li>
+        <li>Unplug the PS5 auth dongle.</li>
         <li>Plug it firmly into <b>AUTH</b> (the USB-A port on the back), not a front port.</li>
         <li>Unplug the CONSOLE cable, wait 5 seconds, and plug it back in.</li>
       </ol>
     <figure class="m2-fig m2-fig--wide">
       <img src="{{ 'exo3-hw-auth-1600.webp' | asset_url }}" srcset="{{ 'exo3-hw-auth-800.webp' | asset_url }} 800w, {{ 'exo3-hw-auth-1600.webp' | asset_url }} 1600w, {{ 'exo3-hw-auth-2400.webp' | asset_url }} 2400w" sizes="(max-width: 989px) 100vw, 70rem" width="1600" height="1001" decoding="async" loading="lazy"
         alt="Close-up of the back of the EXO, with the AUTH USB-A port marked.">
-      <figcaption>Figure HELP-PS5.3 — AUTH, on the back: the dongle goes here, not in a front port</figcaption>
+      <figcaption>Figure HELP-PS5.3 — AUTH, on the back: the PS5 auth dongle goes here, not in a front port</figcaption>
     </figure></dd>
       <dt>Fixed when</dt><dd>Your controls move around the PS5 menus.</dd>
       <dt>Still stuck?</dt><dd><a href="#p-help-get-support">Contact us</a>. Tell us you're on PS5 and what HOME shows.</dd>
@@ -399,7 +400,7 @@
   <section class="m2-sec m2-symptom" id="p-help-pc--not-seen">
     <h2>Windows doesn't see a controller</h2>
     <dl class="m2-fix">
-      <dt>Likely cause</dt><dd>The play cable is in AUX/POWER instead of CONSOLE, or the config is set to another console.</dd>
+      <dt>Likely cause</dt><dd>Playing on a PC? Use CONSOLE. AUX/POWER is only for EXO Studio, pass-through and extra power. Or the config is set to another console.</dd>
       <dt>Fix</dt><dd><ol class="m2-steps">
         <li>Move the PC cable into <b>CONSOLE</b> on the EXO.</li>
         <li>Check HOME says <b>PC Mode</b>. If not, see <a href="#p-help-pc--wrong-mode">the wrong mode</a>.</li>
@@ -856,8 +857,8 @@
       </ol>
     <figure class="m2-fig m2-fig--wide">
       <img src="{{ 'exo3-hw-aux-1600.webp' | asset_url }}" srcset="{{ 'exo3-hw-aux-800.webp' | asset_url }} 800w, {{ 'exo3-hw-aux-1600.webp' | asset_url }} 1600w, {{ 'exo3-hw-aux-2400.webp' | asset_url }} 2400w" sizes="(max-width: 989px) 100vw, 70rem" width="1600" height="1001" decoding="async" loading="lazy"
-        alt="Close-up of the back of the EXO, with the AUX/POWER USB-C port marked, for optional extra power.">
-      <figcaption>Figure AND-USB.1 — AUX/POWER, the optional power port on the back</figcaption>
+        alt="Close-up of the back of the EXO, with the AUX/POWER USB-C port marked: extra power, and the USB cable to a PC for EXO Studio and pass-through.">
+      <figcaption>Figure AND-USB.1 — AUX/POWER on the back: extra power and the PC link for EXO Studio</figcaption>
     </figure></dd>
       <dt>Fixed when</dt><dd>Your devices stay connected through a whole match.</dd>
       <dt>Still stuck?</dt><dd><a href="#p-help-get-support">Contact us</a> with a list of what's plugged in.</dd>
@@ -952,6 +953,7 @@
     <h2>2. Forget and pair again</h2>
     <ol class="m2-steps">
       <li>Close the ZeroStick app.</li>
+      <li>Unplug the EXO and plug it back in. A new phone can pair during the first 2 minutes after it powers on.</li>
       <li>Open the app and tap <b>Connect</b>.</li>
       <li>Choose <b>ZeroStick EXO</b>.</li>
     </ol>

@@ -1,0 +1,55 @@
+{%- comment -%}
+  Manual v3, page 4: Aim (#aim). The mouse part is PENDING (mouse feel UI changed 2026-12-21).
+{%- endcomment -%}
+<article class="m3-page" id="aim" data-title="Aim" data-time="7 min">
+  <header class="m3-head">
+    <p class="m3-crumb">Task</p>
+    <h1 class="m3-h1">Aim</h1>
+    <p class="m3-get">At the end, hip fire and aiming down sights each feel right, on a mouse or a controller.</p>
+    <p class="m3-meta"><span>7 min</span><span>Mouse &amp; Keyboard</span><span>Controller</span></p>
+  </header>
+  {%- if pending -%}<aside class="m3-pending"><b>Waiting for new app pictures.</b> Steps 2 to 5 (mouse) use the mouse feel settings that changed on 21 December 2026. Check their labels against the new app before launch.</aside>{%- endif -%}
+  <nav class="m3-jump" aria-label="Steps on this page" data-m3-jump></nav>
+  <ol class="m3-steps">
+    <li class="m3-step" id="aim--open">
+      <h2>Open Aim</h2>
+      <p>On HOME, tap <b>Settings</b> under the game picture, then <b>Aim</b>. If you use a mouse and a controller, <b>Switch</b> at the top flips between them.</p>
+      {% render 'zs-man3-shot', id: 'AI-01', ready: ready, screen: 'A config Settings menu', show: 'Device, Aim, Mappings, AI Scripts, Advanced; Aim highlighted', kind: 'phone' %}
+    </li>
+    <li class="m3-step" id="aim--ads">
+      <h2>Mouse: set ADS speed</h2>
+      <p>Tap <b>ADS aim</b>. Its <b>Speed</b> is for aiming down sights. 0 means the same as hip.</p>
+      {% render 'zs-man3-shot', id: 'AI-02', ready: ready, pending: true, screen: 'Aim › ADS aim tab (new mouse feel UI)', show: 'ADS Speed and the ADS curve choice', kind: 'crop' %}
+    </li>
+    <li class="m3-step" id="aim--smoothing">
+      <h2>Mouse: smooth out small bumps</h2>
+      <p>Pick a <b>Smoothing</b> level. Less is more direct, more is steadier.</p>
+      {% render 'zs-man3-shot', id: 'AI-03', ready: ready, pending: true, screen: 'Aim › Hip aim, smoothing (new mouse feel UI)', show: 'The smoothing control as labelled in the new UI', kind: 'crop' %}
+    </li>
+    <li class="m3-step" id="aim--activation">
+      <h2>Mouse: add an ADS delay (optional)</h2>
+      <p>Open <b>Activation</b> on ADS aim. It's closed and set to "No delay". Set <b>Activate</b> and <b>Deactivate</b> delays, or switch on <b>Smooth ADS Transition</b>.</p>
+      {% render 'zs-man3-shot', id: 'AI-04', ready: ready, pending: true, screen: 'Aim › ADS aim › Activation, opened', show: 'Activate and Deactivate at 0, Smooth ADS Transition off', kind: 'crop' %}
+    </li>
+    <li class="m3-step" id="aim--units">
+      <h2>Mouse: see your speed in cm/360</h2>
+      <p>Open <b>⋮</b> › <b>Global Settings</b> › <b>Access</b> and switch on <b>Show real units</b>. Speed then shows cm/360.</p>
+      {% render 'zs-man3-shot', id: 'AI-05', ready: ready, pending: true, screen: 'Global Settings › Access › Units', show: 'Show real units switch on', kind: 'strip' %}
+    </li>
+    <li class="m3-step" id="aim--curve">
+      <h2>Controller: pick a response curve</h2>
+      <p>On the controller view, pick a stick, then a <b>Response Curve</b>: <b>Native</b> (the game's own), <b>EXO Linear</b> or <b>Custom</b>.</p>
+      {% render 'zs-man3-shot', id: 'AI-06', ready: ready, screen: 'Aim, controller view › Response Curve', show: 'Native, EXO Linear and Custom, with the Live Stick picture', kind: 'phone' %}
+    </li>
+    <li class="m3-step" id="aim--deadzones">
+      <h2>Controller: set deadzones</h2>
+      <p>Under <b>Deadzones</b>, set <b>Inner</b>, <b>Outer</b> and <b>Limit</b>. Raise Inner only if your stick drifts. A worn PlayStation pad can use <b>Calibration</b>.</p>
+      {% render 'zs-man3-shot', id: 'AI-07', ready: ready, screen: 'Aim, controller view › Deadzones', show: 'Inner, Outer, Limit and the Round / Per-axis shape', kind: 'crop' %}
+    </li>
+  </ol>
+  <aside class="m3-check" id="aim--check">
+    <h2>Check it worked</h2>
+    <ul><li><b>Game:</b> small moves still turn your view, and big moves don't overshoot.</li><li><b>Game:</b> ADS feels like hip fire, just slower if you set it that way.</li></ul>
+    <p>Still off? <a href="#fix--aim">My aim feels wrong</a></p>
+  </aside>
+</article>

@@ -1,0 +1,109 @@
+{%- comment -%}
+  ZeroStick EXO manual, version 3 (PROPOSAL on branch web/manual-redesign).
+
+  Not live until Caleb sets /pages/exo-manual to the template "exo-manual-v3"
+  in Shopify admin. The live manual (zs-manual-v2) is untouched.
+
+  What it is
+  - 12 short pages: Start here, ten task pages, Fix a problem.
+  - Phone first: one column, a sticky bar with search, jump chips per page.
+  - One step = one action = one picture. Pictures come from the list in
+    C:\zsg\overhaul\manual-redesign\PICTURE-LIST.md. Until a picture is
+    uploaded, a grey placeholder of the same size shows (snippet zs-man3-shot).
+  - assets/zs-manual3.js shows one page at a time (by the #address), builds
+    the search index from the page text, and forwards the old v2 links
+    (#p-guide-setup and the rest) to the new pages.
+  - Without JavaScript every page shows, one after another, and still works.
+
+  Settings
+  - pictures_ready: the picture ids that are uploaded, comma separated.
+  - show_pending: the amber "waiting for new app pictures" notes on the two
+    pages whose app screens changed on 2026-12-21 (mouse feel, accessibility).
+{%- endcomment -%}
+{%- liquid
+  assign ready = section.settings.pictures_ready | default: ''
+  assign pending = section.settings.show_pending
+  assign support_email = section.settings.support_email | default: 'caleb@zerostickgaming.com'
+  assign discord_url = section.settings.discord_url | default: '#discord-invite-placeholder'
+  assign discord_ready = true
+  assign d_first = discord_url | slice: 0
+  if d_first == '#'
+    assign discord_ready = false
+  endif
+-%}
+{{ 'zs-exo2.css' | asset_url | stylesheet_tag }}
+{{ 'zs-manual3.css' | asset_url | stylesheet_tag }}
+{%- comment -%} Motion layer (branch web/motion-1221): press states, page fade, one drawing on the Accessibility page. {%- endcomment -%}
+{{ 'zs-motion.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'zs-motion.js' | asset_url }}" defer></script>
+{% render 'zs-motion-illo', kind: 'sprite' %}
+
+<div class="x2 m3" id="m3" data-m3>
+
+  {%- comment -%} Sticky bar: home link, search, and the row of jump chips to every page. {%- endcomment -%}
+  <header class="m3-bar">
+    <div class="m3-bar-in">
+      <a class="m3-brand" href="#home"><span class="m3-brand-mark" aria-hidden="true">EXO</span><span>Manual</span></a>
+      <div class="m3-search" role="search">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <label class="m3-vh" for="m3-q">Search the manual</label>
+        <input id="m3-q" type="search" placeholder="Search: dongle, DPI, recoil, 1 + 5…" autocomplete="off" data-m3-q>
+        <div class="m3-results" data-m3-results hidden></div>
+      </div>
+    </div>
+    <div class="m3-chipwrap">
+    <nav class="m3-chips" aria-label="Manual pages">
+      <a href="#start">Start here</a>
+      <a href="#mk">Mouse &amp; Keyboard</a>
+      <a href="#controller">Controller</a>
+      <a href="#aim">Aim</a>
+      <a href="#device">Device tab</a>
+      <a href="#ai-scripts">AI Scripts</a>
+      <a href="#recoil">Anti-Recoil Lab</a>
+      <a href="#scripts">Scripts</a>
+      <a href="#translation">Translation</a>
+      <a href="#access">Accessibility</a>
+      <a href="#settings">Settings</a>
+      <a href="#fix" class="m3-chip-fix">Fix a problem</a>
+    </nav>
+    <span class="m3-chipmore" aria-hidden="true"></span>
+    </div>
+  </header>
+
+  <main class="m3-main">
+    {% render 'zs-man3-home', support_email: support_email, discord_url: discord_url, discord_ready: discord_ready %}
+    {% render 'zs-man3-start', ready: ready %}
+    {% render 'zs-man3-mk', ready: ready, pending: pending %}
+    {% render 'zs-man3-controller', ready: ready %}
+    {% render 'zs-man3-aim', ready: ready, pending: pending %}
+    {% render 'zs-man3-device', ready: ready %}
+    {% render 'zs-man3-ai-scripts', ready: ready %}
+    {% render 'zs-man3-recoil', ready: ready %}
+    {% render 'zs-man3-scripts', ready: ready %}
+    {% render 'zs-man3-translation', ready: ready %}
+    {% render 'zs-man3-access', ready: ready, pending: pending %}
+    {% render 'zs-man3-settings', ready: ready %}
+    {% render 'zs-man3-fix', ready: ready, support_email: support_email %}
+
+    <footer class="m3-foot">
+      <p>Still stuck? Email <a href="mailto:{{ support_email }}">{{ support_email }}</a>{% if discord_ready %} or ask in the <a href="{{ discord_url }}" target="_blank" rel="noopener">ZeroStick Discord</a>{% endif %}. A real person answers.</p>
+      <p><a href="#home">Manual home</a> · <a href="/pages/zerostick-exo">ZeroStick EXO</a> · <a href="/pages/supported-games">Supported games</a></p>
+    </footer>
+  </main>
+</div>
+
+<script src="{{ 'zs-manual3.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "EXO manual v3",
+  "tag": "section",
+  "class": "section zs-manual-v3",
+  "settings": [
+    { "type": "text", "id": "pictures_ready", "label": "Pictures ready", "info": "Picture ids that are uploaded as theme assets (man3-<id>.webp), comma separated, e.g. ST-01, ST-02. Others show a grey placeholder.", "default": "" },
+    { "type": "checkbox", "id": "show_pending", "label": "Show pending notes", "info": "Amber notes on pages whose app screens changed and still need new pictures.", "default": true },
+    { "type": "text", "id": "support_email", "label": "Support email", "default": "caleb@zerostickgaming.com" },
+    { "type": "text", "id": "discord_url", "label": "Discord invite link", "info": "Hidden while it starts with #.", "default": "#discord-invite-placeholder" }
+  ]
+}
+{% endschema %}

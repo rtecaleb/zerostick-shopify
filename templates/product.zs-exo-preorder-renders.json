@@ -1,0 +1,45 @@
+{
+  "sections": {
+    "hero3d": {
+      "type": "zs-exo-hero3d-preview",
+      "settings": {
+        "eyebrow": "Pre-order now",
+        "title": "ZeroStick EXO",
+        "text": "Mouse & Keyboard or any controller, on PS5, Xbox and PC. Set up from your phone. It sees the gun in your hands and switches your Scripts for you.",
+        "cta_label": "Choose your version",
+        "cta_url": "#buy",
+        "cta2_label": "Supported games",
+        "cta2_url": "/pages/supported-games",
+        "preorder_url": "#buy",
+        "contact_url": "/pages/contact",
+        "discord_url": "https://discord.gg/qXTrrMYanb",
+        "manual_url": "/pages/exo-manual",
+        "product_handle": "zerostick-exo"
+      }
+    },
+    "main": {
+      "type": "zs-exo-preorder",
+      "settings": {
+        "subtitle": "Mouse & Keyboard or any controller, on PS5, Xbox and PC. Set up from your phone.",
+        "ship_date": "January 22, 2027",
+        "ship_short": "Jan 22, 2027",
+        "discord_url": "https://discord.gg/qXTrrMYanb",
+        "support_email": "caleb@zerostickgaming.com",
+        "landing_url": "/pages/zerostick-exo",
+        "games_url": "/pages/supported-games",
+        "show_fcc_notice": false
+      }
+    },
+    "renders": {
+      "type": "zs-exo-renders",
+      "settings": {
+        "heading": "A closer look"
+      }
+    }
+  },
+  "order": [
+    "hero3d",
+    "renders",
+    "main"
+  ]
+}

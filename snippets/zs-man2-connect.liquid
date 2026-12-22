@@ -5,7 +5,7 @@
   anyone. PC keeps step 2 with a one-line "skip" body on purpose.
   Anchor pattern: #p-platforms-<ps5|xbox|pc>--<step slug>, e.g. #p-platforms-xbox--5-choose-the-platform
   Copy rules: BRIEF.md (say "to the console" for Pass-through; only 1 + 5; Xbox: no claims beyond
-  "plug your own genuine Xbox controller into AUTH"; never name the PS5 dongle's maker).
+  "plug your own genuine Xbox controller into AUTH"; never name the PS5 auth dongle's maker).
 {% endcomment %}
 
 {%- comment -%} ===================== PS5 (journey 4) ===================== {%- endcomment -%}
@@ -54,7 +54,7 @@
         alt="Close-up of the back of the EXO, with the AUTH USB-A port marked.">
       <figcaption>Figure PS5.2 — AUTH: the included PS5 auth dongle goes here</figcaption>
     </figure>
-    <p>The PS5 checks that a controller is genuine. The dongle answers that check. Leave it plugged in whenever you play on PS5.</p>
+    <p>The PS5 checks that a controller is genuine. The PS5 auth dongle answers that check. Leave it plugged in whenever you play on PS5.</p>
   </section>
 
   <section class="m2-sec" id="p-platforms-ps5--3-connect-to-the-console">
@@ -70,7 +70,7 @@
       <figcaption>Figure PS5.3 — CONSOLE: the cable to your PS5</figcaption>
     </figure>
     <p>The EXO turns on by itself and the logo lights up. It gets its power from this cable.</p>
-    <figure class="m2-media">{% render 'zs-exo2-visual', view: 'ports-back' %}<figcaption>Figure PS5.4 — Back of the EXO: AUTH takes the dongle, CONSOLE goes to the PS5.</figcaption></figure>
+    <figure class="m2-media">{% render 'zs-exo2-visual', view: 'ports-back' %}<figcaption>Figure PS5.4 — Back of the EXO: AUTH takes the PS5 auth dongle, CONSOLE goes to the PS5.</figcaption></figure>
   </section>
 
   <section class="m2-sec" id="p-platforms-ps5--4-connect-hdmi">
@@ -625,21 +625,22 @@
 
   <section class="m2-sec" id="p-platforms-power--aux">
     <h2>When to use AUX/POWER</h2>
-    <p><b>AUX/POWER</b> adds optional extra power. It's never required. Use it when you:</p>
+    <p><b>AUX/POWER</b> has two jobs, and neither is needed just to play:</p>
     <ul>
-      <li>charge a controller through the EXO, or</li>
-      <li>run several powered devices, like an RGB keyboard plus a hub.</li>
+      <li><b>Extra power:</b> when you charge a controller through the EXO, or run several powered devices, like an RGB keyboard plus a hub.</li>
+      <li><b>PC link:</b> the USB cable to a PC for EXO Studio and pass-through.</li>
     </ul>
+    <p>For extra power:</p>
     <ol class="m2-steps">
       <li>Plug the included USB-C to USB-A power cable into <b>AUX/POWER</b>.</li>
       <li>Plug the other end into a USB charger or a PC USB port.</li>
     </ol>
     <figure class="m2-fig m2-fig--wide">
       <img src="{{ 'exo3-hw-aux-1600.webp' | asset_url }}" srcset="{{ 'exo3-hw-aux-800.webp' | asset_url }} 800w, {{ 'exo3-hw-aux-1600.webp' | asset_url }} 1600w, {{ 'exo3-hw-aux-2400.webp' | asset_url }} 2400w" sizes="(max-width: 989px) 100vw, 70rem" width="1600" height="1001" decoding="async" loading="lazy"
-        alt="Close-up of the back of the EXO, with the AUX/POWER USB-C port marked, for optional extra power.">
-      <figcaption>Figure PWR.2 — AUX/POWER, the optional power port on the back</figcaption>
+        alt="Close-up of the back of the EXO, with the AUX/POWER USB-C port marked: extra power, and the USB cable to a PC for EXO Studio and pass-through.">
+      <figcaption>Figure PWR.2 — AUX/POWER on the back: extra power and the PC link for EXO Studio</figcaption>
     </figure>
-    <aside class="m2-call m2-call--note"><p class="m2-call-label">Note</p><p>AUX/POWER is for power only. Your game connection always uses CONSOLE, even on PC.</p></aside>
+    <aside class="m2-call m2-call--note"><p class="m2-call-label">Note</p><p>AUX/POWER is for extra power and the PC link for EXO Studio and pass-through. Your game connection always uses CONSOLE, even when you play on PC.</p></aside>
   </section>
 
   <section class="m2-sec" id="p-platforms-power--warnings">

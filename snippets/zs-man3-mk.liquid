@@ -1,0 +1,58 @@
+{%- comment -%}
+  Manual v3, page 2: Mouse & Keyboard feel (#mk).
+  PENDING: the app's mouse feel settings changed on 2026-12-21. Every picture here
+  is marked pending, and the labels in bold must be checked against the new app
+  before launch (then untick "Show pending notes" in the section settings).
+{%- endcomment -%}
+<article class="m3-page" id="mk" data-title="Mouse & Keyboard feel" data-time="6 min">
+  <header class="m3-head">
+    <p class="m3-crumb">Task</p>
+    <h1 class="m3-h1">Mouse &amp; Keyboard feel</h1>
+    <p class="m3-get">At the end, your mouse turns at the speed you like and your keys do what you want.</p>
+    <p class="m3-meta"><span>6 min</span><span>Mouse &amp; Keyboard</span></p>
+  </header>
+  {%- if pending -%}<aside class="m3-pending"><b>Waiting for new app pictures.</b> The app's mouse feel settings changed on 21 December 2026. Check every label on this page against the new app before launch.</aside>{%- endif -%}
+  <nav class="m3-jump" aria-label="Steps on this page" data-m3-jump></nav>
+  <ol class="m3-steps">
+    <li class="m3-step" id="mk--dpi">
+      <h2>Tell the EXO your mouse DPI</h2>
+      <p>Open <b>Settings</b> › <b>Device</b> › <b>Mouse DPI</b> and tap your DPI. 3,200 or higher is best. Not sure? Tap <b>Measure my DPI</b>.</p>
+      {% render 'zs-man3-shot', id: 'MK-01', ready: ready, pending: true, screen: 'Settings › Device › Mouse DPI', show: 'DPI chips, the typed box and Measure my DPI', kind: 'crop' %}
+    </li>
+    <li class="m3-step" id="mk--game-settings">
+      <h2>Set your in-game settings</h2>
+      <p>When HOME shows <b>Set your in-game settings</b>, tap it and set each row the same in your game. Aim only feels right when these match.</p>
+      {% render 'zs-man3-shot', id: 'MK-02', ready: ready, pending: true, screen: 'Your game settings sheet (MW4 config)', show: 'The list of in-game settings with their values', kind: 'phone' %}
+    </li>
+    <li class="m3-step" id="mk--speed">
+      <h2>Set your speed</h2>
+      <p>Open <b>Settings</b> › <b>Aim</b>. On <b>Hip aim</b>, drag <b>Speed</b> until turning matches your hand. Higher is faster.</p>
+      {% render 'zs-man3-shot', id: 'MK-03', ready: ready, pending: true, screen: 'Settings › Aim › Hip aim (new mouse feel UI)', show: 'Speed slider and its cm/360 value', kind: 'crop' %}
+    </li>
+    <li class="m3-step" id="mk--feel">
+      <h2>Pick how it feels</h2>
+      <p>Use the new mouse feel settings to choose how snappy or smooth your aim feels. Start in the middle, play one match, then adjust.</p>
+      {% render 'zs-man3-shot', id: 'MK-04', ready: ready, pending: true, screen: 'Settings › Aim: the new mouse feel settings', show: 'Every feel control as labelled in the new UI', kind: 'phone' %}
+    </li>
+    <li class="m3-step" id="mk--keys">
+      <h2>Remap a key or mouse button</h2>
+      <p>Open <b>Settings</b> › <b>Mappings</b>. Tap <b>Switch</b> to show Mouse &amp; Keyboard, tap a row, then pick what it <b>Sends</b>.</p>
+      {% render 'zs-man3-shot', id: 'MK-05', ready: ready, pending: true, screen: 'Settings › Mappings, Mouse & Keyboard view', show: 'Keyboard picture with mapped keys lit and one binding row highlighted', kind: 'phone' %}
+    </li>
+    <li class="m3-step" id="mk--move">
+      <h2>Smooth your movement keys</h2>
+      <p>Open <b>Settings</b> › <b>Advanced</b> › <b>Translation</b> › <b>Keyboard movement</b> and switch on <b>Smooth keyboard movement</b>. More on the <a href="#translation">Translation</a> page.</p>
+      {% render 'zs-man3-shot', id: 'MK-06', ready: ready, pending: true, screen: 'Translation › Keyboard movement', show: 'Smooth keyboard movement switch on, Walk speed and Time to full run', kind: 'crop' %}
+    </li>
+    <li class="m3-step" id="mk--menus">
+      <h2>Menus, chat and typing</h2>
+      <p>Press <b>1 + 5</b> on your keyboard to pause your config and send your keyboard and mouse straight to the console, for menus, chat and typing. Press it again to come back.</p>
+      {% render 'zs-man3-shot', id: 'MK-07', ready: ready, screen: 'HOME while Pass-through is on', show: 'Passthrough mode active, To the PS5 · your config is paused, Turn off Passthrough, the or press 1 + 5 line. Console shortcut only', kind: 'crop' %}
+    </li>
+  </ol>
+  <aside class="m3-check" id="mk--check">
+    <h2>Check it worked</h2>
+    <ul><li><b>Game:</b> a full swipe of your mouse turns you the way you expect.</li><li><b>Game:</b> your remapped keys do the new thing.</li></ul>
+    <p>Aim feels off? <a href="#fix--aim">My aim feels wrong</a></p>
+  </aside>
+</article>

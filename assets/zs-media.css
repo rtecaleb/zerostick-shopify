@@ -1,0 +1,100 @@
+/* Studio renders (ZS CORE/swarm-1221/site-media) on home and the EXO page. Branch web/manual-redesign, preview only.
+   Pictures come from snippets/zs-media-pic.liquid (AVIF + WebP). Every box has a fixed shape, so nothing jumps. */
+.zs-pic{ display:contents; }
+
+/* ---------- Home banner: 21:9 render, words on the left; phones: 9:16 render, words on top ---------- */
+.zm-hero{ position:relative; overflow:hidden; background:#05070c; color:#e8edf5; }
+.zm-hero-pic, .zm-hero-pic img{ display:block; width:100%; }
+.zm-hero-pic img{ height:auto; aspect-ratio:2400/1029; min-height:52rem; object-fit:cover; object-position:72% 50%; }
+.zm-hero-copy{ position:absolute; inset:0; display:flex; align-items:center; padding:0 0 0 6%; }
+.zm-hero-in{ max-width:min(36%,52rem); }
+.zm-hero-eyebrow{ margin:0 0 1.2rem; font-size:1.3rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:#6f9bff !important; }
+.zm-hero-title{ margin:0 0 1.4rem; font-size:clamp(3.4rem,4vw,6rem); line-height:1.05; font-weight:800; letter-spacing:-.02em; color:#fff !important; }
+.zm-hero-title span{ background:linear-gradient(135deg,#6f9bff 0%,#6f9bff 55%,#a371f7 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.zm-hero-sub{ margin:0; font-size:clamp(1.5rem,1.25vw,1.8rem); line-height:1.5; color:#c9d2df !important; max-width:44ch; }
+.zm-hero-small{ margin:0; font-size:1.3rem; font-weight:600; letter-spacing:.04em; color:#97a3b6 !important; }
+.zm-hero .zm-render-note{ margin-top:.8rem; }
+@media (max-width:767px){
+  .zm-hero-pic img{ aspect-ratio:1440/2560; min-height:0; object-position:50% 100%; }
+  .zm-hero-copy{ align-items:flex-start; padding:3.2rem 2.2rem 0; text-align:center; }
+  .zm-hero-in{ max-width:none; width:100%; }
+  .zm-hero-title{ font-size:3.4rem; margin-bottom:1rem; }
+  .zm-hero-sub{ font-size:1.5rem; margin:0 auto; max-width:34ch; }
+  .zm-hero .zh-ctas{ justify-content:center; margin:1.8rem 0 1rem; }
+  .zm-hero-copy{ padding-top:2.4rem; }
+  .zm-hero .zm-render-note{ position:absolute; left:0; right:0; bottom:1.2rem; margin:0; text-align:center; }
+}
+
+/* small honest note under the renders */
+.zm-render-note{ margin:.6rem 0 0; font-size:1.2rem; line-height:1.4; color:#8b96a8 !important; }
+.zm-render-note--c{ text-align:center; margin-top:1.6rem; }
+
+/* ---------- Home shop cards ---------- */
+.zh-card-img picture{ display:contents; }
+.zm-card-8k{ background:#1b1c20; }
+
+/* ---------- EXO page ---------- */
+.zm-exo-main img{ display:block; width:100%; height:auto; aspect-ratio:3/2; border-radius:2.4rem; }
+.zm-loop video{ display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; border-radius:var(--x-radius,2.4rem); border:1px solid var(--x-line,rgba(255,255,255,.1)); background:#05070c; }
+.zm-fig{ margin:0; }
+.zm-fig img{ aspect-ratio:16/9; object-fit:cover; }
+.zm-fig figcaption{ margin-top:.8rem; font-size:1.4rem; line-height:1.45; color:var(--x-mute,#9aa4b5); }
+.zm-fig figcaption b{ color:var(--x-ink,#fff); }
+.x2-photos img.x2-photo{ aspect-ratio:3/2; object-fit:cover; }
+
+/* ---------- Product page strip (sections/zs-exo-renders.liquid, preview template only) ---------- */
+.zm-pdp{ background:#05070c; color:#e8edf5; padding:5.6rem 0; }
+.zm-pdp-wrap{ max-width:120rem; margin:0 auto; padding:0 2rem; }
+.zm-pdp-h{ margin:0 0 2.4rem; text-align:center; font-size:clamp(2.8rem,3.4vw,4.4rem); font-weight:800; color:#fff !important; }
+.zm-pdp-grid{ display:grid; grid-template-columns:2fr 1fr; gap:1.6rem; margin:0; padding:0; list-style:none; }
+.zm-pdp-grid > li{ min-width:0; }
+.zm-pdp-grid figure{ margin:0; }
+.zm-pdp-grid img{ display:block; width:100%; height:auto; aspect-ratio:3/2; object-fit:cover; border-radius:1.6rem; background:#0b0f1a; }
+.zm-pdp-big{ grid-row:span 2; }
+.zm-pdp-big img{ height:100%; }
+.zm-pdp-wide{ grid-column:1 / -1; }
+.zm-pdp-wide img{ aspect-ratio:16/9; }
+.zm-pdp-grid figcaption{ margin-top:.6rem; font-size:1.4rem; color:#9aa4b5; }
+@media (max-width:749px){ .zm-pdp-grid{ grid-template-columns:1fr; } .zm-pdp-big{ grid-row:auto; } }
+
+/* EXO hero: room between the words and the picture; the renders note sits under the buttons */
+.zm-hero-note{ margin-top:1.8rem; }
+@media (min-width:990px){
+  .x2l-hero-grid{ gap:6.4rem; }
+  .x2l-hero-copy .x2-lede{ max-width:38ch; }
+  .x2l .x2l-hero .x2l-hero-copy .x2-h1{ font-size:clamp(4rem,5vw,7.2rem); }
+}
+
+/* Home DSE band, calm dark version (replaces the purple banner art; old rules in zs-refresh.css are overridden here) */
+.zh-dse-link.zm-dse{ aspect-ratio:auto; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.6fr); align-items:center; background:#0b0d12; border:1px solid rgba(255,255,255,.08); }
+.zm-dse .zm-dse-pic{ display:block; order:2; }
+.zm-dse .zm-dse-pic img{ display:block; width:100%; max-width:100%; height:auto; margin:0; aspect-ratio:3/2; object-fit:cover; }
+.zm-dse .zh-dse-cta{ position:static; order:1; flex-direction:column; align-items:flex-start; gap:1.6rem; padding:3.2rem; background:none; border:0; box-shadow:none; backdrop-filter:none; }
+.zm-dse .zh-dse-cta > span:first-child{ display:block; font-size:clamp(2.2rem,2.4vw,3.2rem); font-weight:800; line-height:1.15; color:#fff; }
+@media (hover:hover){ .zh-dse-link.zm-dse:hover{ box-shadow:0 2.4rem 6rem -2.4rem rgba(69,168,245,.35); } }
+@media (max-width:767px){
+  .zh-dse-link.zm-dse{ aspect-ratio:auto; grid-template-columns:1fr; }
+  .zm-dse .zm-dse-pic{ order:1; }
+  .zm-dse .zh-dse-cta{ order:2; position:static; align-items:stretch; text-align:center; padding:2rem; }
+  .zm-dse .zh-dse-cta > span:first-child{ display:block; font-size:2rem; }
+}
+
+/* EXO hero chips sit in bands above and below the render, never on the product (round 3) */
+.x2l .x2l-hero-vis{ padding:5.6rem 0; }
+.x2l .x2l-hero-vis .x2l-chip--a{ left:0; right:auto; top:0; bottom:auto; }
+.x2l .x2l-hero-vis .x2l-chip--b{ right:0; left:auto; top:0; bottom:auto; }
+.x2l .x2l-hero-vis .x2l-chip--c{ left:0; right:auto; top:auto; bottom:0; }
+@media (max-width:599px){
+  .x2l .x2l-hero-vis{ padding:4.4rem 0 1rem; }
+  .x2l .x2l-hero-vis .x2l-chip--a, .x2l .x2l-hero-vis .x2l-chip--b{ top:.4rem; }
+}
+
+/* DSE band: the render fades into the dark card, no hard edge (round 3) */
+.zm-dse .zm-dse-pic img{
+  -webkit-mask-image:radial-gradient(ellipse 62% 72% at 56% 52%, #000 58%, transparent 100%);
+          mask-image:radial-gradient(ellipse 62% 72% at 56% 52%, #000 58%, transparent 100%); }
+@media (max-width:767px){
+  .zm-dse .zm-dse-pic img{
+    -webkit-mask-image:radial-gradient(ellipse 70% 70% at 50% 48%, #000 60%, transparent 100%);
+            mask-image:radial-gradient(ellipse 70% 70% at 50% 48%, #000 60%, transparent 100%); }
+}

@@ -1,0 +1,31 @@
+{%- comment -%}
+  One studio render from ZS CORE/swarm-1221/site-media as <picture>: AVIF first, WebP fallback.
+  Files: assets/zs-media-NAME-WIDTH.avif / .webp (copied in, only the widths listed below).
+  Usage:
+    {% render 'zs-media-pic', name: 'exo-front', w: 1600, h: 1067, alt: '...', sizes: '(max-width: 989px) 100vw, 50vw' %}
+  Optional: widths: '800,1600' (default), class (on <img>), loading ('lazy' default; 'eager' adds fetchpriority high).
+  w/h are the largest file's real size, so the browser reserves the space (no jump).
+{%- endcomment -%}
+{%- liquid
+  assign ws = widths | default: '800,1600' | split: ','
+  assign lz = loading | default: 'lazy'
+  assign avif = ''
+  assign webp = ''
+  for x in ws
+    assign fa = 'zs-media-' | append: name | append: '-' | append: x | append: '.avif' | asset_url
+    assign fw = 'zs-media-' | append: name | append: '-' | append: x | append: '.webp' | asset_url
+    assign avif = avif | append: fa | append: ' ' | append: x | append: 'w'
+    assign webp = webp | append: fw | append: ' ' | append: x | append: 'w'
+    unless forloop.last
+      assign avif = avif | append: ', '
+      assign webp = webp | append: ', '
+    endunless
+  endfor
+  assign wl = ws | last
+  assign fallback = 'zs-media-' | append: name | append: '-' | append: wl | append: '.webp'
+-%}
+<picture class="zs-pic">
+  <source type="image/avif" srcset="{{ avif }}" sizes="{{ sizes | default: '100vw' }}">
+  <source type="image/webp" srcset="{{ webp }}" sizes="{{ sizes | default: '100vw' }}">
+  <img class="{{ class }}" src="{{ fallback | asset_url }}" width="{{ w }}" height="{{ h }}" alt="{{ alt | escape }}" decoding="async"{% if lz == 'eager' %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>
+</picture>

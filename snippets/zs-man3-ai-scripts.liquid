@@ -1,0 +1,52 @@
+{%- comment -%} Manual v3, page 6: AI Scripts (#ai-scripts). Label from APP-FACTS 6: "AI Scripts", "Scripts for each weapon". {%- endcomment -%}
+<article class="m3-page" id="ai-scripts" data-title="AI Scripts" data-time="8 min">
+  <header class="m3-head">
+    <p class="m3-crumb">Task</p>
+    <h1 class="m3-h1">AI Scripts</h1>
+    <p class="m3-get">At the end, each gun has its own Scripts, and they switch by themselves when you swap guns.</p>
+    <p class="m3-meta"><span>8 min</span><span>Needs HDMI</span></p>
+  </header>
+  <nav class="m3-jump" aria-label="Steps on this page" data-m3-jump></nav>
+  <ol class="m3-steps">
+    <li class="m3-step" id="ai-scripts--hdmi">
+      <h2>Run HDMI through the EXO</h2>
+      <p>Console into <b>HDMI IN</b>, TV into <b>HDMI OUT</b>. The EXO reads the gun's name from the picture.</p>
+      {% render 'zs-man3-hw', port: 'hdmi', alt: 'HDMI IN and HDMI OUT on the back of the ZeroStick EXO' %}
+    </li>
+    <li class="m3-step" id="ai-scripts--open">
+      <h2>Open AI Scripts</h2>
+      <p>On HOME, tap <b>Settings</b> › <b>AI Scripts</b> ("Scripts for each weapon"). <b>Gun out now</b> shows the gun the EXO sees.</p>
+      {% render 'zs-man3-shot', id: 'AS-01', ready: ready, screen: 'Settings › AI Scripts, a gun out in game', show: 'Gun out now with a real gun name, One-time setup rows', kind: 'phone' %}
+    </li>
+    <li class="m3-step" id="ai-scripts--frame">
+      <h2>Set the gun reader frame (once)</h2>
+      <p>With a gun out, open <b>Gun reader frame</b> and tap <b>Start frame capture</b>. Move the box over the gun's name, then confirm.</p>
+      {% render 'zs-man3-shot', id: 'AS-02', ready: ready, screen: 'Gun reader frame: match the box', show: 'The box sitting on the gun name, like the example', kind: 'phone' %}
+    </li>
+    <li class="m3-step" id="ai-scripts--settings">
+      <h2>Enter your game settings (once)</h2>
+      <p>Open <b>Game settings</b> and type your in-game sensitivity, ADS and deadzone, so every Script fits your settings.</p>
+      {% render 'zs-man3-shot', id: 'AS-03', ready: ready, screen: 'AI Scripts › Game settings', show: 'Sensitivity, ADS and deadzone fields', kind: 'crop' %}
+    </li>
+    <li class="m3-step" id="ai-scripts--weapon">
+      <h2>Open a weapon</h2>
+      <p>Search for a gun or open its class, then tap it. Its page has <b>Anti-Recoil Lab</b>, <b>Quick scripts</b>, <b>Record script</b> and its Scripts.</p>
+      {% render 'zs-man3-shot', id: 'AS-04', ready: ready, screen: 'A weapon page (e.g. an SMG)', show: 'Anti-Recoil Lab, Quick scripts, Record script and the weapon Scripts list', kind: 'phone' %}
+    </li>
+    <li class="m3-step" id="ai-scripts--quick">
+      <h2>Add a quick Script</h2>
+      <p>Open <b>Quick scripts</b> for one-tap Scripts such as <b>Rapid fire</b>. They run only while that gun is out.</p>
+      {% render 'zs-man3-shot', id: 'AS-05', ready: ready, screen: 'Weapon › Quick scripts', show: 'Rapid fire, Aim assist and Anti-recoil with switches', kind: 'crop' %}
+    </li>
+    <li class="m3-step" id="ai-scripts--play">
+      <h2>Play</h2>
+      <p>HOME's <b>Active weapon</b> card shows the gun the EXO reads. In menus, AI Scripts pause and wait for your weapon.</p>
+      {% render 'zs-man3-shot', id: 'AS-06', ready: ready, screen: 'HOME, Active weapon card while playing', show: 'Active weapon with a real gun name', kind: 'strip' %}
+    </li>
+  </ol>
+  <aside class="m3-check" id="ai-scripts--check">
+    <h2>Check it worked</h2>
+    <ul><li><b>App:</b> Gun out now changes when you swap guns.</li><li><b>Game:</b> each gun's Scripts work only while it's out.</li></ul>
+    <p>No gun showing? <a href="#fix--gun">No gun detected</a> · Which games: <a href="/pages/supported-games">Supported games</a></p>
+  </aside>
+</article>

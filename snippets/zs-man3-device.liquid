@@ -1,0 +1,52 @@
+{%- comment -%} Manual v3, page 5: Device tab (#device). Facts: APP-FACTS.md sections 2 and Round 2 (Paste). {%- endcomment -%}
+<article class="m3-page" id="device" data-title="Device tab" data-time="5 min">
+  <header class="m3-head">
+    <p class="m3-crumb">Task</p>
+    <h1 class="m3-h1">Device tab</h1>
+    <p class="m3-get">At the end, your config has its colour, its console and a copy you can share.</p>
+    <p class="m3-meta"><span>5 min</span></p>
+  </header>
+  <nav class="m3-jump" aria-label="Steps on this page" data-m3-jump></nav>
+  <ol class="m3-steps">
+    <li class="m3-step" id="device--open">
+      <h2>Open Device</h2>
+      <p>On HOME, tap <b>Settings</b>, then <b>Device</b>. Everything here belongs to this one config.</p>
+      {% render 'zs-man3-shot', id: 'DV-01', ready: ready, screen: 'Settings › Device, top of the page', show: 'Config name, colour arrows, Brightness, Duplicate / Copy / Paste', kind: 'phone' %}
+    </li>
+    <li class="m3-step" id="device--colour">
+      <h2>Pick the colour</h2>
+      <p>Tap the arrows beside the colour, and drag <b>Brightness</b>. The EXO logo and your controller's light bar show it.</p>
+      {% render 'zs-man3-shot', id: 'DV-02', ready: ready, screen: 'Device › colour row', show: 'Colour arrows and Brightness slider highlighted', kind: 'strip' %}
+    </li>
+    <li class="m3-step" id="device--copy">
+      <h2>Copy or paste a config</h2>
+      <p><b>Copy</b> copies the whole config as text. <b>Paste</b> makes a new config with "(copy)" added. It never replaces yours, and needs the EXO connected.</p>
+      {% render 'zs-man3-shot', id: 'DV-03', ready: ready, screen: 'Device › after Paste', show: 'The toast saying Scripts were scaled to your in-game settings; the new "(copy)" name', kind: 'crop' %}
+    </li>
+    <li class="m3-step" id="device--more">
+      <h2>Rename, lights or delete</h2>
+      <p>Tap <b>More</b> to change the <b>Name</b>, the EXO light and your controller's light bar. <b>Delete this config</b> can't be undone.</p>
+      {% render 'zs-man3-shot', id: 'DV-04', ready: ready, screen: 'Device › More', show: 'Name, Description, Light rows and Delete this config', kind: 'phone' %}
+    </li>
+    <li class="m3-step" id="device--console">
+      <h2>Change the console</h2>
+      <p>Under <b>Connection Method</b>, tap the console row and pick <b>PlayStation 5</b>, <b>Xbox</b> or <b>PC</b>. It saves at once. The console sees the controller unplug and plug back in; the EXO doesn't restart.</p>
+      {% render 'zs-man3-shot', id: 'DV-05', ready: ready, screen: 'Device › Connection Method, just changed', show: 'Console row and the Now playing from … toast; PS5 auth dongle brand covered', kind: 'crop' %}
+    </li>
+    <li class="m3-step" id="device--rate">
+      <h2>Update Rate</h2>
+      <p>How often the EXO sends a fresh report to the console: 125, 250, 500 or 1000 Hz. Tap the arrows either side.</p>
+      {% render 'zs-man3-shot', id: 'DV-06', ready: ready, screen: 'Device › Update Rate', show: 'The arrows and the Hz value only (no timing numbers)', kind: 'strip' %}
+    </li>
+    <li class="m3-step" id="device--dpi">
+      <h2>Mouse DPI</h2>
+      <p>Tap the DPI your mouse uses, or type it. <b>Measure my DPI</b> finds it for you; <b>Check rate (Hz)</b> tests your mouse.</p>
+      {% render 'zs-man3-shot', id: 'DV-07', ready: ready, pending: true, screen: 'Device › Mouse DPI', show: 'DPI chips, the box, Measure my DPI, Check rate (Hz)', kind: 'crop' %}
+    </li>
+  </ol>
+  <aside class="m3-check" id="device--check">
+    <h2>Check it worked</h2>
+    <ul><li><b>EXO:</b> the logo shows your colour.</li><li><b>App:</b> HOME shows PS5 Mode, Xbox Mode or PC Mode to match your console.</li></ul>
+    <p>Wrong mode? <a href="#fix--wrong-mode">HOME shows the wrong mode</a></p>
+  </aside>
+</article>

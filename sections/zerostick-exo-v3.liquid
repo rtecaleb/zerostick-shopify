@@ -1,0 +1,797 @@
+{%- comment -%}
+  ZeroStick EXO landing v3 (PROPOSAL, branch web/manual-redesign).
+  Made from zerostick-exo-v2.liquid by C:\zsg\overhaul\manual-redesign\tools\make_exo_v3.py.
+  Not live until Caleb picks the template "zerostick-exo-v3" for /pages/zerostick-exo.
+  What changed (see C:\zsg\overhaul\manual-redesign\VISUAL.md):
+  - The pinned 6-step phone story (about 6,000 px of scrolling) is now one swipe row of
+    six cards. The pinned hardware sequence is gone (its photos are in the showcase).
+  - Aim, Scripts and "Plays well with everything" are one "Make it yours" band.
+  - App pictures are grey placeholders until the new shots (PICTURE-LIST.md, ids EX-xx)
+    are uploaded and listed in the "Pictures ready" setting.
+  - assets/zs-refresh.css tightens spacing and the type scale (class zr on the root).
+  - Native Mouse & Keyboard is marked "In final testing" (APP-FACTS round 3).
+  Prices, variants, the ship date and the legal text are unchanged.
+{%- endcomment -%}
+{% comment %}
+  ==========================================================================
+  ZeroStick EXO: landing page v2 (staged, not live until Caleb assigns it)
+  --------------------------------------------------------------------------
+  Template: templates/page.zerostick-exo-v2.json
+  Preview:  https://zerostickgaming.com/pages/zerostick-exo?view=zerostick-exo-v2
+
+  What this file loads
+    assets/zs-exo2.css          shared EXO design system (colours, buttons, cards,
+                                sticky phone story, FAQ, port viewer...). Shared with
+                                other EXO pages, so do NOT edit it for this page.
+    assets/zs-exo2-landing.css  styles only this page uses (all start with x2l-)
+    assets/zs-exo2.js           shared behaviour (reveal on scroll, sticky story,
+                                lazy 3D model, port viewer, games list)
+    assets/zs-exo2-landing.js   this page's extras (scroll motion, page nav,
+                                number count-up, exploded-view sequence)
+
+  Product pictures and the 3D model ALWAYS come through
+  snippets/zs-exo2-visual.liquid (the one swap point). App screenshots are
+  real phone captures, copied from C:\zsg\overhaul\app-shots\clean as
+  assets/exo2-app-<key>.webp. Never replace them with drawn/mocked UI.
+
+  The page, top to bottom
+    0. page nav        1. hero (3D)        1b. numbers
+    2. what it does (animated signal-flow diagram)
+    3. the app (sticky phone story)        4. automatic gun detection
+    5. aim             6. Scripts          7. everything you play with
+    8. hardware (exploded sequence, 3D port viewer, specs, in the box)
+    9. supported games 10. pre-order       11. FAQ + fine print
+
+  Copy rules (from C:\zsg\overhaul\BRIEF.md): product name "ZeroStick EXO";
+  prices $149.99 Xbox / $169.99 PS5; ships January 22, 2027; no account,
+  no account; "Measured aim curve" only for MW4 and Warzone; launch lineup only (D1120);
+  check BRIEF.md before adding any new claim.
+  ==========================================================================
+{% endcomment %}
+
+{%- liquid
+  # ---- links (edit them in the theme editor: Customize > this section) ----
+  assign preorder_url = section.settings.preorder_url | default: '/products/zerostick-exo'
+  assign games_url = section.settings.games_url | default: '/pages/supported-games'
+  assign manual_url = section.settings.manual_url | default: '/pages/exo-manual'
+  assign contact_url = section.settings.contact_url | default: '/pages/contact'
+  # The Discord invite isn't known yet: the default is a placeholder anchor.
+  assign discord_url = section.settings.discord_url | default: 'https://discord.gg/qXTrrMYanb'
+  # Discord: only a permanent invite (https://discord.gg/... or
+  # https://discord.com/invite/...) counts. Until one is pasted in, every
+  # Discord button/link on this page is hidden so nobody hits a dead link.
+  assign discord_ready = false
+  assign discord_start = discord_url | slice: 0, 8
+  if discord_start == 'https://'
+    if discord_url contains 'discord.gg/' or discord_url contains 'discord.com/invite/'
+      assign discord_ready = true
+    endif
+  endif
+  # Per-version pre-order links: open the product page with that version
+  # already picked (?variant=id), so "PS5 / PC version" really adds the PS5 one.
+  assign preorder_xbox_url = preorder_url
+  assign preorder_ps5_url = preorder_url
+  assign exo_product = all_products['zerostick-exo']
+  unless preorder_url contains '?' or preorder_url contains '#'
+    for v in exo_product.variants
+      assign vt = v.title | downcase
+      if vt contains 'ps5' or vt contains 'playstation'
+        assign preorder_ps5_url = preorder_url | append: '?variant=' | append: v.id
+      elsif vt contains 'xbox'
+        assign preorder_xbox_url = preorder_url | append: '?variant=' | append: v.id
+      endif
+    endfor
+  endunless
+  # App store links aren't known yet. While a link still starts with "#"
+  # (a placeholder) its button is hidden, so customers never hit a dead link.
+  assign app_store_url = section.settings.app_store_url | default: '#app-store-placeholder'
+  assign play_store_url = section.settings.play_store_url | default: '#play-store-placeholder'
+  assign app_store_ready = true
+  assign app_first = app_store_url | slice: 0
+  if app_first == '#'
+    assign app_store_ready = false
+  endif
+  assign play_store_ready = true
+  assign play_first = play_store_url | slice: 0
+  if play_first == '#'
+    assign play_store_ready = false
+  endif
+
+  # FCC notice: OFF by default. When ticked it shows (word for word) next to
+  # the price / pre-order buttons and again in the fine print.
+  assign fcc_text = 'This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.'
+
+  # The pre-order promise, used beside every pre-order button.
+  assign ship_line = "Ships January 22, 2027. If that date changes we'll email you, and you can cancel for a full refund."
+  assign ready = section.settings.pictures_ready | default: ''
+-%}
+
+{{ 'zs-exo2.css' | asset_url | stylesheet_tag }}
+{{ 'zs-exo2-landing.css' | asset_url | stylesheet_tag }}
+{{ 'zs-manual3.css' | asset_url | stylesheet_tag }}
+{{ 'zs-refresh.css' | asset_url | stylesheet_tag }}
+{{ 'zs-media.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'zs-exo2.js' | asset_url }}" defer></script>
+<script src="{{ 'zs-exo2-landing.js' | asset_url }}" defer></script>
+{%- comment -%} Motion layer (branch web/motion-1221): port tour, drawings, press states, page transitions. See assets/zs-motion.css. {%- endcomment -%}
+{{ 'zs-motion.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'zs-motion.js' | asset_url }}" defer></script>
+{% render 'zs-motion-illo', kind: 'sprite' %}
+
+{%- comment -%} Small icons reused below, drawn once (hidden) and referenced with <use>. {%- endcomment -%}
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="x2l-i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="x2l-i-pad" viewBox="0 0 24 24"><path d="M6.5 8.5h11a4.2 4.2 0 0 1 4.1 5.1l-.9 3.9a2.3 2.3 0 0 1-3.9 1.1L14.6 16.5H9.4l-2.2 2.1a2.3 2.3 0 0 1-3.9-1.1l-.9-3.9a4.2 4.2 0 0 1 4.1-5.1z"/><path d="M8 11v3M6.5 12.5h3"/><circle cx="15.5" cy="11.5" r=".6"/><circle cx="17.5" cy="13.5" r=".6"/></symbol>
+  <symbol id="x2l-i-mouse" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="5.5"/><path d="M12 2.5v6"/></symbol>
+  <symbol id="x2l-i-kb" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2.5"/><path d="M6 10h.01M9.5 10h.01M13 10h.01M16.5 10h.01M7 14h10"/></symbol>
+  <symbol id="x2l-i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2" width="11" height="20" rx="2.5"/><path d="M10.5 18.5h3"/></symbol>
+  <symbol id="x2l-i-console" viewBox="0 0 24 24"><rect x="4" y="2.5" width="8" height="19" rx="2"/><rect x="14.5" y="8" width="5.5" height="13.5" rx="1.5"/><path d="M8 6v3"/></symbol>
+  <symbol id="x2l-i-tv" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+  <symbol id="x2l-i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></g></symbol>
+  <symbol id="x2l-i-chat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-5 3.5v-3.5H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></g></symbol>
+  <symbol id="x2l-i-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5v13"/></g></symbol>
+  <symbol id="x2l-i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5v.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+</svg>
+
+<div class="x2 x2l zr" id="x2l-top">
+
+  {%- comment -%} ===== 0. PAGE NAV: sticks under the store header ===== {%- endcomment -%}
+  <nav class="x2l-nav" aria-label="ZeroStick EXO page sections">
+    <div class="x2-wrap">
+      <p class="x2l-nav-name">ZeroStick EXO</p>
+      <ul class="x2l-nav-links" data-x2l-navlinks>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#app">App</a></li>
+        <li><a href="#gun">Gun detection</a></li>
+        <li><a href="#tune">Make it yours</a></li>
+        <li><a href="#hardware">Hardware</a></li>
+        <li><a href="#games">Games</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      {%- comment -%}
+        Quick links: Contact, Discord and the Manual, always in the bar.
+        On phones this row scrolls sideways INSIDE the bar (it never widens
+        the page); on mid-size screens only the icons show. Styles live in
+        assets/zs-exo2.css under "quick links". The Discord link reads the
+        discord_url setting (a placeholder until the real invite is pasted in).
+      {%- endcomment -%}
+      <ul class="x2-navq" aria-label="Help links">
+        <li><a href="{{ contact_url }}" title="Contact"><svg aria-hidden="true"><use href="#x2l-i-mail"/></svg><span>Contact</span></a></li>
+        {%- if discord_ready -%}<li><a href="{{ discord_url }}" target="_blank" rel="noopener" title="Join Discord"><svg aria-hidden="true"><use href="#x2l-i-chat"/></svg><span>Discord</span></a></li>{%- endif -%}
+        <li><a href="{{ manual_url }}" title="Manual"><svg aria-hidden="true"><use href="#x2l-i-book"/></svg><span>Manual</span></a></li>
+      </ul>
+      <a class="x2-btn x2-btn--primary" href="{{ preorder_url }}">Pre-order</a>
+    </div>
+  </nav>
+
+  {%- comment -%}
+    ===== 1. HERO =====
+    Hero items use data-x2l-in (a short rise-in animation as the page loads)
+    instead of data-reveal, so the Pre-order button never waits for a scroll.
+    data-x2l-hero: the landing JS writes --hp (0 at the top, 1 once the hero
+    has scrolled away). The CSS uses it to lift/fade the text and to grow and
+    tilt the 3D stage, so the product "comes towards you" as you scroll.
+  {%- endcomment -%}
+  <section class="x2l-hero" data-x2l-hero aria-label="ZeroStick EXO">
+    <div class="x2-aura" aria-hidden="true"></div>
+    <div class="x2-gridlines" aria-hidden="true"></div>
+    <div class="x2-wrap">
+      <div class="x2l-hero-grid">
+        <div class="x2l-hero-copy">
+          <p class="x2-eyebrow" data-x2l-in>ZeroStick EXO · Pre-order</p>
+          <h1 class="x2-h1" data-x2l-in style="--d:.08s">Your setup.<br><span class="x2-grad">PS5, Xbox and PC.</span></h1>
+          <p class="x2-lede" data-x2l-in style="--d:.16s">Mouse &amp; Keyboard or any controller, on PS5, Xbox and PC. Set up from your phone.</p>
+          <p class="x2l-price" data-x2l-in style="--d:.22s"><b>From $149.99</b><i>·</i><span>Pre-order</span><i>·</i><span>Ships January 22, 2027</span></p>
+          <div class="x2-btns" data-x2l-in style="--d:.28s">
+            <a class="x2-btn x2-btn--primary x2-btn--lg" href="{{ preorder_url }}">Pre-order</a>
+            <a class="x2-btn x2-btn--lg" href="#how">How it works</a>
+          </div>
+          {%- comment -%} Second row: help links (secondary style). Discord reads the discord_url setting. {%- endcomment -%}
+          <div class="x2-btns x2-quick" data-x2l-in style="--d:.31s">
+            <a class="x2-btn x2-btn--sm" href="{{ contact_url }}"><svg aria-hidden="true"><use href="#x2l-i-mail"/></svg>Contact</a>
+            {%- if discord_ready -%}<a class="x2-btn x2-btn--sm" href="{{ discord_url }}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#x2l-i-chat"/></svg>Join Discord</a>{%- endif -%}
+            <a class="x2-btn x2-btn--sm" href="{{ manual_url }}"><svg aria-hidden="true"><use href="#x2l-i-book"/></svg>Manual</a>
+          </div>
+          <p class="zm-render-note zm-hero-note" data-x2l-in style="--d:.32s">Product renders. Final product may look slightly different.</p>
+          <ul class="x2l-trust" data-x2l-in style="--d:.34s">
+            <li><svg aria-hidden="true"><use href="#x2l-i-check"/></svg>One-time purchase</li>
+            <li><svg aria-hidden="true"><use href="#x2l-i-check"/></svg>No account</li>
+            <li><a class="x2-link" href="#games">See supported games</a></li>
+          </ul>
+          {%- if section.settings.show_fcc_notice -%}
+            <p class="x2-notice" data-x2l-in style="--d:.4s"><svg aria-hidden="true"><use href="#x2l-i-info"/></svg><span>{{ fcc_text }}</span></p>
+          {%- endif -%}
+        </div>
+
+        <div class="x2l-hero-vis" data-x2l-in style="--d:.1s">
+          <div class="x2l-hero-move">
+            <div class="x2l-floor" aria-hidden="true"></div>
+            <div class="x2l-orbit" aria-hidden="true">
+              <svg viewBox="0 0 600 600" fill="none">
+                <g class="r1"><circle cx="300" cy="300" r="290" stroke="rgba(98,184,255,.18)" stroke-dasharray="2 10"/><circle cx="300" cy="10" r="4" fill="#62b8ff"/></g>
+                <g class="r2"><circle cx="300" cy="300" r="230" stroke="rgba(94,231,255,.12)"/><circle cx="530" cy="300" r="3" fill="#5ee7ff"/></g>
+              </svg>
+            </div>
+            {%- comment -%} Main picture: studio render exo-three-quarter (site-media). Was the 3D viewer; the 3D model
+                 still turns in the port tour below. Not lazy: it is the first thing seen. {%- endcomment -%}
+            <div class="zm-exo-main">{% render 'zs-media-pic', name: 'exo-three-quarter', w: 1600, h: 1067, loading: 'eager', sizes: '(max-width: 989px) 100vw, 55vw', alt: 'The ZeroStick EXO at an angle: black lid with the ZS EXO logo lit blue, white base, front USB ports and side vents' %}</div>
+          </div>
+          <p class="x2l-chip x2l-chip--a" aria-hidden="true"><i></i>PS5 · Xbox · PC</p>
+          <p class="x2l-chip x2l-chip--b" aria-hidden="true"><i></i>Set up from your phone</p>
+          <p class="x2l-chip x2l-chip--c" aria-hidden="true"><i></i>Any controller or Mouse &amp; Keyboard</p>
+        </div>
+      </div>
+    </div>
+    <span class="x2l-scrollcue" aria-hidden="true"></span>
+  </section>
+
+  {%- comment -%}
+    ===== 1b. NUMBERS =====
+    The real number is in the HTML (so it is right without JavaScript);
+    data-x2l-count makes the landing JS count up to it when it scrolls in.
+  {%- endcomment -%}
+  <section class="x2-sec x2-sec--tight" aria-label="ZeroStick EXO in numbers">
+    <div class="x2-wrap">
+      <div class="x2l-stats" data-reveal>
+        <div class="x2l-stat"><b><span data-x2l-count="5">5</span></b><span>launch games, each with a ready-made config</span></div>
+        <div class="x2l-stat"><b><span data-x2l-count="33">33</span></b><span>ready-made Scripts, added in one tap</span></div>
+        <div class="x2l-stat"><b><span data-x2l-count="4">4</span></b><span>games with automatic gun detection: MW4, Warzone, Fortnite, Apex</span></div>
+        <div class="x2l-stat"><b>$<span data-x2l-count="0">0</span></b><span>a month. One-time purchase, no account.</span></div>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%}
+    ===== 2. WHAT IT DOES: signal-flow diagram =====
+    Two drawings of the same diagram: a wide one for computers and a tall
+    one for phones (CSS shows one or the other). Every line has
+    pathLength="1" so the CSS can "draw" it when the box scrolls in
+    (data-reveal adds .is-in). --ld delays each line, --nd each box.
+    Blue = USB (your controls in, controller out), violet = HDMI (the game
+    picture), cyan dashed = Bluetooth (the phone app).
+  {%- endcomment -%}
+  <section class="x2-sec" id="how">
+    <div class="x2-wrap">
+      <div class="x2-center">
+        <p class="x2-eyebrow" data-reveal>What it does</p>
+        <h2 class="x2-h2" data-reveal style="--d:.06s">Plug in what you love.<br><span class="x2-grad">Play where you want.</span></h2>
+        <p class="x2-lede" data-reveal style="--d:.12s">The EXO sits between your controls and your console. It turns whatever you plug in into the controller your console expects, runs your Scripts, and watches the game picture so it knows which gun you're holding.</p>
+      </div>
+
+      <div class="x2l-flow" data-reveal>
+        {%- comment -%} --- wide diagram (computers / tablets) --- {%- endcomment -%}
+        <svg class="x2l-flow--d" viewBox="0 0 1120 600" role="img" aria-labelledby="x2l-flow-t x2l-flow-d">
+          <title id="x2l-flow-t">How the ZeroStick EXO connects</title>
+          <desc id="x2l-flow-d">Your controller, mouse and keyboard plug into the EXO over USB. The EXO plugs into your PS5, Xbox or PC as a controller. Your console's HDMI goes into the EXO and out to your TV, so the EXO can see the game. The ZeroStick phone app talks to the EXO over Bluetooth.</desc>
+          <defs>
+            <linearGradient id="x2l-exo-grad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b3a63"/><stop offset="1" stop-color="#0b1730"/></linearGradient>
+          </defs>
+          <path class="ln ln--usb" pathLength="1" style="--ld:.2s" d="M280 108 C360 108 370 230 440 232"/>
+          <path class="ln ln--usb" pathLength="1" style="--ld:.3s" d="M280 260 L440 260"/>
+          <path class="ln ln--usb" pathLength="1" style="--ld:.4s" d="M280 412 C360 412 370 290 440 288"/>
+          <path class="ln ln--usb" pathLength="1" style="--ld:.9s" d="M680 260 L840 260"/>
+          <path class="ln ln--bt" pathLength="1" style="--ld:1.2s" stroke-dasharray=".04 .03" d="M560 96 L560 180"/>
+          <path class="ln ln--hdmi" pathLength="1" style="--ld:1.4s" d="M960 308 C960 400 700 400 620 340"/>
+          <path class="ln ln--hdmi" pathLength="1" style="--ld:1.7s" d="M520 340 C520 520 700 518 840 518"/>
+          <path class="pl pl--usb" pathLength="1" style="--ld:.2s" d="M280 108 C360 108 370 230 440 232"/>
+          <path class="pl pl--usb" pathLength="1" style="--ld:.5s" d="M280 260 L440 260"/>
+          <path class="pl pl--usb" pathLength="1" style="--ld:.8s" d="M280 412 C360 412 370 290 440 288"/>
+          <path class="pl pl--usb" pathLength="1" style="--ld:.9s" d="M680 260 L840 260"/>
+          <path class="pl pl--bt" pathLength="1" style="--ld:1.2s" d="M560 96 L560 180"/>
+          <path class="pl pl--hdmi" pathLength="1" style="--ld:1.4s" d="M960 308 C960 400 700 400 620 340"/>
+          <path class="pl pl--hdmi" pathLength="1" style="--ld:1.7s" d="M520 340 C520 520 700 518 840 518"/>
+          <text class="tag tag--usb" x="360" y="248" text-anchor="middle">USB</text>
+          <text class="tag tag--usb" x="760" y="248" text-anchor="middle">USB</text>
+          <text class="tag tag--bt" x="576" y="143">BLUETOOTH</text>
+          <text class="tag tag--hdmi" x="830" y="368" text-anchor="middle">HDMI IN</text>
+          <text class="tag tag--hdmi" x="700" y="548" text-anchor="middle">HDMI OUT</text>
+
+          <g class="node" style="--nd:0s"><rect x="16" y="60" width="264" height="96" rx="20"/>
+            <use href="#x2l-i-pad" class="ic" x="36" y="88" width="40" height="40"/>
+            <text x="90" y="102" font-size="19">Controller</text><text class="sub" x="90" y="126" font-size="13">Most USB controllers</text></g>
+          <g class="node" style="--nd:.1s"><rect x="16" y="212" width="264" height="96" rx="20"/>
+            <use href="#x2l-i-mouse" class="ic" x="36" y="240" width="40" height="40"/>
+            <text x="90" y="254" font-size="19">Mouse</text><text class="sub" x="90" y="278" font-size="13">Wired or wireless</text></g>
+          <g class="node" style="--nd:.2s"><rect x="16" y="364" width="264" height="96" rx="20"/>
+            <use href="#x2l-i-kb" class="ic" x="36" y="392" width="40" height="40"/>
+            <text x="90" y="406" font-size="19">Keyboard</text><text class="sub" x="90" y="430" font-size="13">Any USB keyboard</text></g>
+          <g class="node exo" style="--nd:.5s">
+            <rect class="halo" x="440" y="180" width="240" height="160" rx="30"/>
+            <rect class="body" x="440" y="180" width="240" height="160" rx="30" fill="url(#x2l-exo-grad)"/>
+            <text x="560" y="252" font-size="40" text-anchor="middle" letter-spacing="2">EXO</text>
+            <text class="sub" x="560" y="284" font-size="14" text-anchor="middle">Translates · runs Scripts</text>
+            <text class="sub" x="560" y="304" font-size="14" text-anchor="middle">sees your gun</text></g>
+          <g class="node" style="--nd:1s"><rect x="430" y="12" width="260" height="84" rx="20"/>
+            <use href="#x2l-i-phone" class="ic" x="450" y="34" width="38" height="38"/>
+            <text x="502" y="50" font-size="17">ZeroStick app</text><text class="sub" x="502" y="72" font-size="13">iPhone + Android</text></g>
+          <g class="node" style="--nd:.8s"><rect x="840" y="212" width="268" height="96" rx="20"/>
+            <use href="#x2l-i-console" class="ic" x="860" y="240" width="40" height="40"/>
+            <text x="914" y="254" font-size="19">PS5 · Xbox · PC</text><text class="sub" x="914" y="278" font-size="13">Plays as a controller</text></g>
+          <g class="node" style="--nd:1.6s"><rect x="840" y="470" width="268" height="96" rx="20"/>
+            <use href="#x2l-i-tv" class="ic" x="860" y="498" width="40" height="40"/>
+            <text x="914" y="512" font-size="19">TV or monitor</text><text class="sub" x="914" y="536" font-size="13">Game picture in, TV out</text></g>
+        </svg>
+
+        {%- comment -%} --- tall diagram (phones) --- {%- endcomment -%}
+        <svg class="x2l-flow--m" viewBox="0 0 360 610" role="img" aria-labelledby="x2l-flowm-t">
+          <title id="x2l-flowm-t">How the ZeroStick EXO connects: controller, mouse and keyboard over USB into the EXO; the EXO plays into your PS5, Xbox or PC; HDMI from the console goes through the EXO to your TV; the phone app connects over Bluetooth.</title>
+          <defs>
+            <linearGradient id="x2l-exo-grad-m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b3a63"/><stop offset="1" stop-color="#0b1730"/></linearGradient>
+          </defs>
+          <path class="ln ln--usb" pathLength="1" style="--ld:.2s" d="M62 84 C62 124 150 124 150 164"/>
+          <path class="ln ln--usb" pathLength="1" style="--ld:.3s" d="M180 84 L180 164"/>
+          <path class="ln ln--usb" pathLength="1" style="--ld:.4s" d="M298 84 C298 124 210 124 210 164"/>
+          <path class="ln ln--usb" pathLength="1" style="--ld:.9s" d="M150 274 L150 368"/>
+          <path class="ln ln--bt" pathLength="1" style="--ld:1.2s" stroke-dasharray=".12 .08" d="M78 219 L100 219"/>
+          <path class="ln ln--hdmi" pathLength="1" style="--ld:1.4s" d="M212 368 L212 274"/>
+          <path class="ln ln--hdmi" pathLength="1" style="--ld:1.7s" d="M260 250 C336 250 336 560 260 560"/>
+          <path class="pl pl--usb" pathLength="1" style="--ld:.2s" d="M62 84 C62 124 150 124 150 164"/>
+          <path class="pl pl--usb" pathLength="1" style="--ld:.5s" d="M180 84 L180 164"/>
+          <path class="pl pl--usb" pathLength="1" style="--ld:.8s" d="M298 84 C298 124 210 124 210 164"/>
+          <path class="pl pl--usb" pathLength="1" style="--ld:.9s" d="M150 274 L150 368"/>
+          <path class="pl pl--hdmi" pathLength="1" style="--ld:1.4s" d="M212 368 L212 274"/>
+          <path class="pl pl--hdmi" pathLength="1" style="--ld:1.7s" d="M260 250 C336 250 336 560 260 560"/>
+          <text class="tag tag--usb" x="142" y="326" text-anchor="end">USB</text>
+          <text class="tag tag--hdmi" x="220" y="326">HDMI IN</text>
+          <text class="tag tag--hdmi" x="296" y="470" text-anchor="end">HDMI OUT</text>
+          <text class="tag tag--bt" x="44" y="180" text-anchor="middle" font-size="11">BLUETOOTH</text>
+
+          <g class="node" style="--nd:0s"><rect x="8" y="16" width="108" height="68" rx="16"/>
+            <use href="#x2l-i-pad" class="ic" x="48" y="24" width="28" height="28"/><text x="62" y="72" font-size="14" text-anchor="middle">Controller</text></g>
+          <g class="node" style="--nd:.1s"><rect x="126" y="16" width="108" height="68" rx="16"/>
+            <use href="#x2l-i-mouse" class="ic" x="166" y="24" width="28" height="28"/><text x="180" y="72" font-size="14" text-anchor="middle">Mouse</text></g>
+          <g class="node" style="--nd:.2s"><rect x="244" y="16" width="108" height="68" rx="16"/>
+            <use href="#x2l-i-kb" class="ic" x="284" y="24" width="28" height="28"/><text x="298" y="72" font-size="14" text-anchor="middle">Keyboard</text></g>
+          <g class="node exo" style="--nd:.5s">
+            <rect class="halo" x="100" y="164" width="160" height="110" rx="24"/>
+            <rect class="body" x="100" y="164" width="160" height="110" rx="24" fill="url(#x2l-exo-grad-m)"/>
+            <text x="180" y="218" font-size="30" text-anchor="middle" letter-spacing="2">EXO</text>
+            <text class="sub" x="180" y="244" font-size="12" text-anchor="middle">Runs your Scripts</text></g>
+          <g class="node" style="--nd:1s"><rect x="8" y="190" width="70" height="60" rx="14"/>
+            <use href="#x2l-i-phone" class="ic" x="31" y="196" width="24" height="24"/><text x="43" y="238" font-size="12" text-anchor="middle">App</text></g>
+          <g class="node" style="--nd:.8s"><rect x="88" y="368" width="184" height="64" rx="16"/>
+            <use href="#x2l-i-console" class="ic" x="100" y="386" width="28" height="28"/><text x="136" y="405" font-size="14">PS5 · Xbox · PC</text></g>
+          <g class="node" style="--nd:1.6s"><rect x="88" y="528" width="184" height="64" rx="16"/>
+            <use href="#x2l-i-tv" class="ic" x="100" y="546" width="28" height="28"/><text x="136" y="565" font-size="14">TV or monitor</text></g>
+        </svg>
+      </div>
+
+      <ul class="x2l-legend" aria-hidden="true">
+        <li style="--c:var(--x-blue2)"><i></i>USB: your controls in, a controller out</li>
+        <li style="--c:var(--x-violet)"><i></i>HDMI: the game picture passes through</li>
+        <li class="bt" style="--c:var(--x-cyan)"><i></i>Bluetooth: the phone app</li>
+      </ul>
+
+      <div class="x2-grid x2-grid--4" style="margin-top:4.8rem">
+        <article class="x2-card x2-card--glow" data-x2-glow data-reveal>
+          <div class="x2-icon" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#x2l-i-pad"/></svg></div>
+          <h3 class="x2-h3">In: what you play with</h3>
+          <p>Your controller, or your own gaming mouse and keyboard. Wired, or with their wireless dongle. A USB hub works too.</p>
+        </article>
+        <article class="x2-card x2-card--glow" data-x2-glow data-reveal style="--d:.08s">
+          <div class="x2-icon" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#x2l-i-console"/></svg></div>
+          <h3 class="x2-h3">Out: your console</h3>
+          <p>Works with PS5, Xbox Series X|S / Xbox One and PC. On PC it shows up as a controller Windows already knows, with no driver.</p>
+        </article>
+        <article class="x2-card x2-card--glow" data-x2-glow data-reveal style="--d:.16s">
+          <div class="x2-icon" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#x2l-i-phone"/></svg></div>
+          <h3 class="x2-h3">Set up from your phone</h3>
+          <p>The free ZeroStick app for iPhone and Android connects over Bluetooth. No account, no Wi-Fi and no PC needed.</p>
+        </article>
+        <article class="x2-card x2-card--glow" data-x2-glow data-reveal style="--d:.24s">
+          <div class="x2-icon" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#x2l-i-tv"/></svg></div>
+          <h3 class="x2-h3">HDMI through: game aware</h3>
+          <p>Your console's picture goes through the EXO to your TV, so the EXO can see the game and switch your Scripts for the gun in your hands.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%}
+    ===== 3. THE APP: one swipe row (v3) =====
+    Six cards, one app screen each. Phones swipe sideways (scroll-snap), wide
+    screens see three at a time. Pictures: zs-man3-shot ids EX-01..EX-06.
+  {%- endcomment -%}
+  <section class="x2-sec zr-app" id="app">
+    <div class="x2-wrap">
+      <div class="zm-headrow">
+        <div class="zr-head">
+        <p class="x2-eyebrow" data-reveal>The ZeroStick app</p>
+        <h2 class="x2-h2" data-reveal style="--d:.06s">Your whole setup.<br><span class="x2-grad">In your pocket.</span></h2>
+        <p class="x2-lede" data-reveal style="--d:.12s">Free for iPhone and Android, over Bluetooth. No account, no Wi-Fi, no PC.</p>
+      </div>
+        <div data-reveal="right">{% render 'zs-motion-illo', kind: 'phone' %}</div>
+      </div>
+      <ol class="zr-rail" aria-label="What you do in the app">
+        <li class="zr-card"><p class="zr-num">01 · Connect</p><h3 class="x2-h3">Pair once. Done.</h3><p>Open the app and tap Connect. Next time it reconnects by itself.</p>
+          {% render 'zs-man3-shot', id: 'EX-01', ready: ready, screen: 'Connect to your ZeroStick', kind: 'phone' %}</li>
+        <li class="zr-card"><p class="zr-num">02 · Your game</p><h3 class="x2-h3">Start from your game.</h3><p>Pick your game and get a config made for it, with the settings to match.</p>
+          {% render 'zs-man3-shot', id: 'EX-02', ready: ready, screen: 'New config: pick the game', kind: 'phone' %}</li>
+        <li class="zr-card"><p class="zr-num">03 · Aim</p><h3 class="x2-h3">Speed in real cm/360.</h3><p>Separate hip and ADS speed, and a feel that suits you.</p>
+          {% render 'zs-man3-shot', id: 'EX-03', ready: ready, pending: true, screen: 'Aim, new mouse feel settings', kind: 'phone' %}</li>
+        <li class="zr-card"><p class="zr-num">04 · Gun detection</p><h3 class="x2-h3">It sees your gun.</h3><p>With HDMI through the EXO, it reads the gun you're holding.</p>
+          {% render 'zs-man3-shot', id: 'EX-04', ready: ready, screen: 'AI Scripts: Gun out now', kind: 'phone' %}</li>
+        <li class="zr-card"><p class="zr-num">05 · Per-gun Scripts</p><h3 class="x2-h3">Every gun, its own Scripts.</h3><p>Anti-Recoil Lab, Record script and quick Scripts, right on the gun's page.</p>
+          {% render 'zs-man3-shot', id: 'EX-05', ready: ready, screen: 'A weapon page with its Scripts', kind: 'phone' %}</li>
+        <li class="zr-card"><p class="zr-num">06 · Pass-through</p><h3 class="x2-h3">Menus, chat, typing.</h3><p>Press 1 + 5 to pause your config for menus, chat and typing. Press it again to come back.</p>
+          {% render 'zs-man3-shot', id: 'EX-06', ready: ready, screen: 'HOME: Passthrough mode active', kind: 'phone' %}</li>
+      </ol>
+      {%- if app_store_ready or play_store_ready -%}
+        <div class="x2-btns zr-applinks">
+          {%- if app_store_ready -%}<a class="x2-btn" href="{{ app_store_url }}" rel="noopener">Get it for iPhone</a>{%- endif -%}
+          {%- if play_store_ready -%}<a class="x2-btn" href="{{ play_store_url }}" rel="noopener">Get it for Android</a>{%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </section>
+
+  {%- comment -%}
+    ===== 4. AUTOMATIC GUN DETECTION spotlight =====
+    Launch lineup (D1120): MW4, Warzone, Fortnite, Apex Legends, all Available.
+    Warzone plating hold is Warzone; fast swap/pickup detection is MW4. Never mention rarity (not a launch feature).
+  {%- endcomment -%}
+  <section class="x2-sec x2l-gun" id="gun">
+    <div class="x2-wrap">
+      <div class="x2-split">
+        <div>
+          <p class="x2-eyebrow" data-reveal>Automatic gun detection</p>
+          <h2 class="x2-h2" data-reveal style="--d:.06s">Swap guns.<br><span class="x2-grad">Your Scripts follow.</span></h2>
+          <p class="x2-lede" data-reveal style="--d:.12s">With your console's HDMI running through it, the EXO reads the gun in your hands and switches that gun's Scripts and recoil settings on for you. Nothing to press.</p>
+          <ul class="x2l-gamelist" data-reveal style="--d:.18s" aria-label="Games with automatic gun detection">
+            <li class="is-ready">Call of Duty: Modern Warfare 4 <span class="x2-badge x2-badge--ready">Available</span></li>
+            <li class="is-ready">Call of Duty: Warzone <span class="x2-badge x2-badge--ready">Available</span></li>
+            <li class="is-ready">Fortnite <span class="x2-badge x2-badge--ready">Available</span></li>
+            <li class="is-ready">Apex Legends <span class="x2-badge x2-badge--ready">Available</span></li>
+          </ul>
+          <div data-reveal style="--d:.24s">{% render 'zs-motion-illo', kind: 'gun' %}</div>
+        </div>
+        <div data-reveal="right">
+          <figure class="x2l-scan" style="margin:0 auto">
+            {% render 'zs-man3-shot', id: 'EX-07', ready: ready, screen: 'Live gun reader: previous / expected next weapon', kind: 'crop' %}
+            <figcaption class="x2l-scan-cap"><b>LIVE READER</b><span>App screen · MW4</span></figcaption>
+          </figure>
+          <div class="x2l-mini">
+            <article class="x2-card" data-reveal style="--d:.1s">
+              <h3 class="x2-h3">Fast swap and pickup <span class="x2-badge x2-badge--ready">MW4</span></h3>
+              <p>The EXO notices swaps and pickups and changes your Scripts, so the right Script is ready when you fire. The EXO even learns your swap pair.</p>
+            </article>
+            <article class="x2-card" data-reveal style="--d:.16s">
+              <h3 class="x2-h3">Holds your gun while you plate <span class="x2-badge x2-badge--ready">Warzone</span></h3>
+              <p>Warzone hides the gun name while you plate up. The EXO keeps your gun, so your Scripts don't drop out.</p>
+            </article>
+            <article class="x2-card" data-reveal style="--d:.22s">
+              <h3 class="x2-h3">Gun memory</h3>
+              <p>A brief HUD fade doesn't drop your gun, and Scripts pause on their own when no weapon is out.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%}
+    ===== 5. MAKE IT YOURS (v3: aim, Scripts and everything you play with, in one band) =====
+  {%- endcomment -%}
+  <section class="x2-sec zr-tune" id="tune">
+    <div class="x2-aura" aria-hidden="true"></div>
+    <div class="x2-wrap">
+      <div class="zr-head">
+        <p class="x2-eyebrow" data-reveal>Make it yours</p>
+        <h2 class="x2-h2" data-reveal style="--d:.06s">Your aim. Your Scripts.<br><span class="x2-grad">Your controller.</span></h2>
+      </div>
+      <div class="zr-trio">
+        <article class="x2-card x2-card--glow zr-feat" id="aim" data-x2-glow data-reveal>
+          <p class="zr-num">Aim</p>
+          <h3 class="x2-h3">Mouse aim that feels like the game.</h3>
+          <ul class="zr-ticks">
+            <li>Per-game aim curves, measured in-game for MW4 and Warzone</li>
+            <li>Speed in real cm/360, separate for hip fire and ADS</li>
+            <li>Sync to game and smoothing for steady tracking</li>
+            <li>Controllers: response curve, deadzones and triggers</li>
+          </ul>
+          {% render 'zs-man3-shot', id: 'EX-08', ready: ready, pending: true, screen: 'Aim, new mouse feel settings', kind: 'crop' %}
+          <a class="x2-link" href="{{ manual_url }}#aim">How to tune your aim</a>
+        </article>
+        <article class="x2-card x2-card--glow zr-feat" id="scripts" data-x2-glow data-reveal style="--d:.08s">
+          <p class="zr-num">Scripts</p>
+          <h3 class="x2-h3">Build it once. No code.</h3>
+          <ul class="zr-ticks">
+            <li>33 ready-made Scripts, added in one tap</li>
+            <li>Record script: play the move once</li>
+            <li>Anti-Recoil Lab: tune recoil per gun</li>
+            <li>Share a Script as a code, scaled to the other player's settings</li>
+          </ul>
+          {% render 'zs-man3-shot', id: 'EX-09', ready: ready, screen: 'Ready-made Scripts library', kind: 'crop' %}
+          <a class="x2-link" href="{{ manual_url }}#scripts">How Scripts work</a>
+        </article>
+        <article class="x2-card x2-card--glow zr-feat" id="plays" data-x2-glow data-reveal style="--d:.16s">
+          <p class="zr-num">Plays well with everything</p>
+          <h3 class="x2-h3">Use the pad and mouse you already have.</h3>
+          <ul class="zr-ticks">
+            <li>DualSense, DualSense Edge, DualShock 4, Xbox Series / One, 8BitDo and most USB pads, on any supported console</li>
+            <li>Pass-through: press 1 + 5 for menus, chat and typing</li>
+            <li>PS5 headset: plug it into your DualSense as normal</li>
+            <li>Switch configs from your controller, no phone needed</li>
+            <li>Native Mouse &amp; Keyboard for PC players <span class="x2-badge">In final testing</span></li>
+          </ul>
+          <a class="x2-link" href="{{ manual_url }}#controller">Set up a controller</a>
+        </article>
+      </div>
+      <p class="x2-notice x2-notice--blue x2l-fair" data-reveal><svg aria-hidden="true"><use href="#x2l-i-info"/></svg><span><b>Fair play.</b> Follow the rules of each game, event and platform you play on. Tournament Mode switches every script off in one tap.</span></p>
+      {%- comment -%} Controls that fit you: wording from the manual's Accessibility setup page (labels there are still to be
+           checked against the new app, same as the manual). Drawing: snippets/zs-motion-illo.liquid. {%- endcomment -%}
+      <div class="zm-fit" data-reveal style="margin-top:3.2rem">
+        {% render 'zs-motion-illo', kind: 'access' %}
+        <div>
+          <p class="zr-num">Accessibility</p>
+          <h3 class="x2-h3">Controls that fit you.</h3>
+          <p>Remap any button. Ready-made Scripts such as Hold any button for me or Auto sprint take work off your hands. In the app, one tap makes everything bigger and clearer.</p>
+          <a class="x2-link" href="{{ manual_url }}#access">Accessibility setup</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%}
+    ===== 8. HARDWARE =====
+    a) Pinned sequence: three photoreal stills cross-fade (hero 3/4 > back
+       ports > on a desk) while you scroll through a tall track. The landing JS
+       writes --sp (0..1) on .x2l-xp and turns on the matching caption. With
+       reduced motion it's just the desk still and all three captions.
+    b) The owner-approved 3D port viewer (hover or tap a dot).
+    c) Specs and in the box.
+  {%- endcomment -%}
+  <div id="hardware">
+  <section class="x2-sec" style="padding-bottom:0">
+    <div class="x2-wrap x2-center">
+      <p class="x2-eyebrow" data-reveal>Hardware</p>
+      <h2 class="x2-h2" data-reveal style="--d:.06s">Small box.<br><span class="x2-grad">Serious inside.</span></h2>
+      <p class="x2-lede" data-reveal style="--d:.12s">About 105 × 66 × 18 mm. Your Scripts, aim and gun reading all run on the EXO. Your phone only sets things up.</p>
+    </div>
+  </section>
+  {%- comment -%}
+    ===== 8a. PHOTOREAL SHOWCASE (2026-11-22) =====
+    Logo colour gallery, the rainbow logo loop, the desk shot and the port
+    photos, all from snippets/zs-exo2-visual.liquid (responsive WebP, lazy).
+  {%- endcomment -%}
+  <section class="x2-sec" aria-labelledby="x2l-look">
+    <div class="x2-wrap">
+      <div class="x2-center">
+        <p class="x2-eyebrow" data-reveal>Your colour</p>
+        <h2 class="x2-h2" id="x2l-look" data-reveal style="--d:.06s">The logo lights up in your config's colour.</h2>
+        <p class="x2-lede" data-reveal style="--d:.12s">Pick a colour per config in the app, so you can see which one is on at a glance.</p>
+      </div>
+      <div class="x2-showcase" data-reveal style="margin-top:3.2rem">
+        {% render 'zs-exo2-visual', view: 'colours', sizes: '(max-width: 989px) 100vw, 56vw' %}
+        <div class="x2-showcase-side">
+          {%- comment -%} Logo light loop (8 s, no sound). No autoplay attribute and no file until JavaScript sees it on
+               screen (assets/zs-motion.js, "render loop"): plays only while visible, pauses off screen. Reduced motion
+               or no JavaScript: only the poster shows. {%- endcomment -%}
+          <div class="zm-loop" data-zm-loop>
+            <video muted loop playsinline preload="none" width="1280" height="720" disablepictureinpicture
+                   poster="{{ 'zs-media-exo-logo-loop-poster-1280.webp' | asset_url }}"
+                   aria-label="The ZeroStick EXO with its logo light slowly brightening and dimming in blue">
+              <source data-src="{{ 'zs-media-exo-logo-loop.webm' | asset_url }}" type="video/webm">
+              <source data-src="{{ 'zs-media-exo-logo-loop.mp4' | asset_url }}" type="video/mp4">
+            </video>
+          </div>
+          <figure class="zm-fig" aria-labelledby="zm-setup-cap">
+            {% render 'zs-media-pic', name: 'exo-on-desk', w: 1600, h: 900, class: 'x2-photo', sizes: '(max-width: 989px) 100vw, 44vw', alt: 'The ZeroStick EXO on a desk mat, with a keyboard, a mouse and a controller plugged into its front ports' %}
+            <figcaption id="zm-setup-cap"><b>How it fits in your setup.</b> Your keyboard, mouse and controller plug into the front; one cable goes to your console.</figcaption>
+          </figure>
+        </div>
+      </div>
+      {%- comment -%} Gallery: studio renders from site-media (exo-back-three-quarter, exo-top, exo-logo-macro). {%- endcomment -%}
+      <ul class="x2-photos" data-reveal style="margin-top:2.4rem">
+        <li><figure>{% render 'zs-media-pic', name: 'exo-back-three-quarter', w: 1600, h: 1067, class: 'x2-photo', sizes: '(max-width: 989px) 100vw, 33vw', alt: 'The ZeroStick EXO from behind at an angle, showing the labelled back ports and the side vents' %}<figcaption>Back, left to right: CONSOLE, AUX/POWER, AUTH, HDMI IN, HDMI OUT.</figcaption></figure></li>
+        <li><figure>{% render 'zs-media-pic', name: 'exo-top', w: 1600, h: 1067, class: 'x2-photo', sizes: '(max-width: 989px) 100vw, 33vw', alt: 'The top of the ZeroStick EXO: black lid with the ZS EXO logo lit blue' %}<figcaption>On top: the logo lights up in your config's colour.</figcaption></figure></li>
+        <li><figure>{% render 'zs-media-pic', name: 'exo-logo-macro', w: 1600, h: 1067, class: 'x2-photo', sizes: '(max-width: 989px) 100vw, 33vw', alt: 'Close-up of the raised ZS logo on the ZeroStick EXO lid, glowing blue' %}<figcaption>The raised ZS logo, up close.</figcaption></figure></li>
+      </ul>
+      <p class="zm-render-note zm-render-note--c">Product renders. Final product may look slightly different.</p>
+    </div>
+  </section>
+
+  <section class="x2-sec">
+    <div class="x2-wrap">
+      <div class="x2l-ports-wrap">
+        <div class="x2-center">
+          <p class="x2-eyebrow" data-reveal>Ports</p>
+          <h2 class="x2-h2" data-reveal style="--d:.06s">What plugs in where.</h2>
+          <p class="x2-lede" data-reveal style="--d:.12s">Scroll, and the EXO turns to each port. Drag it to look around.</p>
+        </div>
+        {%- comment -%} The EXO page's one big moment: the scroll-linked port tour (snippets/zs-motion-ports.liquid). {%- endcomment -%}
+        {% render 'zs-motion-ports' %}
+      </div>
+
+      <h3 class="x2-h3" style="margin:8rem 0 2rem" data-reveal>Tech specs</h3>
+      <dl class="x2l-specs" data-reveal>
+        <div><dt>Size</dt><dd>about 105 × 66 × 18 mm</dd></div>
+        <div><dt>Colours</dt><dd>White body, black lid, lit ZS EXO logo</dd></div>
+        <div><dt>Works with</dt><dd>PS5, Xbox Series X|S / Xbox One and PC</dd></div>
+        <div><dt>Set-up</dt><dd>Free ZeroStick app, iPhone and Android, over Bluetooth</dd></div>
+        <div><dt>Back</dt><dd>CONSOLE (USB-C) · AUX/POWER (USB-C) · AUTH (USB-A) · HDMI IN · HDMI OUT</dd></div>
+        <div><dt>Front</dt><dd>1 × USB-C and 3 × USB-A for controllers, mouse, keyboard or a USB hub</dd></div>
+        <div><dt>Power</dt><dd>From your console's USB. Optional extra power through AUX/POWER, which is also the USB cable to a PC for EXO Studio and pass-through.</dd></div>
+        <div><dt>Price</dt><dd>One-time purchase. No account.</dd></div>
+      </dl>
+
+      <div class="x2-grid x2-grid--2 x2l-box" style="margin-top:4rem">
+        <div class="x2-card" data-reveal>
+          <h3 class="x2-h3">In the box</h3>
+          <ul>
+            <li>ZeroStick EXO</li>
+            <li>1 × HDMI cable</li>
+            <li>1 × USB-C to USB-A power cable</li>
+            <li>1 × braided USB-C to USB-A controller cable</li>
+            <li>PS5 / PC version: the included PS5 auth dongle</li>
+          </ul>
+        </div>
+        <div class="x2-card need" data-reveal style="--d:.08s">
+          <h3 class="x2-h3">You'll also need</h3>
+          <ul>
+            <li>A second HDMI cable from the EXO to your TV (or reuse your console's)</li>
+            <li>Xbox / PC version: your own genuine Xbox controller, plugged into AUTH</li>
+            <li>The free ZeroStick app on your iPhone or Android phone</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  </div>{%- comment -%} /#hardware {%- endcomment -%}
+
+  {%- comment -%} ===== 9. SUPPORTED GAMES (teaser from the one shared list) ===== {%- endcomment -%}
+  <section class="x2-sec" id="games">
+    <div class="x2-wrap">
+      <div class="x2-center">
+        <p class="x2-eyebrow" data-reveal>Supported games</p>
+        <h2 class="x2-h2" data-reveal style="--d:.06s">Five launch games.<br><span class="x2-grad">Bring your others too.</span></h2>
+        <p class="x2-lede" data-reveal style="--d:.12s">Controller and Mouse &amp; Keyboard play, remaps, Scripts, Pass-through and Tournament Mode work in every game. Game packs add the extras.</p>
+      </div>
+      {% render 'zs-exo2-games', mode: 'teaser' %}
+      <p class="x2-center" style="margin:4rem 0 0"><a class="x2-btn x2-btn--lg" href="{{ games_url }}">See all supported games</a></p>
+    </div>
+  </section>
+
+  {%- comment -%} ===== 9b. GUIDES STRIP: one tap to each step-by-step guide in the manual ===== {%- endcomment -%}
+  <section class="x2-sec x2l-guides" id="guides" aria-labelledby="x2l-guides-h">
+    <div class="x2-wrap">
+      <div class="x2-center">
+        <p class="x2-eyebrow" data-reveal>Guides</p>
+        <h2 class="x2-h2" id="x2l-guides-h" data-reveal style="--d:.06s">Step by step, with pictures.</h2>
+      </div>
+      <div class="x2l-guidegrid">
+        <a href="{{ manual_url }}#start"><b>Start here</b><span>Plug in for PS5, Xbox or PC.</span></a>
+        <a href="{{ manual_url }}#mk"><b>Mouse &amp; Keyboard</b><span>DPI, speed, feel and keys.</span></a>
+        <a href="{{ manual_url }}#controller"><b>Controller</b><span>Remap, switch configs.</span></a>
+        <a href="{{ manual_url }}#aim"><b>Aim</b><span>Hip, ADS, sticks.</span></a>
+        <a href="{{ manual_url }}#ai-scripts"><b>AI Scripts</b><span>Scripts for each weapon.</span></a>
+        <a href="{{ manual_url }}#recoil"><b>Anti-Recoil Lab</b><span>Pull down, Automatic, Manual.</span></a>
+        <a href="{{ manual_url }}#scripts"><b>Scripts</b><span>33 ready-made, or your own.</span></a>
+        <a href="{{ manual_url }}#fix"><b>Fix a problem</b><span>In your own words.</span></a>
+      </div>
+    </div>
+  </section>
+  <style>
+    .x2l-guidegrid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(20rem,1fr)); gap:1.2rem; margin-top:3.2rem; }
+    .x2l-guidegrid a{ display:flex; flex-direction:column; gap:.4rem; min-height:8.8rem; padding:1.8rem 2rem; border-radius:1.8rem; border:1px solid var(--x-line);
+      background:linear-gradient(160deg,rgba(41,141,223,.14),rgba(94,231,255,.03)),var(--x-card); color:var(--x-ink); text-decoration:none; transition:border-color .2s, transform .2s; }
+    .x2l-guidegrid a:hover, .x2l-guidegrid a:focus-visible{ border-color:rgba(98,184,255,.55); transform:translateY(-2px); }
+    .x2l-guidegrid b{ font-size:1.8rem; }
+    .x2l-guidegrid b::after{ content:"\00a0\2192"; color:var(--x-blue2); }
+    .x2l-guidegrid a:last-child:nth-child(odd){ grid-column:1 / -1; }
+    .x2l-guidegrid span{ font-size:1.4rem; color:var(--x-soft); line-height:1.4; }
+    @media (max-width:699px){ .x2l-guidegrid{ grid-template-columns:1fr 1fr; gap:.9rem; } .x2l-guidegrid a{ padding:1.4rem; } .x2l-guidegrid b{ font-size:1.6rem; } }
+  </style>
+
+  {%- comment -%} ===== 10. PRE-ORDER ===== {%- endcomment -%}
+  <section class="x2-sec" id="preorder">
+    <div class="x2-wrap">
+      <div class="x2l-buy x2-center" data-reveal="zoom">
+        <p class="x2-eyebrow">Pre-order</p>
+        <h2 class="x2-h2">Reserve yours.</h2>
+        <p class="x2-lede">Pick your console. One-time purchase, no account. You're charged when you place your pre-order.</p>
+        <div class="x2l-versions">
+          <div class="x2l-ver">
+            <h3>Xbox / PC</h3>
+            <p class="amt">$149.99</p>
+            <ul>
+              <li>Works with Xbox Series X|S / Xbox One and PC</li>
+              <li>Plug your own genuine Xbox controller into AUTH</li>
+              <li>HDMI cable, power cable and braided controller cable</li>
+            </ul>
+            <a class="x2-btn x2-btn--primary x2-btn--lg" href="{{ preorder_xbox_url }}">Pre-order Xbox / PC</a>
+          </div>
+          <div class="x2l-ver">
+            <h3>PS5 / PC</h3>
+            <p class="amt">$169.99</p>
+            <ul>
+              <li>Works with PS5 and PC</li>
+              <li>Includes the PS5 auth dongle</li>
+              <li>HDMI cable, power cable and braided controller cable</li>
+            </ul>
+            <a class="x2-btn x2-btn--primary x2-btn--lg" href="{{ preorder_ps5_url }}">Pre-order PS5 / PC</a>
+          </div>
+        </div>
+        <p class="x2l-ship">{{ ship_line }}</p>
+        {%- if section.settings.show_fcc_notice -%}
+          <p class="x2-notice"><svg aria-hidden="true"><use href="#x2l-i-info"/></svg><span>{{ fcc_text }}</span></p>
+        {%- endif -%}
+        <div class="x2l-help">
+          {%- comment -%} discord_url defaults to a placeholder until the real invite link is set in the theme editor. {%- endcomment -%}
+          {%- if discord_ready -%}<a class="x2-btn x2-btn--discord" href="{{ discord_url }}" target="_blank" rel="noopener">Join the ZeroStick Discord</a>{%- endif -%}
+          <a class="x2-link" href="mailto:caleb@zerostickgaming.com">Questions? caleb@zerostickgaming.com</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} ===== 11. FAQ + FINE PRINT (uses the shared .x2-faq accordion) ===== {%- endcomment -%}
+  <section class="x2-sec" id="faq" style="padding-top:2rem">
+    <div class="x2-wrap x2-narrow">
+      <div class="x2-center">
+        <p class="x2-eyebrow" data-reveal>FAQ</p>
+        <h2 class="x2-h2" data-reveal style="--d:.06s">Good questions.</h2>
+      </div>
+      <div class="x2-faq" style="margin-top:3.2rem">
+        <details data-reveal><summary>Which consoles does it work with?</summary>
+          <div class="x2-faq-a"><p>PS5, Xbox Series X|S / Xbox One and PC. Pick the version for your console: the PS5 / PC version includes the PS5 auth dongle; for the Xbox / PC version you plug your own genuine Xbox controller into the AUTH port.</p></div></details>
+        <details data-reveal><summary>Do I need an account?</summary>
+          <div class="x2-faq-a"><p>No. It's a one-time purchase. The ZeroStick app is free and needs no account.</p></div></details>
+        <details data-reveal><summary>Do I need a PC to set it up?</summary>
+          <div class="x2-faq-a"><p>No. Everything is set up from the free ZeroStick app on your iPhone or Android phone, over Bluetooth. No Wi-Fi needed either.</p></div></details>
+        <details data-reveal><summary>Which controllers can I use?</summary>
+          <div class="x2-faq-a"><p>Plug in a DualSense, DualSense Edge, DualShock 4, Xbox Series or One controller, 8BitDo or most USB pads, with a USB cable. Bluetooth controllers aren't supported at launch.</p></div></details>
+        <details data-reveal><summary>Can I use my own mouse and keyboard?</summary>
+          <div class="x2-faq-a"><p>Yes: your own gaming mouse and keyboard, wired or with their wireless dongle, in the front ports. A USB hub works if you need more ports.</p></div></details>
+        <details data-reveal><summary>Does automatic gun detection work in every game?</summary>
+          <div class="x2-faq-a"><p>It works in Call of Duty: Modern Warfare 4, Call of Duty: Warzone, Fortnite and Apex Legends, and more games get it in free updates. It needs your console's HDMI to run through the EXO. Everything else (aim, remaps, Scripts, Pass-through) works in every game.</p></div></details>
+        <details data-reveal><summary>Will my headset work?</summary>
+          <div class="x2-faq-a"><p>On PS5, plug your headset into your DualSense as normal: game sound and your mic run through the EXO. USB headsets plugged into the EXO aren't supported.</p></div></details>
+        <details data-reveal><summary>Can I use it at tournaments?</summary>
+          <div class="x2-faq-a"><p>Follow the rules of each game, event and platform you play on. Tournament Mode switches every script off in one tap, and keeps your remaps and stick settings.</p></div></details>
+        <details data-reveal><summary>When does it ship, and can I cancel?</summary>
+          <div class="x2-faq-a"><p>{{ ship_line }}</p></div></details>
+        <details data-reveal><summary>Where can I get help?</summary>
+          <div class="x2-faq-a"><p>Read the <a href="{{ manual_url }}">ZeroStick EXO manual</a>,{% if discord_ready %} join the <a href="{{ discord_url }}" target="_blank" rel="noopener">ZeroStick Discord</a>,{% endif %} or email <a href="mailto:caleb@zerostickgaming.com">caleb@zerostickgaming.com</a>.</p></div></details>
+      </div>
+
+      <div class="x2-fine x2l-fine">
+        <p><b>Pre-orders.</b> {{ ship_line }} Prices: Xbox / PC version $149.99, PS5 / PC version $169.99 (includes the PS5 auth dongle). You're charged when you place your pre-order. One-time purchase.</p>
+        <p><b>Fair play.</b> Follow the rules of each game, event and platform you play on. Tournament Mode switches every script off in one tap.</p>
+        <p><b>Game support.</b> Automatic gun detection needs your console's HDMI to run through the EXO.</p>
+        <p><b>Pictures.</b> Product images and the 3D model are renders of the final design. The logo lights in your config's colour. App screens are real captures of the ZeroStick app and may change before launch.</p>
+        <p>Game titles are trademarks of their owners. PlayStation, PS5 and DualSense are trademarks of Sony Interactive Entertainment; Xbox is a trademark of Microsoft. ZeroStick is not affiliated with or endorsed by them.</p>
+        {%- if section.settings.show_fcc_notice -%}
+          <p><b>FCC.</b> {{ fcc_text }}</p>
+        {%- endif -%}
+      </div>
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "ZeroStick EXO landing v3",
+  "tag": "section",
+  "class": "zs-exo2-landing-section",
+  "settings": [
+    { "type": "text", "id": "pictures_ready", "label": "Pictures ready", "info": "App picture ids uploaded as man3-<id>.webp (EX-01 to EX-09), comma separated.", "default": "" },
+    { "type": "header", "content": "Links" },
+    { "type": "text", "id": "preorder_url", "label": "Pre-order link", "default": "/products/zerostick-exo",
+      "info": "Every Pre-order button goes here." },
+    { "type": "text", "id": "games_url", "label": "Supported games page link", "default": "/pages/supported-games" },
+    { "type": "text", "id": "manual_url", "label": "Manual page link", "default": "/pages/exo-manual" },
+    { "type": "text", "id": "contact_url", "label": "Contact page link", "default": "/pages/contact" },
+    { "type": "text", "id": "discord_url", "label": "Discord invite link", "default": "https://discord.gg/qXTrrMYanb",
+      "info": "Placeholder until the real invite link is known. Paste the full https://discord.gg/... link here." },
+    { "type": "text", "id": "app_store_url", "label": "App Store link (iPhone)", "default": "#app-store-placeholder",
+      "info": "The 'Get it for iPhone' button stays hidden while this starts with #." },
+    { "type": "text", "id": "play_store_url", "label": "Google Play link (Android)", "default": "#play-store-placeholder",
+      "info": "The 'Get it for Android' button stays hidden while this starts with #." },
+    { "type": "header", "content": "Legal" },
+    { "type": "checkbox", "id": "show_fcc_notice", "label": "Show FCC pre-authorization notice", "default": false,
+      "info": "Shows the FCC notice word for word next to the price and pre-order buttons, and in the fine print." }
+  ]
+}
+{% endschema %}

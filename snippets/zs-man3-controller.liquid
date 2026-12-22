@@ -1,0 +1,42 @@
+{%- comment -%} Manual v3, page 3: Controller (#controller). {%- endcomment -%}
+<article class="m3-page" id="controller" data-title="Controller" data-time="5 min">
+  <header class="m3-head">
+    <p class="m3-crumb">Task</p>
+    <h1 class="m3-h1">Controller</h1>
+    <p class="m3-get">At the end, your own controller plays on your console, with the buttons where you want them.</p>
+    <p class="m3-meta"><span>5 min</span><span>Controller</span></p>
+  </header>
+  <nav class="m3-jump" aria-label="Steps on this page" data-m3-jump></nav>
+  <ol class="m3-steps">
+    <li class="m3-step" id="controller--plug">
+      <h2>Plug in your controller</h2>
+      <p>Use a USB cable into any front port. A DualSense, DualSense Edge, DualShock 4, Xbox Series or One pad, 8BitDo or most USB pads work. Bluetooth controllers aren't supported at launch.</p>
+      {% render 'zs-man3-shot', id: 'CT-01', ready: ready, screen: 'HOME, device sheet open on the controller', show: 'The controller picture at the top of HOME and its sheet naming the pad', kind: 'crop' %}
+    </li>
+    <li class="m3-step" id="controller--config">
+      <h2>Make a controller config</h2>
+      <p>Make a new config (see <a href="#start--input">Start here</a>) and tap <b>Controller</b> at step 3.</p>
+      {% render 'zs-man3-shot', id: 'CT-02', ready: ready, screen: 'New config, step 3 of 4', show: 'Controller tile highlighted', kind: 'crop' %}
+    </li>
+    <li class="m3-step" id="controller--remap">
+      <h2>Remap a button</h2>
+      <p>Open <b>Settings</b> › <b>Mappings</b> › <b>Bindings</b>. Tap a button's row, open <b>Sends</b> and pick its new job.</p>
+      {% render 'zs-man3-shot', id: 'CT-03', ready: ready, screen: 'Mappings › a button panel', show: 'Sends and Behaves rows, the Pad page of outputs', kind: 'phone' %}
+    </li>
+    <li class="m3-step" id="controller--sticks">
+      <h2>Tune your sticks</h2>
+      <p>Open <b>Settings</b> › <b>Aim</b> for response curve, deadzones and triggers. Every option is on the <a href="#aim--curve">Aim</a> page.</p>
+      {% render 'zs-man3-shot', id: 'CT-04', ready: ready, screen: 'Settings › Aim, controller view', show: 'Left/Right stick picker and the Live Stick picture', kind: 'crop' %}
+    </li>
+    <li class="m3-step" id="controller--switch">
+      <h2>Switch configs from your controller</h2>
+      <p>Open <b>⋮</b> › <b>Global Settings</b> › <b>General</b> and switch on <b>Controller shortcut</b>. Then hold your controller's home button and press Share / View to go to the next config.</p>
+      {% render 'zs-man3-shot', id: 'CT-05', ready: ready, screen: 'Global Settings › General › Change config from your controller', show: 'Controller shortcut switch on, Home + Share / View picked; EXO connected', kind: 'crop' %}
+    </li>
+  </ol>
+  <aside class="m3-check" id="controller--check">
+    <h2>Check it worked</h2>
+    <ul><li><b>App:</b> your controller shows at the top of HOME.</li><li><b>Game:</b> the remapped button does its new job.</li></ul>
+    <p>Not detected? <a href="#fix--devices">My devices misbehave</a></p>
+  </aside>
+</article>
