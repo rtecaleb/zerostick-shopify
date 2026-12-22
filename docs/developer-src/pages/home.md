@@ -5,7 +5,7 @@ lead: x
 <div class="wrap hero">
 <p class="eyebrow">EXO for developers</p>
 <h1>Build programs that <em>drive a console.</em></h1>
-<p class="lede">Your program on the PC, the player's own controller, and the ZeroStick EXO between them and the console. Write a script, a vision program, an accessibility tool or a full app. Any controller, any language, your own business.</p>
+<p class="lede">Your program on the PC, the player's own controller, and the ZeroStick EXO between them and the console. Write a script, a vision program, an accessibility tool or a full app. The controller the player likes, the language you know, your own business.</p>
 <p class="zsdd-compat">Compatible with most GPC scripts written for the Titan Two<a href="#zsdd-fn" class="zsdd-fnref" aria-label="footnote">*</a></p>
 <div class="cta"><a class="btn primary" href="@quickstart">Your first program, in ten minutes</a><a class="btn ghost" href="@add-exo">Add EXO to a program you have</a></div>
 <div class="stats" role="list">

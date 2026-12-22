@@ -17,7 +17,7 @@ lead: One Runtime for players, one SDK file for your language, and a simulated E
 
 | File | For |
 |---|---|
-| `exo_sdk-1.0.0rc8-py3-none-any.whl` | Python 3.8 or newer. Brings `exo-check` and `exo-gpc` |
+| `exo_sdk-1.0.0rc8-py3-none-any.whl` | Python 3.8 or newer. Brings `exo-check`, `exo-gpc` and `exo-sim` |
 | `zerostick-exo-1.0.0-rc.8.tgz` | JavaScript, Node 22 or newer |
 | `exo-sdk-c-1.0.0rc8.zip` | C and C++, x64 and x86, with `exo-gpc` |
 | `exo-sdk-dotnet-1.0.0rc8.zip` | C#, .NET Framework 4.6.1 or newer, .NET Core 2 or newer |

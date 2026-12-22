@@ -88,6 +88,7 @@ From `exo.hidbridge`. [Porting guide](@porting#python)
 |---|---|
 | `exo-check .` | reads your project and prints the lines to add |
 | `exo-gpc receiver.gpc` | [compiles a script](@packaging#exo-gpc) |
+| `exo-sim --start-runtime` | [the simulated EXO](@test-without-exo) |
 | `python -m exo.shim program.py` | runs a hidapi, pywinusb or t2py program unchanged |
 | `python -m exo.t2py_check program.py` | lists lines that run on one device only |
 | `python -m exo.native --cmake-dir` | where the C SDK for CMake is |

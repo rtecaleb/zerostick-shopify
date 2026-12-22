@@ -10,7 +10,7 @@ exo-sim runs your script on the EXO's own script engine, takes your vision data 
 ## Set up once {#setup}
 
 1. Install the EXO Runtime.
-2. Unzip `exo-sim-1.0.0rc8.zip` anywhere. It needs nothing else.
+2. Unzip `exo-sim-1.0.0rc8.zip` anywhere. It needs nothing else. (The Python package brings the same `exo-sim` command.)
 
 Both are on [Downloads](@downloads).
 
