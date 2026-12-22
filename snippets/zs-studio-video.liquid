@@ -1,0 +1,22 @@
+{%- comment -%}
+  A tutorial's video. src = section setting video_<tutorial>: a YouTube link or
+  id, or an https link to an .mp4. Empty = prints nothing.
+{%- endcomment -%}
+{%- assign v = src | strip -%}
+{%- if v != blank -%}
+<div class="st-video">
+  {%- if v contains '.mp4' -%}
+    <video controls playsinline preload="metadata" src="{{ v | escape }}" title="{{ title }}"></video>
+  {%- else -%}
+    {%- liquid
+      if v contains 'v='
+        assign v = v | split: 'v=' | last
+      else
+        assign v = v | split: '/' | last
+      endif
+      assign v = v | split: '&' | first | split: '?' | first
+    -%}
+    <iframe src="https://www.youtube-nocookie.com/embed/{{ v | escape }}?rel=0" title="Video: {{ title }}" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
+  {%- endif -%}
+</div>
+{%- endif -%}

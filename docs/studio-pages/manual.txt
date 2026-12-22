@@ -1,0 +1,686 @@
+=== install | Get started | Install and sign in | Set up Studio on your PC, once. | Install EXO Studio and sign in | At the end, Studio is open on your PC and signed in.
+## need | What you need
+- A PC with Windows 10 or 11 and about 1 GB of free space.
+- Your ZeroStick EXO, and a USB-C cable that carries data. Some cables only charge.
+- Your console's HDMI cable into the EXO, if you want Studio to see your game. No separate capture card is needed.
+- Internet for the first sign-in, for updates, and for a few optional downloads.
+> You don't need EXO Studio to play. The EXO and the phone app work without it.
+## setup | Run the installer
+1. Open the file you downloaded. Its name starts with **EXO-Studio-Setup**.
+2. It installs for your Windows user only, so the basic install doesn't ask for an administrator password.
+3. Pick the options you want, then finish. You can change your mind later.
+: Desktop icon :: Puts EXO Studio on your desktop. Off unless you tick it.
+: Open GPC scripts with EXO Studio :: Double-clicking a script file (.gpc) then opens it in Studio.
+: Fastest capture :: Studio reads the EXO's picture straight over USB, for less delay. Windows asks for administrator permission once, only for this. You can undo it in Studio or in Windows Settings > Apps.
+## warning | If Windows says "unknown publisher"
+New programs can show "Windows protected your PC" until Microsoft has seen enough downloads. That can happen with EXO Studio at first.
+- Check that you downloaded the file from zerostickgaming.com.
+- If it came from anywhere else, delete it.
+- If it came from us and you want to go on, choose **More info**, then **Run anyway**. Leave Windows' protection switched on.
+## terms | Read and agree
+The first time, Studio shows its terms and privacy policies. Read them, tick **I agree**, then press **Continue**. Studio asks again only when they change.
+!! terms | The Welcome to EXO Studio screen with the I agree box and the Continue button
+## signin | Sign in once
+1. Press **Sign in**. Your web browser opens the ZeroStick sign-in page.
+2. Sign in there. New here? Choose **Create account** on that page. It's free.
+3. Check that the page and Studio show the same short code, then approve it.
+4. Studio's window closes by itself and Studio opens.
+!! signin | The Sign in to EXO Studio window with one Sign in button
+!! signin-code | Studio showing a short code to approve in the browser
+: Keep me signed in :: Keeps the sign-in on this PC, with no time limit. Without it, you're signed in until the PC restarts.
+> After that, Studio works without internet. Studio never sees your password.
+
+=== window | Get started | Find your way around | The top bar, the side menu and the big switch. | Find your way around | At the end, you know what every button around the edge does.
+## rail | The side menu
+Studio starts in **Simple view**. These are its pages, top to bottom.
+!! start-off | EXO Studio in Simple view: the side menu on the left and the top bar above the Start page
+: Start :: The setup checklist, your game, and the Start button.
+: My EXO :: The ZeroStick app inside Studio: your configs and every setting.
+: Library :: The game packs, and packs you add yourself.
+: Developers :: People who make things for the EXO, with links to their own sites.
+: Vision :: Your game's picture and the help that runs on it.
+: Monitor :: What you press, and what your console gets.
+: Advanced :: The switch that shows the tools for script writers.
+: Settings :: Look, your EXO, updates, privacy and help.
+: About :: The version, the legal documents and the licences.
+## power | The EXO Studio switch
+The big switch at the top of every page decides who does the work.
+!! power | The EXO Studio ON and OFF switch in the top bar, with the EXO's connection beside it
+: ON :: Your PC reads the game's picture and runs the help. Your EXO's own AI Scripts pause. Nothing on your EXO is deleted.
+: OFF :: Your EXO does its own work again. Studio stops using the picture and stays off until you press ON.
+If your EXO can't switch right now, the switch says why.
+## pill | The connection button
+Next to the switch, a button says **EXO connected** or **EXO not connected**. Press it for the details.
+!! runtime-card | The card behind the connection button: the EXO Runtime, your EXO and who has the driver seat
+: The EXO Runtime :: A small background helper that keeps the connection to your EXO. Studio starts it for you.
+: Driver seat :: Only one program drives your EXO at a time. This line says which one.
+: Ask to take over :: Asks the other program to let go. That program decides.
+: Let go :: Gives the driver seat to a program that asked for it.
+: Start the EXO Runtime :: Shown when the helper isn't running.
+## topbuttons | Help, Account and the ••• menu
+: ? :: A small question mark beside a setting explains that setting.
+: Help :: Opens the guide inside Studio. It has a Find box and works without internet.
+: Account :: Who is signed in. It says **Sign in** when nobody is.
+: ••• :: Check for updates, User guide, What's new, Copy details for support, Legal, About EXO Studio and Settings.
+!! help | The guide window inside EXO Studio with its Find box
+
+=== connect | Get started | Connect your EXO | One cable to the PC, one for the picture. | Connect your EXO | At the end, Studio says "EXO connected".
+## cable | Plug in the USB cable
+1. Put the USB-C cable into the port marked **AUX/POWER** on the back of your EXO.
+2. Put the other end into a USB port on the PC itself, not a hub or a keyboard.
+3. Leave your console connected to **CONSOLE** as usual.
+Studio finds the EXO by itself. There is no driver to install.
+## hdmi | Plug in the picture
+1. Console to the EXO's **HDMI IN**.
+2. TV to the EXO's **HDMI OUT**.
+Studio gets the picture through the same USB cable once EXO Studio is on.
+## console | Let your console listen to a cable
+: PS5 :: Settings > Accessories > Controllers (General) > Communication Method > **Use USB Cable**.
+: Xbox :: Nothing to change. Press the Xbox button once if the console doesn't wake.
+: PC :: Nothing to change.
+These steps are in Studio too: **Help > Wired controllers on each console** (Advanced view).
+## one | One program at a time
+Only one program on the PC can use the EXO's cable directly. Close other programs that use it. The app on your phone is fine: it uses Bluetooth.
+
+=== start | Simple view | Start | The checklist, your game and one button. | Start | At the end, a game pack is running and you can play.
+## checklist | 1. Your EXO is ready
+Four rows tick themselves.
+!! start | The Start page with its four steps and the game pictures below
+: Your EXO :: It's plugged into this PC.
+: Set up properly :: It answers, and its firmware is new enough. If it needs an update, update it in the **My EXO** tab.
+: EXO Studio on your EXO :: Turns on when you pick a game. Studio asks the first time.
+: Your game's picture :: The picture has arrived.
+If a row doesn't tick, look under it for **Things to try**.
+## game | 2. Choose your game
+Click a game picture. **Change game** takes you back to the pictures at any time.
+Some games need one or two settings inside the game. They're listed here. Change them once, then press **Done**.
+## go | 3. Start
+Press **Start**. Studio opens Vision, where the pack runs. Next time, Studio can pick up the same game by itself.
+: Start :: Starts the pack and opens Vision. Key: F5.
+: Stop :: Turns it off, and it stays off until you press Start. Key: Shift+F5.
+: Go to Vision :: Back to the picture while it runs.
+: Copy details for support :: Copies what Studio and your EXO report, so you can paste it into a message to us.
+
+=== my-exo | Simple view | My EXO | The phone app, on your PC. | My EXO | At the end, you can change your EXO's configs from the PC.
+## what | What it is
+This tab is the ZeroStick app, inside Studio, over the USB cable. It shows the same configs as your phone, because they live on your EXO.
+!! myexo | The My EXO tab showing the ZeroStick app inside EXO Studio
+- Configs, Mappings, Scripts, Aim, AI Scripts, Device and Global Settings are all here.
+- With no EXO connected, the tab shows how to connect one.
+- It works with the EXO Studio switch OFF too.
+## learn | Learn the app
+Every page of the app is explained in the <a href="/pages/exo-manual">ZeroStick EXO manual</a>.
+## open | Open it fast
+Press **Ctrl+E** on any page.
+~ If the tab ever shows black, Studio switches it to "safe drawing" for the next start. You can set that yourself in Settings > Look.
+
+=== library | Simple view | Library | Game packs, and adding your own. | Library | At the end, you know where packs live and how to add one.
+## packs | Packs that come with Studio
+A pack is ready-made help for one game. **Set it up** takes you to Start with that game picked.
+!! library | The Library page with its game packs and the Add a game pack button
+: Aim assist in Call of Duty :: Steadies your aim while you aim, for players who find fine stick control hard.
+: Aim assist in Apex Legends :: The same idea, toward the person nearest your crosshair.
+What each setting does is in <a href="#packs">Game pack settings</a>.
+## add | Add a game pack
+Press **Add a game pack…**
+!! library-add | The Add a game pack menu: a pack file or a pack folder
+: A pack file :: A .zip, or a .py file with its .gpc file beside it.
+: A pack folder :: The whole folder.
+It then shows under **Your packs** and starts from Start like the others.
+~ A pack is a program made by someone else. Studio asks before it runs the first time. Add packs only from people you trust.
+## files | Your files (Advanced view)
+With Advanced view on, the Library also lists your own files.
+: Search :: Finds scripts, recordings and macros by name.
+: Everything, CV scripts, GPC scripts, Recordings, Macros :: Show one kind only.
+: Look again :: Reads the folders again.
+: Open :: Opens the file in the right page. Double-click does the same.
+: Show in Explorer :: Shows where the file is on your PC.
+
+=== developers | Simple view | Trusted developers | People who make things for the EXO. | Trusted developers | At the end, you know who is listed and what that means.
+## list | The list
+Each card is a person or team that ZeroStick checked before listing. **Website** and **Discord** open in your browser.
+!! developers | The Trusted developers page in EXO Studio
+- Their work is their own. ZeroStick doesn't sell it, rate it or control it.
+- The round arrow at the top right looks for a newer list.
+- No internet? Studio shows the last list it saved.
+The same list is on our <a href="/pages/trusted-developers">Trusted Developers page</a>.
+
+=== vision | Simple view | Vision | The picture, and what Studio sees in it. | Vision | At the end, you can read this page and tune the help.
+## picture | The picture
+Your game shows here once your EXO is connected, the console is on and EXO Studio is ON.
+!! vision | The Vision page: the game's picture on the left, Start and the game's settings on the right
+: Picture quality :: The list above the picture. It shows only what your EXO's capture offers. A higher frame rate means less delay; a bigger size means more detail.
+: Full screen picture :: Fills the screen. Esc or a click closes it.
+: Start and Stop :: The same as on the Start page.
+: What it sees :: A short line, such as "I see an enemy".
+## better | Make it better
+: Strength :: **Gentle**, **Normal** or **Strong**. Normal is how it comes.
+: Aim at :: Head, Chest or Body.
+: Helps when :: While I aim, Aim or fire, or Always.
+If no Strength button is lit, you've changed the numbers yourself. Press one to go back to a preset.
+!! vision-settings | Make it better: Strength, Aim at, Helps when, and the settings groups below
+## settings | Settings
+Every setting of the pack, in groups. **Basic** is open. Press a group's name to open it. Each **?** explains one setting.
+## weapon | Weapon detection (on this PC)
+In EXO Studio mode your PC has the picture, so your EXO's own weapon reader rests. Turn this on and the PC reads your weapon's name instead, so the setups that follow your weapon keep switching. It does nothing while it's off.
+
+=== packs | Simple view | Game pack settings | Every setting in the game packs. | Game pack settings | At the end, you know what to change, and what to leave alone.
+## basic | Basic
+: Aim assist on :: The pack's own on/off.
+: Aim with :: The button that wakes the help: hold L2 / LT, L2 or R2, L1 / LB, or always on.
+: Strength :: How much it helps. Lower is gentler.
+: Smoothing :: Higher is calmer and slower. Lower is snappier.
+: Field of view (box size) :: How far from your crosshair it looks.
+: Aim at :: Head, neck, upper chest, chest or middle of the body.
+: How it aims :: "Measured turn" uses a stick curve we measured in Modern Warfare 4 on PS5. "Simple pull" is the first version. Apex Legends has only Simple pull.
+: Lock speed (ms) :: Measured turn: how long it takes to bring your crosshair to the target. Lower is faster.
+## targeting | Targeting
+: Deadzone :: No help when you're this close already, so it doesn't shake.
+: Pull cap :: The most it ever adds to your right stick.
+: Lead moving targets :: Aims a little ahead of someone moving.
+: Game's stick deadzone :: Set it to the same number as in your game.
+: Picture delay :: Leave it at 0 to let the pack measure it while you play.
+: Field of view in game, Stick sensitivity in game, Zoom while aiming :: Match them to your game.
+: Max lock distance, Keep target for, Stick to one target :: How far it looks, and how long it stays with one target.
+: Ignore my own weapon :: Leaves out your own arms and gun.
+: Name tag to target :: How far below a name tag to aim.
+## colour | Colour and detector
+: Find enemies by :: The enemy colour, a person detector, or both. The detector can't tell team-mates from enemies.
+: Enemy colour :: Pick the colour you set for enemies in your game.
+: Colour tolerance :: How close to that colour still counts.
+: Colour marks :: An outline on the body, or a name tag above the head.
+: Detector, Detector confidence :: Which detector looks for people, and how sure it must be. Some are a small download.
+: Custom hue, saturation, brightness :: For a colour that isn't in the list.
+## fire | Fire and recoil
+: Hold to fire :: For players who can't hold or press a trigger. Off unless you turn it on.
+: Recoil compensation :: Pulls down while you fire. 0 is off.
+## advanced | Advanced
+: In-game on/off :: Hold aim and tap D-pad Down to turn the help off and on. A long rumble means on, a short one means off.
+: Show what it sees :: Draws the box and the target on the picture.
+## nba | NBA 2K
+A shot-timing pack for NBA 2K26 shows only with Advanced view on. We're still testing it, and NBA 2K isn't one of the EXO's launch games.
+> Follow the rules of each game, event and platform you play on.
+
+=== monitor | Simple view | Monitor | See what your console really gets. | Monitor | At the end, you can check that a button does what you expect.
+## read | Read the picture
+Press a button on your controller and watch.
+!! monitor | The Monitor page: a controller drawing that lights up, and both sticks
+: Outline :: What you press.
+: Filled :: What your console gets.
+: Ring and dot :: On the sticks, the ring is your stick and the dot is what the console gets.
+: Names :: Shows the buttons with PlayStation, PS4, Xbox, Switch or script names.
+: Show every control :: Turns on Advanced view, which adds the plot over time and more. See <a href="#monitor-more">Monitor, all of it</a>.
+
+=== settings | Simple view | Settings | Look, your EXO, updates, privacy and help. | Settings | At the end, Studio looks and behaves the way you like.
+## look | Look
+!! settings | The Settings page in EXO Studio
+: High contrast :: Stronger text and edges.
+: Reduce motion :: The background light stays still and panels don't glide. Studio also follows Windows' own setting.
+: Text size :: Normal, Large or Larger, everywhere in Studio.
+: Show help buttons (?) :: Hide the question marks once you know your way around.
+: My EXO: safe drawing :: Try it if the My EXO tab shows black. It works from the next start.
+## exo | Your EXO
+: Turn EXO Studio on by itself when my EXO connects :: Off means Studio asks.
+: When I close Studio :: **Ask me**, **Keep EXO Studio on**, or **Give my EXO its aim back** so its own AI Scripts start again.
+: Tournament mode :: Advanced view only. Turns off scripts and keeps your button layout.
+## updates | Updates
+: Check for updates :: Asks once and shows the answer. See <a href="#updates">Updates and About</a>.
+## privacy | Privacy
+Your video and gameplay never leave this PC. The page lists the few things that go online, such as an update check or a detector download.
+## help | Help and support
+: User guide :: The guide inside Studio.
+: Copy details for support :: Copies a report you can paste into a message.
+: Open the logs folder :: Files that help us find a problem. They stay on your PC unless you send them.
+## advanced | Advanced
+: Advanced view :: The same switch as in the side menu.
+
+=== account | Simple view | Your account | Password, your EXOs, sign out, delete. | Your account | At the end, you know what your account does and how to leave.
+## why | Why Studio needs one
+Studio and other PC programs for the EXO share one free sign-in on your PC. The EXO itself and the phone app don't need an account.
+!! account | The account page: who is signed in, your EXOs, password, delete and sign out
+: Your EXOs :: EXOs used with this account from a PC. They appear by themselves.
+: Change my password… :: Opens the account page in your browser. It emails you a link. A new password signs you out on every PC.
+: Delete my account… :: Opens the same page. You sign in and confirm there. Your EXO, configs and phone app are not affected.
+: Sign out :: This PC forgets your sign-in, for every EXO program. Anything already running keeps running.
+## offline | Without internet
+Once you've signed in, Studio keeps working offline with no time limit.
+
+=== updates | Simple view | Updates and About | Stay current, and find the version. | Updates and About | At the end, Studio is up to date.
+## check | Check for updates
+1. Choose **••• > Check for updates**, or use the button in Settings.
+2. If there's a new version, Studio shows what changed. Press **Download**.
+3. Studio checks the file against ZeroStick's signature.
+4. Press **Install and restart**. Studio closes, updates and opens again.
+!! update | Studio asking whether to download a new version
+> Your scripts, settings and recordings stay as they are.
+## about | About
+!! about | The About page with the version and the legal documents
+: Version :: The first thing we ask for if you need help.
+: Legal :: The terms, privacy policies, accessibility statement and licences.
+: Open the legal folder :: The same documents as files.
+## remove | Remove Studio
+Use Windows Settings > Apps > EXO Studio > Uninstall. Your own scripts and recordings stay on the PC.
+
+=== advanced | Advanced view | Advanced view | Turn it on, and find your way around it. | Advanced view | At the end, you know every menu and panel.
+## turn-on | Turn it on
+Flip the **Advanced** switch in the side menu. Flip it again to go back. Nothing is lost.
+!! advanced-switch | The Advanced switch near the bottom of the side menu
+It adds three pages: **Scripts**, **Macros** and **Translator**. It also adds the menu bar, the device panel, the Messages panel and the status bar.
+!! advanced-start | Advanced view: menus along the top, the device panel on the right and messages below
+## start-page | The Start page here
+The same setup, as six cards: plug in, picture, game, EXO Studio on, in-game settings, Start. Handy when you want to see each step.
+## menus | The menus
+: File :: New, open, save, templates, projects, open from a link, and restore unsaved scripts.
+: Edit :: Find, replace, go to a line, tidy the code, swap control names, bookmarks.
+: View :: Every page, the side tabs of Scripts, layouts and panels, control names.
+: Build :: Build, run, run in a test slot, stop, the settings screen, save a frame, record.
+: Device :: Connect, restart or update the EXO, device details, and the eight slots.
+: Tools :: Python packages, logs, play with a PC controller, preferences, external tools.
+: Account :: Your account page.
+: Help :: The guides, what's new, wired controllers, every command, keyboard shortcuts, updates.
+**Search commands** (Ctrl+Shift+P) finds any of these by name.
+## panels | Panels
+- Drag a panel's title to move it out of the window, or press its float button.
+- Double-click the title to put it back.
+- **View > Panels** shows or hides each one.
+- **View > Layouts** has four ready layouts: Write, Test, Vision and Play. You can save your own changes into them.
+- Lost something? **View > Panels > Reset layout**.
+## messages | Messages: Output and Problems
+: Output :: What happened, line by line.
+: Problems :: What needs fixing. Double-click one to jump to it.
+: Every source, Filter :: Show only some lines.
+: Clear, Save… :: Empty the list, or save it as a text file.
+Ctrl+J shows or hides the panel.
+## status | The status bar
+The line at the bottom shows the connection, the running script, the computer vision script, the number of problems and the control names. Click a part to go there.
+
+=== scripts | Advanced view | Scripts | Write, check and run. | Scripts | At the end, you can open a script, check it and run it.
+## what | What a script is
+A script is a small text program that runs on your EXO and changes what your console gets. It's written in a language called GPC.
+Compatible with most GPC scripts written for the Titan Two\*.
+!! scripts | The Scripts page with a script open and the device panel on the right
+&&\*Based on our testing. Not affiliated with or endorsed by ConsoleTuner.
+~ A script does what its author wrote. Run only scripts you trust. The **Tournament mode** switch turns them all off.
+## bar | The buttons along the top
+: + :: A new script. Key: Ctrl+N.
+: Folder :: Open a script. Key: Ctrl+Shift+O.
+: Disk :: Save. Key: Ctrl+S.
+: Build :: Checks the script. Key: F7. Studio also checks a moment after you stop typing.
+: Slot :: Where Run puts it, 1 to 8.
+: Run on Core :: Puts it in that slot and runs it. Key: F5. Studio calls your EXO "the Core" here. In a small window the button just says **Run**.
+: Go to… :: Jumps to a part of the script.
+: Split :: A second view of the same script.
+## new | Start from something
+: File > New GPC file :: Empty file, GPC script, Remap sample, or Combo rapid fire.
+: File > New from a template… :: Four pairs that read the picture: Find a colour, Read a bar, Find a picture, Watch a spot.
+: File > New CV script and GPC pair :: An empty pair that already fits together.
+: File > Open from a link… :: Downloads a script into the editor. It never runs by itself.
+!! scripts-new | The File menu open at New GPC file
+## build-tab | The side tabs: Build
+Says whether the script runs, how big it is and what it uses.
+: Runs on the Core :: Good to go.
+: Runs on the Core, with notes :: It runs. Read the notes below it.
+: Compiles; some parts cannot run :: Some of it needs hardware the EXO doesn't have.
+: Does not compile :: Fix the line it names first.
+!! scripts-build | The Build tab saying the script runs
+!! scripts-problem | A mistake listed in Problems with its line number
+## settings-tab | Settings
+The sliders and switches the script's author made for you. Change them, then press Run.
+!! scripts-settings | The Settings tab with a script's own slider and switch
+: Back to the defaults :: Puts every value back.
+: Share… :: **Copy settings** makes a short code, **Paste settings** uses one, **Save as text…** writes a list.
+**Ctrl+F9** opens the same screen in a window, with **Use these values**.
+## names-tab | Names
+Every control's name for scripts. Press a button on your controller to find it, then press Enter to put it in the script.
+!! scripts-names | The Names tab listing the controls
+## live-tab | Live
+What the running script is doing: its 128 x 64 screen, its variables and its running combos.
+!! scripts-live | The Live tab with a running script's variables
+## other-tabs | Assembly and Files
+: Assembly :: The compiled script as text. Most people never need it.
+: Files :: The scripts and macros in your working folder. **Folder…** picks another folder.
+!! scripts-files | The Files tab listing scripts in the working folder
+## editing | Help while you type
+- Ctrl+F finds, Ctrl+H replaces. Options: match case, whole word, regex, in selection, in all files.
+- Ctrl+Space finishes a word.
+- Hold Alt and drag to type on several lines at once.
+- **Edit > Format document** tidies the spacing. It doesn't change what the script does.
+- **Edit > Swap control names** turns BUTTON_14 into PS5_TRIANGLE, and back.
+## projects | Projects
+A project is a list of scripts that open together: **File > New project…**, **Open project…**, **Add this script to the project**, **Save all**, **Close project**.
+## safety | If Studio closes before you save
+Studio keeps a copy of unsaved scripts every 30 seconds. After a crash or a power cut, choose **File > Restore unsaved scripts**.
+
+=== slots | Advanced view | Slots and the device panel | Eight places for scripts on your EXO. | Slots and the device panel | At the end, you can put scripts in slots and switch between them.
+## panel | The device panel
+!! slots | The device panel with eight slots, one of them running
+: The card at the top :: The connection, the firmware, and **Connect**, **Disconnect** or **Look again**.
+: Pencil :: Gives this EXO a name and a colour. Useful with more than one.
+: Slots :: The eight script slots of the config that's running. Only one runs at a time.
+: Up, down, square :: Previous slot, next slot, and run no script.
+: From the controller :: Change config from the controller, and menu feedback.
+: Live :: Your sticks and the data from the picture.
+The **?** at the top shows how to use wired controllers on each console.
+## use | Use a slot
+- Double-click a slot to run it.
+- Drop a .gpc file on a slot to put it there.
+- Right-click a slot for the rest.
+!! slot-menu | The menu you get by right-clicking a slot
+: Run slot :: Runs it.
+: Unload (run no script) :: Stops it. It stays in the slot.
+: Restart the script :: Starts it again from the beginning.
+: Put the open script here :: The one in the editor.
+: Empty this slot… :: Takes it out, with its saved settings. Studio asks first.
+: Note… :: A short reminder of what it's for.
+: Settings screen… :: The script's settings, even on a PC that never had its file.
+## remote | From the controller
+: Remote slot change :: Hold the home button and press Share / View (or L3 / LS) to go to the next config.
+: Menu feedback (light and buzz) :: Your controller lights and buzzes as you move through a script's own menu.
+## device-menu | The Device menu
+: Restart the Core… :: The console loses the controller for a few seconds. Studio asks first.
+: Update the Core… :: For an update file ZeroStick gave you. Most people update in the **My EXO** tab.
+: Device details… :: A report to copy for support.
+
+=== vision-scripts | Advanced view | Vision for scripts | Run programs that watch the picture. | Vision for scripts | At the end, you can run a computer vision script and record a clip.
+## words | Two halves
+A computer vision (CV) script is a small Python program on your PC. It looks at each picture and sends a few numbers to a GPC script on your EXO. That second half is called the **GPC partner**.
+!! vision-adv | Advanced Vision: the picture, four numbers under it, and the two script panels
+## bar | Along the top
+: Source :: Your EXO's picture, another capture card, a recording, a video file or picture, a window on this PC, or a network stream.
+: Picture quality :: Size and frame rate.
+: Gear :: Capture settings: size, frame rate, how the card is read, low-latency capture and fastest capture. The defaults suit most people.
+: Camera :: Saves this frame as a picture. Key: F12.
+: Record clip :: Records the picture with your controller beside it. Key: Ctrl+R.
+: Crosshair :: The Inspector: the colour under your mouse, and what the script draws. Key: Ctrl+I.
+: Pop out :: The picture in its own window, for a second screen.
+: Open :: Opens a CV script. Key: Ctrl+O.
+: Start and Stop :: F5 and Shift+F5.
+## numbers | The four numbers
+: Capture :: Pictures a second.
+: Script :: How long the script takes for each picture.
+: To the Core :: From picture to EXO.
+: Link :: How long the cable takes, there and back.
+## partner | Script and partner
+Studio finds the partner by itself when it sits in the same folder with the same name.
+: Settings… :: The script's own settings.
+: Install what it needs :: Adds missing Python packages. Needs internet.
+: Choose… and Edit :: Pick another partner, or open it in Scripts.
+: Send and run :: Puts the partner in slot 1 and runs it.
+## data | Data and timing
+The numbers the script sends, byte by byte, and how long each part takes. For script writers.
+## trust | Scripts from other people
+Before one runs for the first time, Studio shows what it reaches for: the internet, other programs, your files.
+!! trust | Studio asking whether to run a script from someone else
+: Cancel :: The safe choice.
+: Run once :: Asks again next time.
+: Always trust this script :: Until the file changes.
+~ Studio reads the script; it can't promise what it does. Run only what you trust.
+## clips | Watch a clip back
+After recording, the clip is in **Source** and in the Library. A bar under the picture has play, one frame back or on, speed, and **Give the script the recorded controller**.
+!! vision-record | The bar under a clip: play, step and speed
+
+=== monitor-more | Advanced view | Monitor, all of it | Plots, ports, script numbers, overlay. | Monitor, all of it | At the end, you can see everything that goes in and out.
+## plot | Over time and every control
+: Over time :: Draws controls as lines. **Add a control…** adds one, **Pause** (Space) holds it still, the wheel zooms.
+: Every control :: All of them as bars.
+: From the console :: Lights and rumble the console sends back.
+: Motion and touchpad :: For controllers that have them.
+## script | The script
+: Script cost, CV data, Data age :: How hard the script works, and how fresh its data is.
+: Trace values :: Up to six numbers a script chooses to show.
+: Data viewer :: A live plot of up to four of them. **Save as a picture…** keeps it.
+: Script speed :: How often some scripts run, 1 to 40 ms. Goes back to normal when the EXO restarts.
+## record | Record a macro
+**Record** keeps what you do and opens it in Macros.
+## ports | Ports and cables
+What is plugged into your EXO, how often it sends to the console, and your controller's light colour.
+## overlay | Stream overlay
+Tick **Overlay page for OBS** and press **Copy address**. In OBS, add a Browser source with that address, 420 wide and 260 high. It shows your presses on stream. Only your PC can open it, and it's off until you tick it.
+
+=== macros | Advanced view | Macros | Record moves, edit them, play them. | Macros | At the end, you can record a move and play it back.
+## record | Record
+!! macros | A recorded macro on the timeline
+: Red dot :: Record. Studio counts 3, 2, 1. Press it again to stop.
+: Sliders button :: The countdown, which inputs to keep, and fine timing (a sample every 4 ms).
+: Folder and disk :: Open and save. Macro files end in .exomacro.
+: Arrows :: Undo and redo.
+## edit | Edit the timeline
+- Drag across it to select some time.
+- **Remove** cuts it out. **Reverse** plays it backwards. **Speed…** has half, slower, faster and double.
+- Click a point, then use Up and Down to change it. **+** adds a point.
+- Ctrl and the mouse wheel zooms.
+## play | Play it
+: Play on Core :: Plays it once on your EXO. Studio asks which slot it may use, and warns before replacing a script.
+: Make a combo :: Turns it into a script you can edit.
+!! macros-play | Studio asking which slot the macro may use
+## files | Macro files
+The list on the right sorts by name, newest or longest. **Merge** joins the selected ones. **Remove** moves them to the Recycle Bin.
+
+=== translator | Advanced view | Translator | Decide what each key and button does. | Input Translator | At the end, your keys, mouse and buttons land where you want.
+## parts | Its four parts
+!! translator | The Input Translator on its Controller part
+: Controller :: Where each button lands. Pick *Nothing* to switch one off. **Every control to itself** undoes it all.
+: Keyboard :: **Press a key…** or **Add a key**, then pick the control. **Other way** pushes a stick left or up.
+: Mouse :: Buttons and the wheel. **Invert** flips a direction.
+: Mouse to stick :: How the mouse moves the right stick.
+: Ports :: Leave at least one ticked. With none ticked, the translator loads but does nothing.
+## curve | Mouse to stick
+Tick **Use a mouse converter**. Set **Hip fire**, and **Aiming down sights** if it should feel different.
+!! translator-curve | The mouse to stick settings with the curve
+: Sensitivity :: A share of your config's own.
+: Vertical / horizontal :: Makes up and down faster or slower than left and right.
+: The game's dead zone :: Where the stick starts to do something.
+: Curve :: Drag a point. Double-click adds one, right-click removes one. Or pick a preset.
+: Make a curve… :: Builds it from four settings: start, slow-speed precision, top speed and top output.
+: Fit to measurements… :: Builds it from numbers you measured.
+**Config's own** keeps that setting as your config has it.
+## put | Put it on the EXO
+Pick a slot (8 unless you change it) and press **Put on the EXO**. It works while that slot runs. When it stops, your config's own feel comes back.
+: Folder and disk :: Open and save a translator (.exomap).
+: ••• :: Import one from a script, copy it as a script, or open it in Scripts.
+
+=== pc-input | Advanced view | Play with a PC controller | PC pads, assistive devices, and the PC's own keyboard. | Play with a PC controller | At the end, a device on your PC plays through your EXO.
+## open | Open the window
+Press **F4**. In Advanced view it's also **Tools > Play with a PC controller…**
+!! pc-input | The Play with a PC controller window
+## pad | A controller or assistive device
+Anything Windows sees as a joystick can play: a controller, or software for an eye tracker or a switch interface.
+1. Pick it in the list. Press **Look again** if it's missing.
+2. Choose which axis drives which stick.
+3. Choose **This Core, over its USB cable**.
+4. Press **Start**. Esc or **Stop** ends it.
+> A controller plugged into the EXO always wins, so a helper can take over.
+## kbm | This PC's keyboard and mouse
+Pick it as the first choice in the same list. While it runs, your keys and mouse go to the EXO, not to the PC. A small bar at the top shows how to leave.
+: Exit keys :: Ctrl + Shift + F12, unless you change them.
+: Updates :: How often it sends, 250 a second at first.
+: Start capturing when Studio opens :: Off at first.
+: Ctrl + Shift + F11 :: Can start and stop it from any program, if you tick it.
+
+=== preferences | Advanced view | Preferences | Every setting for script writers. | Preferences | At the end, the tools work the way you like.
+## open | Open Preferences
+**Tools > Preferences…** (Ctrl+,). The search box keeps only the panes with your words in them.
+!! preferences | The Preferences window with its panes on the left
+## environment | Environment
+: Language :: English today. Other languages are waiting for translators.
+: Control names :: PlayStation, PS4, Xbox, Switch or script names.
+: Console names in the editor :: A quiet hint at the end of each line. The code doesn't change.
+: Spoken status :: Reads a script's spoken lines aloud with Windows' voice.
+: Keyboard shortcuts :: Studio's own keys, or one of two other sets that script writers may know.
+## devices | Devices
+The settings of the config that's running. Press **Save to my EXO** to keep changes, or **Undo changes**.
+: Play on :: Which console the EXO plays on.
+: Report rate :: 125, 250, 500 or 1000 a second. A config with GPC scripts always uses 1000.
+: Rumble :: Off, Normal or Strong.
+: Light :: One colour, a rainbow or off, and the brightness.
+: Stick upscaling :: Finer aim-stick steps on PlayStation: always, while aiming, while firing, or off.
+: Mouse DPI :: The DPI your mouse runs at. Some mice can be set from here.
+: Switch from the pad :: Shows which Smart Actions change config. You make those in the app.
+## test | Test and Debug
+: Show Monitor when a GPC script starts :: Jumps there by itself.
+: The Output panel shows :: Errors only, warnings and errors, everything, or everything with details.
+: Clear the Output panel when a script runs :: Starts clean each time.
+## compiler | Compiler
+: Working folder :: Where Open starts, and where Files looks.
+: Play a sound when a build fails :: Off at first.
+: Autosave :: A copy of unsaved scripts every 30 seconds.
+## capture | Capture
+: Draw the video with the graphics card :: Less work for the PC. From the next start.
+: Capture settings, Recordings folder :: Shortcuts to both.
+## cv | Computer Vision
+: CV Python :: The Python that runs CV scripts. **Built in** is recommended. You can install a package here.
+: Models :: Shows whether the optional person detector is downloaded.
+
+=== keys | Advanced view | Keyboard shortcuts | Everything by keyboard. | Keyboard shortcuts | At the end, you know the keys worth knowing.
+## most | The ones you'll use most
+!! shortcuts | The keyboard shortcuts list inside EXO Studio
+: F5 / Shift+F5 :: Run or start / stop
+: F7 :: Build
+: F9 / Ctrl+F9 :: The script's settings beside the editor / in a window
+: F4 :: Play with a PC controller
+: Ctrl+E :: My EXO
+: Ctrl+1 to Ctrl+9 :: Start, Library, Vision, Scripts, Monitor, Macros, Translator, Settings, About
+: Ctrl+Shift+P :: Search every command
+: Ctrl+F1 :: The guide
+: Ctrl+/ :: Every shortcut
+## files | Files and editing
+: Ctrl+N / Ctrl+Shift+N :: New GPC script / new CV script
+: Ctrl+S / Ctrl+Shift+S / Ctrl+Alt+S :: Save / save as / save all
+: Ctrl+Shift+O / Ctrl+O :: Open a GPC script / a CV script
+: Ctrl+Shift+L :: Open from a link
+: Ctrl+F / Ctrl+H / F3 :: Find / replace / find next
+: Ctrl+G / Ctrl+Shift+G :: Go to a line / to a part of the script
+: Alt+Up / Alt+Down :: Move a line
+: Ctrl+K / Ctrl+Shift+K :: Comment / uncomment
+: Shift+Alt+F :: Tidy the spacing
+: Ctrl+F2 / F2 :: Set a bookmark / next bookmark
+## device | EXO and picture
+: Ctrl+Alt+1 to Ctrl+Alt+8 :: Run that slot
+: Ctrl+Alt+0 :: Run no script
+: Ctrl+Alt+Up / Down :: Previous / next slot
+: Ctrl+R / F12 / Ctrl+I :: Record / save a frame / the Inspector
+: Ctrl+J / Ctrl+Shift+D :: Show or hide Messages / the device panel
+Preferences > Environment has two other key sets. This list is Studio's own set.
+
+=== fix | Help | If something goes wrong | Find what you see, then follow the fix. | If something goes wrong | Quickest fix first. Studio also says what to try, in the same words.
+?? no-exo | "EXO not connected"
+C: The cable only charges, or it's in the wrong port.
+1. Use the port marked AUX/POWER on the EXO, not CONSOLE.
+2. Try another USB port on the PC itself, not a hub.
+3. Try another cable. Some cables only charge.
+4. Press **Look again**.
+D: The button at the top says **EXO connected**.
+?? busy | Another program is using your EXO
+C: Only one program can use the cable at a time.
+1. Close the other program on this PC. Your phone app is fine.
+2. Press **Try again**.
+D: The first step on Start ticks.
+?? no-answer | Your EXO isn't answering
+C: It was busy, or the cable moved.
+1. Unplug the EXO, wait 5 seconds, plug it back in.
+2. Check its logo is lit.
+3. Try another USB port.
+D: The first two steps on Start tick.
+?? update-exo | Your EXO needs an update
+C: Its firmware is older than Studio needs.
+1. Open the **My EXO** tab and update there.
+2. Come back to Start and press **Try again**.
+D: **Set up properly** ticks.
+?? no-picture | Studio can't see your game
+C: The HDMI is in the wrong port, or EXO Studio is off.
+1. Put the console's HDMI into the EXO's **HDMI IN**. The TV goes into **HDMI OUT**.
+2. Turn the console on.
+3. Check the EXO Studio switch says ON.
+4. Press **Look again**.
+D: Your game shows in Vision.
+?? picture-busy | Another app is using your game's picture
+C: OBS, the Camera app or Discord has it open.
+1. Close that app.
+2. Press **Try again**.
+D: The picture comes back.
+?? black | The picture is black
+C: The console is off or asleep, or its HDMI is loose.
+1. Wake the console and check the TV shows it.
+2. Check the HDMI cable goes into **HDMI IN**.
+D: Studio and the TV show the same thing.
+?? slow | The picture is slow or jumpy
+C: The PC is busy, or the picture is bigger than it can keep up with.
+1. Close programs you don't need.
+2. In Vision, pick a smaller picture in **Picture quality**.
+3. Use a USB port on the PC itself.
+D: The number of frames a second stays steady.
+?? wont-switch | The EXO Studio switch won't stay on
+C: You're signed out, or the EXO is doing something else.
+1. Read the line inside the switch. It says why.
+2. If it asks you to sign in, press it and sign in.
+3. If the EXO is measuring or calibrating, finish that in the **My EXO** tab.
+D: The switch says **EXO Studio: ON**.
+?? signin | I can't sign in
+C: No internet, or the code ran out.
+1. Check your internet.
+2. Press **Sign in** again to get a new code.
+3. No browser window? Press **Open the page again**.
+4. Forgot your password? Reset it on the sign-in page.
+D: Studio's sign-in window closes by itself.
+?? no-tick | The help stopped
+C: The pack ran into a problem.
+1. Press **Start again**.
+2. If it keeps stopping, press **Copy details** and send them to us.
+D: Vision says what it sees.
+?? wont-build | My script won't build
+C: There's a mistake in the text.
+1. Open **Problems** at the bottom.
+2. Double-click the first line. Studio jumps to it.
+3. Fix that one first, then press **Build**. One mistake can cause several lines.
+D: The Build tab says **Runs on the Core**.
+?? no-effect | My script runs but nothing happens
+C: Another slot is running, or the script waits for a different button.
+1. Look at the device panel. The right slot should say **Running**.
+2. Check Tournament mode is off.
+3. Read the top lines of the script. They often say which button starts it.
+4. Watch **Monitor** while you press the button.
+D: The filled part of the drawing moves.
+?? bin | A script file won't open
+C: Files ending in .bin or .gbc are already compiled, and closed.
+1. Ask the author for the .gpc file and open that.
+D: The script's text shows in the editor.
+?? lost | A panel has disappeared
+C: It's closed, or on another screen.
+1. Choose **View > Panels > Reset layout**.
+D: Every panel is back in its first place.
+?? unsaved | Studio closed and I hadn't saved
+C: A crash or a power cut.
+1. Open Studio and turn on Advanced view.
+2. Choose **File > Restore unsaved scripts…**
+3. Save each one.
+D: Your script is open again.
+?? contact | Contact ZeroStick
+C: None of these helped.
+1. In Studio, choose **••• > Copy details for support**.
+2. In Settings, press **Open the logs folder**.
+3. Email us at <a href="mailto:caleb@zerostickgaming.com">caleb@zerostickgaming.com</a>. Paste the details, attach the newest log and say what you were doing.
+D: A real person answers.
+
+=== glossary | Help | Glossary | Short meanings for the words Studio uses. | Glossary | One line for each word.
+## words | Studio's words
+: AI Scripts :: Help that runs on the EXO itself, without a PC.
+: Build :: Check a script and turn it into something the EXO can run.
+: Capture :: Getting your game's picture into the PC. Your EXO does this.
+: Combo :: A part of a script that plays steps in order, with waits between them.
+: Config :: All your settings for one game, kept on your EXO.
+: Core :: Another name for your EXO, used in Advanced view.
+: CV script :: Computer vision: a program on the PC that looks at the game's picture.
+: Dead zone :: The first small part of a stick's movement that a game ignores.
+: DPI :: How far a mouse says it moved for each inch.
+: Driver seat :: The one PC program that controls the EXO right now.
+: EXO Runtime :: The small background helper that talks to your EXO.
+: Firmware :: The program inside your EXO.
+: FPS :: Frames, or pictures, a second.
+: Game pack :: Ready-made help for one game.
+: GPC :: The language scripts are written in.
+: Macro :: A recording of buttons and sticks that can be played back.
+: Partner :: The GPC script that uses what a CV script sees.
+: Script :: A small program that changes what your console gets.
+: Slot :: One of eight places in a config that hold a script.
+: Smart Action :: A shortcut you make in the app, with no code.
+: Tournament mode :: Turns off every script and keeps your button layout.

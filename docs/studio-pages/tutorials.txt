@@ -1,0 +1,233 @@
+=== install | Start here | Install and sign in | Get Studio open on your PC. | Install and sign in | You'll finish with Studio open and signed in. | 5 min | Easy
+## run | Run the installer
+Open **EXO-Studio-Setup** and follow it. The options that are already ticked are fine.
+> Windows may say "unknown publisher" at first. <a href="{{MANUAL}}#install--warning">What to check, and what to press</a>.
+## agree | Agree to the terms
+Tick **I agree**, then press **Continue**.
+!! terms | The Welcome to EXO Studio screen with the I agree box
+## signin | Press Sign in
+Your browser opens. Sign in, or choose **Create account**. It's free.
+!! signin | The Sign in to EXO Studio window
+## code | Check the code
+The page and Studio show the same short code. Approve it on the page.
+!! signin-code | Studio showing a short code to approve in the browser
+== check
+Studio's Start page is on screen, and the top bar says **Account** instead of **Sign in**.
+@ fix--signin | I can't sign in
+
+=== connect | Start here | Connect your EXO | Two cables and a tick. | Connect your EXO | You'll finish with "EXO connected" at the top. | 3 min | Easy
+## usb | Plug in the USB cable
+**AUX/POWER** on the back of the EXO to a USB port on the PC.
+## hdmi | Plug in the HDMI cables
+Console to **HDMI IN**. TV to **HDMI OUT**. Skip this if you only want scripts and settings.
+## look | Look at the Start page
+**Your EXO** and **Set up properly** tick by themselves.
+!! start-off | The Start page with its four setup steps
+== check
+The button at the top says **EXO connected**.
+@ fix--no-exo | It still says "not connected"
+
+=== views | Start here | Simple and Advanced views | Choose how much you see. | Simple and Advanced views | You'll finish knowing which view is for you. | 2 min | Easy
+## simple | Start in Simple view
+It shows game packs, the picture, the Monitor and your EXO's settings. Most people never need more.
+## flip | Flip the Advanced switch
+It's near the bottom of the side menu.
+!! advanced-switch | The Advanced switch near the bottom of the side menu
+## see | See what's new
+**Scripts**, **Macros** and **Translator** join the side menu. Your EXO's eight slots show on the right.
+!! advanced-start | Advanced view with its menus and the device panel
+## back | Flip it back
+Everything returns to Simple view. Nothing is lost.
+== check
+You can switch both ways. The other tutorials say when they need Advanced view.
+
+=== picture | Start here | See your game's picture | Get your game on the PC. | See your game's picture | You'll finish with your game showing in Vision. | 3 min | Easy
+## ready | Check the cables
+The EXO is connected, and the console's HDMI goes into **HDMI IN**.
+## on | Turn EXO Studio on
+Press the big switch at the top so it says **EXO Studio: ON**.
+!! power | The EXO Studio switch in the top bar
+## vision | Open Vision
+Your game shows within a few seconds.
+!! vision | The Vision page
+## quality | Pick the quality
+Use the list above the picture. A higher frame rate means less delay.
+== check
+Move in the game. The picture on the PC moves too.
+@ fix--no-picture | Studio can't see my game
+
+=== game | Start here | Start a game pack | Let Studio help with your aim. | Start a game pack | You'll finish with a pack running in Vision. | 5 min | Easy
+## pick | Pick your game on Start
+Click its picture. Studio turns itself on for your EXO; say yes if it asks.
+!! start | The Start page with the game pictures
+## ingame | Change the settings it lists
+For Call of Duty, set the enemy colour to purple. Press **Done** when you have.
+## go | Press Start
+Studio opens Vision and says what it sees.
+## tune | Pick a Strength
+Begin with **Gentle**. Move to **Normal** or **Strong** if you want more.
+!! vision-settings | Strength: Gentle, Normal and Strong
+## stop | Stop when you like
+Press **Stop**, or Shift+F5.
+> Follow the rules of the game and platform you play on.
+== check
+Vision says it's working, and the line under Start changes when an enemy shows.
+@ fix--no-tick | The help stopped
+
+=== ready-script | Scripts | Run a ready-made script | Your first script, already written. | Run a ready-made script | You'll finish with a button that taps itself while you hold it. | 5 min | Advanced view
+## new | Open the ready-made script
+Turn on Advanced view. Choose **File > New GPC file > Combo rapid fire**.
+!! scripts-new | The File menu open at New GPC file
+## read | Read the top lines
+They say what it does: hold **R2** and it taps for you. Hold **L2** and press **D-pad Left** to turn it on or off.
+## build | Press Build
+The side says **Runs on the Core**. That's your EXO.
+!! scripts-build | The Build tab saying the script runs
+## run | Pick a slot and press Run
+Choose an empty slot in the list beside the button, then press **Run on Core**.
+!! slots | The device panel showing the script running in a slot
+## try | Try it in Monitor
+Open **Monitor** and hold R2. The filled trigger flickers while the outline stays on.
+!! monitor | The Monitor page
+== check
+The slot says **Running**, and R2 taps while you hold it. To stop, press the square above the slots.
+@ fix--no-effect | It runs but nothing happens
+
+=== first-script | Scripts | Write your first script | Sixteen lines, explained. | Write your first script | You'll finish with a script you wrote and understand. | 10 min | Advanced view
+## new | Start an empty script
+Choose **File > New GPC file > Empty file**.
+## type | Type or paste this
+{{CODE:first-script}}
+!! scripts | The script open on the Scripts page
+## means | What it means
+: #include <ps5.gph> :: Lets you use PlayStation names such as PS5_R2.
+: main :: Runs again and again, very fast.
+: get_actual(PS5_R2) :: Are you holding R2?
+: combo_run(Tap) :: If yes, play the steps called Tap.
+: set_val(PS5_R2, 100) :: Press R2. 0 lets go.
+: wait(40) :: Wait 40 thousandths of a second.
+## save | Save it
+Press Ctrl+S. Pick a folder you'll find again, such as Documents > EXO Studio > Scripts.
+## run | Press Run
+Pick a slot, then **Run on Core**.
+> On an Xbox controller, R2 is RT. The script works the same.
+== check
+Hold R2 in **Monitor**. It taps about 12 times a second. Change both 40s to 100 and run it again: it's slower.
+@ fix--wont-build | It won't build
+
+=== sliders | Scripts | Change it with sliders | Settings without touching the code. | Change a script with sliders | You'll finish with a script that has its own switch and slider. | 8 min | Advanced view
+## paste | Use this version
+Make another empty file and paste this. The part between the two **cfgdesc** lines draws the settings.
+{{CODE:sliders}}
+## settings | Open the Settings tab
+It's beside the editor, or press **F9**. There's a switch and a slider.
+!! scripts-settings | The Settings tab with a switch and a slider
+## run | Run it
+Press **Run on Core**. The values go to your EXO with the script.
+## change | Move the slider and run again
+Lower is faster. Higher is slower.
+## slot | Change it later without the file
+Right-click the slot and choose **Settings screen…**, then **Use these values**.
+!! slot-menu | The menu from right-clicking a slot
+== check
+With the slider at 100, R2 taps about 5 times a second. With the switch off, R2 is a normal trigger again.
+
+=== slots | Scripts | Put scripts in slots | Keep up to eight and switch fast. | Put scripts in slots | You'll finish with two scripts ready to switch between. | 4 min | Advanced view
+## first | Put the open script in a slot
+Right-click an empty slot and choose **Put the open script here**.
+!! slot-menu | The menu from right-clicking a slot
+## second | Drop in another
+Drag a .gpc file from a folder onto another slot. Studio asks, then runs it.
+## switch | Switch
+Double-click a slot to run it. Or press Ctrl+Alt and the slot's number.
+!! slots | The device panel with scripts in two slots
+## note | Add a note
+Right-click, **Note…**, and write what it's for.
+## stop | Run none
+Press the square above the slots, or Ctrl+Alt+0.
+> Slots belong to the config that's running. Change config and you'll see that config's slots.
+== check
+One slot says **Running**. Double-click the other and that one runs instead.
+
+=== macro | Scripts | Record a macro and play it | Do a move once, replay it. | Record a macro and play it | You'll finish with a move your EXO can play for you. | 6 min | Advanced view
+## open | Open Macros
+It's in the side menu once Advanced view is on.
+## record | Press the red dot
+Studio counts 3, 2, 1. Do your move on the controller. Press it again to stop.
+!! macros | A recorded macro on the timeline
+## trim | Trim it
+Drag across the empty part at the start and press **Remove**. Ctrl+Z undoes.
+## play | Press Play on Core
+Pick an empty slot when Studio asks.
+!! macros-play | Studio asking which slot the macro may use
+## save | Save it
+Press the disk. It goes into your Macros folder.
+== check
+Your console does the move again without you touching the controller.
+
+=== clip | Picture and tools | Record a clip and watch it back | Your picture, with your presses beside it. | Record a clip and watch it back | You'll finish with a clip you can replay. | 4 min | Advanced view
+## vision | Open Vision with a picture
+Turn on Advanced view. Your game should be showing.
+## record | Press Record clip
+It's the red dot, or Ctrl+R. Play for 10 seconds, then press it again.
+!! vision-adv | The Vision page with its buttons along the top
+## watch | Watch it
+Choose the clip in **Source**. Use play, and the buttons that step one frame.
+!! vision-record | The bar under a clip
+## find | Find the file
+It's in Documents > EXO Studio > Recordings.
+== check
+The clip plays in Vision. Nothing was uploaded: it's only on your PC.
+
+=== my-exo | Picture and tools | Change your config in My EXO | The phone app, with a keyboard. | Change your config in My EXO | You'll finish with a change that shows on your phone too. | 3 min | Easy
+## open | Open My EXO
+It's under Start in the side menu, or press Ctrl+E.
+!! myexo | The My EXO tab
+## pick | Open your config's Device tab
+Choose **Settings**, then **Device**.
+## colour | Pick another colour
+The logo on your EXO changes.
+== check
+Open the app on your phone. The same config has the new colour. More to try: <a href="/pages/exo-manual">the EXO manual</a>.
+
+=== pc-controller | Picture and tools | Play with a PC controller or assistive device | Anything Windows sees as a joystick. | Play with a PC controller or assistive device | You'll finish with a device on your PC moving your game. | 5 min | Easy
+## plug | Connect the device to your PC
+A controller, or the software for your eye tracker or switch interface.
+## open | Press F4
+!! pc-input | The Play with a PC controller window
+## choose | Pick it in the list
+Press **Look again** if it's missing. Choose which axis drives which stick.
+## start | Send it to your EXO
+Choose **This Core, over its USB cable**, then press **Start**.
+## stop | Stop with Esc
+Every button goes back to rest.
+> Your own controller on the EXO always wins, so someone can help at any time.
+== check
+Move the device. The Live part of the window moves, and so does your game.
+
+=== backup | Look after it | Back up and restore | Keep copies of what you made. | Back up and restore | You'll finish with copies you can put back. | 5 min | Easy
+## files | Copy your files
+Copy the folder Documents > EXO Studio to a USB stick or another drive. It holds your recordings and macros, and your scripts if you saved them there.
+## config | Copy a config
+In **My EXO**, choose **Settings > Device > Copy**. Paste the text into a file and save it.
+## values | Copy a script's settings
+In Advanced view, open the script's **Settings** tab and choose **Share… > Copy settings**. Save that text too.
+## restore | Put it back
+: Files :: Copy the folder back to Documents.
+: A config :: My EXO > Settings > Device > **Paste**, then **Add this config**. It never replaces one you have.
+: Script settings :: **Share… > Paste settings**, then run the script.
+> Studio crashed before you saved a script? **File > Restore unsaved scripts…** in Advanced view.
+== check
+Paste your config back. It appears as a new one beside the first.
+
+=== update | Look after it | Update EXO Studio | A few clicks, and your files stay. | Update EXO Studio | You'll finish on the newest version. | 3 min | Easy
+## look | Check for updates
+Choose **••• > Check for updates**, or open Settings.
+!! settings-updates | The Check for updates button in Settings
+## download | Press Download
+Studio shows what's new first. Then it checks the file came from ZeroStick.
+!! update | Studio asking whether to download a new version
+## install | Press Install and restart
+Studio closes, updates and opens again.
+== check
+**About** shows the new version number. Your scripts and settings are still there.

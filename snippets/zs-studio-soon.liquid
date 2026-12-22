@@ -1,0 +1,6 @@
+{%- comment -%} The one line about availability. Launch day: Theme settings > EXO Studio > "EXO Studio is out". {%- endcomment -%}
+{%- if settings.studio_released and settings.studio_download_url != blank -%}
+<p class="st-soon st-soon--out"><b>EXO Studio is out.</b> <a href="{{ settings.studio_download_url | escape }}">Download for Windows</a></p>
+{%- else -%}
+<p class="st-soon">Coming with ZeroStick EXO on January 22, 2027.</p>
+{%- endif -%}

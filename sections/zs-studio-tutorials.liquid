@@ -1,0 +1,138 @@
+{%- comment -%}
+  EXO Studio tutorials.
+  Text: docs/studio-pages/tutorials.txt (run build.py after a change). Pictures: snippets/zs-studio-pics.liquid.
+  Look: zs-manual3.css (the EXO manual) + zs-studio.css. Behaviour: zs-studio.js.
+{%- endcomment -%}
+{%- capture pics -%}{% render 'zs-studio-pics' %}{%- endcapture -%}
+{%- capture manual_url -%}{% render 'zs-studio-url', to: 'manual' %}{%- endcapture -%}
+{%- capture tutorials_url -%}{% render 'zs-studio-url', to: 'tutorials' %}{%- endcapture -%}
+{{ 'zs-exo2.css' | asset_url | stylesheet_tag }}
+{{ 'zs-manual3.css' | asset_url | stylesheet_tag }}
+{{ 'zs-studio.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'zs-studio.js' | asset_url }}" defer></script>
+
+<div class="x2 m3 st" id="studio-guide" data-st="EXO Studio tutorials">
+  <header class="m3-bar">
+    <div class="m3-bar-in">
+      <a class="m3-brand" href="#home" aria-label="EXO Studio tutorials, first page"><span class="m3-brand-mark" aria-hidden="true">EXO</span><span>Tutorials</span></a>
+      <div class="m3-search" role="search">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <label class="m3-vh" for="st-q">Search</label>
+        <input id="st-q" type="search" placeholder="Search: script, macro, record" autocomplete="off" data-st-q>
+        <div class="m3-results" data-st-results aria-label="Search results" hidden></div>
+      </div>
+      <button type="button" class="st-menu" aria-expanded="false" aria-controls="st-nav">Contents</button>
+    </div>
+  </header>
+  <div class="st-body">
+    <nav class="st-nav" id="st-nav" aria-label="Contents">{% render 'zs-studio-tutorial-nav', as: 'list' %}</nav>
+    <div class="m3-main">
+      <article class="m3-page" id="home" data-title="EXO Studio tutorials">
+        <header class="m3-hero">
+          {% render 'zs-studio-soon' %}
+          <h1 class="m3-h1" tabindex="-1">EXO Studio tutorials</h1>
+          <p class="m3-lede">Short lessons. Each one ends with something that works.</p>
+        </header>
+        
+        {% render 'zs-studio-tutorial-nav', as: 'cards' %}
+        <div class="st-others">
+          <a class="m3-fixcard st-card" href="{{ manual_url }}"><b>EXO Studio manual</b><span>Every page, button and setting.</span></a>
+          <a class="m3-fixcard st-card" href="/pages/developers"><b>For developers</b><span>Write CV scripts and PC apps for the EXO.</span></a>
+        </div>
+      </article>
+      {% render 'zs-studio-tutorial-pages', pics: pics, manual_url: manual_url, tutorials_url: tutorials_url, section: section %}
+      <footer class="m3-foot">
+        <p>Pictures show an example set-up. Your screen can look a little different after an update.</p>
+        <p>EXO Studio isn't made by, endorsed by or affiliated with any game publisher or console maker.</p>
+      </footer>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "EXO Studio tutorials",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "One video per tutorial: a YouTube link, or an https link to an .mp4 file. Empty = nothing shows."
+    },
+    {
+      "type": "text",
+      "id": "video_install",
+      "label": "Install and sign in"
+    },
+    {
+      "type": "text",
+      "id": "video_connect",
+      "label": "Connect your EXO"
+    },
+    {
+      "type": "text",
+      "id": "video_views",
+      "label": "Simple and Advanced views"
+    },
+    {
+      "type": "text",
+      "id": "video_picture",
+      "label": "See your game's picture"
+    },
+    {
+      "type": "text",
+      "id": "video_game",
+      "label": "Start a game pack"
+    },
+    {
+      "type": "text",
+      "id": "video_ready_script",
+      "label": "Run a ready-made script"
+    },
+    {
+      "type": "text",
+      "id": "video_first_script",
+      "label": "Write your first script"
+    },
+    {
+      "type": "text",
+      "id": "video_sliders",
+      "label": "Change it with sliders"
+    },
+    {
+      "type": "text",
+      "id": "video_slots",
+      "label": "Put scripts in slots"
+    },
+    {
+      "type": "text",
+      "id": "video_macro",
+      "label": "Record a macro and play it"
+    },
+    {
+      "type": "text",
+      "id": "video_clip",
+      "label": "Record a clip and watch it back"
+    },
+    {
+      "type": "text",
+      "id": "video_my_exo",
+      "label": "Change your config in My EXO"
+    },
+    {
+      "type": "text",
+      "id": "video_pc_controller",
+      "label": "Play with a PC controller or assistive device"
+    },
+    {
+      "type": "text",
+      "id": "video_backup",
+      "label": "Back up and restore"
+    },
+    {
+      "type": "text",
+      "id": "video_update",
+      "label": "Update EXO Studio"
+    }
+  ]
+}
+{% endschema %}

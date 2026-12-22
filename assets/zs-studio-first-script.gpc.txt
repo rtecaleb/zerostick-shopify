@@ -1,0 +1,19 @@
+// Tap for me: hold R2 and the script taps it for you.
+// Let go of R2 and it stops.
+
+#include <ps5.gph>
+
+main {
+    if (get_actual(PS5_R2)) {
+        combo_run(Tap);
+    } else {
+        combo_stop(Tap);
+    }
+}
+
+combo Tap {
+    set_val(PS5_R2, 100);   // press
+    wait(40);               // for 40 ms
+    set_val(PS5_R2, 0);     // let go
+    wait(40);               // for 40 ms
+}

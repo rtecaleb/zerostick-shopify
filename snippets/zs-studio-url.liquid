@@ -1,0 +1,15 @@
+{%- comment -%}
+  Address of an EXO Studio page. to: 'manual' | 'tutorials' | 'page'.
+  Once Caleb creates the page records "exo-studio-manual" and "exo-studio-tutorials"
+  in Shopify admin, their short addresses are used by themselves. Until then the
+  ?view= addresses work (Online Store 2.0 alternate templates).
+{%- endcomment -%}
+{%- liquid
+  assign u = '/pages/exo-studio'
+  if to == 'manual'
+    assign u = pages['exo-studio-manual'].url | default: '/pages/exo-studio?view=studio-manual'
+  elsif to == 'tutorials'
+    assign u = pages['exo-studio-tutorials'].url | default: '/pages/exo-studio?view=studio-tutorials'
+  endif
+  echo u
+-%}

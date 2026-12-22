@@ -112,7 +112,7 @@
           "type": "qa",
           "settings": {
             "question": "What is EXO Studio?",
-            "answer": "<p>The ZeroStick PC app for the EXO. Use it to run PC apps made for the EXO, including apps from our Trusted Developers. See the <a href=\"/pages/exo-studio\" title=\"EXO Studio\">EXO Studio page</a> to download it and get started.</p>"
+            "answer": "<p>The optional Windows program for the EXO. It shows your game on your PC, can help you aim, and lets you make scripts and macros. It's coming with ZeroStick EXO on January 22, 2027. See the <a href=\"/pages/exo-studio\" title=\"EXO Studio\">EXO Studio page</a>.</p>"
           }
         },
         "qa-15": {

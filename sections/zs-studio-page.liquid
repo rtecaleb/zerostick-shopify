@@ -1,0 +1,149 @@
+{%- comment -%}
+  EXO Studio product page (template page.studio-page, seen at /pages/exo-studio?view=studio-page).
+  To make it the real /pages/exo-studio: point templates/page.exo-studio.json at this section.
+  Launch day: Theme settings > EXO Studio > tick "EXO Studio is out" and paste the download link.
+{%- endcomment -%}
+{%- capture pics -%}{% render 'zs-studio-pics' %}{%- endcapture -%}
+{%- assign have = pics | newline_to_br | strip_newlines | replace: '<br />', '|' | replace: ' ', '' | prepend: '|' -%}
+{%- capture manual_url -%}{% render 'zs-studio-url', to: 'manual' %}{%- endcapture -%}
+{%- capture tutorials_url -%}{% render 'zs-studio-url', to: 'tutorials' %}{%- endcapture -%}
+{{ 'zs-exo2.css' | asset_url | stylesheet_tag }}
+{{ 'zs-studio.css' | asset_url | stylesheet_tag }}
+
+<div class="x2 st" id="studio-page">
+  <section class="st-hero" aria-labelledby="st-h1">
+    <div class="x2-aura" aria-hidden="true"></div>
+    <div class="x2-wrap">
+      {% render 'zs-studio-soon' %}
+      <h1 class="x2-h1" id="st-h1">EXO Studio</h1>
+      <p class="x2-lede">The Windows program for your ZeroStick EXO: see your game on your PC, let it help you aim, and make scripts and macros of your own.</p>
+      <div class="x2-btns">
+        <a class="x2-btn x2-btn--primary x2-btn--lg" href="{{ manual_url }}">Read the manual</a>
+        <a class="x2-btn x2-btn--lg" href="{{ tutorials_url }}">See the tutorials</a>
+      </div>
+      {%- if have contains '|hero:' -%}{% render 'zs-studio-shot', pics: pics, id: 'hero', alt: 'EXO Studio on a PC', eager: true %}{%- else -%}{% render 'zs-studio-shot', pics: pics, id: 'start-off', alt: 'EXO Studio: the side menu on the left and the Start page with its four setup steps', eager: true %}{%- endif -%}
+    </div>
+  </section>
+
+  <section class="st-sec" aria-labelledby="st-who">
+    <div class="x2-wrap">
+      <h2 class="x2-h2" id="st-who">Who it's for</h2>
+      <div class="x2-grid x2-grid--3">
+        <div class="x2-card"><h3 class="x2-h3">Players who want help aiming</h3><p>A game pack steadies your aim while you aim, for anyone who finds fine stick control hard. You choose how much.</p></div>
+        <div class="x2-card"><h3 class="x2-h3">People who play another way</h3><p>An eye tracker, switch interface or PC controller that Windows sees as a joystick can play through your EXO.</p></div>
+        <div class="x2-card"><h3 class="x2-h3">People who make things</h3><p>Write scripts, record macros and test them, with the picture and your controller side by side.</p></div>
+      </div>
+      <p class="x2-lede" style="margin:3.2rem 0 0"><b>It's optional.</b> Your EXO plays without it, and without a PC. Studio is there when you want more.</p>
+    </div>
+  </section>
+
+  <section class="st-sec" aria-labelledby="st-parts">
+    <div class="x2-wrap">
+      <h2 class="x2-h2" id="st-parts">What's inside</h2>
+      <p class="x2-lede">Studio opens in Simple view.</p>
+      <section class="st-part">
+        <div><h3>Start</h3><p>Tells you what&#39;s plugged in and what&#39;s next. Pick your game, press Start.</p><p><a href="{{ manual_url }}#start">Start in the manual</a> &nbsp; <a href="{{ tutorials_url }}#game">Tutorial: Start a game pack</a></p></div>
+        {%- if have contains '|start:' -%}{% render 'zs-studio-shot', pics: pics, id: 'start', alt: 'The Start page with its four steps and the game pictures' %}{%- else -%}{% render 'zs-studio-shot', pics: pics, id: 'start-off', alt: 'The Start page: four steps that tick themselves' %}{%- endif -%}
+      </section>
+      <section class="st-part">
+        <div><h3>Vision</h3><p>Your game&#39;s picture on your PC, and what Studio sees in it. Choose how strong the help is with three buttons: Gentle, Normal, Strong.</p><p><a href="{{ manual_url }}#vision">Vision in the manual</a> &nbsp; <a href="{{ tutorials_url }}#picture">Tutorial: See your game's picture</a></p></div>
+        {% render 'zs-studio-shot', pics: pics, id: 'vision', alt: 'The Vision page: the game&#39;s picture on the left, Start on the right' %}
+      </section>
+      <section class="st-part">
+        <div><h3>My EXO</h3><p>The ZeroStick phone app, inside Studio. The same configs, with a keyboard and a big screen.</p><p><a href="{{ manual_url }}#my-exo">My EXO in the manual</a> &nbsp; <a href="{{ tutorials_url }}#my-exo">Tutorial: Change your config in My EXO</a></p></div>
+        {% render 'zs-studio-shot', pics: pics, id: 'myexo', alt: 'The My EXO tab showing the ZeroStick app inside EXO Studio' %}
+      </section>
+      <section class="st-part">
+        <div><h3>Library</h3><p>Ready-made packs for Call of Duty and Apex Legends. Add packs from people you trust.</p><p><a href="{{ manual_url }}#library">Library in the manual</a> &nbsp; <a href="{{ tutorials_url }}#game">Tutorial: Start a game pack</a></p></div>
+        {% render 'zs-studio-shot', pics: pics, id: 'library', alt: 'The Library page with its two game packs' %}
+      </section>
+      <section class="st-part">
+        <div><h3>Monitor</h3><p>See what you press and what your console gets, side by side.</p><p><a href="{{ manual_url }}#monitor">Monitor in the manual</a> &nbsp; <a href="{{ tutorials_url }}#ready-script">Tutorial: Run a ready-made script</a></p></div>
+        {% render 'zs-studio-shot', pics: pics, id: 'monitor', alt: 'The Monitor page: a controller drawing and both sticks' %}
+      </section>
+      <section class="st-part">
+        <div><h3>Trusted developers</h3><p>People who make software, scripts and configs for the EXO, checked by us before we list them. Links go to their own sites.</p><p><a href="{{ manual_url }}#developers">Trusted developers in the manual</a></p></div>
+        {% render 'zs-studio-shot', pics: pics, id: 'developers', alt: 'The Trusted developers page in EXO Studio' %}
+      </section>
+    </div>
+  </section>
+
+  <section class="st-sec" aria-labelledby="st-adv">
+    <div class="x2-wrap">
+      <h2 class="x2-h2" id="st-adv">Flip one switch for more</h2>
+      <p class="x2-lede">Advanced view adds the tools for making things. Flip it back any time.</p>
+      <section class="st-part">
+        <div><h3>Scripts</h3><p>Write a small program that runs on your EXO, or start from a ready-made one. Studio checks it as you type and points at the line to fix. Compatible with most GPC scripts written for the Titan Two*.</p><p><a href="{{ manual_url }}#scripts">Scripts in the manual</a> &nbsp; <a href="{{ tutorials_url }}#first-script">Tutorial: Write your first script</a></p></div>
+        {% render 'zs-studio-shot', pics: pics, id: 'scripts', alt: 'The Scripts page with a script open' %}
+      </section>
+      <section class="st-part">
+        <div><h3>Slots</h3><p>Keep eight scripts on each config and switch with a double-click.</p><p><a href="{{ manual_url }}#slots">Slots in the manual</a> &nbsp; <a href="{{ tutorials_url }}#slots">Tutorial: Put scripts in slots</a></p></div>
+        {% render 'zs-studio-shot', pics: pics, id: 'slots', alt: 'The device panel with eight slots' %}
+      </section>
+      <section class="st-part">
+        <div><h3>Computer vision scripts</h3><p>Run a Python script that watches the picture, and record clips to test it on.</p><p><a href="{{ manual_url }}#vision-scripts">Computer vision scripts in the manual</a> &nbsp; <a href="{{ tutorials_url }}#clip">Tutorial: Record a clip and watch it back</a></p></div>
+        {% render 'zs-studio-shot', pics: pics, id: 'vision-adv', alt: 'Vision in Advanced view, with its script panels' %}
+      </section>
+      <section class="st-part">
+        <div><h3>Macros</h3><p>Record a move once, trim it on a timeline, and let your EXO play it back.</p><p><a href="{{ manual_url }}#macros">Macros in the manual</a> &nbsp; <a href="{{ tutorials_url }}#macro">Tutorial: Record a macro and play it</a></p></div>
+        {% render 'zs-studio-shot', pics: pics, id: 'macros', alt: 'A recorded macro on the timeline' %}
+      </section>
+      <section class="st-part">
+        <div><h3>Translator</h3><p>Choose what each key, mouse button and controller button does, and draw how the mouse moves the stick.</p><p><a href="{{ manual_url }}#translator">Translator in the manual</a></p></div>
+        {% render 'zs-studio-shot', pics: pics, id: 'translator', alt: 'The Input Translator on its Controller part' %}
+      </section>
+      <section class="st-part">
+        <div><h3>Play with a PC controller</h3><p>Use a controller or assistive device that Windows sees as a joystick. A controller on the EXO always wins, so someone can help.</p><p><a href="{{ manual_url }}#pc-input">Play with a PC controller in the manual</a> &nbsp; <a href="{{ tutorials_url }}#pc-controller">Tutorial: Play with a PC controller or assistive device</a></p></div>
+        {% render 'zs-studio-shot', pics: pics, id: 'pc-input', alt: 'The Play with a PC controller window' %}
+      </section>
+      <p class="st-small">*Based on our testing. Not affiliated with or endorsed by ConsoleTuner.</p>
+      <p class="st-small">Pictures show an example set-up.</p>
+    </div>
+  </section>
+
+  <section class="st-sec" aria-labelledby="st-need">
+    <div class="x2-wrap x2-narrow">
+      <h2 class="x2-h2" id="st-need">What you need</h2>
+      <div class="st-need"><dl class="st-dl">
+        <div><dt>A PC</dt><dd>Windows 10 or 11, with about 1 GB of free space.</dd></div>
+        <div><dt>A ZeroStick EXO</dt><dd><a href="/pages/zerostick-exo" style="color:var(--x-blue2)">See the EXO</a>. It connects to the PC through its AUX/POWER port.</dd></div>
+        <div><dt>A USB-C data cable</dt><dd>Some cables only charge. Those won't work.</dd></div>
+        <div><dt>Your console's HDMI</dt><dd>Through the EXO, if you want Studio to see your game.</dd></div>
+        <div><dt>A free sign-in</dt><dd>Once per PC, in your browser. Studio never sees your password, and works offline afterwards.</dd></div>
+      </dl></div>
+    </div>
+  </section>
+
+  <section class="st-sec" id="faq" aria-labelledby="st-faq">
+    <div class="x2-wrap x2-narrow">
+      <h2 class="x2-h2" id="st-faq">Questions and answers</h2>
+      <div class="x2-faq">
+        <details><summary>Do I need EXO Studio to use my EXO?</summary><div class="x2-faq-a"><p>No. The EXO and the phone app work without it, and without a PC.</p></div></details>
+        <details><summary>What does it run on?</summary><div class="x2-faq-a"><p>Windows 10 or 11, with about 1 GB of free space. There is no Mac version.</p></div></details>
+        <details><summary>Do I need a capture card?</summary><div class="x2-faq-a"><p>No. Your EXO sends the picture to your PC over its USB-C cable. A separate capture card works too.</p></div></details>
+        <details><summary>Which games does it come with?</summary><div class="x2-faq-a"><p>Aim packs for Call of Duty and Apex Legends. Scripts, macros and the Translator aren't tied to one game.</p></div></details>
+        <details><summary>Why do I have to sign in?</summary><div class="x2-faq-a"><p>Studio and other PC programs for the EXO share one free ZeroStick sign-in. You sign in once in your browser. After that Studio works offline, with no time limit. The EXO and the phone app never need an account.</p></div></details>
+        <details><summary>Is there a subscription?</summary><div class="x2-faq-a"><p>No. Studio, the EXO and the app work without a subscription.</p></div></details>
+        <details><summary>Does my gameplay go online?</summary><div class="x2-faq-a"><p>No. Your video, recordings and scripts stay on your PC. Studio goes online for sign-in, updates and downloads you ask for.</p></div></details>
+        <details><summary>What if I close Studio, or it isn't running?</summary><div class="x2-faq-a"><p>You choose: keep the setting, or give your EXO its own work back. Your controller keeps working either way.</p></div></details>
+        <details><summary>Can I use my phone at the same time?</summary><div class="x2-faq-a"><p>Yes. The phone app uses Bluetooth and Studio uses the cable.</p></div></details>
+        <details><summary>Will Windows warn me when I install it?</summary><div class="x2-faq-a"><p>It might say &ldquo;unknown publisher&rdquo; at first, because the program is new. <a href="{{ manual_url }}#install--warning">What to check, and what to press</a>. You never need to turn Windows' protection off.</p></div></details>
+        <details><summary>Am I allowed to use it in my game?</summary><div class="x2-faq-a"><p>Follow the rules of each game, event and platform you play on. Tournament mode turns every script off and keeps your button layout.</p></div></details>
+      </div>
+      <div class="x2-btns" style="margin-top:4rem">
+        <a class="x2-btn" href="{{ manual_url }}#fix">Fix a problem</a>
+        <a class="x2-btn" href="/pages/developers">For developers</a>
+        <a class="x2-btn" href="/pages/contact">Contact us</a>
+      </div>
+      <p class="st-small" style="margin-top:3.2rem">EXO Studio isn't made by, endorsed by or affiliated with any game publisher or console maker.</p>
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "EXO Studio product page",
+  "tag": "section",
+  "settings": []
+}
+{% endschema %}

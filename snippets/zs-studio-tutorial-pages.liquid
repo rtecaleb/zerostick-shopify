@@ -1,0 +1,600 @@
+{%- comment -%} Built from docs/studio-pages/tutorials.txt by build.py: change the text there, not here. {%- endcomment -%}
+<article class="m3-page st-tut" id="install" data-title="Install and sign in">
+  <header class="m3-head">
+    <p class="m3-crumb">Start here</p>
+    <h1 class="m3-h1" tabindex="-1">Install and sign in</h1>
+    <p class="m3-get">You'll finish with Studio open and signed in.</p>
+    <p class="m3-meta"><span>5 min</span><span>Easy</span></p>
+  </header>
+  {% render 'zs-studio-video', src: section.settings.video_install, title: 'Install and sign in' %}
+  <ol class="m3-steps">
+    <li class="m3-step" id="install--run">
+      <h2>Run the installer</h2>
+      <p>Open <b>EXO-Studio-Setup</b> and follow it. The options that are already ticked are fine.</p>
+      <p class="m3-tip">Windows may say "unknown publisher" at first. <a href="{{ manual_url }}#install--warning">What to check, and what to press</a>.</p>
+    </li>
+    <li class="m3-step" id="install--agree">
+      <h2>Agree to the terms</h2>
+      <p>Tick <b>I agree</b>, then press <b>Continue</b>.</p>
+      {% render 'zs-studio-shot', pics: pics, id: 'terms', alt: 'The Welcome to EXO Studio screen with the I agree box', id2: 't-install-2' %}
+    </li>
+    <li class="m3-step" id="install--signin">
+      <h2>Press Sign in</h2>
+      <p>Your browser opens. Sign in, or choose <b>Create account</b>. It's free.</p>
+      {% render 'zs-studio-shot', pics: pics, id: 'signin', alt: 'The Sign in to EXO Studio window', id2: 't-install-3' %}
+    </li>
+    <li class="m3-step" id="install--code">
+      <h2>Check the code</h2>
+      <p>The page and Studio show the same short code. Approve it on the page.</p>
+      {% render 'zs-studio-shot', pics: pics, id: 'signin-code', alt: 'Studio showing a short code to approve in the browser', id2: 't-install-4' %}
+    </li>
+  </ol>
+  <section class="m3-check" id="install--check">
+      <h2>Check it worked</h2>
+      <p>Studio's Start page is on screen, and the top bar says <b>Account</b> instead of <b>Sign in</b>.</p>
+      <p><a class="st-help" href="{{ manual_url }}#fix--signin">I can't sign in</a></p>
+  </section>
+</article>
+
+<article class="m3-page st-tut" id="connect" data-title="Connect your EXO">
+  <header class="m3-head">
+    <p class="m3-crumb">Start here</p>
+    <h1 class="m3-h1" tabindex="-1">Connect your EXO</h1>
+    <p class="m3-get">You'll finish with "EXO connected" at the top.</p>
+    <p class="m3-meta"><span>3 min</span><span>Easy</span></p>
+  </header>
+  {% render 'zs-studio-video', src: section.settings.video_connect, title: 'Connect your EXO' %}
+  <ol class="m3-steps">
+    <li class="m3-step" id="connect--usb">
+      <h2>Plug in the USB cable</h2>
+      <p><b>AUX/POWER</b> on the back of the EXO to a USB port on the PC.</p>
+    </li>
+    <li class="m3-step" id="connect--hdmi">
+      <h2>Plug in the HDMI cables</h2>
+      <p>Console to <b>HDMI IN</b>. TV to <b>HDMI OUT</b>. Skip this if you only want scripts and settings.</p>
+    </li>
+    <li class="m3-step" id="connect--look">
+      <h2>Look at the Start page</h2>
+      <p><b>Your EXO</b> and <b>Set up properly</b> tick by themselves.</p>
+      {% render 'zs-studio-shot', pics: pics, id: 'start-off', alt: 'The Start page with its four setup steps', id2: 't-connect-3' %}
+    </li>
+  </ol>
+  <section class="m3-check" id="connect--check">
+      <h2>Check it worked</h2>
+      <p>The button at the top says <b>EXO connected</b>.</p>
+      <p><a class="st-help" href="{{ manual_url }}#fix--no-exo">It still says "not connected"</a></p>
+  </section>
+</article>
+
+<article class="m3-page st-tut" id="views" data-title="Simple and Advanced views">
+  <header class="m3-head">
+    <p class="m3-crumb">Start here</p>
+    <h1 class="m3-h1" tabindex="-1">Simple and Advanced views</h1>
+    <p class="m3-get">You'll finish knowing which view is for you.</p>
+    <p class="m3-meta"><span>2 min</span><span>Easy</span></p>
+  </header>
+  {% render 'zs-studio-video', src: section.settings.video_views, title: 'Simple and Advanced views' %}
+  <ol class="m3-steps">
+    <li class="m3-step" id="views--simple">
+      <h2>Start in Simple view</h2>
+      <p>It shows game packs, the picture, the Monitor and your EXO's settings. Most people never need more.</p>
+    </li>
+    <li class="m3-step" id="views--flip">
+      <h2>Flip the Advanced switch</h2>
+      <p>It's near the bottom of the side menu.</p>
+      {% render 'zs-studio-shot', pics: pics, id: 'advanced-switch', alt: 'The Advanced switch near the bottom of the side menu', id2: 't-views-2' %}
+    </li>
+    <li class="m3-step" id="views--see">
+      <h2>See what's new</h2>
+      <p><b>Scripts</b>, <b>Macros</b> and <b>Translator</b> join the side menu. Your EXO's eight slots show on the right.</p>
+      {% render 'zs-studio-shot', pics: pics, id: 'advanced-start', alt: 'Advanced view with its menus and the device panel', id2: 't-views-3' %}
+    </li>
+    <li class="m3-step" id="views--back">
+      <h2>Flip it back</h2>
+      <p>Everything returns to Simple view. Nothing is lost.</p>
+    </li>
+  </ol>
+  <section class="m3-check" id="views--check">
+      <h2>Check it worked</h2>
+      <p>You can switch both ways. The other tutorials say when they need Advanced view.</p>
+  </section>
+</article>
+
+<article class="m3-page st-tut" id="picture" data-title="See your game&#x27;s picture">
+  <header class="m3-head">
+    <p class="m3-crumb">Start here</p>
+    <h1 class="m3-h1" tabindex="-1">See your game's picture</h1>
+    <p class="m3-get">You'll finish with your game showing in Vision.</p>
+    <p class="m3-meta"><span>3 min</span><span>Easy</span></p>
+  </header>
+  {% render 'zs-studio-video', src: section.settings.video_picture, title: 'See your game&#x27;s picture' %}
+  <ol class="m3-steps">
+    <li class="m3-step" id="picture--ready">
+      <h2>Check the cables</h2>
+      <p>The EXO is connected, and the console's HDMI goes into <b>HDMI IN</b>.</p>
+    </li>
+    <li class="m3-step" id="picture--on">
+      <h2>Turn EXO Studio on</h2>
+      <p>Press the big switch at the top so it says <b>EXO Studio: ON</b>.</p>
+      {% render 'zs-studio-shot', pics: pics, id: 'power', alt: 'The EXO Studio switch in the top bar', id2: 't-picture-2' %}
+    </li>
+    <li class="m3-step" id="picture--vision">
+      <h2>Open Vision</h2>
+      <p>Your game shows within a few seconds.</p>
+      {% render 'zs-studio-shot', pics: pics, id: 'vision', alt: 'The Vision page', id2: 't-picture-3' %}
+    </li>
+    <li class="m3-step" id="picture--quality">
+      <h2>Pick the quality</h2>
+      <p>Use the list above the picture. A higher frame rate means less delay.</p>
+    </li>
+  </ol>
+  <section class="m3-check" id="picture--check">
+      <h2>Check it worked</h2>
+      <p>Move in the game. The picture on the PC moves too.</p>
+      <p><a class="st-help" href="{{ manual_url }}#fix--no-picture">Studio can't see my game</a></p>
+  </section>
+</article>
+
+<article class="m3-page st-tut" id="game" data-title="Start a game pack">
+  <header class="m3-head">
+    <p class="m3-crumb">Start here</p>
+    <h1 class="m3-h1" tabindex="-1">Start a game pack</h1>
+    <p class="m3-get">You'll finish with a pack running in Vision.</p>
+    <p class="m3-meta"><span>5 min</span><span>Easy</span></p>
+  </header>
+  {% render 'zs-studio-video', src: section.settings.video_game, title: 'Start a game pack' %}
+  <ol class="m3-steps">
+    <li class="m3-step" id="game--pick">
+      <h2>Pick your game on Start</h2>
+      <p>Click its picture. Studio turns itself on for your EXO; say yes if it asks.</p>
+      {% render 'zs-studio-shot', pics: pics, id: 'start', alt: 'The Start page with the game pictures', id2: 't-game-1' %}
+    </li>
+    <li class="m3-step" id="game--ingame">
+      <h2>Change the settings it lists</h2>
+      <p>For Call of Duty, set the enemy colour to purple. Press <b>Done</b> when you have.</p>
+    </li>
+    <li class="m3-step" id="game--go">
+      <h2>Press Start</h2>
+      <p>Studio opens Vision and says what it sees.</p>
+    </li>
+    <li class="m3-step" id="game--tune">
+      <h2>Pick a Strength</h2>
+      <p>Begin with <b>Gentle</b>. Move to <b>Normal</b> or <b>Strong</b> if you want more.</p>
+      {% render 'zs-studio-shot', pics: pics, id: 'vision-settings', alt: 'Strength: Gentle, Normal and Strong', id2: 't-game-4' %}
+    </li>
+    <li class="m3-step" id="game--stop">
+      <h2>Stop when you like</h2>
+      <p>Press <b>Stop</b>, or Shift+F5.</p>
+      <p class="m3-tip">Follow the rules of the game and platform you play on.</p>
+    </li>
+  </ol>
+  <section class="m3-check" id="game--check">
+      <h2>Check it worked</h2>
+      <p>Vision says it's working, and the line under Start changes when an enemy shows.</p>
+      <p><a class="st-help" href="{{ manual_url }}#fix--no-tick">The help stopped</a></p>
+  </section>
+</article>
+
+<article class="m3-page st-tut" id="ready-script" data-title="Run a ready-made script">
+  <header class="m3-head">
+    <p class="m3-crumb">Scripts</p>
+    <h1 class="m3-h1" tabindex="-1">Run a ready-made script</h1>
+    <p class="m3-get">You'll finish with a button that taps itself while you hold it.</p>
+    <p class="m3-meta"><span>5 min</span><span>Advanced view</span></p>
+  </header>
+  {% render 'zs-studio-video', src: section.settings.video_ready_script, title: 'Run a ready-made script' %}
+  <ol class="m3-steps">
+    <li class="m3-step" id="ready-script--new">
+      <h2>Open the ready-made script</h2>
+      <p>Turn on Advanced view. Choose <b>File &gt; New GPC file &gt; Combo rapid fire</b>.</p>
+      {% render 'zs-studio-shot', pics: pics, id: 'scripts-new', alt: 'The File menu open at New GPC file', id2: 't-ready-script-1' %}
+    </li>
+    <li class="m3-step" id="ready-script--read">
+      <h2>Read the top lines</h2>
+      <p>They say what it does: hold <b>R2</b> and it taps for you. Hold <b>L2</b> and press <b>D-pad Left</b> to turn it on or off.</p>
+    </li>
+    <li class="m3-step" id="ready-script--build">
+      <h2>Press Build</h2>
+      <p>The side says <b>Runs on the Core</b>. That's your EXO.</p>
+      {% render 'zs-studio-shot', pics: pics, id: 'scripts-build', alt: 'The Build tab saying the script runs', id2: 't-ready-script-3' %}
+    </li>
+    <li class="m3-step" id="ready-script--run">
+      <h2>Pick a slot and press Run</h2>
+      <p>Choose an empty slot in the list beside the button, then press <b>Run on Core</b>.</p>
+      {% render 'zs-studio-shot', pics: pics, id: 'slots', alt: 'The device panel showing the script running in a slot', id2: 't-ready-script-4' %}
+    </li>
+    <li class="m3-step" id="ready-script--try">
+      <h2>Try it in Monitor</h2>
+      <p>Open <b>Monitor</b> and hold R2. The filled trigger flickers while the outline stays on.</p>
+      {% render 'zs-studio-shot', pics: pics, id: 'monitor', alt: 'The Monitor page', id2: 't-ready-script-5' %}
+    </li>
+  </ol>
+  <section class="m3-check" id="ready-script--check">
+      <h2>Check it worked</h2>
+      <p>The slot says <b>Running</b>, and R2 taps while you hold it. To stop, press the square above the slots.</p>
+      <p><a class="st-help" href="{{ manual_url }}#fix--no-effect">It runs but nothing happens</a></p>
+  </section>
+</article>
+
+<article class="m3-page st-tut" id="first-script" data-title="Write your first script">
+  <header class="m3-head">
+    <p class="m3-crumb">Scripts</p>
+    <h1 class="m3-h1" tabindex="-1">Write your first script</h1>
+    <p class="m3-get">You'll finish with a script you wrote and understand.</p>
+    <p class="m3-meta"><span>10 min</span><span>Advanced view</span></p>
+  </header>
+  {% render 'zs-studio-video', src: section.settings.video_first_script, title: 'Write your first script' %}
+  <ol class="m3-steps">
+    <li class="m3-step" id="first-script--new">
+      <h2>Start an empty script</h2>
+      <p>Choose <b>File &gt; New GPC file &gt; Empty file</b>.</p>
+    </li>
+    <li class="m3-step" id="first-script--type">
+      <h2>Type or paste this</h2>
+      <div class="st-code"><button type="button" class="st-copy" data-st-copy hidden>Copy</button><pre tabindex="0" aria-label="The script"><code>{% raw %}// Tap for me: hold R2 and the script taps it for you.
+// Let go of R2 and it stops.
+
+#include &lt;ps5.gph&gt;
+
+main {
+    if (get_actual(PS5_R2)) {
+        combo_run(Tap);
+    } else {
+        combo_stop(Tap);
+    }
+}
+
+combo Tap {
+    set_val(PS5_R2, 100);   // press
+    wait(40);               // for 40 ms
+    set_val(PS5_R2, 0);     // let go
+    wait(40);               // for 40 ms
+}{% endraw %}</code></pre></div>
+      {% render 'zs-studio-shot', pics: pics, id: 'scripts', alt: 'The script open on the Scripts page', id2: 't-first-script-2' %}
+    </li>
+    <li class="m3-step" id="first-script--means">
+      <h2>What it means</h2>
+      <dl class="st-dl"><div><dt>#include &lt;ps5.gph&gt;</dt><dd>Lets you use PlayStation names such as PS5_R2.</dd></div><div><dt>main</dt><dd>Runs again and again, very fast.</dd></div><div><dt>get_actual(PS5_R2)</dt><dd>Are you holding R2?</dd></div><div><dt>combo_run(Tap)</dt><dd>If yes, play the steps called Tap.</dd></div><div><dt>set_val(PS5_R2, 100)</dt><dd>Press R2. 0 lets go.</dd></div><div><dt>wait(40)</dt><dd>Wait 40 thousandths of a second.</dd></div></dl>
+    </li>
+    <li class="m3-step" id="first-script--save">
+      <h2>Save it</h2>
+      <p>Press Ctrl+S. Pick a folder you'll find again, such as Documents &gt; EXO Studio &gt; Scripts.</p>
+    </li>
+    <li class="m3-step" id="first-script--run">
+      <h2>Press Run</h2>
+      <p>Pick a slot, then <b>Run on Core</b>.</p>
+      <p class="m3-tip">On an Xbox controller, R2 is RT. The script works the same.</p>
+    </li>
+  </ol>
+  <section class="m3-check" id="first-script--check">
+      <h2>Check it worked</h2>
+      <p>Hold R2 in <b>Monitor</b>. It taps about 12 times a second. Change both 40s to 100 and run it again: it's slower.</p>
+      <p><a class="st-help" href="{{ manual_url }}#fix--wont-build">It won't build</a></p>
+  </section>
+</article>
+
+<article class="m3-page st-tut" id="sliders" data-title="Change a script with sliders">
+  <header class="m3-head">
+    <p class="m3-crumb">Scripts</p>
+    <h1 class="m3-h1" tabindex="-1">Change a script with sliders</h1>
+    <p class="m3-get">You'll finish with a script that has its own switch and slider.</p>
+    <p class="m3-meta"><span>8 min</span><span>Advanced view</span></p>
+  </header>
+  {% render 'zs-studio-video', src: section.settings.video_sliders, title: 'Change a script with sliders' %}
+  <ol class="m3-steps">
+    <li class="m3-step" id="sliders--paste">
+      <h2>Use this version</h2>
+      <p>Make another empty file and paste this. The part between the two <b>cfgdesc</b> lines draws the settings.</p>
+      <div class="st-code"><button type="button" class="st-copy" data-st-copy hidden>Copy</button><pre tabindex="0" aria-label="The script"><code>{% raw %}// Tap for me, with a slider and a switch.
+/* &lt;cfgdesc&gt;
+[Tap for me]
+shortdesc = Hold R2 and the script taps it for you.
+control = info
+
+[On]
+shortdesc = Turn the script on or off.
+control = checkbox
+default = 1
+byteoffset = 0
+bitsize = 1
+
+[Time for each half (ms)]
+shortdesc = Lower is faster. Higher is slower.
+control = slider
+default = 40
+minimum = 20
+maximum = 200
+step = 5
+byteoffset = 1
+bitsize = 8
+&lt;/cfgdesc&gt; */
+
+#include &lt;ps5.gph&gt;
+
+uint8 is_on, half;
+
+init {
+    pmem_load();
+    pmem_read(0, &amp;is_on);
+    pmem_read(1, &amp;half);
+}
+
+main {
+    if (is_on &amp;&amp; get_actual(PS5_R2)) {
+        combo_run(Tap);
+    } else {
+        combo_stop(Tap);
+    }
+}
+
+combo Tap {
+    set_val(PS5_R2, 100);
+    wait(half);
+    set_val(PS5_R2, 0);
+    wait(half);
+}{% endraw %}</code></pre></div>
+    </li>
+    <li class="m3-step" id="sliders--settings">
+      <h2>Open the Settings tab</h2>
+      <p>It's beside the editor, or press <b>F9</b>. There's a switch and a slider.</p>
+      {% render 'zs-studio-shot', pics: pics, id: 'scripts-settings', alt: 'The Settings tab with a switch and a slider', id2: 't-sliders-2' %}
+    </li>
+    <li class="m3-step" id="sliders--run">
+      <h2>Run it</h2>
+      <p>Press <b>Run on Core</b>. The values go to your EXO with the script.</p>
+    </li>
+    <li class="m3-step" id="sliders--change">
+      <h2>Move the slider and run again</h2>
+      <p>Lower is faster. Higher is slower.</p>
+    </li>
+    <li class="m3-step" id="sliders--slot">
+      <h2>Change it later without the file</h2>
+      <p>Right-click the slot and choose <b>Settings screen…</b>, then <b>Use these values</b>.</p>
+      {% render 'zs-studio-shot', pics: pics, id: 'slot-menu', alt: 'The menu from right-clicking a slot', id2: 't-sliders-5' %}
+    </li>
+  </ol>
+  <section class="m3-check" id="sliders--check">
+      <h2>Check it worked</h2>
+      <p>With the slider at 100, R2 taps about 5 times a second. With the switch off, R2 is a normal trigger again.</p>
+  </section>
+</article>
+
+<article class="m3-page st-tut" id="slots" data-title="Put scripts in slots">
+  <header class="m3-head">
+    <p class="m3-crumb">Scripts</p>
+    <h1 class="m3-h1" tabindex="-1">Put scripts in slots</h1>
+    <p class="m3-get">You'll finish with two scripts ready to switch between.</p>
+    <p class="m3-meta"><span>4 min</span><span>Advanced view</span></p>
+  </header>
+  {% render 'zs-studio-video', src: section.settings.video_slots, title: 'Put scripts in slots' %}
+  <ol class="m3-steps">
+    <li class="m3-step" id="slots--first">
+      <h2>Put the open script in a slot</h2>
+      <p>Right-click an empty slot and choose <b>Put the open script here</b>.</p>
+      {% render 'zs-studio-shot', pics: pics, id: 'slot-menu', alt: 'The menu from right-clicking a slot', id2: 't-slots-1' %}
+    </li>
+    <li class="m3-step" id="slots--second">
+      <h2>Drop in another</h2>
+      <p>Drag a .gpc file from a folder onto another slot. Studio asks, then runs it.</p>
+    </li>
+    <li class="m3-step" id="slots--switch">
+      <h2>Switch</h2>
+      <p>Double-click a slot to run it. Or press Ctrl+Alt and the slot's number.</p>
+      {% render 'zs-studio-shot', pics: pics, id: 'slots', alt: 'The device panel with scripts in two slots', id2: 't-slots-3' %}
+    </li>
+    <li class="m3-step" id="slots--note">
+      <h2>Add a note</h2>
+      <p>Right-click, <b>Note…</b>, and write what it's for.</p>
+    </li>
+    <li class="m3-step" id="slots--stop">
+      <h2>Run none</h2>
+      <p>Press the square above the slots, or Ctrl+Alt+0.</p>
+      <p class="m3-tip">Slots belong to the config that's running. Change config and you'll see that config's slots.</p>
+    </li>
+  </ol>
+  <section class="m3-check" id="slots--check">
+      <h2>Check it worked</h2>
+      <p>One slot says <b>Running</b>. Double-click the other and that one runs instead.</p>
+  </section>
+</article>
+
+<article class="m3-page st-tut" id="macro" data-title="Record a macro and play it">
+  <header class="m3-head">
+    <p class="m3-crumb">Scripts</p>
+    <h1 class="m3-h1" tabindex="-1">Record a macro and play it</h1>
+    <p class="m3-get">You'll finish with a move your EXO can play for you.</p>
+    <p class="m3-meta"><span>6 min</span><span>Advanced view</span></p>
+  </header>
+  {% render 'zs-studio-video', src: section.settings.video_macro, title: 'Record a macro and play it' %}
+  <ol class="m3-steps">
+    <li class="m3-step" id="macro--open">
+      <h2>Open Macros</h2>
+      <p>It's in the side menu once Advanced view is on.</p>
+    </li>
+    <li class="m3-step" id="macro--record">
+      <h2>Press the red dot</h2>
+      <p>Studio counts 3, 2, 1. Do your move on the controller. Press it again to stop.</p>
+      {% render 'zs-studio-shot', pics: pics, id: 'macros', alt: 'A recorded macro on the timeline', id2: 't-macro-2' %}
+    </li>
+    <li class="m3-step" id="macro--trim">
+      <h2>Trim it</h2>
+      <p>Drag across the empty part at the start and press <b>Remove</b>. Ctrl+Z undoes.</p>
+    </li>
+    <li class="m3-step" id="macro--play">
+      <h2>Press Play on Core</h2>
+      <p>Pick an empty slot when Studio asks.</p>
+      {% render 'zs-studio-shot', pics: pics, id: 'macros-play', alt: 'Studio asking which slot the macro may use', id2: 't-macro-4' %}
+    </li>
+    <li class="m3-step" id="macro--save">
+      <h2>Save it</h2>
+      <p>Press the disk. It goes into your Macros folder.</p>
+    </li>
+  </ol>
+  <section class="m3-check" id="macro--check">
+      <h2>Check it worked</h2>
+      <p>Your console does the move again without you touching the controller.</p>
+  </section>
+</article>
+
+<article class="m3-page st-tut" id="clip" data-title="Record a clip and watch it back">
+  <header class="m3-head">
+    <p class="m3-crumb">Picture and tools</p>
+    <h1 class="m3-h1" tabindex="-1">Record a clip and watch it back</h1>
+    <p class="m3-get">You'll finish with a clip you can replay.</p>
+    <p class="m3-meta"><span>4 min</span><span>Advanced view</span></p>
+  </header>
+  {% render 'zs-studio-video', src: section.settings.video_clip, title: 'Record a clip and watch it back' %}
+  <ol class="m3-steps">
+    <li class="m3-step" id="clip--vision">
+      <h2>Open Vision with a picture</h2>
+      <p>Turn on Advanced view. Your game should be showing.</p>
+    </li>
+    <li class="m3-step" id="clip--record">
+      <h2>Press Record clip</h2>
+      <p>It's the red dot, or Ctrl+R. Play for 10 seconds, then press it again.</p>
+      {% render 'zs-studio-shot', pics: pics, id: 'vision-adv', alt: 'The Vision page with its buttons along the top', id2: 't-clip-2' %}
+    </li>
+    <li class="m3-step" id="clip--watch">
+      <h2>Watch it</h2>
+      <p>Choose the clip in <b>Source</b>. Use play, and the buttons that step one frame.</p>
+      {% render 'zs-studio-shot', pics: pics, id: 'vision-record', alt: 'The bar under a clip', id2: 't-clip-3' %}
+    </li>
+    <li class="m3-step" id="clip--find">
+      <h2>Find the file</h2>
+      <p>It's in Documents &gt; EXO Studio &gt; Recordings.</p>
+    </li>
+  </ol>
+  <section class="m3-check" id="clip--check">
+      <h2>Check it worked</h2>
+      <p>The clip plays in Vision. Nothing was uploaded: it's only on your PC.</p>
+  </section>
+</article>
+
+<article class="m3-page st-tut" id="my-exo" data-title="Change your config in My EXO">
+  <header class="m3-head">
+    <p class="m3-crumb">Picture and tools</p>
+    <h1 class="m3-h1" tabindex="-1">Change your config in My EXO</h1>
+    <p class="m3-get">You'll finish with a change that shows on your phone too.</p>
+    <p class="m3-meta"><span>3 min</span><span>Easy</span></p>
+  </header>
+  {% render 'zs-studio-video', src: section.settings.video_my_exo, title: 'Change your config in My EXO' %}
+  <ol class="m3-steps">
+    <li class="m3-step" id="my-exo--open">
+      <h2>Open My EXO</h2>
+      <p>It's under Start in the side menu, or press Ctrl+E.</p>
+      {% render 'zs-studio-shot', pics: pics, id: 'myexo', alt: 'The My EXO tab', id2: 't-my-exo-1' %}
+    </li>
+    <li class="m3-step" id="my-exo--pick">
+      <h2>Open your config's Device tab</h2>
+      <p>Choose <b>Settings</b>, then <b>Device</b>.</p>
+    </li>
+    <li class="m3-step" id="my-exo--colour">
+      <h2>Pick another colour</h2>
+      <p>The logo on your EXO changes.</p>
+    </li>
+  </ol>
+  <section class="m3-check" id="my-exo--check">
+      <h2>Check it worked</h2>
+      <p>Open the app on your phone. The same config has the new colour. More to try: <a href="/pages/exo-manual">the EXO manual</a>.</p>
+  </section>
+</article>
+
+<article class="m3-page st-tut" id="pc-controller" data-title="Play with a PC controller or assistive device">
+  <header class="m3-head">
+    <p class="m3-crumb">Picture and tools</p>
+    <h1 class="m3-h1" tabindex="-1">Play with a PC controller or assistive device</h1>
+    <p class="m3-get">You'll finish with a device on your PC moving your game.</p>
+    <p class="m3-meta"><span>5 min</span><span>Easy</span></p>
+  </header>
+  {% render 'zs-studio-video', src: section.settings.video_pc_controller, title: 'Play with a PC controller or assistive device' %}
+  <ol class="m3-steps">
+    <li class="m3-step" id="pc-controller--plug">
+      <h2>Connect the device to your PC</h2>
+      <p>A controller, or the software for your eye tracker or switch interface.</p>
+    </li>
+    <li class="m3-step" id="pc-controller--open">
+      <h2>Press F4</h2>
+      {% render 'zs-studio-shot', pics: pics, id: 'pc-input', alt: 'The Play with a PC controller window', id2: 't-pc-controller-2' %}
+    </li>
+    <li class="m3-step" id="pc-controller--choose">
+      <h2>Pick it in the list</h2>
+      <p>Press <b>Look again</b> if it's missing. Choose which axis drives which stick.</p>
+    </li>
+    <li class="m3-step" id="pc-controller--start">
+      <h2>Send it to your EXO</h2>
+      <p>Choose <b>This Core, over its USB cable</b>, then press <b>Start</b>.</p>
+    </li>
+    <li class="m3-step" id="pc-controller--stop">
+      <h2>Stop with Esc</h2>
+      <p>Every button goes back to rest.</p>
+      <p class="m3-tip">Your own controller on the EXO always wins, so someone can help at any time.</p>
+    </li>
+  </ol>
+  <section class="m3-check" id="pc-controller--check">
+      <h2>Check it worked</h2>
+      <p>Move the device. The Live part of the window moves, and so does your game.</p>
+  </section>
+</article>
+
+<article class="m3-page st-tut" id="backup" data-title="Back up and restore">
+  <header class="m3-head">
+    <p class="m3-crumb">Look after it</p>
+    <h1 class="m3-h1" tabindex="-1">Back up and restore</h1>
+    <p class="m3-get">You'll finish with copies you can put back.</p>
+    <p class="m3-meta"><span>5 min</span><span>Easy</span></p>
+  </header>
+  {% render 'zs-studio-video', src: section.settings.video_backup, title: 'Back up and restore' %}
+  <ol class="m3-steps">
+    <li class="m3-step" id="backup--files">
+      <h2>Copy your files</h2>
+      <p>Copy the folder Documents &gt; EXO Studio to a USB stick or another drive. It holds your recordings and macros, and your scripts if you saved them there.</p>
+    </li>
+    <li class="m3-step" id="backup--config">
+      <h2>Copy a config</h2>
+      <p>In <b>My EXO</b>, choose <b>Settings &gt; Device &gt; Copy</b>. Paste the text into a file and save it.</p>
+    </li>
+    <li class="m3-step" id="backup--values">
+      <h2>Copy a script's settings</h2>
+      <p>In Advanced view, open the script's <b>Settings</b> tab and choose <b>Share… &gt; Copy settings</b>. Save that text too.</p>
+    </li>
+    <li class="m3-step" id="backup--restore">
+      <h2>Put it back</h2>
+      <dl class="st-dl"><div><dt>Files</dt><dd>Copy the folder back to Documents.</dd></div><div><dt>A config</dt><dd>My EXO &gt; Settings &gt; Device &gt; <b>Paste</b>, then <b>Add this config</b>. It never replaces one you have.</dd></div><div><dt>Script settings</dt><dd><b>Share… &gt; Paste settings</b>, then run the script.</dd></div></dl>
+      <p class="m3-tip">Studio crashed before you saved a script? <b>File &gt; Restore unsaved scripts…</b> in Advanced view.</p>
+    </li>
+  </ol>
+  <section class="m3-check" id="backup--check">
+      <h2>Check it worked</h2>
+      <p>Paste your config back. It appears as a new one beside the first.</p>
+  </section>
+</article>
+
+<article class="m3-page st-tut" id="update" data-title="Update EXO Studio">
+  <header class="m3-head">
+    <p class="m3-crumb">Look after it</p>
+    <h1 class="m3-h1" tabindex="-1">Update EXO Studio</h1>
+    <p class="m3-get">You'll finish on the newest version.</p>
+    <p class="m3-meta"><span>3 min</span><span>Easy</span></p>
+  </header>
+  {% render 'zs-studio-video', src: section.settings.video_update, title: 'Update EXO Studio' %}
+  <ol class="m3-steps">
+    <li class="m3-step" id="update--look">
+      <h2>Check for updates</h2>
+      <p>Choose <b>••• &gt; Check for updates</b>, or open Settings.</p>
+      {% render 'zs-studio-shot', pics: pics, id: 'settings-updates', alt: 'The Check for updates button in Settings', id2: 't-update-1' %}
+    </li>
+    <li class="m3-step" id="update--download">
+      <h2>Press Download</h2>
+      <p>Studio shows what's new first. Then it checks the file came from ZeroStick.</p>
+      {% render 'zs-studio-shot', pics: pics, id: 'update', alt: 'Studio asking whether to download a new version', id2: 't-update-2' %}
+    </li>
+    <li class="m3-step" id="update--install">
+      <h2>Press Install and restart</h2>
+      <p>Studio closes, updates and opens again.</p>
+    </li>
+  </ol>
+  <section class="m3-check" id="update--check">
+      <h2>Check it worked</h2>
+      <p><b>About</b> shows the new version number. Your scripts and settings are still there.</p>
+  </section>
+</article>

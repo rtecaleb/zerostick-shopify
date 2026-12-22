@@ -1,0 +1,48 @@
+// Tap for me, with a slider and a switch.
+/* <cfgdesc>
+[Tap for me]
+shortdesc = Hold R2 and the script taps it for you.
+control = info
+
+[On]
+shortdesc = Turn the script on or off.
+control = checkbox
+default = 1
+byteoffset = 0
+bitsize = 1
+
+[Time for each half (ms)]
+shortdesc = Lower is faster. Higher is slower.
+control = slider
+default = 40
+minimum = 20
+maximum = 200
+step = 5
+byteoffset = 1
+bitsize = 8
+</cfgdesc> */
+
+#include <ps5.gph>
+
+uint8 is_on, half;
+
+init {
+    pmem_load();
+    pmem_read(0, &is_on);
+    pmem_read(1, &half);
+}
+
+main {
+    if (is_on && get_actual(PS5_R2)) {
+        combo_run(Tap);
+    } else {
+        combo_stop(Tap);
+    }
+}
+
+combo Tap {
+    set_val(PS5_R2, 100);
+    wait(half);
+    set_val(PS5_R2, 0);
+    wait(half);
+}

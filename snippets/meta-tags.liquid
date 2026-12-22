@@ -26,6 +26,16 @@
     assign og_description = 'EXO Studio is the free ZeroStick PC app for the ZeroStick EXO. Use it to run PC apps made for the EXO, including apps from our Trusted Developers.'
   endif
 
+  if template.suffix == 'studio-manual'
+    assign og_title = 'EXO Studio manual'
+    assign og_description = 'Every page, button and setting of EXO Studio, with pictures, fixes and a glossary.'
+  elsif template.suffix == 'studio-tutorials'
+    assign og_title = 'EXO Studio tutorials'
+    assign og_description = 'Step by step: connect your EXO, run a script, write your own, make a macro, record and back up.'
+  elsif template.suffix == 'studio-page'
+    assign og_description = 'The Windows program for the ZeroStick EXO. See your game on your PC, get help aiming, and make scripts and macros. Coming January 22, 2027.'
+  endif
+
   if request.page_type == 'product'
     assign og_type = 'product'
   elsif request.page_type == 'article'

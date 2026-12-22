@@ -1451,5 +1451,22 @@
         "default": "scheme-1"
       }
     ]
+  },
+  {
+    "name": "EXO Studio",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "studio_released",
+        "label": "EXO Studio is out",
+        "info": "Off: every EXO Studio page says it is coming with ZeroStick EXO on January 22, 2027. On: the download button shows (it also needs the link below).",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "studio_download_url",
+        "label": "EXO Studio download link"
+      }
+    ]
   }
 ]

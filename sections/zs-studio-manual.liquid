@@ -1,0 +1,59 @@
+{%- comment -%}
+  EXO Studio manual.
+  Text: docs/studio-pages/manual.txt (run build.py after a change). Pictures: snippets/zs-studio-pics.liquid.
+  Look: zs-manual3.css (the EXO manual) + zs-studio.css. Behaviour: zs-studio.js.
+{%- endcomment -%}
+{%- capture pics -%}{% render 'zs-studio-pics' %}{%- endcapture -%}
+{%- capture manual_url -%}{% render 'zs-studio-url', to: 'manual' %}{%- endcapture -%}
+{%- capture tutorials_url -%}{% render 'zs-studio-url', to: 'tutorials' %}{%- endcapture -%}
+{{ 'zs-exo2.css' | asset_url | stylesheet_tag }}
+{{ 'zs-manual3.css' | asset_url | stylesheet_tag }}
+{{ 'zs-studio.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'zs-studio.js' | asset_url }}" defer></script>
+
+<div class="x2 m3 st" id="studio-guide" data-st="EXO Studio manual">
+  <header class="m3-bar">
+    <div class="m3-bar-in">
+      <a class="m3-brand" href="#home" aria-label="EXO Studio manual, first page"><span class="m3-brand-mark" aria-hidden="true">EXO</span><span>Studio manual</span></a>
+      <div class="m3-search" role="search">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <label class="m3-vh" for="st-q">Search</label>
+        <input id="st-q" type="search" placeholder="Search: slots, record, black" autocomplete="off" data-st-q>
+        <div class="m3-results" data-st-results aria-label="Search results" hidden></div>
+      </div>
+      <button type="button" class="st-menu" aria-expanded="false" aria-controls="st-nav">Contents</button>
+    </div>
+  </header>
+  <div class="st-body">
+    <nav class="st-nav" id="st-nav" aria-label="Contents">{% render 'zs-studio-manual-nav', as: 'list' %}</nav>
+    <div class="m3-main">
+      <article class="m3-page" id="home" data-title="EXO Studio manual">
+        <header class="m3-hero">
+          {% render 'zs-studio-soon' %}
+          <h1 class="m3-h1" tabindex="-1">EXO Studio manual</h1>
+          <p class="m3-lede">Every page, button and setting, in the order you meet them. You can also just search.</p>
+        </header>
+        <a class="m3-start" href="#install"><span class="m3-start-k">New here</span><b>Install and sign in</b><span>Start at the first page and press Next.</span><span class="m3-start-go" aria-hidden="true">&rarr;</span></a>
+        <a class="m3-fixcard" href="#fix"><b>If something goes wrong</b><span>Find what you see, then follow the fix.</span></a>
+        {% render 'zs-studio-manual-nav', as: 'cards' %}
+        <div class="st-others">
+          <a class="m3-fixcard st-card" href="{{ tutorials_url }}"><b>Tutorials</b><span>Step by step, each ending in something that works.</span></a>
+          <a class="m3-fixcard st-card" href="/pages/exo-manual"><b>ZeroStick EXO manual</b><span>The EXO itself and the phone app.</span></a>
+        </div>
+      </article>
+      {% render 'zs-studio-manual-pages', pics: pics, manual_url: manual_url, tutorials_url: tutorials_url, section: section %}
+      <footer class="m3-foot">
+        <p>Pictures show an example set-up. Your screen can look a little different after an update.</p>
+        <p>EXO Studio isn't made by, endorsed by or affiliated with any game publisher or console maker.</p>
+      </footer>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "EXO Studio manual",
+  "tag": "section",
+  "settings": []
+}
+{% endschema %}

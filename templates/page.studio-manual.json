@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "main": {
+      "type": "zs-studio-manual",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

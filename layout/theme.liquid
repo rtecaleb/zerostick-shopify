@@ -49,7 +49,7 @@
     {%- endunless -%}
 
     <title>
-      {%- if zs_retired_manual %}ZeroStick EXO manual{% else %}{{ page_title }}{% endif -%}
+      {%- if zs_retired_manual %}ZeroStick EXO manual{% elsif template.suffix == 'studio-manual' %}EXO Studio manual{% elsif template.suffix == 'studio-tutorials' %}EXO Studio tutorials{% else %}{{ page_title }}{% endif -%}
       {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
       {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
       {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
@@ -62,6 +62,12 @@
     {% elsif request.page_type == 'page' and page.handle == 'exo-manual' %}
       {%- comment -%} never fall back to the manual's admin body {%- endcomment -%}
       <meta name="description" content="The ZeroStick EXO manual: set-up guides, how-tos and troubleshooting for the ZeroStick EXO.">
+    {% elsif template.suffix == 'studio-page' %}
+      <meta name="description" content="EXO Studio, the Windows program for the ZeroStick EXO. See your game on your PC, get help aiming, and make scripts and macros. Coming January 22, 2027.">
+    {% elsif template.suffix == 'studio-manual' %}
+      <meta name="description" content="The EXO Studio manual: every page, button and setting, with pictures, fixes and a glossary.">
+    {% elsif template.suffix == 'studio-tutorials' %}
+      <meta name="description" content="EXO Studio tutorials, step by step: connect your EXO, run a script, write your own, make a macro, record and back up.">
     {% elsif request.page_type == 'page' and page.template_suffix == 'exo-studio' %}
       {%- comment -%} The admin body of the EXO Studio page names other products; never show it {%- endcomment -%}
       <meta name="description" content="EXO Studio is the free ZeroStick PC app for the ZeroStick EXO. Use it to run PC apps made for the EXO, including apps from our Trusted Developers.">
