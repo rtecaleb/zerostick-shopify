@@ -4,7 +4,6 @@ Open **EXO-Studio-Setup** and follow it. The options that are already ticked are
 > Windows may say "unknown publisher" at first. <a href="{{MANUAL}}#install--warning">What to check, and what to press</a>.
 ## agree | Agree to the terms
 Tick **I agree**, then press **Continue**.
-!! terms | The Welcome to EXO Studio screen with the I agree box
 ## signin | Press Sign in
 Your browser opens. Sign in, or choose **Create account**. It's free.
 !! signin | The Sign in to EXO Studio window
@@ -49,7 +48,7 @@ Press the big switch at the top so it says **EXO Studio: ON**.
 !! power | The EXO Studio switch in the top bar
 ## vision | Open Vision
 Your game shows within a few seconds.
-!! vision | The Vision page
+!! vision | | whole
 ## quality | Pick the quality
 Use the list above the picture. A higher frame rate means less delay.
 == check
@@ -62,8 +61,10 @@ Click its picture. Studio turns itself on for your EXO; say yes if it asks.
 !! start | The Start page with the game pictures
 ## ingame | Change the settings it lists
 For Call of Duty, set the enemy colour to purple. Press **Done** when you have.
+!! t-game-2
 ## go | Press Start
 Studio opens Vision and says what it sees.
+!! t-game-3
 ## tune | Pick a Strength
 Begin with **Gentle**. Move to **Normal** or **Strong** if you want more.
 !! vision-settings | Strength: Gentle, Normal and Strong
@@ -77,9 +78,11 @@ Vision says it's working, and the line under Start changes when an enemy shows.
 === ready-script | Scripts | Run a ready-made script | Your first script, already written. | Run a ready-made script | You'll finish with a button that taps itself while you hold it. | 5 min | Advanced view
 ## new | Open the ready-made script
 Turn on Advanced view. Choose **File > New GPC file > Combo rapid fire**.
-!! scripts-new | The File menu open at New GPC file
+!! scripts-new
+%TITAN
 ## read | Read the top lines
 They say what it does: hold **R2** and it taps for you. Hold **L2** and press **D-pad Left** to turn it on or off.
+!! t-ready-script-2
 ## build | Press Build
 The side says **Runs on the Core**. That's your EXO.
 !! scripts-build | The Build tab saying the script runs
@@ -96,9 +99,11 @@ The slot says **Running**, and R2 taps while you hold it. To stop, press the squ
 === first-script | Scripts | Write your first script | Sixteen lines, explained. | Write your first script | You'll finish with a script you wrote and understand. | 10 min | Advanced view
 ## new | Start an empty script
 Choose **File > New GPC file > Empty file**.
+!! t-first-script-1
 ## type | Type or paste this
 {{CODE:first-script}}
 !! scripts | The script open on the Scripts page
+%TITAN
 ## means | What it means
 : #include <ps5.gph> :: Lets you use PlayStation names such as PS5_R2.
 : main :: Runs again and again, very fast.
@@ -171,6 +176,7 @@ Turn on Advanced view. Your game should be showing.
 ## record | Press Record clip
 It's the red dot, or Ctrl+R. Play for 10 seconds, then press it again.
 !! vision-adv | The Vision page with its buttons along the top
+%TITAN
 ## watch | Watch it
 Choose the clip in **Source**. Use play, and the buttons that step one frame.
 !! vision-record | The bar under a clip
@@ -185,8 +191,10 @@ It's under Start in the side menu, or press Ctrl+E.
 !! myexo | The My EXO tab
 ## pick | Open your config's Device tab
 Choose **Settings**, then **Device**.
+!! t-my-exo-2
 ## colour | Pick another colour
 The logo on your EXO changes.
+!! t-my-exo-3
 == check
 Open the app on your phone. The same config has the new colour. More to try: <a href="/pages/exo-manual">the EXO manual</a>.
 
@@ -210,6 +218,7 @@ Move the device. The Live part of the window moves, and so does your game.
 Copy the folder Documents > EXO Studio to a USB stick or another drive. It holds your recordings and macros, and your scripts if you saved them there.
 ## config | Copy a config
 In **My EXO**, choose **Settings > Device > Copy**. Paste the text into a file and save it.
+!! t-backup-2
 ## values | Copy a script's settings
 In Advanced view, open the script's **Settings** tab and choose **Share… > Copy settings**. Save that text too.
 ## restore | Put it back

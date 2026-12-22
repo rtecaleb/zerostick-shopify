@@ -11,7 +11,11 @@ Text format
   ?? id | heading          one problem (C: likely cause, 1. steps, D: it worked when)
   - / 1.                   lists          : name :: meaning   a table row
   > tip    ~ careful       && small print
-  !! id | alt text         a picture (prints nothing until the picture exists)
+  !! id | alt text         a picture; it must be in snippets/zs-studio-pics.liquid. The alt text in
+                           docs/studio-pictures.md wins, so it can be left out here.  !! id | | whole = no phone crop
+  !# id                    the picture with numbered dots, and its words from docs/studio-pictures.md
+  %TITAN                   the agreed compatibility sentence and footnote. Needed on every page with a
+                           picture that names Titan (scripts, scripts-build, t-first-script-2, vision-adv...)
   @ fix--id | words        a link to the manual's problem list
   {{CODE:x}}               the script assets/zs-studio-x.gpc.txt with a Copy button
   **bold**  *italic*  \\* a real star, and <a href> links are allowed in text
@@ -31,8 +35,23 @@ def inline(s):
     s = re.sub("\x00(\\d+)\x00", lambda m: links[int(m.group(1))], s)
     return s.replace("{{MANUAL}}", "{{ manual_url }}")
 
+HAVE = {l.split(":")[0] for l in open(os.path.join(ROOT, "snippets", "zs-studio-pics.liquid"), encoding="utf8").read().split()}
+TABLE = open(os.path.join(ROOT, "docs", "studio-pictures.md"), encoding="utf8").read()
+ALT = {c[1].strip(): c[3].strip() for c in (l.split("|") for l in TABLE.split("\n") if l.startswith("| ")) if len(c) > 6}
+DOTS = {m[0]: [re.sub(r"^\d+ ", "", x.strip()) for x in m[1].rstrip(".").split(";")] for m in re.findall(r"^\*\*([\w-]+)-dots\*\*: (.+)$", TABLE, re.M)}
+ALT = {k: v.replace("a demo game picture", "an example game picture") for k, v in ALT.items()}
+DOTS["vision-adv"][2] = "Open a CV script"
+TITAN = ("Compatible with most GPC scripts written for the Titan Two\\*.", "\\*Based on our testing. Not affiliated with or endorsed by ConsoleTuner.")
+
+def dots(i):
+    return shot(i + "-dots | " + ALT[i] + ". Numbers 1 to %d are explained below" % len(DOTS[i])) + '<ol class="st-legend">%s</ol>' % "".join("<li>%s</li>" % inline(x) for x in DOTS[i])
+
 def shot(arg, extra=""):
-    i, alt = [x.strip() for x in arg.split("|", 1)]
+    i, alt, whole = [x.strip() for x in (arg + "||").split("|")[:3]]
+    if whole == "whole": extra += ", whole: true"
+    n = re.search("t-[a-z-]+-\\d+", extra); best = n.group(0) if n and n.group(0) in HAVE else i
+    assert best in HAVE, "no picture: " + i
+    alt = ALT.get(best) or alt
     return "{%% render 'zs-studio-shot', pics: pics, id: '%s', alt: '%s'%s %%}" % (i, html.escape(alt, quote=False).replace("'", "&#39;"), extra)
 
 def body(lines, extra=""):
@@ -56,6 +75,8 @@ def body(lines, extra=""):
         else:
             i += 1
             if l.startswith("!! "): out.append(shot(l[3:], extra))
+            elif l.startswith("!# "): out.append(dots(l[3:].strip()))
+            elif l == "%TITAN": out.append('<p>%s</p><p class="st-small">%s</p>' % tuple(map(inline, TITAN)))
             elif l.startswith("&&"): out.append('<p class="st-small">%s</p>' % inline(l[2:]))
             elif l.startswith("> "): out.append('<p class="m3-tip">%s</p>' % inline(l[2:]))
             elif l.startswith("~ "): out.append('<p class="m3-tip st-care"><b>Careful</b> %s</p>' % inline(l[2:]))

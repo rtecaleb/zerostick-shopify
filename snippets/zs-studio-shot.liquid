@@ -4,6 +4,7 @@
     pics : that list, captured once by the section
     id   : assets/zs-studio-<id>.webp          id2 : a more exact picture, used when it exists
     alt  : what it shows                        eager : true for the first picture of a page
+  whole : true = keep the whole picture on phones (when the crop loses the point)
   "<id>-m" in the list = the phone crop, shown up to 600 px wide.
 {%- endcomment -%}
 {%- liquid
@@ -25,6 +26,10 @@
       assign m2 = f
     endif
   endfor
+  if whole
+    assign m = ''
+    assign m2 = ''
+  endif
   if use2
     assign use = use2
     assign m = m2
@@ -32,8 +37,8 @@
 -%}
 {%- if use != '' -%}
 {%- assign file = 'zs-studio-' | append: use[0] | append: '.webp' | asset_url -%}
-{%- assign w = use[1] | plus: 0 -%}
-<figure class="st-shot{% if w < 900 %} st-shot--crop{% endif %}">
+{%- assign w = use[1] | plus: 0 -%}{%- assign h = use[2] | plus: 0 -%}
+<figure class="st-shot{% if h > w %} st-shot--tall{% elsif w < 900 %} st-shot--crop{% endif %}{% if use[0] contains '-dots' and w > h %} st-shot--dots{% endif %}">
   <a href="{{ file }}" target="_blank" rel="noopener" aria-label="{{ alt }}. Open the picture full size.">
     <picture>
       {%- if m != '' -%}{%- assign mfile = 'zs-studio-' | append: m[0] | append: '.webp' | asset_url -%}<source media="(max-width:600px)" srcset="{{ mfile }}" width="{{ m[1] }}" height="{{ m[2] }}">{%- endif -%}

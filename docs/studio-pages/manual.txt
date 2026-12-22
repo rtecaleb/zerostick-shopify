@@ -19,7 +19,6 @@ New programs can show "Windows protected your PC" until Microsoft has seen enoug
 - If it came from us and you want to go on, choose **More info**, then **Run anyway**. Leave Windows' protection switched on.
 ## terms | Read and agree
 The first time, Studio shows its terms and privacy policies. Read them, tick **I agree**, then press **Continue**. Studio asks again only when they change.
-!! terms | The Welcome to EXO Studio screen with the I agree box and the Continue button
 ## signin | Sign in once
 1. Press **Sign in**. Your web browser opens the ZeroStick sign-in page.
 2. Sign in there. New here? Choose **Create account** on that page. It's free.
@@ -33,7 +32,7 @@ The first time, Studio shows its terms and privacy policies. Read them, tick **I
 === window | Get started | Find your way around | The top bar, the side menu and the big switch. | Find your way around | At the end, you know what every button around the edge does.
 ## rail | The side menu
 Studio starts in **Simple view**. These are its pages, top to bottom.
-!! start-off | EXO Studio in Simple view: the side menu on the left and the top bar above the Start page
+!# start-off
 : Start :: The setup checklist, your game, and the Start button.
 : My EXO :: The ZeroStick app inside Studio: your configs and every setting.
 : Library :: The game packs, and packs you add yourself.
@@ -62,6 +61,7 @@ Next to the switch, a button says **EXO connected** or **EXO not connected**. Pr
 : Help :: Opens the guide inside Studio. It has a Find box and works without internet.
 : Account :: Who is signed in. It says **Sign in** when nobody is.
 : ••• :: Check for updates, User guide, What's new, Copy details for support, Legal, About EXO Studio and Settings.
+!! more-menu
 !! help | The guide window inside EXO Studio with its Find box
 
 === connect | Get started | Connect your EXO | One cable to the PC, one for the picture. | Connect your EXO | At the end, Studio says "EXO connected".
@@ -94,8 +94,10 @@ If a row doesn't tick, look under it for **Things to try**.
 ## game | 2. Choose your game
 Click a game picture. **Change game** takes you back to the pictures at any time.
 Some games need one or two settings inside the game. They're listed here. Change them once, then press **Done**.
+!! start-ingame
 ## go | 3. Start
 Press **Start**. Studio opens Vision, where the pack runs. Next time, Studio can pick up the same game by itself.
+!! start-ready
 : Start :: Starts the pack and opens Vision. Key: F5.
 : Stop :: Turns it off, and it stays off until you press Start. Key: Shift+F5.
 : Go to Vision :: Back to the picture while it runs.
@@ -108,8 +110,10 @@ This tab is the ZeroStick app, inside Studio, over the USB cable. It shows the s
 - Configs, Mappings, Scripts, Aim, AI Scripts, Device and Global Settings are all here.
 - With no EXO connected, the tab shows how to connect one.
 - It works with the EXO Studio switch OFF too.
+!! myexo-connect
 ## learn | Learn the app
-Every page of the app is explained in the <a href="/pages/exo-manual">ZeroStick EXO manual</a>.
+Press a config to open its pages. Every one is explained in the <a href="/pages/exo-manual">ZeroStick EXO manual</a>.
+!! myexo-menu
 ## open | Open it fast
 Press **Ctrl+E** on any page.
 ~ If the tab ever shows black, Studio switches it to "safe drawing" for the next start. You can set that yourself in Settings > Look.
@@ -148,7 +152,7 @@ The same list is on our <a href="/pages/trusted-developers">Trusted Developers p
 === vision | Simple view | Vision | The picture, and what Studio sees in it. | Vision | At the end, you can read this page and tune the help.
 ## picture | The picture
 Your game shows here once your EXO is connected, the console is on and EXO Studio is ON.
-!! vision | The Vision page: the game's picture on the left, Start and the game's settings on the right
+!# vision
 : Picture quality :: The list above the picture. It shows only what your EXO's capture offers. A higher frame rate means less delay; a bigger size means more detail.
 : Full screen picture :: Fills the screen. Esc or a click closes it.
 : Start and Stop :: The same as on the Start page.
@@ -204,7 +208,7 @@ A shot-timing pack for NBA 2K26 shows only with Advanced view on. We're still te
 === monitor | Simple view | Monitor | See what your console really gets. | Monitor | At the end, you can check that a button does what you expect.
 ## read | Read the picture
 Press a button on your controller and watch.
-!! monitor | The Monitor page: a controller drawing that lights up, and both sticks
+!# monitor
 : Outline :: What you press.
 : Filled :: What your console gets.
 : Ring and dot :: On the sticks, the ring is your stick and the dot is what the console gets.
@@ -224,7 +228,8 @@ Press a button on your controller and watch.
 : When I close Studio :: **Ask me**, **Keep EXO Studio on**, or **Give my EXO its aim back** so its own AI Scripts start again.
 : Tournament mode :: Advanced view only. Turns off scripts and keeps your button layout.
 ## updates | Updates
-: Check for updates :: Asks once and shows the answer. See <a href="#updates">Updates and About</a>.
+: Check for updates :: Asks and shows the answer. See <a href="#updates">Updates and About</a>.
+!! settings-updates
 ## privacy | Privacy
 Your video and gameplay never leave this PC. The page lists the few things that go online, such as an update check or a detector download.
 ## help | Help and support
@@ -297,9 +302,8 @@ The line at the bottom shows the connection, the running script, the computer vi
 === scripts | Advanced view | Scripts | Write, check and run. | Scripts | At the end, you can open a script, check it and run it.
 ## what | What a script is
 A script is a small text program that runs on your EXO and changes what your console gets. It's written in a language called GPC.
-Compatible with most GPC scripts written for the Titan Two\*.
-!! scripts | The Scripts page with a script open and the device panel on the right
-&&\*Based on our testing. Not affiliated with or endorsed by ConsoleTuner.
+!# scripts
+%TITAN
 ~ A script does what its author wrote. Run only scripts you trust. The **Tournament mode** switch turns them all off.
 ## bar | The buttons along the top
 : + :: A new script. Key: Ctrl+N.
@@ -353,7 +357,7 @@ Studio keeps a copy of unsaved scripts every 30 seconds. After a crash or a powe
 
 === slots | Advanced view | Slots and the device panel | Eight places for scripts on your EXO. | Slots and the device panel | At the end, you can put scripts in slots and switch between them.
 ## panel | The device panel
-!! slots | The device panel with eight slots, one of them running
+!# slots
 : The card at the top :: The connection, the firmware, and **Connect**, **Disconnect** or **Look again**.
 : Pencil :: Gives this EXO a name and a colour. Useful with more than one.
 : Slots :: The eight script slots of the config that's running. Only one runs at a time.
@@ -374,7 +378,7 @@ The **?** at the top shows how to use wired controllers on each console.
 : Note… :: A short reminder of what it's for.
 : Settings screen… :: The script's settings, even on a PC that never had its file.
 ## remote | From the controller
-: Remote slot change :: Hold the home button and press Share / View (or L3 / LS) to go to the next config.
+: Change config from the pad :: Hold the home button and press Share / View (or L3 / LS) to go to the next config.
 : Menu feedback (light and buzz) :: Your controller lights and buzzes as you move through a script's own menu.
 ## device-menu | The Device menu
 : Restart the Core… :: The console loses the controller for a few seconds. Studio asks first.
@@ -384,7 +388,8 @@ The **?** at the top shows how to use wired controllers on each console.
 === vision-scripts | Advanced view | Vision for scripts | Run programs that watch the picture. | Vision for scripts | At the end, you can run a computer vision script and record a clip.
 ## words | Two halves
 A computer vision (CV) script is a small Python program on your PC. It looks at each picture and sends a few numbers to a GPC script on your EXO. That second half is called the **GPC partner**.
-!! vision-adv | Advanced Vision: the picture, four numbers under it, and the two script panels
+%TITAN
+!# vision-adv
 ## bar | Along the top
 : Source :: Your EXO's picture, another capture card, a recording, a video file or picture, a window on this PC, or a network stream.
 : Picture quality :: Size and frame rate.
@@ -393,7 +398,7 @@ A computer vision (CV) script is a small Python program on your PC. It looks at 
 : Record clip :: Records the picture with your controller beside it. Key: Ctrl+R.
 : Crosshair :: The Inspector: the colour under your mouse, and what the script draws. Key: Ctrl+I.
 : Pop out :: The picture in its own window, for a second screen.
-: Open :: Opens a CV script. Key: Ctrl+O.
+: Open :: Opens a CV script. Key: Ctrl+O. In a wide window it says **Open a Titan CV script**.
 : Start and Stop :: F5 and Shift+F5.
 ## numbers | The four numbers
 : Capture :: Pictures a second.
@@ -417,6 +422,7 @@ Before one runs for the first time, Studio shows what it reaches for: the intern
 ~ Studio reads the script; it can't promise what it does. Run only what you trust.
 ## clips | Watch a clip back
 After recording, the clip is in **Source** and in the Library. A bar under the picture has play, one frame back or on, speed, and **Give the script the recorded controller**.
+!! vision-recording
 !! vision-record | The bar under a clip: play, step and speed
 
 === monitor-more | Advanced view | Monitor, all of it | Plots, ports, script numbers, overlay. | Monitor, all of it | At the end, you can see everything that goes in and out.
@@ -439,11 +445,11 @@ Tick **Overlay page for OBS** and press **Copy address**. In OBS, add a Browser 
 
 === macros | Advanced view | Macros | Record moves, edit them, play them. | Macros | At the end, you can record a move and play it back.
 ## record | Record
-!! macros | A recorded macro on the timeline
-: Red dot :: Record. Studio counts 3, 2, 1. Press it again to stop.
+!# macros
+: Record (red dot) :: Studio counts 3, 2, 1. Press it again to stop.
 : Sliders button :: The countdown, which inputs to keep, and fine timing (a sample every 4 ms).
 : Folder and disk :: Open and save. Macro files end in .exomacro.
-: Arrows :: Undo and redo.
+: Undo and Redo :: Arrows in a small window.
 ## edit | Edit the timeline
 - Drag across it to select some time.
 - **Remove** cuts it out. **Reverse** plays it backwards. **Speed…** has half, slower, faster and double.
@@ -464,6 +470,7 @@ The list on the right sorts by name, newest or longest. **Merge** joins the sele
 : Mouse :: Buttons and the wheel. **Invert** flips a direction.
 : Mouse to stick :: How the mouse moves the right stick.
 : Ports :: Leave at least one ticked. With none ticked, the translator loads but does nothing.
+!! translator-keys
 ## curve | Mouse to stick
 Tick **Use a mouse converter**. Set **Hip fire**, and **Aiming down sights** if it should feel different.
 !! translator-curve | The mouse to stick settings with the curve
@@ -533,7 +540,8 @@ The settings of the config that's running. Press **Save to my EXO** to keep chan
 
 === keys | Advanced view | Keyboard shortcuts | Everything by keyboard. | Keyboard shortcuts | At the end, you know the keys worth knowing.
 ## most | The ones you'll use most
-!! shortcuts | The keyboard shortcuts list inside EXO Studio
+!! shortcuts
+%TITAN
 : F5 / Shift+F5 :: Run or start / stop
 : F7 :: Build
 : F9 / Ctrl+F9 :: The script's settings beside the editor / in a window

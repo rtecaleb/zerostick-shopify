@@ -16,17 +16,16 @@
     <li class="m3-step" id="install--agree">
       <h2>Agree to the terms</h2>
       <p>Tick <b>I agree</b>, then press <b>Continue</b>.</p>
-      {% render 'zs-studio-shot', pics: pics, id: 'terms', alt: 'The Welcome to EXO Studio screen with the I agree box', id2: 't-install-2' %}
     </li>
     <li class="m3-step" id="install--signin">
       <h2>Press Sign in</h2>
       <p>Your browser opens. Sign in, or choose <b>Create account</b>. It's free.</p>
-      {% render 'zs-studio-shot', pics: pics, id: 'signin', alt: 'The Sign in to EXO Studio window', id2: 't-install-3' %}
+      {% render 'zs-studio-shot', pics: pics, id: 'signin', alt: 'The Sign in to EXO Studio window with one Sign in button', id2: 't-install-3' %}
     </li>
     <li class="m3-step" id="install--code">
       <h2>Check the code</h2>
       <p>The page and Studio show the same short code. Approve it on the page.</p>
-      {% render 'zs-studio-shot', pics: pics, id: 'signin-code', alt: 'Studio showing a short code to approve in the browser', id2: 't-install-4' %}
+      {% render 'zs-studio-shot', pics: pics, id: 'signin-code', alt: 'EXO Studio shows a short code to check in the browser', id2: 't-install-4' %}
     </li>
   </ol>
   <section class="m3-check" id="install--check">
@@ -56,7 +55,7 @@
     <li class="m3-step" id="connect--look">
       <h2>Look at the Start page</h2>
       <p><b>Your EXO</b> and <b>Set up properly</b> tick by themselves.</p>
-      {% render 'zs-studio-shot', pics: pics, id: 'start-off', alt: 'The Start page with its four setup steps', id2: 't-connect-3' %}
+      {% render 'zs-studio-shot', pics: pics, id: 'start-off', alt: 'The Start page with Your EXO is ready ticked', id2: 't-connect-3' %}
     </li>
   </ol>
   <section class="m3-check" id="connect--check">
@@ -82,12 +81,12 @@
     <li class="m3-step" id="views--flip">
       <h2>Flip the Advanced switch</h2>
       <p>It's near the bottom of the side menu.</p>
-      {% render 'zs-studio-shot', pics: pics, id: 'advanced-switch', alt: 'The Advanced switch near the bottom of the side menu', id2: 't-views-2' %}
+      {% render 'zs-studio-shot', pics: pics, id: 'advanced-switch', alt: 'The Advanced switch above Settings and About in the side menu', id2: 't-views-2' %}
     </li>
     <li class="m3-step" id="views--see">
       <h2>See what's new</h2>
       <p><b>Scripts</b>, <b>Macros</b> and <b>Translator</b> join the side menu. Your EXO's eight slots show on the right.</p>
-      {% render 'zs-studio-shot', pics: pics, id: 'advanced-start', alt: 'Advanced view with its menus and the device panel', id2: 't-views-3' %}
+      {% render 'zs-studio-shot', pics: pics, id: 'advanced-start', alt: 'Advanced view: menus along the top, six setup steps and what Studio sees', id2: 't-views-3' %}
     </li>
     <li class="m3-step" id="views--back">
       <h2>Flip it back</h2>
@@ -116,12 +115,12 @@
     <li class="m3-step" id="picture--on">
       <h2>Turn EXO Studio on</h2>
       <p>Press the big switch at the top so it says <b>EXO Studio: ON</b>.</p>
-      {% render 'zs-studio-shot', pics: pics, id: 'power', alt: 'The EXO Studio switch in the top bar', id2: 't-picture-2' %}
+      {% render 'zs-studio-shot', pics: pics, id: 'power', alt: 'The EXO Studio switch set to ON, with EXO connected beside it', id2: 't-picture-2' %}
     </li>
     <li class="m3-step" id="picture--vision">
       <h2>Open Vision</h2>
       <p>Your game shows within a few seconds.</p>
-      {% render 'zs-studio-shot', pics: pics, id: 'vision', alt: 'The Vision page', id2: 't-picture-3' %}
+      {% render 'zs-studio-shot', pics: pics, id: 'vision', alt: 'The Vision page: an example game picture on the left, Start and the pack settings on the right', id2: 't-picture-3', whole: true %}
     </li>
     <li class="m3-step" id="picture--quality">
       <h2>Pick the quality</h2>
@@ -147,20 +146,22 @@
     <li class="m3-step" id="game--pick">
       <h2>Pick your game on Start</h2>
       <p>Click its picture. Studio turns itself on for your EXO; say yes if it asks.</p>
-      {% render 'zs-studio-shot', pics: pics, id: 'start', alt: 'The Start page with the game pictures', id2: 't-game-1' %}
+      {% render 'zs-studio-shot', pics: pics, id: 'start', alt: 'The Start page with the EXO connected, the first step ticked and two game pictures to choose from', id2: 't-game-1' %}
     </li>
     <li class="m3-step" id="game--ingame">
       <h2>Change the settings it lists</h2>
       <p>For Call of Duty, set the enemy colour to purple. Press <b>Done</b> when you have.</p>
+      {% render 'zs-studio-shot', pics: pics, id: 't-game-2', alt: 'The two things to set in the game, with a Done button', id2: 't-game-2' %}
     </li>
     <li class="m3-step" id="game--go">
       <h2>Press Start</h2>
       <p>Studio opens Vision and says what it sees.</p>
+      {% render 'zs-studio-shot', pics: pics, id: 't-game-3', alt: 'Every step ticked and the Start button', id2: 't-game-3' %}
     </li>
     <li class="m3-step" id="game--tune">
       <h2>Pick a Strength</h2>
       <p>Begin with <b>Gentle</b>. Move to <b>Normal</b> or <b>Strong</b> if you want more.</p>
-      {% render 'zs-studio-shot', pics: pics, id: 'vision-settings', alt: 'Strength: Gentle, Normal and Strong', id2: 't-game-4' %}
+      {% render 'zs-studio-shot', pics: pics, id: 'vision-settings', alt: 'Make it better: Strength set to Normal, Aim at, and Helps when set to While I aim', id2: 't-game-4' %}
     </li>
     <li class="m3-step" id="game--stop">
       <h2>Stop when you like</h2>
@@ -187,26 +188,28 @@
     <li class="m3-step" id="ready-script--new">
       <h2>Open the ready-made script</h2>
       <p>Turn on Advanced view. Choose <b>File &gt; New GPC file &gt; Combo rapid fire</b>.</p>
-      {% render 'zs-studio-shot', pics: pics, id: 'scripts-new', alt: 'The File menu open at New GPC file', id2: 't-ready-script-1' %}
+      {% render 'zs-studio-shot', pics: pics, id: 'scripts-new', alt: 'The File menu open at New GPC file: Empty file, GPC script, Remap sample and Combo rapid fire', id2: 't-ready-script-1' %}
+      <p>Compatible with most GPC scripts written for the Titan Two*.</p><p class="st-small">*Based on our testing. Not affiliated with or endorsed by ConsoleTuner.</p>
     </li>
     <li class="m3-step" id="ready-script--read">
       <h2>Read the top lines</h2>
       <p>They say what it does: hold <b>R2</b> and it taps for you. Hold <b>L2</b> and press <b>D-pad Left</b> to turn it on or off.</p>
+      {% render 'zs-studio-shot', pics: pics, id: 't-ready-script-2', alt: 'The Combo rapid fire script open; its first lines say what it does', id2: 't-ready-script-2' %}
     </li>
     <li class="m3-step" id="ready-script--build">
       <h2>Press Build</h2>
       <p>The side says <b>Runs on the Core</b>. That's your EXO.</p>
-      {% render 'zs-studio-shot', pics: pics, id: 'scripts-build', alt: 'The Build tab saying the script runs', id2: 't-ready-script-3' %}
+      {% render 'zs-studio-shot', pics: pics, id: 'scripts-build', alt: 'The Build tab says Runs on the Core', id2: 't-ready-script-3' %}
     </li>
     <li class="m3-step" id="ready-script--run">
       <h2>Pick a slot and press Run</h2>
       <p>Choose an empty slot in the list beside the button, then press <b>Run on Core</b>.</p>
-      {% render 'zs-studio-shot', pics: pics, id: 'slots', alt: 'The device panel showing the script running in a slot', id2: 't-ready-script-4' %}
+      {% render 'zs-studio-shot', pics: pics, id: 'slots', alt: 'The device panel with Combo rapid fire running in slot 1', id2: 't-ready-script-4' %}
     </li>
     <li class="m3-step" id="ready-script--try">
       <h2>Try it in Monitor</h2>
       <p>Open <b>Monitor</b> and hold R2. The filled trigger flickers while the outline stays on.</p>
-      {% render 'zs-studio-shot', pics: pics, id: 'monitor', alt: 'The Monitor page', id2: 't-ready-script-5' %}
+      {% render 'zs-studio-shot', pics: pics, id: 'monitor', alt: 'Monitor with R2 pressed', id2: 't-ready-script-5' %}
     </li>
   </ol>
   <section class="m3-check" id="ready-script--check">
@@ -228,6 +231,7 @@
     <li class="m3-step" id="first-script--new">
       <h2>Start an empty script</h2>
       <p>Choose <b>File &gt; New GPC file &gt; Empty file</b>.</p>
+      {% render 'zs-studio-shot', pics: pics, id: 't-first-script-1', alt: 'An empty script open on the Scripts page', id2: 't-first-script-1' %}
     </li>
     <li class="m3-step" id="first-script--type">
       <h2>Type or paste this</h2>
@@ -250,7 +254,8 @@ combo Tap {
     set_val(PS5_R2, 0);     // let go
     wait(40);               // for 40 ms
 }{% endraw %}</code></pre></div>
-      {% render 'zs-studio-shot', pics: pics, id: 'scripts', alt: 'The script open on the Scripts page', id2: 't-first-script-2' %}
+      {% render 'zs-studio-shot', pics: pics, id: 'scripts', alt: 'The sixteen-line script typed in, with Build saying it runs', id2: 't-first-script-2' %}
+      <p>Compatible with most GPC scripts written for the Titan Two*.</p><p class="st-small">*Based on our testing. Not affiliated with or endorsed by ConsoleTuner.</p>
     </li>
     <li class="m3-step" id="first-script--means">
       <h2>What it means</h2>
@@ -337,7 +342,7 @@ combo Tap {
     <li class="m3-step" id="sliders--settings">
       <h2>Open the Settings tab</h2>
       <p>It's beside the editor, or press <b>F9</b>. There's a switch and a slider.</p>
-      {% render 'zs-studio-shot', pics: pics, id: 'scripts-settings', alt: 'The Settings tab with a switch and a slider', id2: 't-sliders-2' %}
+      {% render 'zs-studio-shot', pics: pics, id: 'scripts-settings', alt: 'The Settings tab showing a script&#39;s own On switch and Time slider', id2: 't-sliders-2' %}
     </li>
     <li class="m3-step" id="sliders--run">
       <h2>Run it</h2>
@@ -350,7 +355,7 @@ combo Tap {
     <li class="m3-step" id="sliders--slot">
       <h2>Change it later without the file</h2>
       <p>Right-click the slot and choose <b>Settings screen…</b>, then <b>Use these values</b>.</p>
-      {% render 'zs-studio-shot', pics: pics, id: 'slot-menu', alt: 'The menu from right-clicking a slot', id2: 't-sliders-5' %}
+      {% render 'zs-studio-shot', pics: pics, id: 'slot-menu', alt: 'The menu from right-clicking a slot: run, unload, restart, put the open script here, empty, note and settings screen', id2: 't-sliders-5' %}
     </li>
   </ol>
   <section class="m3-check" id="sliders--check">
@@ -371,7 +376,7 @@ combo Tap {
     <li class="m3-step" id="slots--first">
       <h2>Put the open script in a slot</h2>
       <p>Right-click an empty slot and choose <b>Put the open script here</b>.</p>
-      {% render 'zs-studio-shot', pics: pics, id: 'slot-menu', alt: 'The menu from right-clicking a slot', id2: 't-slots-1' %}
+      {% render 'zs-studio-shot', pics: pics, id: 'slot-menu', alt: 'The menu on an empty slot with Put the open script here', id2: 't-slots-1' %}
     </li>
     <li class="m3-step" id="slots--second">
       <h2>Drop in another</h2>
@@ -380,7 +385,7 @@ combo Tap {
     <li class="m3-step" id="slots--switch">
       <h2>Switch</h2>
       <p>Double-click a slot to run it. Or press Ctrl+Alt and the slot's number.</p>
-      {% render 'zs-studio-shot', pics: pics, id: 'slots', alt: 'The device panel with scripts in two slots', id2: 't-slots-3' %}
+      {% render 'zs-studio-shot', pics: pics, id: 'slots', alt: 'The device panel: EXO Core connected, eight slots, slot 1 running', id2: 't-slots-3' %}
     </li>
     <li class="m3-step" id="slots--note">
       <h2>Add a note</h2>
@@ -414,7 +419,7 @@ combo Tap {
     <li class="m3-step" id="macro--record">
       <h2>Press the red dot</h2>
       <p>Studio counts 3, 2, 1. Do your move on the controller. Press it again to stop.</p>
-      {% render 'zs-studio-shot', pics: pics, id: 'macros', alt: 'A recorded macro on the timeline', id2: 't-macro-2' %}
+      {% render 'zs-studio-shot', pics: pics, id: 'macros', alt: 'The Macros page: a recorded move on the timeline and saved macros on the right', id2: 't-macro-2' %}
     </li>
     <li class="m3-step" id="macro--trim">
       <h2>Trim it</h2>
@@ -423,7 +428,7 @@ combo Tap {
     <li class="m3-step" id="macro--play">
       <h2>Press Play on Core</h2>
       <p>Pick an empty slot when Studio asks.</p>
-      {% render 'zs-studio-shot', pics: pics, id: 'macros-play', alt: 'Studio asking which slot the macro may use', id2: 't-macro-4' %}
+      {% render 'zs-studio-shot', pics: pics, id: 'macros-play', alt: 'EXO Studio asks which slot the macro may use', id2: 't-macro-4' %}
     </li>
     <li class="m3-step" id="macro--save">
       <h2>Save it</h2>
@@ -452,12 +457,13 @@ combo Tap {
     <li class="m3-step" id="clip--record">
       <h2>Press Record clip</h2>
       <p>It's the red dot, or Ctrl+R. Play for 10 seconds, then press it again.</p>
-      {% render 'zs-studio-shot', pics: pics, id: 'vision-adv', alt: 'The Vision page with its buttons along the top', id2: 't-clip-2' %}
+      {% render 'zs-studio-shot', pics: pics, id: 'vision-adv', alt: 'Advanced Vision: the picture with script tools above it, four numbers under it, and two script panels', id2: 't-clip-2' %}
+      <p>Compatible with most GPC scripts written for the Titan Two*.</p><p class="st-small">*Based on our testing. Not affiliated with or endorsed by ConsoleTuner.</p>
     </li>
     <li class="m3-step" id="clip--watch">
       <h2>Watch it</h2>
       <p>Choose the clip in <b>Source</b>. Use play, and the buttons that step one frame.</p>
-      {% render 'zs-studio-shot', pics: pics, id: 'vision-record', alt: 'The bar under a clip', id2: 't-clip-3' %}
+      {% render 'zs-studio-shot', pics: pics, id: 'vision-record', alt: 'The bar under a clip: step back, pause, step forward, position and speed', id2: 't-clip-3' %}
     </li>
     <li class="m3-step" id="clip--find">
       <h2>Find the file</h2>
@@ -482,15 +488,17 @@ combo Tap {
     <li class="m3-step" id="my-exo--open">
       <h2>Open My EXO</h2>
       <p>It's under Start in the side menu, or press Ctrl+E.</p>
-      {% render 'zs-studio-shot', pics: pics, id: 'myexo', alt: 'The My EXO tab', id2: 't-my-exo-1' %}
+      {% render 'zs-studio-shot', pics: pics, id: 'myexo', alt: 'The My EXO tab showing the ZeroStick app with a config named My config', id2: 't-my-exo-1' %}
     </li>
     <li class="m3-step" id="my-exo--pick">
       <h2>Open your config's Device tab</h2>
       <p>Choose <b>Settings</b>, then <b>Device</b>.</p>
+      {% render 'zs-studio-shot', pics: pics, id: 't-my-exo-2', alt: 'The Device page of a config in My EXO', id2: 't-my-exo-2' %}
     </li>
     <li class="m3-step" id="my-exo--colour">
       <h2>Pick another colour</h2>
       <p>The logo on your EXO changes.</p>
+      {% render 'zs-studio-shot', pics: pics, id: 't-my-exo-3', alt: 'The EXO light colour on the Device page', id2: 't-my-exo-3' %}
     </li>
   </ol>
   <section class="m3-check" id="my-exo--check">
@@ -514,7 +522,7 @@ combo Tap {
     </li>
     <li class="m3-step" id="pc-controller--open">
       <h2>Press F4</h2>
-      {% render 'zs-studio-shot', pics: pics, id: 'pc-input', alt: 'The Play with a PC controller window', id2: 't-pc-controller-2' %}
+      {% render 'zs-studio-shot', pics: pics, id: 'pc-input', alt: 'The Play with a PC controller window: choose the controller and where to send it', id2: 't-pc-controller-2' %}
     </li>
     <li class="m3-step" id="pc-controller--choose">
       <h2>Pick it in the list</h2>
@@ -552,6 +560,7 @@ combo Tap {
     <li class="m3-step" id="backup--config">
       <h2>Copy a config</h2>
       <p>In <b>My EXO</b>, choose <b>Settings &gt; Device &gt; Copy</b>. Paste the text into a file and save it.</p>
+      {% render 'zs-studio-shot', pics: pics, id: 't-backup-2', alt: 'Copy and Paste on the Device page of a config', id2: 't-backup-2' %}
     </li>
     <li class="m3-step" id="backup--values">
       <h2>Copy a script's settings</h2>
@@ -581,12 +590,12 @@ combo Tap {
     <li class="m3-step" id="update--look">
       <h2>Check for updates</h2>
       <p>Choose <b>••• &gt; Check for updates</b>, or open Settings.</p>
-      {% render 'zs-studio-shot', pics: pics, id: 'settings-updates', alt: 'The Check for updates button in Settings', id2: 't-update-1' %}
+      {% render 'zs-studio-shot', pics: pics, id: 'settings-updates', alt: 'Settings, Updates: the Check for updates button and the line You have the newest EXO Studio', id2: 't-update-1' %}
     </li>
     <li class="m3-step" id="update--download">
       <h2>Press Download</h2>
       <p>Studio shows what's new first. Then it checks the file came from ZeroStick.</p>
-      {% render 'zs-studio-shot', pics: pics, id: 'update', alt: 'Studio asking whether to download a new version', id2: 't-update-2' %}
+      {% render 'zs-studio-shot', pics: pics, id: 'update', alt: 'EXO Studio asks whether to download a new version', id2: 't-update-2' %}
     </li>
     <li class="m3-step" id="update--install">
       <h2>Press Install and restart</h2>

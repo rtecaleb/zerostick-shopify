@@ -25,13 +25,12 @@
     <section class="m3-step" id="install--terms">
       <h2>Read and agree</h2>
       <p>The first time, Studio shows its terms and privacy policies. Read them, tick <b>I agree</b>, then press <b>Continue</b>. Studio asks again only when they change.</p>
-      {% render 'zs-studio-shot', pics: pics, id: 'terms', alt: 'The Welcome to EXO Studio screen with the I agree box and the Continue button' %}
     </section>
     <section class="m3-step" id="install--signin">
       <h2>Sign in once</h2>
       <ol><li>Press <b>Sign in</b>. Your web browser opens the ZeroStick sign-in page.</li><li>Sign in there. New here? Choose <b>Create account</b> on that page. It's free.</li><li>Check that the page and Studio show the same short code, then approve it.</li><li>Studio's window closes by itself and Studio opens.</li></ol>
       {% render 'zs-studio-shot', pics: pics, id: 'signin', alt: 'The Sign in to EXO Studio window with one Sign in button' %}
-      {% render 'zs-studio-shot', pics: pics, id: 'signin-code', alt: 'Studio showing a short code to approve in the browser' %}
+      {% render 'zs-studio-shot', pics: pics, id: 'signin-code', alt: 'EXO Studio shows a short code to check in the browser' %}
       <dl class="st-dl"><div><dt>Keep me signed in</dt><dd>Keeps the sign-in on this PC, with no time limit. Without it, you're signed in until the PC restarts.</dd></div></dl>
       <p class="m3-tip">After that, Studio works without internet. Studio never sees your password.</p>
     </section>
@@ -49,26 +48,27 @@
     <section class="m3-step" id="window--rail">
       <h2>The side menu</h2>
       <p>Studio starts in <b>Simple view</b>. These are its pages, top to bottom.</p>
-      {% render 'zs-studio-shot', pics: pics, id: 'start-off', alt: 'EXO Studio in Simple view: the side menu on the left and the top bar above the Start page' %}
+      {% render 'zs-studio-shot', pics: pics, id: 'start-off-dots', alt: 'The Start page in Simple view with nothing connected: four setup steps and the game pictures below. Numbers 1 to 8 are explained below' %}<ol class="st-legend"><li>EXO Studio ON/OFF switch</li><li>EXO connection button</li><li>Account</li><li>More menu (updates, guide, legal)</li><li>Side menu: every page</li><li>Advanced view switch</li><li>The setup steps, ticked by themselves</li><li>Pick your game</li></ol>
       <dl class="st-dl"><div><dt>Start</dt><dd>The setup checklist, your game, and the Start button.</dd></div><div><dt>My EXO</dt><dd>The ZeroStick app inside Studio: your configs and every setting.</dd></div><div><dt>Library</dt><dd>The game packs, and packs you add yourself.</dd></div><div><dt>Developers</dt><dd>People who make things for the EXO, with links to their own sites.</dd></div><div><dt>Vision</dt><dd>Your game's picture and the help that runs on it.</dd></div><div><dt>Monitor</dt><dd>What you press, and what your console gets.</dd></div><div><dt>Advanced</dt><dd>The switch that shows the tools for script writers.</dd></div><div><dt>Settings</dt><dd>Look, your EXO, updates, privacy and help.</dd></div><div><dt>About</dt><dd>The version, the legal documents and the licences.</dd></div></dl>
     </section>
     <section class="m3-step" id="window--power">
       <h2>The EXO Studio switch</h2>
       <p>The big switch at the top of every page decides who does the work.</p>
-      {% render 'zs-studio-shot', pics: pics, id: 'power', alt: 'The EXO Studio ON and OFF switch in the top bar, with the EXO&#39;s connection beside it' %}
+      {% render 'zs-studio-shot', pics: pics, id: 'power', alt: 'The EXO Studio switch set to ON, with EXO connected beside it' %}
       <dl class="st-dl"><div><dt>ON</dt><dd>Your PC reads the game's picture and runs the help. Your EXO's own AI Scripts pause. Nothing on your EXO is deleted.</dd></div><div><dt>OFF</dt><dd>Your EXO does its own work again. Studio stops using the picture and stays off until you press ON.</dd></div></dl>
       <p>If your EXO can't switch right now, the switch says why.</p>
     </section>
     <section class="m3-step" id="window--pill">
       <h2>The connection button</h2>
       <p>Next to the switch, a button says <b>EXO connected</b> or <b>EXO not connected</b>. Press it for the details.</p>
-      {% render 'zs-studio-shot', pics: pics, id: 'runtime-card', alt: 'The card behind the connection button: the EXO Runtime, your EXO and who has the driver seat' %}
+      {% render 'zs-studio-shot', pics: pics, id: 'runtime-card', alt: 'The card behind the connection button: EXO Runtime running, EXO connected, EXO Studio has the driver seat, signed in' %}
       <dl class="st-dl"><div><dt>The EXO Runtime</dt><dd>A small background helper that keeps the connection to your EXO. Studio starts it for you.</dd></div><div><dt>Driver seat</dt><dd>Only one program drives your EXO at a time. This line says which one.</dd></div><div><dt>Ask to take over</dt><dd>Asks the other program to let go. That program decides.</dd></div><div><dt>Let go</dt><dd>Gives the driver seat to a program that asked for it.</dd></div><div><dt>Start the EXO Runtime</dt><dd>Shown when the helper isn't running.</dd></div></dl>
     </section>
     <section class="m3-step" id="window--topbuttons">
       <h2>Help, Account and the ••• menu</h2>
       <dl class="st-dl"><div><dt>?</dt><dd>A small question mark beside a setting explains that setting.</dd></div><div><dt>Help</dt><dd>Opens the guide inside Studio. It has a Find box and works without internet.</dd></div><div><dt>Account</dt><dd>Who is signed in. It says <b>Sign in</b> when nobody is.</dd></div><div><dt>•••</dt><dd>Check for updates, User guide, What's new, Copy details for support, Legal, About EXO Studio and Settings.</dd></div></dl>
-      {% render 'zs-studio-shot', pics: pics, id: 'help', alt: 'The guide window inside EXO Studio with its Find box' %}
+      {% render 'zs-studio-shot', pics: pics, id: 'more-menu', alt: 'The More menu open: Check for updates, User guide, What&#39;s new, Legal, About and Settings' %}
+      {% render 'zs-studio-shot', pics: pics, id: 'help', alt: 'The user guide window with its Find box' %}
     </section>
   </div>
 </article>
@@ -114,7 +114,7 @@
     <section class="m3-step" id="start--checklist">
       <h2>1. Your EXO is ready</h2>
       <p>Four rows tick themselves.</p>
-      {% render 'zs-studio-shot', pics: pics, id: 'start', alt: 'The Start page with its four steps and the game pictures below' %}
+      {% render 'zs-studio-shot', pics: pics, id: 'start', alt: 'The Start page with the EXO connected, the first step ticked and two game pictures to choose from' %}
       <dl class="st-dl"><div><dt>Your EXO</dt><dd>It's plugged into this PC.</dd></div><div><dt>Set up properly</dt><dd>It answers, and its firmware is new enough. If it needs an update, update it in the <b>My EXO</b> tab.</dd></div><div><dt>EXO Studio on your EXO</dt><dd>Turns on when you pick a game. Studio asks the first time.</dd></div><div><dt>Your game's picture</dt><dd>The picture has arrived.</dd></div></dl>
       <p>If a row doesn't tick, look under it for <b>Things to try</b>.</p>
     </section>
@@ -122,10 +122,12 @@
       <h2>2. Choose your game</h2>
       <p>Click a game picture. <b>Change game</b> takes you back to the pictures at any time.</p>
       <p>Some games need one or two settings inside the game. They're listed here. Change them once, then press <b>Done</b>.</p>
+      {% render 'zs-studio-shot', pics: pics, id: 'start-ingame', alt: 'Start lists two things to set inside the game, with a Done button' %}
     </section>
     <section class="m3-step" id="start--go">
       <h2>3. Start</h2>
       <p>Press <b>Start</b>. Studio opens Vision, where the pack runs. Next time, Studio can pick up the same game by itself.</p>
+      {% render 'zs-studio-shot', pics: pics, id: 'start-ready', alt: 'Start with every step ticked and a big Start button' %}
       <dl class="st-dl"><div><dt>Start</dt><dd>Starts the pack and opens Vision. Key: F5.</dd></div><div><dt>Stop</dt><dd>Turns it off, and it stays off until you press Start. Key: Shift+F5.</dd></div><div><dt>Go to Vision</dt><dd>Back to the picture while it runs.</dd></div><div><dt>Copy details for support</dt><dd>Copies what Studio and your EXO report, so you can paste it into a message to us.</dd></div></dl>
     </section>
   </div>
@@ -142,12 +144,14 @@
     <section class="m3-step" id="my-exo--what">
       <h2>What it is</h2>
       <p>This tab is the ZeroStick app, inside Studio, over the USB cable. It shows the same configs as your phone, because they live on your EXO.</p>
-      {% render 'zs-studio-shot', pics: pics, id: 'myexo', alt: 'The My EXO tab showing the ZeroStick app inside EXO Studio' %}
+      {% render 'zs-studio-shot', pics: pics, id: 'myexo', alt: 'The My EXO tab showing the ZeroStick app with a config named My config' %}
       <ul><li>Configs, Mappings, Scripts, Aim, AI Scripts, Device and Global Settings are all here.</li><li>With no EXO connected, the tab shows how to connect one.</li><li>It works with the EXO Studio switch OFF too.</li></ul>
+      {% render 'zs-studio-shot', pics: pics, id: 'myexo-connect', alt: 'The My EXO tab asking you to plug the USB-C cable into the AUX port' %}
     </section>
     <section class="m3-step" id="my-exo--learn">
       <h2>Learn the app</h2>
-      <p>Every page of the app is explained in the <a href="/pages/exo-manual">ZeroStick EXO manual</a>.</p>
+      <p>Press a config to open its pages. Every one is explained in the <a href="/pages/exo-manual">ZeroStick EXO manual</a>.</p>
+      {% render 'zs-studio-shot', pics: pics, id: 'myexo-menu', alt: 'A config open in My EXO: Device, Aim, Aim Assist, Mappings, AI Scripts and Translation' %}
     </section>
     <section class="m3-step" id="my-exo--open">
       <h2>Open it fast</h2>
@@ -168,14 +172,14 @@
     <section class="m3-step" id="library--packs">
       <h2>Packs that come with Studio</h2>
       <p>A pack is ready-made help for one game. <b>Set it up</b> takes you to Start with that game picked.</p>
-      {% render 'zs-studio-shot', pics: pics, id: 'library', alt: 'The Library page with its game packs and the Add a game pack button' %}
+      {% render 'zs-studio-shot', pics: pics, id: 'library', alt: 'The Library page with two game packs and the Add a game pack button' %}
       <dl class="st-dl"><div><dt>Aim assist in Call of Duty</dt><dd>Steadies your aim while you aim, for players who find fine stick control hard.</dd></div><div><dt>Aim assist in Apex Legends</dt><dd>The same idea, toward the person nearest your crosshair.</dd></div></dl>
       <p>What each setting does is in <a href="#packs">Game pack settings</a>.</p>
     </section>
     <section class="m3-step" id="library--add">
       <h2>Add a game pack</h2>
       <p>Press <b>Add a game pack…</b></p>
-      {% render 'zs-studio-shot', pics: pics, id: 'library-add', alt: 'The Add a game pack menu: a pack file or a pack folder' %}
+      {% render 'zs-studio-shot', pics: pics, id: 'library-add', alt: 'The Add a game pack menu open: a pack file or a pack folder' %}
       <dl class="st-dl"><div><dt>A pack file</dt><dd>A .zip, or a .py file with its .gpc file beside it.</dd></div><div><dt>A pack folder</dt><dd>The whole folder.</dd></div></dl>
       <p>It then shows under <b>Your packs</b> and starts from Start like the others.</p>
       <p class="m3-tip st-care"><b>Careful</b> A pack is a program made by someone else. Studio asks before it runs the first time. Add packs only from people you trust.</p>
@@ -216,14 +220,14 @@
     <section class="m3-step" id="vision--picture">
       <h2>The picture</h2>
       <p>Your game shows here once your EXO is connected, the console is on and EXO Studio is ON.</p>
-      {% render 'zs-studio-shot', pics: pics, id: 'vision', alt: 'The Vision page: the game&#39;s picture on the left, Start and the game&#39;s settings on the right' %}
+      {% render 'zs-studio-shot', pics: pics, id: 'vision-dots', alt: 'The Vision page: an example game picture on the left, Start and the pack settings on the right. Numbers 1 to 6 are explained below' %}<ol class="st-legend"><li>Picture quality</li><li>Your game's picture</li><li>Start and Stop</li><li>Full screen picture</li><li>Make it better: strength, where to aim, when it helps</li><li>The pack's own settings</li></ol>
       <dl class="st-dl"><div><dt>Picture quality</dt><dd>The list above the picture. It shows only what your EXO's capture offers. A higher frame rate means less delay; a bigger size means more detail.</dd></div><div><dt>Full screen picture</dt><dd>Fills the screen. Esc or a click closes it.</dd></div><div><dt>Start and Stop</dt><dd>The same as on the Start page.</dd></div><div><dt>What it sees</dt><dd>A short line, such as "I see an enemy".</dd></div></dl>
     </section>
     <section class="m3-step" id="vision--better">
       <h2>Make it better</h2>
       <dl class="st-dl"><div><dt>Strength</dt><dd><b>Gentle</b>, <b>Normal</b> or <b>Strong</b>. Normal is how it comes.</dd></div><div><dt>Aim at</dt><dd>Head, Chest or Body.</dd></div><div><dt>Helps when</dt><dd>While I aim, Aim or fire, or Always.</dd></div></dl>
       <p>If no Strength button is lit, you've changed the numbers yourself. Press one to go back to a preset.</p>
-      {% render 'zs-studio-shot', pics: pics, id: 'vision-settings', alt: 'Make it better: Strength, Aim at, Helps when, and the settings groups below' %}
+      {% render 'zs-studio-shot', pics: pics, id: 'vision-settings', alt: 'Make it better: Strength set to Normal, Aim at, and Helps when set to While I aim' %}
     </section>
     <section class="m3-step" id="vision--settings">
       <h2>Settings</h2>
@@ -282,7 +286,7 @@
     <section class="m3-step" id="monitor--read">
       <h2>Read the picture</h2>
       <p>Press a button on your controller and watch.</p>
-      {% render 'zs-studio-shot', pics: pics, id: 'monitor', alt: 'The Monitor page: a controller drawing that lights up, and both sticks' %}
+      {% render 'zs-studio-shot', pics: pics, id: 'monitor-dots', alt: 'The Monitor page: a controller drawing with R2 at 70 percent and Circle lit, and both sticks. Numbers 1 to 5 are explained below' %}<ol class="st-legend"><li>Connection state</li><li>Button names: PlayStation or Xbox</li><li>What you press and what the console gets</li><li>Both sticks</li><li>Show every control</li></ol>
       <dl class="st-dl"><div><dt>Outline</dt><dd>What you press.</dd></div><div><dt>Filled</dt><dd>What your console gets.</dd></div><div><dt>Ring and dot</dt><dd>On the sticks, the ring is your stick and the dot is what the console gets.</dd></div><div><dt>Names</dt><dd>Shows the buttons with PlayStation, PS4, Xbox, Switch or script names.</dd></div><div><dt>Show every control</dt><dd>Turns on Advanced view, which adds the plot over time and more. See <a href="#monitor-more">Monitor, all of it</a>.</dd></div></dl>
     </section>
   </div>
@@ -298,7 +302,7 @@
   <div class="m3-steps st-topics">
     <section class="m3-step" id="settings--look">
       <h2>Look</h2>
-      {% render 'zs-studio-shot', pics: pics, id: 'settings', alt: 'The Settings page in EXO Studio' %}
+      {% render 'zs-studio-shot', pics: pics, id: 'settings', alt: 'The Settings page: look, your EXO, updates and privacy' %}
       <dl class="st-dl"><div><dt>High contrast</dt><dd>Stronger text and edges.</dd></div><div><dt>Reduce motion</dt><dd>The background light stays still and panels don't glide. Studio also follows Windows' own setting.</dd></div><div><dt>Text size</dt><dd>Normal, Large or Larger, everywhere in Studio.</dd></div><div><dt>Show help buttons (?)</dt><dd>Hide the question marks once you know your way around.</dd></div><div><dt>My EXO: safe drawing</dt><dd>Try it if the My EXO tab shows black. It works from the next start.</dd></div></dl>
     </section>
     <section class="m3-step" id="settings--exo">
@@ -307,7 +311,8 @@
     </section>
     <section class="m3-step" id="settings--updates">
       <h2>Updates</h2>
-      <dl class="st-dl"><div><dt>Check for updates</dt><dd>Asks once and shows the answer. See <a href="#updates">Updates and About</a>.</dd></div></dl>
+      <dl class="st-dl"><div><dt>Check for updates</dt><dd>Asks and shows the answer. See <a href="#updates">Updates and About</a>.</dd></div></dl>
+      {% render 'zs-studio-shot', pics: pics, id: 'settings-updates', alt: 'Settings, Updates: the Check for updates button and the line You have the newest EXO Studio' %}
     </section>
     <section class="m3-step" id="settings--privacy">
       <h2>Privacy</h2>
@@ -334,7 +339,7 @@
     <section class="m3-step" id="account--why">
       <h2>Why Studio needs one</h2>
       <p>Studio and other PC programs for the EXO share one free sign-in on your PC. The EXO itself and the phone app don't need an account.</p>
-      {% render 'zs-studio-shot', pics: pics, id: 'account', alt: 'The account page: who is signed in, your EXOs, password, delete and sign out' %}
+      {% render 'zs-studio-shot', pics: pics, id: 'account', alt: 'The Account page: signed-in email, your EXOs, password, delete account and Sign out' %}
       <dl class="st-dl"><div><dt>Your EXOs</dt><dd>EXOs used with this account from a PC. They appear by themselves.</dd></div><div><dt>Change my password…</dt><dd>Opens the account page in your browser. It emails you a link. A new password signs you out on every PC.</dd></div><div><dt>Delete my account…</dt><dd>Opens the same page. You sign in and confirm there. Your EXO, configs and phone app are not affected.</dd></div><div><dt>Sign out</dt><dd>This PC forgets your sign-in, for every EXO program. Anything already running keeps running.</dd></div></dl>
     </section>
     <section class="m3-step" id="account--offline">
@@ -355,7 +360,7 @@
     <section class="m3-step" id="updates--check">
       <h2>Check for updates</h2>
       <ol><li>Choose <b>••• &gt; Check for updates</b>, or use the button in Settings.</li><li>If there's a new version, Studio shows what changed. Press <b>Download</b>.</li><li>Studio checks the file against ZeroStick's signature.</li><li>Press <b>Install and restart</b>. Studio closes, updates and opens again.</li></ol>
-      {% render 'zs-studio-shot', pics: pics, id: 'update', alt: 'Studio asking whether to download a new version' %}
+      {% render 'zs-studio-shot', pics: pics, id: 'update', alt: 'EXO Studio asks whether to download a new version' %}
       <p class="m3-tip">Your scripts, settings and recordings stay as they are.</p>
     </section>
     <section class="m3-step" id="updates--about">
@@ -381,9 +386,9 @@
     <section class="m3-step" id="advanced--turn-on">
       <h2>Turn it on</h2>
       <p>Flip the <b>Advanced</b> switch in the side menu. Flip it again to go back. Nothing is lost.</p>
-      {% render 'zs-studio-shot', pics: pics, id: 'advanced-switch', alt: 'The Advanced switch near the bottom of the side menu' %}
+      {% render 'zs-studio-shot', pics: pics, id: 'advanced-switch', alt: 'The Advanced switch above Settings and About in the side menu' %}
       <p>It adds three pages: <b>Scripts</b>, <b>Macros</b> and <b>Translator</b>. It also adds the menu bar, the device panel, the Messages panel and the status bar.</p>
-      {% render 'zs-studio-shot', pics: pics, id: 'advanced-start', alt: 'Advanced view: menus along the top, the device panel on the right and messages below' %}
+      {% render 'zs-studio-shot', pics: pics, id: 'advanced-start', alt: 'Advanced view: menus along the top, six setup steps and what Studio sees' %}
     </section>
     <section class="m3-step" id="advanced--start-page">
       <h2>The Start page here</h2>
@@ -421,9 +426,8 @@
     <section class="m3-step" id="scripts--what">
       <h2>What a script is</h2>
       <p>A script is a small text program that runs on your EXO and changes what your console gets. It's written in a language called GPC.</p>
-      <p>Compatible with most GPC scripts written for the Titan Two*.</p>
-      {% render 'zs-studio-shot', pics: pics, id: 'scripts', alt: 'The Scripts page with a script open and the device panel on the right' %}
-      <p class="st-small">*Based on our testing. Not affiliated with or endorsed by ConsoleTuner.</p>
+      {% render 'zs-studio-shot', pics: pics, id: 'scripts-dots', alt: 'The Scripts page with a short script open, the Build report beside it and the device panel on the right. Numbers 1 to 11 are explained below' %}<ol class="st-legend"><li>New script</li><li>Open</li><li>Save</li><li>Build: check the script</li><li>The slot to use</li><li>Run on Core</li><li>The script</li><li>Side tabs: Build, Settings, Names, Live, Assembly, Files</li><li>What the script uses</li><li>Device panel with the eight slots</li><li>Messages and problems</li></ol>
+      <p>Compatible with most GPC scripts written for the Titan Two*.</p><p class="st-small">*Based on our testing. Not affiliated with or endorsed by ConsoleTuner.</p>
       <p class="m3-tip st-care"><b>Careful</b> A script does what its author wrote. Run only scripts you trust. The <b>Tournament mode</b> switch turns them all off.</p>
     </section>
     <section class="m3-step" id="scripts--bar">
@@ -433,36 +437,36 @@
     <section class="m3-step" id="scripts--new">
       <h2>Start from something</h2>
       <dl class="st-dl"><div><dt>File &gt; New GPC file</dt><dd>Empty file, GPC script, Remap sample, or Combo rapid fire.</dd></div><div><dt>File &gt; New from a template…</dt><dd>Four pairs that read the picture: Find a colour, Read a bar, Find a picture, Watch a spot.</dd></div><div><dt>File &gt; New CV script and GPC pair</dt><dd>An empty pair that already fits together.</dd></div><div><dt>File &gt; Open from a link…</dt><dd>Downloads a script into the editor. It never runs by itself.</dd></div></dl>
-      {% render 'zs-studio-shot', pics: pics, id: 'scripts-new', alt: 'The File menu open at New GPC file' %}
+      {% render 'zs-studio-shot', pics: pics, id: 'scripts-new', alt: 'The File menu open at New GPC file: Empty file, GPC script, Remap sample and Combo rapid fire' %}
     </section>
     <section class="m3-step" id="scripts--build-tab">
       <h2>The side tabs: Build</h2>
       <p>Says whether the script runs, how big it is and what it uses.</p>
       <dl class="st-dl"><div><dt>Runs on the Core</dt><dd>Good to go.</dd></div><div><dt>Runs on the Core, with notes</dt><dd>It runs. Read the notes below it.</dd></div><div><dt>Compiles; some parts cannot run</dt><dd>Some of it needs hardware the EXO doesn't have.</dd></div><div><dt>Does not compile</dt><dd>Fix the line it names first.</dd></div></dl>
-      {% render 'zs-studio-shot', pics: pics, id: 'scripts-build', alt: 'The Build tab saying the script runs' %}
-      {% render 'zs-studio-shot', pics: pics, id: 'scripts-problem', alt: 'A mistake listed in Problems with its line number' %}
+      {% render 'zs-studio-shot', pics: pics, id: 'scripts-build', alt: 'The Build tab says Runs on the Core and how much script room the script needs' %}
+      {% render 'zs-studio-shot', pics: pics, id: 'scripts-problem', alt: 'A misspelled combo name marked in the script and listed under Problems with its line number' %}
     </section>
     <section class="m3-step" id="scripts--settings-tab">
       <h2>Settings</h2>
       <p>The sliders and switches the script's author made for you. Change them, then press Run.</p>
-      {% render 'zs-studio-shot', pics: pics, id: 'scripts-settings', alt: 'The Settings tab with a script&#39;s own slider and switch' %}
+      {% render 'zs-studio-shot', pics: pics, id: 'scripts-settings', alt: 'The Settings tab showing a script&#39;s own On switch and Time slider' %}
       <dl class="st-dl"><div><dt>Back to the defaults</dt><dd>Puts every value back.</dd></div><div><dt>Share…</dt><dd><b>Copy settings</b> makes a short code, <b>Paste settings</b> uses one, <b>Save as text…</b> writes a list.</dd></div></dl>
       <p><b>Ctrl+F9</b> opens the same screen in a window, with <b>Use these values</b>.</p>
     </section>
     <section class="m3-step" id="scripts--names-tab">
       <h2>Names</h2>
       <p>Every control's name for scripts. Press a button on your controller to find it, then press Enter to put it in the script.</p>
-      {% render 'zs-studio-shot', pics: pics, id: 'scripts-names', alt: 'The Names tab listing the controls' %}
+      {% render 'zs-studio-shot', pics: pics, id: 'scripts-names', alt: 'The Names tab with a search for R2 and its PlayStation and Xbox names' %}
     </section>
     <section class="m3-step" id="scripts--live-tab">
       <h2>Live</h2>
       <p>What the running script is doing: its 128 x 64 screen, its variables and its running combos.</p>
-      {% render 'zs-studio-shot', pics: pics, id: 'scripts-live', alt: 'The Live tab with a running script&#39;s variables' %}
+      {% render 'zs-studio-shot', pics: pics, id: 'scripts-live', alt: 'The Live tab with a running script&#39;s screen, variables and combos' %}
     </section>
     <section class="m3-step" id="scripts--other-tabs">
       <h2>Assembly and Files</h2>
       <dl class="st-dl"><div><dt>Assembly</dt><dd>The compiled script as text. Most people never need it.</dd></div><div><dt>Files</dt><dd>The scripts and macros in your working folder. <b>Folder…</b> picks another folder.</dd></div></dl>
-      {% render 'zs-studio-shot', pics: pics, id: 'scripts-files', alt: 'The Files tab listing scripts in the working folder' %}
+      {% render 'zs-studio-shot', pics: pics, id: 'scripts-files', alt: 'The Files tab listing the scripts in the working folder' %}
     </section>
     <section class="m3-step" id="scripts--editing">
       <h2>Help while you type</h2>
@@ -489,19 +493,19 @@
   <div class="m3-steps st-topics">
     <section class="m3-step" id="slots--panel">
       <h2>The device panel</h2>
-      {% render 'zs-studio-shot', pics: pics, id: 'slots', alt: 'The device panel with eight slots, one of them running' %}
+      {% render 'zs-studio-shot', pics: pics, id: 'slots-dots', alt: 'The device panel: EXO Core connected, eight slots, slot 1 running. Numbers 1 to 7 are explained below' %}<ol class="st-legend"><li>Rename this EXO</li><li>Disconnect</li><li>Run the slot before</li><li>Run the next slot</li><li>Run no script</li><li>The slot that is running</li><li>An empty slot</li></ol>
       <dl class="st-dl"><div><dt>The card at the top</dt><dd>The connection, the firmware, and <b>Connect</b>, <b>Disconnect</b> or <b>Look again</b>.</dd></div><div><dt>Pencil</dt><dd>Gives this EXO a name and a colour. Useful with more than one.</dd></div><div><dt>Slots</dt><dd>The eight script slots of the config that's running. Only one runs at a time.</dd></div><div><dt>Up, down, square</dt><dd>Previous slot, next slot, and run no script.</dd></div><div><dt>From the controller</dt><dd>Change config from the controller, and menu feedback.</dd></div><div><dt>Live</dt><dd>Your sticks and the data from the picture.</dd></div></dl>
       <p>The <b>?</b> at the top shows how to use wired controllers on each console.</p>
     </section>
     <section class="m3-step" id="slots--use">
       <h2>Use a slot</h2>
       <ul><li>Double-click a slot to run it.</li><li>Drop a .gpc file on a slot to put it there.</li><li>Right-click a slot for the rest.</li></ul>
-      {% render 'zs-studio-shot', pics: pics, id: 'slot-menu', alt: 'The menu you get by right-clicking a slot' %}
+      {% render 'zs-studio-shot', pics: pics, id: 'slot-menu', alt: 'The menu from right-clicking a slot: run, unload, restart, put the open script here, empty, note and settings screen' %}
       <dl class="st-dl"><div><dt>Run slot</dt><dd>Runs it.</dd></div><div><dt>Unload (run no script)</dt><dd>Stops it. It stays in the slot.</dd></div><div><dt>Restart the script</dt><dd>Starts it again from the beginning.</dd></div><div><dt>Put the open script here</dt><dd>The one in the editor.</dd></div><div><dt>Empty this slot…</dt><dd>Takes it out, with its saved settings. Studio asks first.</dd></div><div><dt>Note…</dt><dd>A short reminder of what it's for.</dd></div><div><dt>Settings screen…</dt><dd>The script's settings, even on a PC that never had its file.</dd></div></dl>
     </section>
     <section class="m3-step" id="slots--remote">
       <h2>From the controller</h2>
-      <dl class="st-dl"><div><dt>Remote slot change</dt><dd>Hold the home button and press Share / View (or L3 / LS) to go to the next config.</dd></div><div><dt>Menu feedback (light and buzz)</dt><dd>Your controller lights and buzzes as you move through a script's own menu.</dd></div></dl>
+      <dl class="st-dl"><div><dt>Change config from the pad</dt><dd>Hold the home button and press Share / View (or L3 / LS) to go to the next config.</dd></div><div><dt>Menu feedback (light and buzz)</dt><dd>Your controller lights and buzzes as you move through a script's own menu.</dd></div></dl>
     </section>
     <section class="m3-step" id="slots--device-menu">
       <h2>The Device menu</h2>
@@ -521,11 +525,12 @@
     <section class="m3-step" id="vision-scripts--words">
       <h2>Two halves</h2>
       <p>A computer vision (CV) script is a small Python program on your PC. It looks at each picture and sends a few numbers to a GPC script on your EXO. That second half is called the <b>GPC partner</b>.</p>
-      {% render 'zs-studio-shot', pics: pics, id: 'vision-adv', alt: 'Advanced Vision: the picture, four numbers under it, and the two script panels' %}
+      <p>Compatible with most GPC scripts written for the Titan Two*.</p><p class="st-small">*Based on our testing. Not affiliated with or endorsed by ConsoleTuner.</p>
+      {% render 'zs-studio-shot', pics: pics, id: 'vision-adv-dots', alt: 'Advanced Vision: the picture with script tools above it, four numbers under it, and two script panels. Numbers 1 to 12 are explained below' %}<ol class="st-legend"><li>Where the picture comes from</li><li>Picture quality</li><li>Open a CV script</li><li>Start or stop the script</li><li>Capture settings</li><li>Save a picture</li><li>Record clip</li><li>Look closer at the picture</li><li>Picture in its own window</li><li>The picture</li><li>The script and the GPC script that reads it</li><li>The data the script sends</li></ol>
     </section>
     <section class="m3-step" id="vision-scripts--bar">
       <h2>Along the top</h2>
-      <dl class="st-dl"><div><dt>Source</dt><dd>Your EXO's picture, another capture card, a recording, a video file or picture, a window on this PC, or a network stream.</dd></div><div><dt>Picture quality</dt><dd>Size and frame rate.</dd></div><div><dt>Gear</dt><dd>Capture settings: size, frame rate, how the card is read, low-latency capture and fastest capture. The defaults suit most people.</dd></div><div><dt>Camera</dt><dd>Saves this frame as a picture. Key: F12.</dd></div><div><dt>Record clip</dt><dd>Records the picture with your controller beside it. Key: Ctrl+R.</dd></div><div><dt>Crosshair</dt><dd>The Inspector: the colour under your mouse, and what the script draws. Key: Ctrl+I.</dd></div><div><dt>Pop out</dt><dd>The picture in its own window, for a second screen.</dd></div><div><dt>Open</dt><dd>Opens a CV script. Key: Ctrl+O.</dd></div><div><dt>Start and Stop</dt><dd>F5 and Shift+F5.</dd></div></dl>
+      <dl class="st-dl"><div><dt>Source</dt><dd>Your EXO's picture, another capture card, a recording, a video file or picture, a window on this PC, or a network stream.</dd></div><div><dt>Picture quality</dt><dd>Size and frame rate.</dd></div><div><dt>Gear</dt><dd>Capture settings: size, frame rate, how the card is read, low-latency capture and fastest capture. The defaults suit most people.</dd></div><div><dt>Camera</dt><dd>Saves this frame as a picture. Key: F12.</dd></div><div><dt>Record clip</dt><dd>Records the picture with your controller beside it. Key: Ctrl+R.</dd></div><div><dt>Crosshair</dt><dd>The Inspector: the colour under your mouse, and what the script draws. Key: Ctrl+I.</dd></div><div><dt>Pop out</dt><dd>The picture in its own window, for a second screen.</dd></div><div><dt>Open</dt><dd>Opens a CV script. Key: Ctrl+O. In a wide window it says <b>Open a Titan CV script</b>.</dd></div><div><dt>Start and Stop</dt><dd>F5 and Shift+F5.</dd></div></dl>
     </section>
     <section class="m3-step" id="vision-scripts--numbers">
       <h2>The four numbers</h2>
@@ -543,14 +548,15 @@
     <section class="m3-step" id="vision-scripts--trust">
       <h2>Scripts from other people</h2>
       <p>Before one runs for the first time, Studio shows what it reaches for: the internet, other programs, your files.</p>
-      {% render 'zs-studio-shot', pics: pics, id: 'trust', alt: 'Studio asking whether to run a script from someone else' %}
+      {% render 'zs-studio-shot', pics: pics, id: 'trust', alt: 'EXO Studio lists what a downloaded script can do and asks before running it' %}
       <dl class="st-dl"><div><dt>Cancel</dt><dd>The safe choice.</dd></div><div><dt>Run once</dt><dd>Asks again next time.</dd></div><div><dt>Always trust this script</dt><dd>Until the file changes.</dd></div></dl>
       <p class="m3-tip st-care"><b>Careful</b> Studio reads the script; it can't promise what it does. Run only what you trust.</p>
     </section>
     <section class="m3-step" id="vision-scripts--clips">
       <h2>Watch a clip back</h2>
       <p>After recording, the clip is in <b>Source</b> and in the Library. A bar under the picture has play, one frame back or on, speed, and <b>Give the script the recorded controller</b>.</p>
-      {% render 'zs-studio-shot', pics: pics, id: 'vision-record', alt: 'The bar under a clip: play, step and speed' %}
+      {% render 'zs-studio-shot', pics: pics, id: 'vision-recording', alt: 'Record clip switched on above the picture' %}
+      {% render 'zs-studio-shot', pics: pics, id: 'vision-record', alt: 'The bar under a clip: step back, pause, step forward, position and speed' %}
     </section>
   </div>
 </article>
@@ -596,8 +602,8 @@
   <div class="m3-steps st-topics">
     <section class="m3-step" id="macros--record">
       <h2>Record</h2>
-      {% render 'zs-studio-shot', pics: pics, id: 'macros', alt: 'A recorded macro on the timeline' %}
-      <dl class="st-dl"><div><dt>Red dot</dt><dd>Record. Studio counts 3, 2, 1. Press it again to stop.</dd></div><div><dt>Sliders button</dt><dd>The countdown, which inputs to keep, and fine timing (a sample every 4 ms).</dd></div><div><dt>Folder and disk</dt><dd>Open and save. Macro files end in .exomacro.</dd></div><div><dt>Arrows</dt><dd>Undo and redo.</dd></div></dl>
+      {% render 'zs-studio-shot', pics: pics, id: 'macros-dots', alt: 'The Macros page: a recorded move on the timeline and saved macros on the right. Numbers 1 to 6 are explained below' %}<ol class="st-legend"><li>Record</li><li>Make a combo: turn it into a script</li><li>Play on Core</li><li>Change the selected time: remove, speed, reverse</li><li>The timeline, one row per control</li><li>Your saved macros</li></ol>
+      <dl class="st-dl"><div><dt>Record (red dot)</dt><dd>Studio counts 3, 2, 1. Press it again to stop.</dd></div><div><dt>Sliders button</dt><dd>The countdown, which inputs to keep, and fine timing (a sample every 4 ms).</dd></div><div><dt>Folder and disk</dt><dd>Open and save. Macro files end in .exomacro.</dd></div><div><dt>Undo and Redo</dt><dd>Arrows in a small window.</dd></div></dl>
     </section>
     <section class="m3-step" id="macros--edit">
       <h2>Edit the timeline</h2>
@@ -606,7 +612,7 @@
     <section class="m3-step" id="macros--play">
       <h2>Play it</h2>
       <dl class="st-dl"><div><dt>Play on Core</dt><dd>Plays it once on your EXO. Studio asks which slot it may use, and warns before replacing a script.</dd></div><div><dt>Make a combo</dt><dd>Turns it into a script you can edit.</dd></div></dl>
-      {% render 'zs-studio-shot', pics: pics, id: 'macros-play', alt: 'Studio asking which slot the macro may use' %}
+      {% render 'zs-studio-shot', pics: pics, id: 'macros-play', alt: 'EXO Studio asks which slot the macro may use' %}
     </section>
     <section class="m3-step" id="macros--files">
       <h2>Macro files</h2>
@@ -625,13 +631,14 @@
   <div class="m3-steps st-topics">
     <section class="m3-step" id="translator--parts">
       <h2>Its four parts</h2>
-      {% render 'zs-studio-shot', pics: pics, id: 'translator', alt: 'The Input Translator on its Controller part' %}
+      {% render 'zs-studio-shot', pics: pics, id: 'translator', alt: 'The Input Translator, Controller part: every control and where it goes' %}
       <dl class="st-dl"><div><dt>Controller</dt><dd>Where each button lands. Pick <i>Nothing</i> to switch one off. <b>Every control to itself</b> undoes it all.</dd></div><div><dt>Keyboard</dt><dd><b>Press a key…</b> or <b>Add a key</b>, then pick the control. <b>Other way</b> pushes a stick left or up.</dd></div><div><dt>Mouse</dt><dd>Buttons and the wheel. <b>Invert</b> flips a direction.</dd></div><div><dt>Mouse to stick</dt><dd>How the mouse moves the right stick.</dd></div><div><dt>Ports</dt><dd>Leave at least one ticked. With none ticked, the translator loads but does nothing.</dd></div></dl>
+      {% render 'zs-studio-shot', pics: pics, id: 'translator-keys', alt: 'The Input Translator, Keyboard part: keys and the buttons they press' %}
     </section>
     <section class="m3-step" id="translator--curve">
       <h2>Mouse to stick</h2>
       <p>Tick <b>Use a mouse converter</b>. Set <b>Hip fire</b>, and <b>Aiming down sights</b> if it should feel different.</p>
-      {% render 'zs-studio-shot', pics: pics, id: 'translator-curve', alt: 'The mouse to stick settings with the curve' %}
+      {% render 'zs-studio-shot', pics: pics, id: 'translator-curve', alt: 'The Input Translator, Mouse to stick part: sensitivity, dead zone and the curve' %}
       <dl class="st-dl"><div><dt>Sensitivity</dt><dd>A share of your config's own.</dd></div><div><dt>Vertical / horizontal</dt><dd>Makes up and down faster or slower than left and right.</dd></div><div><dt>The game's dead zone</dt><dd>Where the stick starts to do something.</dd></div><div><dt>Curve</dt><dd>Drag a point. Double-click adds one, right-click removes one. Or pick a preset.</dd></div><div><dt>Make a curve…</dt><dd>Builds it from four settings: start, slow-speed precision, top speed and top output.</dd></div><div><dt>Fit to measurements…</dt><dd>Builds it from numbers you measured.</dd></div></dl>
       <p><b>Config's own</b> keeps that setting as your config has it.</p>
     </section>
@@ -654,7 +661,7 @@
     <section class="m3-step" id="pc-input--open">
       <h2>Open the window</h2>
       <p>Press <b>F4</b>. In Advanced view it's also <b>Tools &gt; Play with a PC controller…</b></p>
-      {% render 'zs-studio-shot', pics: pics, id: 'pc-input', alt: 'The Play with a PC controller window' %}
+      {% render 'zs-studio-shot', pics: pics, id: 'pc-input', alt: 'The Play with a PC controller window: choose the controller and where to send it' %}
     </section>
     <section class="m3-step" id="pc-input--pad">
       <h2>A controller or assistive device</h2>
@@ -681,7 +688,7 @@
     <section class="m3-step" id="preferences--open">
       <h2>Open Preferences</h2>
       <p><b>Tools &gt; Preferences…</b> (Ctrl+,). The search box keeps only the panes with your words in them.</p>
-      {% render 'zs-studio-shot', pics: pics, id: 'preferences', alt: 'The Preferences window with its panes on the left' %}
+      {% render 'zs-studio-shot', pics: pics, id: 'preferences', alt: 'The Preferences window, Environment pane: language, control names, spoken status and keyboard' %}
     </section>
     <section class="m3-step" id="preferences--environment">
       <h2>Environment</h2>
@@ -721,7 +728,8 @@
   <div class="m3-steps st-topics">
     <section class="m3-step" id="keys--most">
       <h2>The ones you'll use most</h2>
-      {% render 'zs-studio-shot', pics: pics, id: 'shortcuts', alt: 'The keyboard shortcuts list inside EXO Studio' %}
+      {% render 'zs-studio-shot', pics: pics, id: 'shortcuts', alt: 'The list of keyboard shortcuts in EXO Studio' %}
+      <p>Compatible with most GPC scripts written for the Titan Two*.</p><p class="st-small">*Based on our testing. Not affiliated with or endorsed by ConsoleTuner.</p>
       <dl class="st-dl"><div><dt>F5 / Shift+F5</dt><dd>Run or start / stop</dd></div><div><dt>F7</dt><dd>Build</dd></div><div><dt>F9 / Ctrl+F9</dt><dd>The script's settings beside the editor / in a window</dd></div><div><dt>F4</dt><dd>Play with a PC controller</dd></div><div><dt>Ctrl+E</dt><dd>My EXO</dd></div><div><dt>Ctrl+1 to Ctrl+9</dt><dd>Start, Library, Vision, Scripts, Monitor, Macros, Translator, Settings, About</dd></div><div><dt>Ctrl+Shift+P</dt><dd>Search every command</dd></div><div><dt>Ctrl+F1</dt><dd>The guide</dd></div><div><dt>Ctrl+/</dt><dd>Every shortcut</dd></div></dl>
     </section>
     <section class="m3-step" id="keys--files">
