@@ -46,6 +46,8 @@
 -%}
 
 {{ 'zs-exo2.css' | asset_url | stylesheet_tag }}
+{%- comment -%} Motion layer (branch web/motion-1221): press states and page transitions only. {%- endcomment -%}
+{{ 'zs-motion.css' | asset_url | stylesheet_tag }}
 
 <style>
   /* everything here is scoped to .xp (this section) */

@@ -1,0 +1,93 @@
+{%- comment -%}
+  PORT TOUR: the EXO turns as you scroll, one port at a time (branch web/motion-1221).
+  This is the EXO page's one big moment. It replaces the hover port viewer
+  (zs-exo2-visual, view 'ports') on that page only; the words for each port are
+  the same, checked wording.
+
+  How it works, in plain words
+  - The list of ports is ordinary text. As each row passes the middle of the
+    screen it lights up, the matching port lights up on the small panel map,
+    and the 3D EXO turns to face it. Scrolling is never held or slowed: this
+    only reads how far the page has scrolled. (assets/zs-motion.js, "port tour")
+  - The picture stays in view beside the list (computers) or above it (phones).
+  - The 3D model is loaded by the shared assets/zs-exo2.js exactly as before:
+    on computers when it comes near the screen, on phones only when touched.
+    Until then, and if 3D is not available, two photos stand in for it.
+  - No JavaScript: you get the photo, both panel maps and the full list.
+  - Reduced motion: rows still light up, the model jumps instead of gliding.
+
+  PICTURE SLOTS (swap here when the new renders arrive):
+    the two photos are 3:2 (1600 x 1067). Give replacement files the same
+    shape and change the four names below.
+
+  data-x on each row = how far left or right the port sits on the case, in
+  metres, from the final 3D file (same numbers as the hotspot positions).
+{%- endcomment -%}
+{%- liquid
+  assign f_glb = 'exo2-case.glb'
+  assign f_glb_full = 'exo2-case-full.glb'
+  assign f_back = 'exo3-back-ports'
+  assign f_front = 'exo3-front-ports'
+-%}
+<div class="zm-tour" data-zm-tour data-face="back">
+  <div class="zm-tour-stage">
+    <div class="x2-stage zm-tour-view" data-x2-model>
+      <img class="x2-stage-poster zm-tour-photo zm-tour-photo--back" src="{{ f_back | append: '-1600.webp' | asset_url }}"
+           srcset="{{ f_back | append: '-800.webp' | asset_url }} 800w, {{ f_back | append: '-1600.webp' | asset_url }} 1600w"
+           sizes="(max-width: 989px) 100vw, 50vw" width="1600" height="1067" loading="lazy" decoding="async"
+           alt="The back of the ZeroStick EXO: CONSOLE, AUX/POWER, AUTH, HDMI IN and HDMI OUT">
+      <img class="x2-stage-poster zm-tour-photo zm-tour-photo--front" src="{{ f_front | append: '-1600.webp' | asset_url }}"
+           srcset="{{ f_front | append: '-800.webp' | asset_url }} 800w, {{ f_front | append: '-1600.webp' | asset_url }} 1600w"
+           sizes="(max-width: 989px) 100vw, 50vw" width="1600" height="1067" loading="lazy" decoding="async"
+           alt="Close-up of the front ports of the ZeroStick EXO">
+      <model-viewer data-src="{{ f_glb | asset_url }}" data-fallback="{{ f_glb_full | asset_url }}" alt="3D model of the ZeroStick EXO with a marker on every port"
+        camera-controls touch-action="pan-y" interaction-prompt="none" disable-pan disable-zoom
+        camera-orbit="150deg 66deg auto" field-of-view="15deg" min-field-of-view="8deg" interpolation-decay="90"
+        exposure="0.95" shadow-intensity="1" environment-image="neutral" tone-mapping="aces">
+        <button slot="hotspot-console" class="x2-hot" data-port="console" data-position="0.04102m 0.00748m -0.0336m" data-normal="0m 0m -1m" data-visibility-attribute="visible" aria-label="CONSOLE port: go to its description"><span>1</span></button>
+        <button slot="hotspot-aux" class="x2-hot" data-port="aux" data-position="0.02702m 0.00748m -0.0336m" data-normal="0m 0m -1m" data-visibility-attribute="visible" aria-label="AUX/POWER port: go to its description"><span>2</span></button>
+        <button slot="hotspot-auth" class="x2-hot" data-port="auth" data-position="0.00945m 0.00935m -0.0336m" data-normal="0m 0m -1m" data-visibility-attribute="visible" aria-label="AUTH port: go to its description"><span>3</span></button>
+        <button slot="hotspot-hdmi-in" class="x2-hot" data-port="hdmi-in" data-position="-0.01135m 0.00915m -0.0336m" data-normal="0m 0m -1m" data-visibility-attribute="visible" aria-label="HDMI IN port: go to its description"><span>4</span></button>
+        <button slot="hotspot-hdmi-out" class="x2-hot" data-port="hdmi-out" data-position="-0.03485m 0.00915m -0.0336m" data-normal="0m 0m -1m" data-visibility-attribute="visible" aria-label="HDMI OUT port: go to its description"><span>5</span></button>
+        <button slot="hotspot-front-1" class="x2-hot" data-port="front" data-position="-0.03535m 0.00748m 0.0336m" data-normal="0m 0m 1m" data-visibility-attribute="visible" aria-label="Front USB-C port: go to its description"><span>6</span></button>
+        <button slot="hotspot-front-2" class="x2-hot" data-port="front" data-position="-0.01178m 0.00935m 0.0336m" data-normal="0m 0m 1m" data-visibility-attribute="visible" aria-label="Front USB-A port: go to its description"><span>7</span></button>
+        <button slot="hotspot-front-3" class="x2-hot" data-port="front" data-position="0.01178m 0.00935m 0.0336m" data-normal="0m 0m 1m" data-visibility-attribute="visible" aria-label="Front USB-A port: go to its description"><span>8</span></button>
+        <button slot="hotspot-front-4" class="x2-hot" data-port="front" data-position="0.03535m 0.00935m 0.0336m" data-normal="0m 0m 1m" data-visibility-attribute="visible" aria-label="Front USB-A port: go to its description"><span>9</span></button>
+      </model-viewer>
+    </div>
+
+    {%- comment -%} Panel maps, drawn to scale (4 units = 1 mm). The lit port follows the list. Decorative: the list says it all. {%- endcomment -%}
+    <div class="zm-tour-maps" aria-hidden="true">
+      <div class="zm-tour-map zm-tour-map--back">
+        <span>Back</span>
+        <svg class="zm-illo" viewBox="0 0 420 86" focusable="false">
+          <rect class="zm-f" x="2" y="6" width="416" height="60" rx="12"/>
+          <g class="zm-port" data-port="console"><rect x="28" y="29.5" width="36" height="13" rx="6.5"/><text class="zm-t" x="46" y="82" text-anchor="middle">1</text></g>
+          <g class="zm-port" data-port="aux"><rect x="84" y="29.5" width="36" height="13" rx="6.5"/><text class="zm-t" x="102" y="82" text-anchor="middle">2</text></g>
+          <g class="zm-port" data-port="auth"><rect x="145" y="25" width="54" height="22" rx="3"/><path d="M151 38h42"/><text class="zm-t" x="172" y="82" text-anchor="middle">3</text></g>
+          <g class="zm-port" data-port="hdmi-in"><path d="M224 25h62v12l-7 9h-48l-7-9z"/><text class="zm-t" x="255" y="82" text-anchor="middle">4</text></g>
+          <g class="zm-port" data-port="hdmi-out"><path d="M318 25h62v12l-7 9h-48l-7-9z"/><text class="zm-t" x="349" y="82" text-anchor="middle">5</text></g>
+        </svg>
+      </div>
+      <div class="zm-tour-map zm-tour-map--front">
+        <span>Front</span>
+        <svg class="zm-illo" viewBox="0 0 420 86" focusable="false">
+          <rect class="zm-f" x="2" y="6" width="416" height="60" rx="12"/>
+          <g class="zm-port" data-port="front"><rect x="51" y="29.5" width="36" height="13" rx="6.5"/><text class="zm-t" x="69" y="82" text-anchor="middle">6</text></g>
+          <g class="zm-port" data-port="front"><rect x="136" y="25" width="54" height="22" rx="3"/><path d="M142 38h42"/><text class="zm-t" x="163" y="82" text-anchor="middle">7</text></g>
+          <g class="zm-port" data-port="front"><rect x="230" y="25" width="54" height="22" rx="3"/><path d="M236 38h42"/><text class="zm-t" x="257" y="82" text-anchor="middle">8</text></g>
+          <g class="zm-port" data-port="front"><rect x="324" y="25" width="54" height="22" rx="3"/><path d="M330 38h42"/><text class="zm-t" x="351" y="82" text-anchor="middle">9</text></g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <ol class="zm-tour-list">
+    <li data-port="console" data-face="back" data-x="0.041"><b><i>1</i>CONSOLE <small>USB-C</small></b><p>The play cable, always. It goes to your PS5 or Xbox, or to your PC when you play on PC. The EXO powers itself from it.</p></li>
+    <li data-port="aux" data-face="back" data-x="0.027"><b><i>2</i>AUX/POWER <small>USB-C</small></b><p>Optional extra power from any USB charger or PC USB port. Never required. Handy when you charge controllers through the EXO or run several powered devices.</p></li>
+    <li data-port="auth" data-face="back" data-x="0.0095"><b><i>3</i>AUTH <small>USB-A</small></b><p>PS5 / PC version: the included PS5 auth dongle. Xbox / PC version: your own genuine Xbox controller.</p></li>
+    <li data-port="hdmi-in" data-face="back" data-x="-0.0114"><b><i>4</i>HDMI IN</b><p>From your console. This is how the EXO sees the game for automatic gun detection.</p></li>
+    <li data-port="hdmi-out" data-face="back" data-x="-0.0349"><b><i>5</i>HDMI OUT</b><p>To your TV or monitor. Your picture passes straight through.</p></li>
+    <li data-port="front" data-face="front" data-x="0"><b><i>6–9</i>Front ports <small>1 × USB-C + 3 × USB-A</small></b><p>Plug in controllers, a mouse, a keyboard or a USB hub. Any front port works for any of them.</p></li>
+  </ol>
+</div>

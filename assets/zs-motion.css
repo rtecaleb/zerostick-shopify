@@ -1,0 +1,266 @@
+/* ==========================================================================
+   ZeroStick motion layer (branch web/motion-1221)
+   --------------------------------------------------------------------------
+   Loaded AFTER the page's own CSS by: home v2, EXO page v3, the EXO product
+   page and manual v3. It adds movement and drawings; it never changes copy,
+   prices or layout of what was there. Script: assets/zs-motion.js.
+
+   THE RULES THIS FILE FOLLOWS (so the next edit keeps them)
+   1. One big moment per page. Home: the signal drawing itself through the EXO.
+      EXO page: the EXO turning to each port as you scroll. Everything else is
+      quiet: a short rise as things scroll in, hover and press feedback.
+   2. Nothing waits for an animation. Text and buttons are readable and
+      clickable from the first frame; nothing here hides a button.
+   3. Works with JavaScript off: every "start" state below is only applied by
+      a class the script adds (.zm-wait, .zm-on) or by --zp, which is 1
+      (finished) until the script takes over.
+   4. Reduced motion (the device setting): no movement, no loops, no page
+      cross-fade. Pictures show complete. See the block at the very end.
+   5. Cheap to draw: only transform, opacity and SVG line offsets change.
+      Loops pause while off screen (.zm-off).
+   6. Sizes are in rem; this theme sets 1rem = 10px.
+   ========================================================================== */
+
+:root{
+  /* A spring that settles with no bounce (the default feel for things that just appear). */
+  --zm-spring: cubic-bezier(.22,.9,.3,1);
+  --zm-ink:#dcecff; --zm-acc:#62b8ff; --zm-cyan:#5ee7ff; --zm-violet:#a78bfa; --zm-green:#3ddc97; --zm-panel:#0f1728;
+  --zp:1;   /* scroll progress of a drawing: 1 = finished. The script lowers it only while a drawing is being scrolled in. */
+}
+@supports (transition-timing-function: linear(0, 1)){
+  :root{ --zm-spring: linear(0, .1198, .3329, .5316, .6861, .7961, .8706, .9192, .9503, .9697, .9817, .989, .9935, .9961, .9977, .9987, 1); }
+}
+
+/* ---------- 1. PAGE TRANSITIONS ------------------------------------------
+   Going from one ZeroStick page to another cross-fades with a small rise,
+   the same on every page that loads this file. Browsers that can't do it
+   (and anyone with reduced motion) get a normal page load. No script. */
+@media (prefers-reduced-motion: no-preference){
+  @view-transition{ navigation:auto; }
+  ::view-transition-old(root){ animation:zm-vt-out .16s ease-in both; }
+  ::view-transition-new(root){ animation:zm-vt-in .36s var(--zm-spring) both; }
+}
+@keyframes zm-vt-out{ to{ opacity:0; } }
+@keyframes zm-vt-in{ from{ opacity:0; transform:translateY(1.2rem); } }
+
+/* Manual: the same fade-and-rise when the script swaps one manual page for another. */
+@media (prefers-reduced-motion: no-preference){
+  .m3.is-routed .m3-page.is-on{ animation:zm-vt-in .36s var(--zm-spring) both; }
+}
+
+/* ---------- 2. HOVER AND PRESS -------------------------------------------
+   Press feedback is instant (it starts on finger or mouse DOWN, not on
+   release) and springs back. Hover lift only where there is a real pointer. */
+.zh-btn, .x2 .x2-btn, .zh-card a, .zh-dse-link, .m3-chips a, .m3-tasks a, .m3-start, .m3-fixcard, .x2l-guides a, .zm-steps a{
+  transition:transform .32s var(--zm-spring), border-color .2s, background-color .2s, box-shadow .25s, filter .2s;
+  -webkit-tap-highlight-color:transparent;
+}
+.zh-btn:active, .x2 .x2-btn:active, .m3-chips a:active{ transform:scale(.96); transition-duration:.08s; }
+.zh-card a:active, .zh-dse-link:active, .m3-tasks a:active, .m3-start:active, .m3-fixcard:active{ transform:scale(.985); transition-duration:.08s; }
+.zh-card a:active .zh-btn{ transform:none; }
+@media (hover:hover){
+  .zh-btn:hover{ border-color:rgba(98,184,255,.7); background-color:rgba(98,184,255,.1); }
+  .zh-btn--primary:hover{ filter:brightness(1.1); box-shadow:0 1.6rem 4rem -1.2rem rgba(41,141,223,.95); }
+  .zh-card a:hover{ transform:translateY(-4px); box-shadow:0 2.4rem 4.8rem -2.4rem rgba(41,141,223,.55); }
+  .zh-card a:hover:active{ transform:translateY(-1px) scale(.985); }
+  .zh-card-img img{ transition:transform .6s var(--zm-spring); }
+  .zh-card a:hover .zh-card-img img{ transform:scale(1.04); }
+  .zh-dse-link:hover{ box-shadow:0 2.4rem 6rem -2.4rem rgba(120,90,255,.6); }
+}
+.zh a:focus-visible, .zh button:focus-visible{ outline:2px solid var(--zm-acc); outline-offset:3px; border-radius:1.2rem; }
+
+/* ---------- 3. RISE IN ON SCROLL (home) ----------------------------------
+   The script adds .zm-wait only to things that are still BELOW the screen
+   when the page loads, then removes it as they scroll in. Anything already
+   on screen is never hidden, so nothing blinks. --i staggers a row. */
+[data-zm-reveal]{ transition:opacity .5s ease-out calc(var(--i,0) * 70ms), transform .7s var(--zm-spring) calc(var(--i,0) * 70ms); }
+[data-zm-reveal].zm-wait{ opacity:0; transform:translate3d(0,2.4rem,0); }
+/* a card that also has a hover/press transform keeps its quick press timing once it is in */
+.zh-card[data-zm-reveal]:not(.zm-wait){ transition-delay:0s; }
+
+/* ---------- 4. THE DRAWING STYLE (snippets/zs-motion-illo.liquid) --------
+   These class names are used inside the reusable shapes, so they are plain
+   (not nested under a parent): a shape is styled the same wherever it is used. */
+.zm-illo{ display:block; width:100%; height:auto; overflow:visible; color:var(--zm-ink); }
+.zm-o{ fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.zm-f{ fill:var(--zm-panel); stroke:currentColor; stroke-width:2; stroke-linejoin:round; }
+.zm-a{ stroke:var(--zm-acc); }
+.zm-af{ fill:var(--zm-acc); }
+.zm-d{ stroke-opacity:.4; }
+.zm-keys{ fill:none; stroke:currentColor; stroke-opacity:.4; stroke-width:5; stroke-linecap:round; stroke-dasharray:.1 11.5; }
+.zm-keys--bar{ stroke-dasharray:none; stroke:var(--zm-acc); stroke-opacity:1; }
+.zm-exo-body{ stroke:var(--zm-acc); stroke-width:2; }
+.zm-t{ fill:currentColor; font-family:inherit; font-size:15px; font-weight:700; letter-spacing:normal; text-transform:none; }
+.zm-t--sub{ fill-opacity:.55; font-size:13px; font-weight:600; }
+.zm-t--exo{ font-size:38px; font-weight:800; letter-spacing:2px; fill:#fff; }
+.zm-t--hud{ font-size:17px; font-weight:800; letter-spacing:1px; }
+.zm-t--aa{ font-weight:800; }
+.zm-tag{ font-size:12px; letter-spacing:1.2px; fill:var(--zm-acc); }
+.zm-tag--hdmi{ fill:var(--zm-violet); } .zm-tag--bt{ fill:var(--zm-cyan); }
+.zm-halo{ fill:none; stroke:var(--zm-acc); stroke-opacity:.35; stroke-width:1.5; transform-box:fill-box; transform-origin:50% 50%; }
+
+/* ---------- 5. HOME: "how it connects" (the home page's big moment) -------
+   --zp runs 0 -> 1 as the band scrolls up the screen (the script eases it
+   with a spring, so it follows your scroll and can reverse at any point).
+   Each line / device has its own window: starts at --a, takes --s.
+   --lit is that window's own 0 -> 1. */
+.zm-connect{ --zp:1; position:relative; padding:9.6rem 0; background:
+  radial-gradient(90rem 40rem at 50% 38%, rgba(41,141,223,.14), transparent 70%), #05070d; border-bottom:1px solid rgba(255,255,255,.1); }
+.zm-connect .zh-h2{ margin-bottom:1.6rem; }
+.zm-lede{ max-width:64rem; margin:0 0 4.8rem; font-size:1.8rem; line-height:1.55; color:rgba(238,243,250,.7); }
+.zm-connect-m{ display:none; max-width:42rem; margin:0 auto; }
+.zm-ln, .zm-node, .zm-dot{ --lit:clamp(0, calc((var(--zp) - var(--a,0)) / var(--s,1)), 1); }
+.zm-ln{ fill:none; stroke:var(--zm-acc); stroke-width:3; stroke-linecap:round; stroke-dasharray:1; stroke-dashoffset:calc(1 - var(--lit)); }
+.zm-ln--hdmi{ stroke:var(--zm-violet); } .zm-ln--bt{ stroke:var(--zm-cyan); }
+.zm-ln--still{ stroke-dasharray:none; stroke-dashoffset:0; }
+.zm-node{ opacity:calc(.38 + .62 * var(--lit)); }
+.zm-node--exo .zm-halo{ opacity:var(--lit,1); }
+/* the bright dot that leads the signal from the controller, through the EXO, to the console */
+.zm-dot{ --a:.05; --s:.55; fill:#eaf6ff; filter:drop-shadow(0 0 6px var(--zm-acc)); offset-rotate:0deg;
+  offset-distance:calc(var(--lit) * 100%); opacity:calc(var(--lit) * (1 - var(--lit)) * 40); }
+/* once the drawing is complete and on screen, the EXO's outline breathes slowly */
+.zm-connect.zm-done .zm-halo, .zm-phone .zm-halo{ animation:zm-halo 3.6s ease-out infinite; }
+@keyframes zm-halo{ 0%{ transform:scale(1); stroke-opacity:.5; } 70%,100%{ transform:scale(1.08); stroke-opacity:0; } }
+
+/* the four captions under the drawing: plain text, always readable; only the number lights up */
+.zm-steps{ list-style:none; margin:4.8rem 0 0; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1.6rem; counter-reset:zm; }
+.zm-steps li{ --lit:clamp(0, calc((var(--zp) - var(--a,0)) / .08), 1); position:relative; padding:2.4rem 2rem 2rem; border-radius:2rem; background:#0e1524; border:1px solid rgba(255,255,255,.1); counter-increment:zm; }
+.zm-steps li::before{ content:counter(zm); display:grid; place-items:center; width:3.2rem; height:3.2rem; margin-bottom:1.2rem; border-radius:50%; font-size:1.4rem; font-weight:800;
+  color:#05070d; background:var(--zm-acc); opacity:calc(.35 + .65 * var(--lit)); box-shadow:0 0 calc(2.4rem * var(--lit)) rgba(98,184,255,.7); }
+.zm-steps b{ display:block; margin-bottom:.4rem; font-size:1.8rem; line-height:1.25; color:#eef3fa; }
+.zm-steps span{ color:rgba(238,243,250,.7); font-size:1.5rem; line-height:1.5; }
+.zm-more{ margin:3.2rem 0 0; }
+@media (max-width:989px){ .zm-steps{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:699px){
+  .zm-connect{ padding:6.4rem 0; }
+  .zm-connect-d{ display:none; } .zm-connect-m{ display:block; }
+  .zm-lede{ font-size:1.7rem; margin-bottom:3.2rem; }
+  .zm-steps{ grid-template-columns:1fr; gap:1.2rem; margin-top:3.2rem; }
+  .zm-steps li{ display:grid; grid-template-columns:3.2rem 1fr; column-gap:1.6rem; padding:1.6rem; }
+  .zm-steps li::before{ grid-row:1 / span 2; margin:0; }
+  .zm-more .zh-btn{ width:100%; }
+}
+
+/* ---------- 6. EXO PAGE: gun detection drawing ----------------------------
+   One slow loop: gun A, cross-fade to gun B, back. .zm-gB starts hidden so a
+   still picture (reduced motion) shows gun A and its Scripts chip. */
+.zm-gun{ margin:3.2rem 0 0; max-width:56rem; }
+/* bigger lettering than the other drawings: this one is shown small on phones */
+.zm-gun .zm-t{ font-size:17px; } .zm-gun .zm-t--hud{ font-size:20px; } .zm-gun .zm-tag{ font-size:14px; }
+.zm-gun figcaption{ margin-top:.8rem; font-size:1.3rem; color:rgba(238,243,250,.5); }
+.zm-hud{ fill:#0a0f1c; stroke:rgba(255,255,255,.18); stroke-width:1; }
+.zm-gunshape{ fill:currentColor; fill-opacity:.9; }
+.zm-read{ fill:rgba(94,231,255,.06); stroke:var(--zm-cyan); stroke-width:2; stroke-dasharray:7 6; stroke-linecap:round; }
+.zm-chip{ fill:rgba(61,220,151,.1); stroke:rgba(61,220,151,.5); stroke-width:1.5; }
+.zm-chip-dot{ fill:var(--zm-green); }
+.zm-gB{ opacity:0; }
+@media (prefers-reduced-motion: no-preference){
+  .zm-gA{ animation:zm-swapA 9s ease-in-out infinite; }
+  .zm-gB{ animation:zm-swapB 9s ease-in-out infinite; }
+  .zm-gA--late, .zm-gB--late{ animation-delay:.45s; }
+  .zm-read{ animation:zm-read 9s ease-in-out infinite; }
+  .zm-chip-dot{ animation:zm-read 9s ease-in-out .45s infinite; transform-box:fill-box; transform-origin:50% 50%; }
+}
+@keyframes zm-swapA{ 0%,42%{ opacity:1; } 48%,94%{ opacity:0; } 100%{ opacity:1; } }
+@keyframes zm-swapB{ 0%,44%{ opacity:0; } 50%,92%{ opacity:1; } 98%,100%{ opacity:0; } }
+/* the reader box brightens gently just after each swap (a "noticed it" beat, not a flash) */
+@keyframes zm-read{ 0%,46%,62%,96%,100%{ stroke-opacity:.6; fill-opacity:.5; } 52%{ stroke-opacity:1; fill-opacity:1; } 4%{ stroke-opacity:1; fill-opacity:1; } 14%{ stroke-opacity:.6; fill-opacity:.5; } }
+
+/* ---------- 7. EXO PAGE: phone drawing and accessibility band ------------- */
+.zm-headrow{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,38rem); gap:4.8rem; align-items:center; }
+.zm-headrow .zr-head{ margin-bottom:0; }
+.zm-headrow + *{ margin-top:4.8rem; }
+.zm-wave{ stroke:var(--zm-cyan); stroke-width:3; }
+@media (prefers-reduced-motion: no-preference){
+  .zm-wave{ animation:zm-wave 2.4s ease-in-out calc(var(--i) * .28s) infinite; }
+  .zm-link{ animation:zm-link 7.5s ease-in-out calc(var(--i) * 2.5s) infinite; }
+}
+@keyframes zm-wave{ 0%,100%{ stroke-opacity:.25; } 35%{ stroke-opacity:1; } }
+.zm-link{ stroke-width:3; stroke-opacity:0; }
+.zm-link[style*="--i:0"]{ stroke-opacity:1; }           /* the still picture shows one link lit */
+@keyframes zm-link{ 0%,4%{ stroke-opacity:0; } 10%,30%{ stroke-opacity:1; } 38%,100%{ stroke-opacity:0; } }
+.zm-fit{ display:grid; grid-template-columns:minmax(0,42rem) minmax(0,1fr); gap:4.8rem; align-items:center; padding:3.2rem; border-radius:2.4rem;
+  background:linear-gradient(180deg,#121b2e,#0e1524); border:1px solid rgba(255,255,255,.09); }
+/* the card closes the "Make it yours" band: trim the band's bottom padding so there is no big empty gap before Hardware (1366 review) */
+.zr .x2-sec.zr-tune:has(.zm-fit){ padding-bottom:3.2rem; }
+.zm-fit[data-reveal]{ margin-bottom:0; }
+.zm-fit .x2-h3{ font-size:clamp(2.4rem,2.6vw,3.2rem); }
+.zm-fit p{ margin:0 0 1.6rem; color:rgba(238,243,250,.7); }
+@media (max-width:989px){
+  .zm-headrow{ grid-template-columns:1fr; gap:2.4rem; }
+  .zm-headrow .zm-phone{ max-width:32rem; }
+  .zm-fit{ grid-template-columns:1fr; gap:2.4rem; padding:2.4rem 2rem; }
+  .zm-fit .zm-access{ max-width:34rem; }
+}
+
+/* ---------- 8. EXO PAGE: the port tour (the EXO page's big moment) -------
+   Layout: picture pinned beside the list (computers) or above it (phones)
+   while the list scrolls past in the normal way. "Pinned" is plain
+   position:sticky: the page scrolls at its usual speed the whole time. */
+.zm-tour{ display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:4.8rem; align-items:start; margin-top:4.8rem; }
+.zm-tour-stage{ position:sticky; top:calc(var(--x2l-top, 0px) + 2.4rem); }
+.zm-tour-view{ aspect-ratio:3/2; border-radius:2.4rem; overflow:hidden; background:#0b0f1a; }
+.zm-tour-view::before{ display:none; }                    /* the shared floor glow is not needed on a photo */
+.x2-stage .zm-tour-photo{ object-fit:cover; transition:opacity .5s ease-out; }
+.x2-stage .zm-tour-photo--front{ opacity:0; }
+.zm-tour[data-face="front"] .x2-stage:not(.is-live) .zm-tour-photo--front{ opacity:1; }
+.zm-tour-maps{ display:grid; gap:1.2rem; margin-top:1.6rem; }
+.zm-tour-map{ display:grid; grid-template-columns:5.6rem 1fr; align-items:center; gap:1.2rem; }
+.zm-tour-map .zm-f{ stroke-opacity:.45; }
+.zm-tour-map span{ font-size:1.2rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:rgba(238,243,250,.5); }
+.zm-port rect, .zm-port path{ fill:#05070d; stroke:currentColor; stroke-opacity:.55; stroke-width:2; stroke-linejoin:round; stroke-linecap:round;
+  transition:stroke .25s, stroke-opacity .25s, fill .25s, filter .25s; }
+.zm-port text{ font-size:12px; fill-opacity:.5; transition:fill .25s, fill-opacity .25s; }
+.zm-port.is-on rect, .zm-port.is-on path{ stroke:var(--zm-cyan); stroke-opacity:1; fill:rgba(94,231,255,.18); filter:drop-shadow(0 0 5px var(--zm-cyan)); }
+.zm-port.is-on text{ fill:var(--zm-cyan); fill-opacity:1; }
+.zm-tour-list{ list-style:none; margin:0; padding:0; display:grid; gap:1.6rem; }
+.zm-tour-list li{ padding:2.4rem; border-radius:2rem; border:1px solid rgba(255,255,255,.09); background:#0e1524;
+  transition:border-color .3s, background-color .3s, transform .5s var(--zm-spring), box-shadow .3s; }
+.zm-tour-list b{ display:flex; flex-wrap:wrap; align-items:center; gap:.4rem 1.2rem; font-size:1.8rem; color:#eef3fa; }
+.zm-tour-list b small{ margin-left:auto; white-space:nowrap; font-size:1.4rem; font-weight:600; color:rgba(238,243,250,.5); }
+.zm-tour-list b i{ font-style:normal; display:grid; place-items:center; min-width:3rem; height:3rem; padding:0 .8rem; border-radius:99rem; font-size:1.3rem; font-weight:800; flex:none; white-space:nowrap;
+  color:#05070d; background:var(--zm-acc); transition:background-color .3s, box-shadow .3s; }
+.zm-tour-list p{ margin:.8rem 0 0; font-size:1.6rem; line-height:1.55; color:rgba(238,243,250,.72); }
+/* with the script running: one map at a time, and the row in the middle of the screen is lit */
+.zm-tour.zm-on .zm-tour-maps{ grid-template-areas:"m"; }
+.zm-tour.zm-on .zm-tour-map{ grid-area:m; transition:opacity .35s ease-out, transform .6s var(--zm-spring); }
+.zm-tour.zm-on[data-face="back"] .zm-tour-map--front, .zm-tour.zm-on[data-face="front"] .zm-tour-map--back{ opacity:0; transform:translateY(.8rem); }
+.zm-tour.zm-on .zm-tour-list li{ cursor:pointer; }
+.zm-tour.zm-on .zm-tour-list li.is-on{ border-color:rgba(94,231,255,.6); background-color:#101c30; box-shadow:0 2rem 4.8rem -3rem rgba(94,231,255,.7); }
+.zm-tour.zm-on .zm-tour-list li.is-on b i{ background:var(--zm-cyan); box-shadow:0 0 1.6rem rgba(94,231,255,.7); }
+@media (min-width:990px){
+  /* room under the last row so the picture is still pinned while that row is in the middle of the screen */
+  .zm-tour.zm-on .zm-tour-list{ padding:8vh 0 16vh; gap:3.2rem; }
+  .zm-tour.zm-on .zm-tour-list li{ padding:3.2rem; }
+  .zm-tour.zm-on .zm-tour-list li.is-on{ transform:translateX(-.8rem); }
+}
+@media (max-width:989px){
+  .zm-tour{ grid-template-columns:1fr; gap:1.6rem; margin-top:3.2rem; }
+  /* phones: the picture pins under the page's own bars with a solid backing, rows scroll beneath it */
+  .zm-tour.zm-on .zm-tour-stage{ z-index:3; margin:0 -1.6rem; padding:1.2rem 1.6rem; background:rgba(5,7,13,.94);
+    -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); border-bottom:1px solid rgba(255,255,255,.09); top:var(--x2l-top, 0px); }
+  .zm-tour:not(.zm-on) .zm-tour-stage{ position:static; }
+  .zm-tour-view{ aspect-ratio:16/9; border-radius:1.6rem; max-height:32vh; margin:0 auto; }
+  .zm-tour-maps{ margin-top:.8rem; }
+  .zm-tour-map{ grid-template-columns:4.8rem 1fr; max-width:44rem; margin:0 auto; width:100%; }
+  .zm-tour-list li{ padding:2rem; }
+  .zm-tour.zm-on .zm-tour-list{ padding-bottom:4.8rem; }
+}
+
+/* ---------- 9. LOOPS PAUSE OFF SCREEN ------------------------------------ */
+.zm-off, .zm-off *{ animation-play-state:paused !important; }
+
+/* ---------- 10. REDUCED MOTION -------------------------------------------
+   Belt and braces: the loops above are already inside "no-preference" blocks
+   and the script does not ease anything. This also stills what is left. */
+@media (prefers-reduced-motion: reduce){
+  [data-zm-reveal], [data-zm-reveal].zm-wait{ opacity:1 !important; transform:none !important; transition:none !important; }
+  .zm-connect{ --zp:1 !important; }
+  .zm-dot{ display:none; }
+  .zm-halo{ animation:none !important; }
+  .zh-btn, .x2 .x2-btn, .zh-card a, .zh-dse-link, .zm-tour-list li, .zm-tour-map, .zh-card-img img{ transition:none !important; }
+  .zh-card a:hover, .zh-card a:hover .zh-card-img img, .zm-tour.zm-on .zm-tour-list li.is-on{ transform:none !important; }
+}
+
+/* manual: the drawing at the top of the Accessibility page */
+.zm-m3-illo{ max-width:36rem; margin:2.4rem 0 0; }
