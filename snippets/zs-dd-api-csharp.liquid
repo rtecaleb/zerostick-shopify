@@ -1,0 +1,148 @@
+{% raw %}<div class="wrap wide doc"><aside><details class="sidenav" open><summary>Developer pages</summary><nav aria-label="Developer pages"><ul class="top"><li><b>Start here</b><ul><li><a href="/pages/developers">Overview</a></li><li><a href="/pages/developers?view=dev-quickstart">Your first program</a></li><li><a href="/pages/developer-tutorial">A complete program</a></li><li><a href="/pages/developers?view=dev-test-without-exo">Test without an EXO</a></li><li><a href="/pages/developers?view=dev-sign-in">Player sign-in</a></li></ul></li><li><b>Build</b><ul><li><a href="/pages/developers?view=dev-capture-cv">Scripts and computer vision</a></li><li><a href="/pages/developers?view=dev-add-exo">Add EXO to your program</a></li><li><a href="/pages/developers?view=dev-porting">Porting guide</a></li><li><a href="/pages/developers?view=dev-testing">Errors and reconnecting</a></li><li><a href="/pages/developers?view=dev-packaging">Packaging and publishing</a></li></ul></li><li><b>Reference</b><ul><li><a href="/pages/developers?view=dev-api-python">Python</a></li><li><a href="/pages/developers?view=dev-api-js">JavaScript</a></li><li><a href="/pages/developers?view=dev-api-c">C</a></li><li><a href="/pages/developers?view=dev-api-cpp">C++</a></li><li><a href="/pages/developers?view=dev-api-csharp" aria-current="page">C#</a></li><li><a href="/pages/developers?view=dev-api-gpc-gcv">GPC and GCV</a></li></ul></li><li><b>More</b><ul><li><a href="/pages/developers?view=dev-downloads">Downloads</a></li><li><a href="/pages/developers?view=dev-support">Support</a></li><li><a href="/pages/trusted-developers">Trusted Developers</a></li></ul></li></ul></nav></details></aside><div id="top" class="prose"><p class="crumb"><a href="/pages/developers">Developers</a></p><h1>C# reference</h1><p class="lead">ZeroStick.Exo, for .NET Framework 4.6.1 or newer, .NET Core 2 or newer, and .NET 5 or newer.</p><nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#client">Client</a></li><li><a href="#signin">Player sign-in</a></li><li><a href="#hid">Use it like a HID device</a></li><li><a href="#errors">Errors</a></li><li><a href="#threads">Threads</a></li></ul></nav><p>Reference <code>lib/net45/ZeroStick.Exo.dll</code>, or add the project in <code>src</code>. Put the matching <code>exo.dll</code> beside your program: <code>native/x64</code>, or <code>native/x86</code> for a 32-bit program.</p>
+<h2 id="client">Client</h2>
+<table class="tbl">
+<thead>
+<tr>
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>new Client(appId, appName, appVersion, port, timeoutMs)</code></td>
+<td>connects. Use it in a <code>using</code></td>
+</tr>
+<tr>
+<td><code>EnsureReady(interactive, ms)</code>, <code>EnsureReadyAsync(...)</code></td>
+<td>signs the player in if needed and checks the EXO. Gives a <code>Readiness</code> with <code>Ready</code>, <code>Message</code> and <code>State</code></td>
+</tr>
+<tr>
+<td><code>Start()</code>, <code>Stop()</code>, <code>Join(token)</code></td>
+<td>take the EXO, give it back, join a session</td>
+</tr>
+<tr>
+<td><code>SendInput(dictionary)</code>, <code>SendInput(float[])</code></td>
+<td>hold these controls. Never waits</td>
+</tr>
+<tr>
+<td><code>Release()</code></td>
+<td>let go of everything</td>
+</tr>
+<tr>
+<td><code>SendGcv(bytes)</code></td>
+<td>one frame of data for the script, at most 255 bytes. <code>null</code> = nothing this frame. Never waits</td>
+</tr>
+<tr>
+<td><code>InstallGpc(source, slot, name, noRun)</code></td>
+<td>compile, save in slot 1 to 8, run</td>
+</tr>
+<tr>
+<td><code>InstallGpcCompiled(bytes, slot, name)</code></td>
+<td>the same with a compiled file</td>
+</tr>
+<tr>
+<td><code>CompileGpc(source, out report)</code></td>
+<td>compile only</td>
+</tr>
+<tr>
+<td><code>RunGpcSlot(n)</code></td>
+<td>run the script in a slot. 0 stops it</td>
+</tr>
+<tr>
+<td><code>WaitFeedback(ms)</code></td>
+<td>the newest controller state, or <code>null</code> when none came</td>
+</tr>
+<tr>
+<td><code>FeedbackReceived</code>, <code>SubscribeFeedback(on)</code></td>
+<td>an event for each one; turn the stream on or off</td>
+</tr>
+<tr>
+<td><code>EventReceived</code>, <code>WaitForEventAsync(name, match, ms)</code></td>
+<td>events, with <code>Name</code> and <code>Json</code></td>
+</tr>
+<tr>
+<td><code>Status()</code>, <code>AccountStatus()</code></td>
+<td>JSON text</td>
+</tr>
+<tr>
+<td><code>Call(op, json)</code>, <code>Notify(op, json)</code></td>
+<td>any other Runtime operation</td>
+</tr>
+<tr>
+<td><code>Dispose()</code></td>
+<td>end the session and the connection</td>
+</tr>
+</tbody>
+</table>
+<p>A <code>Feedback</code> has <code>Actual</code> and <code>Val</code> (42 numbers each), <code>Led</code>, <code>LedRgb</code>, <code>Ffb</code> and <code>Seq</code>. Control numbers are in <code>Controls</code>: <code>Controls.Button16</code>, <code>Controls.Stick1X</code>. <code>OpenCapture</code>, <code>GetFrame</code> and <code>CloseCapture</code> exist, but the standard Runtime answers <code>capture_unavailable</code>.</p>
+<h2 id="signin">Player sign-in</h2>
+<table class="tbl">
+<thead>
+<tr>
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>RequireSignIn(ms)</code>, <code>Exo.RequireSignIn(appId)</code></td>
+<td>signs in if needed, gives your id for the player</td>
+</tr>
+<tr>
+<td><code>AccountId()</code>, <code>IsSignedIn()</code></td>
+<td>the id or <code>null</code>; ask without a server</td>
+</tr>
+<tr>
+<td><code>SignIn(openBrowser)</code>, <code>SignOut()</code></td>
+<td>start the sign-in; sign out</td>
+</tr>
+</tbody>
+</table>
+<h2 id="hid">Use it like a HID device</h2>
+<table class="tbl">
+<thead>
+<tr>
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>new HidAdapter(appId, ...)</code></td>
+<td>connect, sign in, start. Use it in a <code>using</code></td>
+</tr>
+<tr>
+<td><code>SetPayload(start, length)</code></td>
+<td>where your data sits in each report</td>
+</tr>
+<tr>
+<td><code>Write(report)</code>, <code>WriteNone()</code></td>
+<td>send your data, or nothing this frame</td>
+</tr>
+<tr>
+<td><code>Read(buffer, ms)</code></td>
+<td><a href="/pages/developers?view=dev-porting#layout">the 64-byte report</a></td>
+</tr>
+<tr>
+<td><code>ReadFeedback(ms)</code>, <code>ReadEvent</code></td>
+<td>the 384-byte record; the wait handle</td>
+</tr>
+<tr>
+<td><code>InstallGpc(source, slot)</code>, <code>Flush()</code></td>
+<td>install a script; drop waiting reports</td>
+</tr>
+<tr>
+<td><code>Reopen()</code>, <code>Cancel()</code></td>
+<td>connect again in place; wake every waiting read</td>
+</tr>
+</tbody>
+</table>
+<p><code>ZeroStick.Exo.T2py</code> has the t2py names: <code>T2.Init</code>, <code>T2.LastError</code>, <code>T2.PackValues</code>, <code>T2.Shutdown</code> and <code>Titan2</code>. Add <code>T2py.cs</code> to your project for them.</p>
+<p>Other functions: <code>Exo.EnsureReady(appId)</code>, <code>Exo.Version</code>, <code>Exo.OpenUrl(url)</code>.</p>
+<h2 id="errors">Errors</h2>
+<p>Everything throws an <code>ExoException</code>, with <code>Code</code>, <code>Message</code>, <code>Result</code> and <code>DataJson</code>. Below it: <code>RuntimeNotRunningException</code>, <code>SignInRequiredException</code>, <code>SignInCancelledException</code>, <code>SignInFailedException</code>, <code>AccountIdUnavailableException</code>, <code>SubscriptionRequiredException</code>, <code>AuxBusyException</code>, <code>NoSessionException</code>, <code>BadRequestException</code>, <code>LinkUnavailableException</code>, <code>LinkDownException</code>, <code>LinkTimeoutException</code>, <code>CoreErrorException</code>, <code>CompileErrorException</code>, <code>UnsupportedFormatException</code>, <code>CompilerUnavailableException</code>, <code>CaptureUnavailableException</code>, <code>ExoTimeoutException</code> and <code>ClosedException</code>. <a href="/pages/developers?view=dev-testing">Every code</a></p>
+<p>After <code>Dispose</code>, a client throws <code>ObjectDisposedException</code>.</p>
+<h2 id="threads">Threads</h2>
+<p>Use a client from any thread. Events arrive on the SDK's thread: use <code>Dispatcher.Invoke</code> or <code>Control.BeginInvoke</code> to touch your window. <code>Dispose</code> is safe while another thread is inside a call.</p>
+<p><strong>Not in C#:</strong> <code>exo_is_present</code> and the error fixes. Use <code>Call(&quot;status.get&quot;)</code> to see whether an EXO is connected, and <a href="/pages/developers?view=dev-testing">the table</a> for fixes.</p>
+<nav class="prevnext" aria-label="Previous and next page"><a class="pn prev" href="/pages/developers?view=dev-api-cpp"><small>Previous</small>C++</a><a class="pn next" href="/pages/developers?view=dev-api-gpc-gcv"><small>Next</small>GPC and GCV</a></nav></div></div>{% endraw %}

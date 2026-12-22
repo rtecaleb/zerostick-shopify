@@ -44,3 +44,24 @@
     });
   });
 })();
+
+/* a Copy button on every code box; it reads out "Copied" */
+(function () {
+  if (!navigator.clipboard) return;
+  document.querySelectorAll('.zsdd pre[data-copy]').forEach(function (p) {
+    var box = document.createElement('div'), b = document.createElement('button');
+    box.className = 'codebox';
+    p.parentNode.insertBefore(box, p);
+    box.appendChild(p);
+    b.type = 'button'; b.className = 'copy'; b.textContent = 'Copy';
+    b.setAttribute('aria-label', 'Copy ' + (p.getAttribute('data-file') || 'this code'));
+    b.setAttribute('aria-live', 'polite');
+    b.addEventListener('click', function () {
+      navigator.clipboard.writeText(p.textContent).then(function () {
+        b.textContent = 'Copied'; b.classList.add('ok');
+        setTimeout(function () { b.textContent = 'Copy'; b.classList.remove('ok'); }, 1600);
+      }, function () { b.textContent = 'Press Ctrl+C'; getSelection().selectAllChildren(p); });
+    });
+    box.appendChild(b);
+  });
+})();

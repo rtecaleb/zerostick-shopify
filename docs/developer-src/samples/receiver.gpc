@@ -1,0 +1,16 @@
+// Reads five bytes a frame from the program on your PC:
+// byte 0 = found, bytes 1-2 = dx, bytes 3-4 = dy (big-endian int16, -100..100).
+int found;
+int16 dx, dy;
+
+main {
+    if (gcv_ready()) {                  // a new frame of data arrived
+        found = gcv_read(0);
+        gcv_read(1, &dx);
+        gcv_read(3, &dy);
+    }
+    if (found && get_actual(BUTTON_8)) {        // only while the player holds L2 / LT
+        set_val(STICK_1_X, clamp(get_actual(STICK_1_X) + (fix32)dx * 0.3, -100.0, 100.0));
+        set_val(STICK_1_Y, clamp(get_actual(STICK_1_Y) + (fix32)dy * 0.3, -100.0, 100.0));
+    }
+}

@@ -1,386 +1,63 @@
-{% raw %}<main id="top">
-  <div class="wrap hero">
-    <p class="eyebrow">For script and computer-vision developers</p>
-    <h1>Your GPC product, <em>on the EXO too.</em></h1>
-    <p class="lede">The ZeroStick EXO runs GPC scripts and GCV-style computer-vision programs, most of them without changes.
-      You keep one version of your product, your customers and your income. We give you the tools and stay out of the way.</p>
-    <p class="zsdd-compat">Compatible with most GPC scripts written for the Titan Two<a href="#zsdd-fn" class="zsdd-fnref" aria-label="footnote">*</a></p>
-<div class="cta">
-      <a class="btn primary" href="/pages/developers?view=dev-add-exo">Add EXO support in 5 minutes</a>
-      <a class="btn ghost" href="/pages/developers?view=dev-why-exo">Why support the EXO</a>
-      <a class="btn ghost" href="/pages/developers?view=dev-porting">Read the porting guide</a>
-    </div>
-
-    <div class="stats" role="list">
-      <div class="stat" role="listitem"><b>174 / 174</b><span>reports identical in our GPC timing tests</span></div>
-      <div class="stat" role="listitem"><b>113 / 113</b><span>published GPC2 built-ins compile</span></div>
-      <div class="stat" role="listitem"><b>417 / 417</b><span>CV frames pixel-identical in EXO Studio</span></div>
-      <div class="stat" role="listitem"><b>0%</b><span>taken from your sales. No store, no cut.</span></div>
-    </div>
-  </div>
-
-  <!-- What the EXO is -->
-  <section class="s" id="what">
-    <div class="wrap">
-      <h2>What the EXO is, for a developer</h2>
-      <p class="sub">The ZeroStick EXO is a cross-console controller adapter, built first for players who need gaming to ask less of their hands.
-        For you, it is three things.</p>
-      <div class="grid g3">
-        <div class="card">
-          <span class="tag ac">On the device</span>
-          <h3>A GPC engine</h3>
-          <p><code>main</code> runs every millisecond. Each config holds 8 script slots, and a player keeps as many configs as fit in 6 MB of storage.</p>
-        </div>
-        <div class="card">
-          <span class="tag ac">On the PC</span>
-          <h3>EXO Studio, free</h3>
-          <p>Write, compile, simulate and debug GPC, and run GCV Python programs against a capture card or the screen.</p>
-        </div>
-        <div class="card">
-          <span class="tag ac">In your own app</span>
-          <h3>The EXO SDK</h3>
-          <p>Python, JavaScript/TypeScript, C, C++ and C#. Run your <code>GCVWorker</code>, send input and start a slot. Players sign in with their EXO account.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Parity -->
-  <section class="s" id="parity">
-    <div class="wrap">
-      <h2>Your GPC scripts run the same</h2>
-      <p class="sub">"The same" is measured, not read from a manual. We run a self-checking test script on real reference hardware and on a real EXO,
-        record what each one sends over USB, and compare the two report by report.</p>
-
-      <div class="scroll">
-      <table class="tbl">
-        <thead><tr><th>Test suite</th><th>What it covers</th><th>Real EXO vs reference hardware</th></tr></thead>
-        <tbody>
-          <tr><td>v1</td><td>Values, maths, the 1 ms loop</td><td class="n">50 / 50 identical</td></tr>
-          <tr><td>v2</td><td>Combos, <code>wait</code>, <code>call</code>, events, timing rules</td><td class="n">54 / 54 identical</td></tr>
-          <tr><td>v3</td><td>Every value in about 0.01 steps, read-backs, trig and <code>pow</code>, 8 timing scenarios</td><td class="n">70 / 70 identical</td></tr>
-          <tr class="tot"><td><b>Total</b></td><td>&nbsp;</td><td class="n">174 / 174 identical, 0 different</td></tr>
-          <tr class="pend"><td>v4</td><td>Stick sweeps, response curves, more wait/combo/event timing</td><td class="n"><span class="tag wait" style="margin:0">Pending</span></td></tr>
-        </tbody>
-      </table>
-      </div>
-
-      <div class="grid g2" style="margin-top:14px">
-        <div class="card">
-          <span class="tag ok">Measured</span>
-          <h3>What that means in practice</h3>
-          <p>Combos run before <code>main</code> in each loop. <code>wait(0)</code> is one loop. <code>call()</code> comes back two loops after its combo ends.
-             <code>sin</code>, <code>cos</code>, <code>tan</code>, <code>atan2</code> and <code>pow</code> give the reference hardware's exact bits.
-             A stick value becomes the same output byte the reference hardware sends.</p>
-        </div>
-        <div class="card">
-          <span class="tag wait">Still open</span>
-          <h3>What we have not measured yet</h3>
-          <p>The v4 suite on real reference hardware. <code>asin</code>, <code>acos</code>, <code>exp</code>, <code>log</code> and <code>atan2(0,0)</code>.
-             Seven built-ins compile but do nothing, because the EXO has no matching hardware
-             (for example <code>device_poweroff</code> and <code>display_overlay</code>).</p>
-        </div>
-      </div>
-
-      <details class="help">
-        <summary>How the comparison works</summary>
-        <div class="body"><ul>
-          <li>v3 sent 72 reports; Windows dropped 2 on the reference side, so 70 were compared. None differed.</li>
-          <li>97 of 100 compile tests answer exactly as standard Two's own compiler does. The other 3 differ on purpose (below).</li>
-          <li>The test scripts were written by us. They are not anyone's commercial product.</li>
-          <li>The work is clean-room: built from public documentation and by measuring GPC2 hardware we own from the outside. No third-party code, firmware or files were copied or decompiled.</li>
-        </ul></div>
-      </details>
-    </div>
-  </section>
-
-  <!-- Bigger -->
-  <section class="s" id="bigger">
-    <div class="wrap">
-      <h2>More room on the EXO</h2>
-      <p class="sub">Where other GPC2 hardware accepts something, the EXO matches it. Where other GPC2 hardware refuses something, the EXO accepts it and flags the line
-        as "not portable to other GPC2 devices" instead of failing. Your file stays the same; you get headroom if you want it.</p>
-      <div class="scroll">
-      <table class="tbl">
-        <thead><tr><th>&nbsp;</th><th>GPC2 hardware</th><th>ZeroStick EXO</th></tr></thead>
-        <tbody>
-          <tr><td>Script variables</td><td>1 KB static + 1 KB dynamic (we measured this)</td><td>A <b>24 KB</b> block for the whole running script: variables, stacks, the screen and the VM</td></tr>
-          <tr><td>Bytecode per script</td><td>Not measured by us</td><td>Up to <b>1 MB</b>; macros up to 256 KB</td></tr>
-          <tr><td>Script slots</td><td>9</td><td><b>8 in every config</b>, and as many configs as fit in 6 MB</td></tr>
-          <tr><td>Persistent memory</td><td>128 bytes a slot</td><td>The same 128 bytes a slot, kept with the config</td></tr>
-          <tr><td>Language</td><td>GPC2</td><td>GPC2, plus 2-D arrays, <code>enum</code>, <code>for (int i ...)</code> and more. GPC1 scripts also run</td></tr>
-          <tr><td>Computer vision</td><td>Python on a PC</td><td>The same Python on a PC, <b>plus</b> built-in CV on the device (see below)</td></tr>
-        </tbody>
-      </table>
-      </div>
-      <details class="help">
-        <summary>Behaviour worth knowing before you test</summary>
-        <div class="body"><ul>
-          <li>Nothing caps a script's output. Values go out as written, as on other GPC2 hardware. If you want limits, write them.</li>
-          <li>On a PC, the EXO appears as an Xbox (XInput) controller, so a few PlayStation-only controls have nowhere to go. On a console it is that console's controller.</li>
-          <li><code>macro_rec</code> does nothing on the device; record macros in EXO Studio.</li>
-          <li>Three things differ on purpose and do not come up in normal scripts: <code>&amp;Combo</code> as a pointer, a combo's bytes past <code>[3]</code>, and <code>printf("%s")</code> of a literal (the EXO prints the text).</li>
-        </ul></div>
-      </details>
-    </div>
-  </section>
-
-  <!-- CV -->
-  <section class="s" id="cv">
-    <div class="wrap">
-      <h2>GCV programs stay on the PC</h2>
-      <p class="sub">Your <code>GCVWorker</code> class, its <code>process(frame)</code> and its 255 bytes of <code>gcvdata</code> are unchanged.
-        The GPC side reads them with the same <code>gcv_ready()</code> and <code>gcv_read()</code>.</p>
-      <div class="grid g3">
-        <div class="card">
-          <span class="tag ok">Route A</span>
-          <h3>EXO Studio</h3>
-          <p>The player opens your <code>.py</code>; Studio finds the <code>.gpc</code> beside it. It bundles the same Python 3.8, OpenCV 4.2 and NumPy, and <code>import gtuner</code> works.
-             You change nothing.</p>
-        </div>
-        <div class="card">
-          <span class="tag ok">Route B</span>
-          <h3>Your own app</h3>
-          <p>Python: three to five lines, <code>exo.run_gcv(GCVWorker, app_id=...)</code>. Or C / C++ with no Python at all (below).
-             Your UI, your licence check, your packaging.</p>
-        </div>
-        <div class="card">
-          <span class="tag wait">Not today</span>
-          <h3>Your code on the device</h3>
-          <p>The EXO does its own CV on the device (colour-tracking aim help, weapon readers that switch configs, timing assists), set up as data in a config.
-             It does not run third-party Python. That may come later; it is not decided.</p>
-        </div>
-      </div>
-      <div class="card promise" style="margin-top:14px">
-        <span class="tag ac">No Python required</span>
-        <h3>A CV pipeline in 100% C or C++</h3>
-        <p>Grab frames with the capture code you already use, run your own C or C++ vision on them, and <code>exo_send_gcv</code> /
-           <code>send_gcv</code> passes up to 255 bytes a frame to your GPC script on the EXO. The script reads them with the same
-           <code>gcv_ready()</code> and <code>gcv_read()</code> it already uses with GCV, so it runs unchanged. You can also send controller values
-           straight from your program. See the C and C++ tabs under <a href="#start">Get started</a> and <a href="/pages/developers?view=dev-capture-cv">Capture &amp; CV pipeline</a>.</p>
-        <p>Already drive a GPC device from C or C++ with t2py-style calls (<code>sendgvc</code>)? <code>exo_t2.h</code> and <code>exo_t2.hpp</code> keep the same calls:
-           <a href="/pages/developers?view=dev-porting#pc-programs">Porting: PC programs</a>.</p>
-      </div>
-      <details class="help">
-        <summary>What "pixel-identical" means here</summary>
-        <div class="body"><p style="margin:0">19 test scripts over 3 sets of frames, 417 frames in all, gave the same pixels and the same <code>gcvdata</code> bytes in EXO Studio as in a
-          reference host built to run GCV scripts the standard way. It is a comparison against that reference host, not a recording from any third-party software.</p></div>
-      </details>
-    </div>
-  </section>
-
-  <!-- Accounts -->
-  <section class="s" id="accounts">
-    <div class="wrap">
-      <h2>EXO accounts: required, and your customers stay yours</h2>
-      <p class="sub">A PC program that drives the EXO needs the player signed in to their EXO account, the same rule as EXO Studio.
-        The EXO sign-in library handles it in one call and gives you an id for that player. That is all we hand over.</p>
-      <div class="grid g2">
-        <div>
-          <div class="codehead"><span>JavaScript / TypeScript</span><span>@zerostick/exo/signin</span></div>
-<pre><span class="k">import</span> { createAccountGate } <span class="k">from</span> <span class="s">"@zerostick/exo/signin"</span>;
-
-<span class="k">const</span> gate = <span class="k">await</span> createAccountGate({
-  appId: <span class="s">"com.yourstudio.product"</span>, appName: <span class="s">"Product"</span> });
-<span class="k">const</span> accountId = <span class="k">await</span> gate.requireSignIn();
-<span class="c">// "exo1_..." - map it to your own licence records</span></pre>
-          <div class="codehead" style="margin-top:14px"><span>Python</span><span>exo.signin</span></div>
-<pre><span class="k">from</span> exo <span class="k">import</span> signin
-account_id = signin.require_sign_in(<span class="s">"com.yourstudio.product"</span>, <span class="s">"Product"</span>)</pre>
-          <p style="color:var(--muted);font-size:14px;margin:10px 0 0">C and C++: <code>exo_require_sign_in()</code> / <code>require_sign_in()</code> do the same (<a href="/pages/developers?view=dev-sign-in#c">Sign-in</a>). The EXO Runtime itself refuses a program that skips it. Every step: <a href="/pages/developers?view=dev-sign-in">Sign-in &amp; accounts</a>.</p>
-        </div>
-        <div class="card">
-          <ul class="ticks">
-            <li><b>An opaque id, per developer.</b> <code>exo1_</code> plus 32 characters, stable for your app, different for every other developer. It cannot be turned back into an email.</li>
-            <li><b>Never a password, token or email.</b> Your program does not see them.</li>
-            <li><b>Your licences, your payments.</b> Sell however you sell today. We take no cut and run no store.</li>
-            <li><b>Not a lock.</b> The id is an identifier, not proof of identity; keep your real licence checks on your side.</li>
-            <li><b>Players never need an account to use the EXO itself</b>, its phone app, GPC scripts or on-device CV. The account is for PC programs that drive the EXO.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Trusted devs + promises -->
-  <section class="s" id="trusted">
-    <div class="wrap">
-      <div class="grid g2">
-        <div class="card">
-          <span class="tag ac">Trusted Developers</span>
-          <h2 style="font-size:26px">A directory, not a marketplace</h2>
-          <p>EXO Studio has a Trusted Developers list: your name, what you make, and links to your website and Discord. Nothing more.
-             No checkout, no ratings, no fees. We review every developer listed and add them by hand.</p>
-          <p><a href="/pages/developers?view=dev-support#apply">Ask to be listed</a></p>
-        </div>
-        <div class="card promise">
-          <span class="tag ac">Our promises to you</span>
-          <h2 style="font-size:26px">No kill switch. Ever.</h2>
-          <ul class="ticks">
-            <li>Nothing on our servers can disable, revoke, wipe or force-update your program or a player's EXO.</li>
-            <li>Scripts that run today keep running on new firmware. Any difference from the reference behaviour we find later is fixed toward the reference behaviour.</li>
-            <li>The Runtime API is version 1 and frozen: changes only add.</li>
-            <li>Account ids are made one fixed way and will not change under you.</li>
-            <li>The device stays free: the EXO, its phone app, GPC scripts and on-device CV need no account and no subscription. PC programs driving the EXO are free today.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Get started -->
-  <section class="s" id="start">
-    <div class="wrap">
-      <h2>Get started in about ten minutes</h2>
-      <p class="sub">You need a ZeroStick EXO, a controller, a Windows PC with EXO Studio (free) and, for CV, a capture card or the screen you play on.</p>
-      <div class="grid g2">
-        <ol class="steps">
-          <li><h3>Open your <code>.gpc</code> in EXO Studio</h3><p>The badge should read <b>Runs on both</b>. Any listed lines are extras only the EXO accepts.</p></li>
-          <li><h3>Install it in a slot</h3><p>Pick a config and a slot from 1 to 8, from Studio or the EXO phone app.</p></li>
-          <li><h3>For a GCV pair, open the <code>.py</code></h3><p>Keep <code>name.py</code> and <code>name.gpc</code> in one folder, open it in Studio's Vision tab and choose the capture source.</p></li>
-          <li><h3>Turn on EXO Studio mode and play</h3><p>The player switches it on in the EXO app. Use Record, Replay and <b>Data to the Core</b> to see your bytes the way the GPC reads them.</p></li>
-        </ol>
-        <div>
-          <div class="codehead"><span>Your own PC app: capture, your CV, data to the GPC script</span><span>EXO SDK</span></div>
-<div class="tabs" data-tabs><div class="tablist" role="tablist" aria-label="Language"><button type="button" role="tab" id="tab-sample-python" aria-controls="panel-sample-python" aria-selected="true" tabindex="0">Python</button><button type="button" role="tab" id="tab-sample-c" aria-controls="panel-sample-c" aria-selected="false" tabindex="-1">C</button><button type="button" role="tab" id="tab-sample-cpp" aria-controls="panel-sample-cpp" aria-selected="false" tabindex="-1">C++</button></div><div class="tabpanel" role="tabpanel" id="panel-sample-python" aria-labelledby="tab-sample-python" tabindex="0"><pre data-file="cv_python.py"><span class="k">import</span> time
-
-<span class="k">import</span> cv2                      <span class="c"># your own capture, as you use it today</span>
-<span class="k">import</span> exo
-<span class="k">from</span> exo <span class="k">import</span> signin
-<span class="k">from</span> my_script <span class="k">import</span> GCVWorker  <span class="c"># the unchanged GCV-style worker</span>
-
-APP_ID = <span class="s">"com.you.product"</span>
-
-
-<span class="k">def</span> my_frames(device=0):
-    <span class="s">""</span><span class="s">"(frame, capture time in ns) pairs, as run_gcv expects."</span><span class="s">""</span>
-    cam = cv2.VideoCapture(device)
-    <span class="k">while</span> <span class="k">True</span>:
-        ok, frame = cam.read()
-        <span class="k">if</span> <span class="k">not</span> ok:
-            <span class="k">return</span>
-        <span class="k">yield</span> frame, time.perf_counter_ns()
-
-
-signin.require_sign_in(APP_ID, <span class="s">"Product"</span>)            <span class="c"># required</span>
-r = exo.ensure_ready(app_id=APP_ID, app_name=<span class="s">"Product"</span>)
-<span class="k">if</span> r:
-    stats = exo.run_gcv(GCVWorker, app_id=APP_ID, frames=my_frames())
-    <span class="k">print</span>(stats.summary())
-<span class="k">else</span>:
-    <span class="k">print</span>(r.message)</pre></div><div class="tabpanel" role="tabpanel" id="panel-sample-c" aria-labelledby="tab-sample-c" tabindex="0" hidden><pre data-file="cv_c.c"><span class="k">#include</span> <span class="s">&lt;stdint.h&gt;</span>
-<span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
-<span class="k">#include</span> <span class="s">"exo.h"</span>
-
-<span class="c">/* Yours: grab a frame with the capture code you use today, and your own
- * vision code. Return 1 when you found something. */</span>
-<span class="k">int</span> my_grab_frame(<span class="k">uint8_t</span> **bgr, <span class="k">int</span> *w, <span class="k">int</span> *h);
-<span class="k">int</span> my_find_target(<span class="k">const</span> <span class="k">uint8_t</span> *bgr, <span class="k">int</span> w, <span class="k">int</span> h, <span class="k">int</span> *dx, <span class="k">int</span> *dy);
-
-<span class="c">/* gcv_read() reads big-endian: put each value in that order. */</span>
-<span class="k">static</span> <span class="k">void</span> put_i16(<span class="k">uint8_t</span> *p, <span class="k">int</span> v)
-{
-    p[0] = (<span class="k">uint8_t</span>)((v &gt;&gt; 8) &amp; 0xFF);
-    p[1] = (<span class="k">uint8_t</span>)(v &amp; 0xFF);
-}
-
-<span class="k">int</span> main(<span class="k">void</span>)
-{
-    exo_client *c;
-    <span class="k">char</span> account_id[EXO_ACCOUNT_ID_SIZE];
-    exo_ready r = { 0 };
-    r.size = <span class="k">sizeof</span> r;
-
-    <span class="k">if</span> (exo_connect(<span class="s">"com.you.product"</span>, <span class="s">"Product"</span>, <span class="s">"1.0"</span>, &amp;c) != EXO_OK) {
-        puts(exo_last_error());
-        <span class="k">return</span> 1;
-    }
-    <span class="k">if</span> (exo_require_sign_in(c, <span class="k">NULL</span>, 0, account_id, <span class="k">sizeof</span> account_id) != EXO_OK
-        || exo_ensure_ready(c, <span class="k">NULL</span>, 1, 900000, &amp;r) != EXO_OK
-        || exo_start(c) != EXO_OK) {
-        puts(r.message[0] ? r.message : exo_last_error());
-        exo_close(c);
-        <span class="k">return</span> 1;
-    }
-    exo_run_gpc_slot(c, 1);              <span class="c">/* your unchanged .gpc, slot 1 */</span>
-    <span class="k">for</span> (;;) {
-        <span class="k">uint8_t</span> *bgr, data[5];
-        <span class="k">int</span> w, h, dx, dy;
-        <span class="k">if</span> (!my_grab_frame(&amp;bgr, &amp;w, &amp;h)) <span class="k">break</span>;
-        <span class="k">if</span> (my_find_target(bgr, w, h, &amp;dx, &amp;dy)) {
-            data[0] = 1;                 <span class="c">/* gcv_read(0) : found   */</span>
-            put_i16(data + 1, dx);       <span class="c">/* gcv_read(1, &amp;int16)   */</span>
-            put_i16(data + 3, dy);       <span class="c">/* gcv_read(3, &amp;int16)   */</span>
-            exo_send_gcv(c, data, <span class="k">sizeof</span> data);
-        } <span class="k">else</span> {
-            exo_send_gcv(c, <span class="k">NULL</span>, 0);    <span class="c">/* nothing this frame    */</span>
-        }
-    }
-    exo_release(c);
-    exo_stop(c);
-    exo_close(c);
-    <span class="k">return</span> 0;
-}</pre></div><div class="tabpanel" role="tabpanel" id="panel-sample-cpp" aria-labelledby="tab-sample-cpp" tabindex="0" hidden><pre data-file="cv_cpp.cpp"><span class="k">#include</span> <span class="s">&lt;cstdint&gt;</span>
-<span class="k">#include</span> <span class="s">&lt;cstdio&gt;</span>
-<span class="k">#include</span> &lt;<span class="k">optional</span>&gt;
-<span class="k">#include</span> &lt;<span class="k">vector</span>&gt;
-<span class="k">#include</span> <span class="s">"exo.hpp"</span>
-
-<span class="c">// Yours: your capture (what you use today) and your own C++ vision.</span>
-<span class="k">struct</span> MyFrame { <span class="k">std</span>::<span class="k">vector</span>&lt;uint8_t&gt; bgr; <span class="k">int</span> w = 0, h = 0; };
-<span class="k">std</span>::<span class="k">optional</span>&lt;MyFrame&gt; my_grab_frame();
-<span class="c">// up to 255 bytes, big-endian, as your GPC script's gcv_read() expects;</span>
-<span class="c">// std::nullopt = nothing this frame</span>
-<span class="k">std</span>::<span class="k">optional</span>&lt;<span class="k">std</span>::<span class="k">vector</span>&lt;uint8_t&gt;&gt; my_find_target(<span class="k">const</span> MyFrame&amp; f);
-
-<span class="k">int</span> main()
-{
-    <span class="k">try</span> {
-        exo::Client c(<span class="s">"com.you.product"</span>, <span class="s">"Product"</span>, <span class="s">"1.0"</span>);
-        <span class="k">std</span>::<span class="k">string</span> id = c.require_sign_in();     <span class="c">// EXO account: required</span>
-        <span class="k">if</span> (<span class="k">auto</span> r = c.ensure_ready(); !r) {
-            <span class="k">std</span>::printf(<span class="s">"%s\n"</span>, r.message.c_str());
-            <span class="k">return</span> 1;
-        }
-        c.start();
-        c.run_gpc_slot(1);                        <span class="c">// your unchanged .gpc</span>
-        <span class="k">while</span> (<span class="k">auto</span> f = my_grab_frame())
-            c.send_gcv(my_find_target(*f));       <span class="c">// gcv_ready() / gcv_read()</span>
-        c.release();
-        c.stop();
-    } <span class="k">catch</span> (<span class="k">const</span> exo::ExoError&amp; e) {
-        <span class="k">std</span>::printf(<span class="s">"%s\n"</span>, e.what());
-        <span class="k">return</span> 1;
-    }
-    <span class="k">return</span> 0;
-}</pre></div></div><p class="note">C and C++: ship <code>exo.dll</code>, include <code>exo.h</code> or the header-only <code>exo.hpp</code>; no Python in your program or installer. The GPC partner script is on <a href="/pages/developers?view=dev-capture-cv">Capture &amp; CV pipeline</a>.</p>
-          <div class="card" style="margin-top:14px">
-            <h3>Documentation</h3>
-            <ul class="ticks">
-              <li><a href="/pages/developers?view=dev-quickstart">Quick start: Python, C, C++, JavaScript</a></li>
-              <li><a href="/pages/developers?view=dev-porting">Porting your scripts: scripts, CV programs, PC programs</a></li>
-              <li><a href="/pages/developers?view=dev-sign-in">Sign-in &amp; accounts</a></li>
-              <li><a href="/pages/developers?view=dev-capture-cv">Capture &amp; CV pipeline</a></li>
-              <li><a href="/pages/developers?view=dev-api-c">API reference: Python, C, C++, JavaScript, GPC &amp; GCV</a></li>
-              <li><a href="/pages/developers?view=dev-packaging">Packaging</a>, <a href="/pages/developers?view=dev-testing">testing</a> and <a href="/pages/developers?view=dev-downloads">downloads</a></li>
-              <li>EXO Studio download: available at launch</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Contact -->
-  <section class="s" id="contact">
-    <div class="wrap">
-      <div class="card promise" style="text-align:center;padding:40px 24px">
-        <h2>Bringing a product over?</h2>
-        <p class="sub" style="margin:0 auto 24px">Tell us what you make. We will help you test it on the EXO and, if you would like, consider you for the Trusted Developers list.</p>
-        <div class="cta" style="justify-content:center">
-          <a class="btn primary" href="/pages/developers?view=dev-support#apply">Apply as a developer</a>
-        </div>
-      </div>
-    </div>
-  </section>
-</main>{% endraw %}
+{% raw %}<div id="top"><div class="wrap hero">
+<p class="eyebrow">EXO for developers</p>
+<h1>Build programs that <em>drive a console.</em></h1>
+<p class="lede">Your program on the PC, the player's own controller, and the ZeroStick EXO between them and the console. Write a script, a vision program, an accessibility tool or a full app. Any controller, any language, your own business.</p>
+<p class="zsdd-compat">Compatible with most GPC scripts written for the Titan Two<a href="#zsdd-fn" class="zsdd-fnref" aria-label="footnote">*</a></p>
+<div class="cta"><a class="btn primary" href="/pages/developers?view=dev-quickstart">Your first program, in ten minutes</a><a class="btn ghost" href="/pages/developers?view=dev-add-exo">Add EXO to a program you have</a></div>
+<div class="stats" role="list">
+<div class="stat" role="listitem"><b>5 languages</b><span>Python, JavaScript, C, C++ and C#</span></div>
+<div class="stat" role="listitem"><b>No EXO needed</b><span>a simulated EXO runs on your PC while you build</span></div>
+<div class="stat" role="listitem"><b>One call</b><span>signs the player in. You write no account code.</span></div>
+<div class="stat" role="listitem"><b>No cut</b><span>your price, your site, your customers</span></div>
+</div>
+</div>
+<section class="s" id="how"><div class="wrap">
+<h2>How it fits together</h2>
+<p class="sub">Your program talks to the EXO Runtime, a small free program on the player's PC. The Runtime talks to the EXO. You never touch a cable, a port or a password.</p>
+<figure class="zsdd-dia"><div class="flowname">Playing</div><ol class="flow"><li><b>Controller</b><span>any the player likes</span></li><li class="hot"><b>EXO</b><span>runs scripts</span></li><li><b>Console</b><span>sees its own controller</span></li></ol><div class="flowname">With your program</div><ol class="flow"><li class="you"><b>Your program</b><span>on the player's PC</span></li><li><b>EXO Runtime</b><span>shows the sign-in</span></li><li class="hot"><b>EXO</b><span>adds your input to the player's</span></li></ol><figcaption>The player's controller always reaches the console through the EXO, with or without your program.</figcaption></figure>
+</div></section>
+<section class="s" id="build"><div class="wrap">
+<h2>What you can build</h2>
+<p class="sub">Three kinds of program. Mix them as you like.</p>
+<div class="grid g3">
+<div class="card"><span class="tag ac">On the EXO</span><h3>GPC scripts</h3><p>Small programs that run on the EXO itself, a thousand times a second. They read the controller and change what the console gets. They keep working with the PC off.</p><p><a href="/pages/developers?view=dev-capture-cv#gpc">Write a script</a></p></div>
+<div class="card"><span class="tag ac">On the PC</span><h3>Computer vision</h3><p>Your Python looks at the game's picture and sends up to 255 bytes a frame to a script on the EXO. Write and test both halves in EXO Studio.</p><p><a href="/pages/developers?view=dev-capture-cv">Scripts and computer vision</a></p></div>
+<div class="card"><span class="tag ac">Your own app</span><h3>Programs with the EXO SDK</h3><p>Send input, install scripts, send vision data and read the controller back, from a program with your name on it.</p><p><a href="/pages/developers?view=dev-quickstart">Your first program</a></p></div>
+</div>
+</div></section>
+<section class="s" id="why"><div class="wrap">
+<h2>Why build for the EXO</h2>
+<div class="grid g2">
+<div class="card"><h3>Keep one version</h3><p>GPC scripts, GCV-style workers and HID programs carry over with few changes, often one line. One program can drive the EXO and the device you support today.</p><p><a href="/pages/developers?view=dev-porting">Porting guide</a></p></div>
+<div class="card"><h3>The same timing</h3><p>We ran self-checking scripts on a real EXO and on the reference GPC2 hardware and compared every report: 174 of 174 were the same. <a href="/pages/developers?view=dev-capture-cv#measured">What was measured</a></p></div>
+<div class="card"><h3>Your customers stay yours</h3><p>Sell where you like, protect your code how you like. We run no store and take no cut. The sign-in gives you an id for each player and nothing else.</p></div>
+<div class="card"><h3>Useful to more people</h3><p>EXO players include people with limited hand movement. Tools that ask for fewer presses or less precision are what the EXO was made for.</p></div>
+</div>
+</div></section>
+<section class="s" id="promises"><div class="wrap">
+<h2>What we promise</h2>
+<div class="card promise">
+<ul class="ticks">
+<li><b>No kill switch.</b> Nothing in the Runtime or on our servers can turn your program off, slow it down or refuse it by name.</li>
+<li><b>No permission needed.</b> No key, review or fee to publish.</li>
+<li><b>The Runtime API is frozen.</b> Within version 1 we only add. A program you ship today keeps its calls.</li>
+<li><b>The EXO works without a PC.</b> Players need no subscription, and no account to play. PC programs need one free sign-in.</li>
+</ul>
+</div>
+</div></section>
+<section class="s" id="docs"><div class="wrap">
+<h2>Find your page</h2>
+<div class="grid g3 docs">
+<a class="card" href="/pages/developers?view=dev-quickstart"><h3>Your first program</h3><p>Hold a button on the console from Python, JavaScript, C, C++ or C#.</p></a>
+<a class="card" href="/pages/developer-tutorial"><h3>A complete program</h3><p>Vision data, a script, the controller read back, and a clean restart.</p></a>
+<a class="card" href="/pages/developers?view=dev-test-without-exo"><h3>Test without an EXO</h3><p>The simulated EXO, step by step.</p></a>
+<a class="card" href="/pages/developers?view=dev-sign-in"><h3>Player sign-in</h3><p>What the player sees and what you get.</p></a>
+<a class="card" href="/pages/developers?view=dev-capture-cv"><h3>Scripts and computer vision</h3><p>GPC, GCV and EXO Studio's tools for both.</p></a>
+<a class="card" href="/pages/developers?view=dev-porting"><h3>Porting guide</h3><p>From HID code, a bridge class or a GCV worker.</p></a>
+<a class="card" href="/pages/developers?view=dev-testing"><h3>Errors and reconnecting</h3><p>Every error code with its fix.</p></a>
+<a class="card" href="/pages/developers?view=dev-packaging"><h3>Packaging and publishing</h3><p>What to ship and what players install.</p></a>
+<a class="card" href="/pages/developers?view=dev-downloads"><h3>Downloads</h3><p>The Runtime, the SDK and the tools.</p></a>
+</div>
+<p style="margin-top:22px">Reference: <a href="/pages/developers?view=dev-api-python">Python</a>, <a href="/pages/developers?view=dev-api-js">JavaScript</a>, <a href="/pages/developers?view=dev-api-c">C</a>, <a href="/pages/developers?view=dev-api-cpp">C++</a>, <a href="/pages/developers?view=dev-api-csharp">C#</a>, <a href="/pages/developers?view=dev-api-gpc-gcv">GPC and GCV</a>. Listed developers: <a href="/pages/trusted-developers">Trusted Developers</a>.</p>
+</div></section>
+</div>{% endraw %}

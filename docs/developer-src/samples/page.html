@@ -1,0 +1,22 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Hello EXO</title>
+<button id="press">Press A</button>
+<p id="says">Not connected</p>
+<script type="module">
+  import { connect, ensureReady, BUTTON_16 } from "/node_modules/@zerostick/exo/src/exo.js";
+
+  const says = (text) => { document.getElementById("says").textContent = text; };
+  document.getElementById("press").onclick = async () => {
+    try {
+      const c = await connect({ appId: "com.example.page", appName: "Hello page" });
+      const ready = await ensureReady({ client: c });
+      if (!ready.ready) { says(ready.message); c.close(); return; }
+      await c.start();
+      c.sendInput({ [BUTTON_16]: 100 });
+      setTimeout(async () => { await c.release(); await c.stop(); c.close(); says("done"); }, 500);
+    } catch (e) {
+      says(e.message);
+    }
+  };
+</script>

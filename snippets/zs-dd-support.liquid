@@ -1,34 +1,31 @@
-{% raw %}<div class="wrap wide doc"><aside><details class="sidenav" open><summary>Developer docs</summary><nav aria-label="Developer docs"><ul><li><a href="/pages/developers">Overview</a></li><li><a href="/pages/developers?view=dev-add-exo">Add EXO in 5 minutes</a></li><li><a href="/pages/developers?view=dev-why-exo">Why support the EXO</a></li><li><a href="/pages/developers?view=dev-quickstart">Quick start</a></li><li><a href="/pages/developer-tutorial">Tutorial</a></li><li><a href="/pages/developers?view=dev-porting">Porting your scripts</a></li><li><a href="/pages/developers?view=dev-sign-in">Sign-in &amp; accounts</a></li><li><a href="/pages/developers?view=dev-capture-cv">Capture &amp; CV pipeline</a></li><li><a href="/pages/developers?view=dev-api-python">API: Python</a></li><li><a href="/pages/developers?view=dev-api-c">API: C</a></li><li><a href="/pages/developers?view=dev-api-cpp">API: C++</a></li><li><a href="/pages/developers?view=dev-api-js">API: JavaScript</a></li><li><a href="/pages/developers?view=dev-api-gpc-gcv">API: GPC &amp; GCV</a></li><li><a href="/pages/developers?view=dev-packaging">Packaging &amp; distribution</a></li><li><a href="/pages/developers?view=dev-testing">Testing &amp; troubleshooting</a></li><li><a href="/pages/developers?view=dev-test-without-exo">Simulator: test without an EXO</a></li><li><a href="/pages/developers?view=dev-downloads">Downloads &amp; versions</a></li><li><a href="/pages/developers?view=dev-support" aria-current="page">Support &amp; apply</a></li><li><a href="/pages/trusted-developers">Trusted Developers</a></li></ul></nav></details></aside><main id="top" class="prose"><p class="crumb"><a href="/pages/developers">Developers</a> / Docs</p><h1>Support and applying</h1><h2 id="help">Getting help</h2>
+{% raw %}<div class="wrap wide doc"><aside><details class="sidenav" open><summary>Developer pages</summary><nav aria-label="Developer pages"><ul class="top"><li><b>Start here</b><ul><li><a href="/pages/developers">Overview</a></li><li><a href="/pages/developers?view=dev-quickstart">Your first program</a></li><li><a href="/pages/developer-tutorial">A complete program</a></li><li><a href="/pages/developers?view=dev-test-without-exo">Test without an EXO</a></li><li><a href="/pages/developers?view=dev-sign-in">Player sign-in</a></li></ul></li><li><b>Build</b><ul><li><a href="/pages/developers?view=dev-capture-cv">Scripts and computer vision</a></li><li><a href="/pages/developers?view=dev-add-exo">Add EXO to your program</a></li><li><a href="/pages/developers?view=dev-porting">Porting guide</a></li><li><a href="/pages/developers?view=dev-testing">Errors and reconnecting</a></li><li><a href="/pages/developers?view=dev-packaging">Packaging and publishing</a></li></ul></li><li><b>Reference</b><ul><li><a href="/pages/developers?view=dev-api-python">Python</a></li><li><a href="/pages/developers?view=dev-api-js">JavaScript</a></li><li><a href="/pages/developers?view=dev-api-c">C</a></li><li><a href="/pages/developers?view=dev-api-cpp">C++</a></li><li><a href="/pages/developers?view=dev-api-csharp">C#</a></li><li><a href="/pages/developers?view=dev-api-gpc-gcv">GPC and GCV</a></li></ul></li><li><b>More</b><ul><li><a href="/pages/developers?view=dev-downloads">Downloads</a></li><li><a href="/pages/developers?view=dev-support" aria-current="page">Support</a></li><li><a href="/pages/trusted-developers">Trusted Developers</a></li></ul></li></ul></nav></details></aside><div id="top" class="prose"><p class="crumb"><a href="/pages/developers">Developers</a></p><h1>Support</h1><p class="lead">Ask us anything about building for the EXO. We answer by email, in plain words.</p><nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#help">Get help</a></li><li><a href="#bring">Bringing a program over?</a></li><li><a href="#apply">Trusted Developers</a></li><li><a href="#never">What we never do</a></li></ul></nav><h2 id="help">Get help</h2>
+<p>Write to <a href="mailto:caleb@zerostickgaming.com?subject=EXO%20developer%20question">caleb@zerostickgaming.com</a>. It helps to include:</p>
 <ul>
-  <li><b>Developer email:</b> <a href="mailto:caleb@zerostickgaming.com">caleb@zerostickgaming.com</a></li>
+<li>the SDK version and language (<code>exo.__version__</code>, <code>VERSION</code>, <code>exo_version()</code>)</li>
+<li>the error's code and message</li>
+<li>a few lines that show the problem</li>
+<li>whether it happens with exo-sim, a real EXO, or both</li>
 </ul>
-<p>When you report a problem, include: the SDK version (<code>exo.__version__</code>, JS <code>VERSION</code>, C <code>exo_version()</code>), the EXO Runtime's version (Settings &gt; Apps, or <code>version</code> in its <code>runtime.json</code>), the error's code and message, and a few lines that show it. Never send a player's account id together with anything that names them.</p>
-
+<p>Please leave out anything that names a player, and never send passwords or account ids.</p>
+<h2 id="bring">Bringing a program over?</h2>
+<p>Tell us what it does and how it talks to its device today. We will help you test it.</p>
 <h2 id="apply">Trusted Developers</h2>
-<p>A list inside EXO Studio: your name, a short description, links to your own site and Discord, and the date we last looked at your tool. It is a directory of links, nothing more.</p>
-<h3>To apply, send us</h3>
+<p><a href="/pages/trusted-developers">Trusted Developers</a> is a list of links, on this site and inside EXO Studio: your name, what you make, your website and your Discord. There is no shop, no payment and no fee.</p>
+<p>To be listed, send us:</p>
 <ul>
-  <li>your developer name;</li>
-  <li>the tool's name and its app id;</li>
-  <li>a one-line description;</li>
-  <li>your website and Discord links;</li>
-  <li>a way to get a copy of the tool to look at.</li>
+<li>your name as a developer</li>
+<li>your program's name and app id</li>
+<li>one line about what it does</li>
+<li>your website and Discord links</li>
+<li>a way for us to try it</li>
 </ul>
-<p>We check that it does what it says and nothing harmful (for example, that it does not collect players' data or hide other software).</p>
-<p><a class="btn primary" href="/pages/trusted-developers">Apply as a developer</a></p>
-<h3>What being listed means</h3>
+<p>We look at whether it does what it says and does nothing harmful, such as collecting players' data or hiding other software.</p>
+<p><strong>Not listed?</strong> Your program works just the same. The Runtime and the SDK never read the list. If a listing is taken down, only the link goes away.</p>
+<h2 id="never">What we never do</h2>
 <ul>
-  <li><b>Listed:</b> players see your link in EXO Studio.</li>
-  <li><b>Delisted:</b> your link stops showing in Studio. That is all: it has no effect on your program or on anyone who installed it. The Runtime and the SDK never read the list.</li>
-  <li>You do not need to be listed to publish. No permission, key or review is needed to ship a program that uses the EXO SDK.</li>
+<li>turn your program off, slow it down or refuse it by name</li>
+<li>take a share of your sales</li>
+<li>ask for your source code</li>
+<li>tell you who your players are, or tell anyone else</li>
 </ul>
-
-<h2 id="promises">What we promise developers</h2>
-<ul>
-  <li>No cut, no store, no hosting: your sales and downloads are yours.</li>
-  <li>No kill switch: nothing in the Runtime or on our servers can turn your program off, slow it down or refuse it by its app id.</li>
-  <li>The Runtime API is version 1 and frozen: changes only add.</li>
-  <li>Account ids are made one fixed way and will not change under you.</li>
-  <li>PC programs driving the EXO are free today.</li>
-</ul>
-<nav class="prevnext" aria-label="Previous and next page"><a class="pn prev" href="/pages/developers?view=dev-downloads"><small>Previous</small>Downloads &amp; versions</a><span></span></nav></main></div>{% endraw %}
+<nav class="prevnext" aria-label="Previous and next page"><a class="pn prev" href="/pages/developers?view=dev-downloads"><small>Previous</small>Downloads</a></nav></div></div>{% endraw %}

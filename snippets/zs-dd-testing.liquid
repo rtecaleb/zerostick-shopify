@@ -1,57 +1,289 @@
-{% raw %}<div class="wrap wide doc"><aside><details class="sidenav" open><summary>Developer docs</summary><nav aria-label="Developer docs"><ul><li><a href="/pages/developers">Overview</a></li><li><a href="/pages/developers?view=dev-add-exo">Add EXO in 5 minutes</a></li><li><a href="/pages/developers?view=dev-why-exo">Why support the EXO</a></li><li><a href="/pages/developers?view=dev-quickstart">Quick start</a></li><li><a href="/pages/developer-tutorial">Tutorial</a></li><li><a href="/pages/developers?view=dev-porting">Porting your scripts</a></li><li><a href="/pages/developers?view=dev-sign-in">Sign-in &amp; accounts</a></li><li><a href="/pages/developers?view=dev-capture-cv">Capture &amp; CV pipeline</a></li><li><a href="/pages/developers?view=dev-api-python">API: Python</a></li><li><a href="/pages/developers?view=dev-api-c">API: C</a></li><li><a href="/pages/developers?view=dev-api-cpp">API: C++</a></li><li><a href="/pages/developers?view=dev-api-js">API: JavaScript</a></li><li><a href="/pages/developers?view=dev-api-gpc-gcv">API: GPC &amp; GCV</a></li><li><a href="/pages/developers?view=dev-packaging">Packaging &amp; distribution</a></li><li><a href="/pages/developers?view=dev-testing" aria-current="page">Testing &amp; troubleshooting</a></li><li><a href="/pages/developers?view=dev-test-without-exo">Simulator: test without an EXO</a></li><li><a href="/pages/developers?view=dev-downloads">Downloads &amp; versions</a></li><li><a href="/pages/developers?view=dev-support">Support &amp; apply</a></li><li><a href="/pages/trusted-developers">Trusted Developers</a></li></ul></nav></details></aside><main id="top" class="prose"><p class="crumb"><a href="/pages/developers">Developers</a> / Docs</p><h1>Testing and troubleshooting</h1><h2 id="steps">Testing, step by step</h2>
-<div class="scroll"><table class="tbl">
-<thead><tr><th>Step</th><th>Tool</th><th>Catches</th></tr></thead>
+{% raw %}<div class="wrap wide doc"><aside><details class="sidenav" open><summary>Developer pages</summary><nav aria-label="Developer pages"><ul class="top"><li><b>Start here</b><ul><li><a href="/pages/developers">Overview</a></li><li><a href="/pages/developers?view=dev-quickstart">Your first program</a></li><li><a href="/pages/developer-tutorial">A complete program</a></li><li><a href="/pages/developers?view=dev-test-without-exo">Test without an EXO</a></li><li><a href="/pages/developers?view=dev-sign-in">Player sign-in</a></li></ul></li><li><b>Build</b><ul><li><a href="/pages/developers?view=dev-capture-cv">Scripts and computer vision</a></li><li><a href="/pages/developers?view=dev-add-exo">Add EXO to your program</a></li><li><a href="/pages/developers?view=dev-porting">Porting guide</a></li><li><a href="/pages/developers?view=dev-testing" aria-current="page">Errors and reconnecting</a></li><li><a href="/pages/developers?view=dev-packaging">Packaging and publishing</a></li></ul></li><li><b>Reference</b><ul><li><a href="/pages/developers?view=dev-api-python">Python</a></li><li><a href="/pages/developers?view=dev-api-js">JavaScript</a></li><li><a href="/pages/developers?view=dev-api-c">C</a></li><li><a href="/pages/developers?view=dev-api-cpp">C++</a></li><li><a href="/pages/developers?view=dev-api-csharp">C#</a></li><li><a href="/pages/developers?view=dev-api-gpc-gcv">GPC and GCV</a></li></ul></li><li><b>More</b><ul><li><a href="/pages/developers?view=dev-downloads">Downloads</a></li><li><a href="/pages/developers?view=dev-support">Support</a></li><li><a href="/pages/trusted-developers">Trusted Developers</a></li></ul></li></ul></nav></details></aside><div id="top" class="prose"><p class="crumb"><a href="/pages/developers">Developers</a></p><h1>Errors and reconnecting</h1><p class="lead">Every error has a code for your program, a sentence for the player and a fix for you.</p><nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#read">Read an error</a></li><li><a href="#reconnect">The Runtime went away: connect again</a></li><li><a href="#player">Errors a player can fix</a></li><li><a href="#developer">Errors in the program</a></li><li><a href="#test">Test it well</a></li></ul></nav><h2 id="read">Read an error</h2>
+<table class="tbl">
+<thead>
+<tr>
+<th>Language</th>
+<th>The code</th>
+<th>For the player</th>
+<th>The fix, for you</th>
+</tr>
+</thead>
 <tbody>
-<tr><td>compiles as a GPC2 script</td><td>EXO Studio's badge, or <a href="/pages/developers?view=dev-packaging#exo-gpc"><code>exo-gpc --dialect t2 --report</code></a> (no Runtime needed)</td><td>names, headers, arguments</td></tr>
-<tr><td>stays portable</td><td>Studio's badge, or the notes <code>exo-gpc --report</code> prints</td><td>anything only the EXO accepts</td></tr>
-<tr><td>behaves</td><td>Studio's simulator (the real GPC engine) with a PC controller, and the Monitor</td><td>logic, combos, timings at 1 ms</td></tr>
-<tr><td>the CV half</td><td>Studio's <b>Record</b> / <b>Replay</b>, Inspector, Timing, <b>Data to the Core</b></td><td>wrong offsets, slow <code>process()</code></td></tr>
-<tr><td>end to end</td><td>the EXO on a console or PC, with EXO Studio mode on in the EXO app</td><td>the real thing</td></tr>
-</tbody></table></div>
-<h3>Record, Replay and Data to the Core</h3>
+<tr>
+<td>Python</td>
+<td><code>e.code</code></td>
+<td><code>e.message</code></td>
+<td><code>e.fix</code></td>
+</tr>
+<tr>
+<td>JavaScript</td>
+<td><code>e.code</code></td>
+<td><code>e.data.message</code> when it is there, else <code>e.message</code></td>
+<td><code>e.fix</code></td>
+</tr>
+<tr>
+<td>C</td>
+<td><code>exo_last_error_code()</code></td>
+<td><code>exo_last_error()</code></td>
+<td><code>exo_last_error_fix()</code></td>
+</tr>
+<tr>
+<td>C++</td>
+<td><code>e.code()</code></td>
+<td><code>e.what()</code></td>
+<td><code>exo_last_error_fix()</code></td>
+</tr>
+<tr>
+<td>C#</td>
+<td><code>e.Code</code></td>
+<td><code>e.Message</code></td>
+<td>the table below</td>
+</tr>
+</tbody>
+</table>
+<p>Sending never waits, so a problem found later arrives as an <code>error</code> event, at most one a second.</p>
+<h2 id="reconnect">The Runtime went away: connect again</h2>
+<table class="tbl">
+<thead>
+<tr>
+<th>What happened</th>
+<th>What you see</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The EXO was unplugged</td>
+<td><code>link.disconnected</code>, and later <code>link.connected</code>. Calls answer <code>link_down</code> meanwhile</td>
+<td>Nothing. Your session is kept</td>
+</tr>
+<tr>
+<td>The Runtime closed or restarted</td>
+<td>every call answers <code>closed</code></td>
+<td>Close your client, connect, <code>ensure_ready</code>, start</td>
+</tr>
+</tbody>
+</table>
+<p>Try about once a second, and never loop on <code>closed</code> without a pause. In a read loop, only a timeout means &quot;go on&quot;.</p>
+<p>Python does this in <a href="/pages/developer-tutorial#main">the complete program</a>. In C++, catch errors <strong>inside each thread</strong>: one that leaves a <code>std::thread</code> ends your whole program.</p>
+<p class="codename">reconnect.cpp</p><pre tabindex="0" role="region" aria-label="Code: reconnect.cpp" data-copy data-file="reconnect.cpp"><span class="k">#</span><span class="k">include</span> <span class="s">&lt;atomic&gt;</span>
+<span class="k">#</span><span class="k">include</span> <span class="s">&lt;chrono&gt;</span>
+<span class="k">#</span><span class="k">include</span> <span class="s">&lt;cstdio&gt;</span>
+<span class="k">#</span><span class="k">include</span> <span class="s">&lt;thread&gt;</span>
+<span class="k">#</span><span class="k">include</span> <span class="s">"exo.hpp"</span>
+
+<span class="k">static</span> std::atomic&lt;<span class="k">bool</span>&gt; run{true};
+
+<span class="k">static</span> <span class="k">void</span> one_session()
+{
+    exo::Client c(<span class="s">"</span><span class="s">com.example.cvloop</span><span class="s">"</span>, <span class="s">"</span><span class="s">CV loop</span><span class="s">"</span>, <span class="s">"</span><span class="s">1.0</span><span class="s">"</span>);
+    <span class="k">if</span> (<span class="k">auto</span> ready = c.ensure_ready(); !ready) { std::puts(ready.message.c_str()); <span class="k">return</span>; }
+    c.start();                                   <span class="c">// your script is still in its slot</span>
+    <span class="k">while</span> (run) {
+        c.send_gcv(std::vector&lt;<span class="k">uint8_t</span>&gt;{0, 0, 0, 0, 0});
+        c.wait_feedback(16);                     <span class="c">// throws exo::Closed when the Runtime goes</span>
+    }
+    c.stop();
+}
+
+<span class="k">int</span> main()
+{
+    std::<span class="k">thread</span> worker([] {
+        <span class="k">while</span> (run) {
+            <span class="k">try</span> { one_session(); }
+            <span class="k">catch</span> (<span class="k">const</span> exo::RuntimeNotRunning&amp;) { std::puts(<span class="s">"</span><span class="s">waiting for the EXO Runtime</span><span class="s">"</span>); }
+            <span class="k">catch</span> (<span class="k">const</span> exo::Closed&amp;) { std::puts(<span class="s">"</span><span class="s">the EXO Runtime went away</span><span class="s">"</span>); }
+            <span class="k">catch</span> (<span class="k">const</span> exo::ExoError&amp; e) { std::puts(e.what()); run = false; }
+            std::this_thread::sleep_for(std::chrono::seconds(1));
+        }
+    });
+    std::this_thread::sleep_for(std::chrono::seconds(20));      <span class="c">// your program's own work</span>
+    run = false;
+    worker.join();
+    <span class="k">return</span> 0;
+}</pre>
+<p>With the HID-style calls it is one call on the same handle: <code>exo_hid_reopen(h)</code>, or <code>port.reopen()</code> in C++.</p>
+<h2 id="player">Errors a player can fix</h2>
+<p>Show the message as it is.</p>
+<table class="tbl">
+<thead>
+<tr>
+<th>Code</th>
+<th>What happened</th>
+<th>What helps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>runtime_not_running</code></td>
+<td>The Runtime is not installed or not running</td>
+<td>Install it, or start it from the Start menu</td>
+</tr>
+<tr>
+<td><code>link_unavailable</code>, <code>no_core</code></td>
+<td>No EXO is connected</td>
+<td>Plug it in and turn on EXO Studio in its app</td>
+</tr>
+<tr>
+<td><code>link_down</code></td>
+<td>The connection to the EXO was lost</td>
+<td>Wait: it comes back by itself</td>
+</tr>
+<tr>
+<td><code>link_timeout</code></td>
+<td>The EXO did not answer in time</td>
+<td>Try again. If it stays, unplug the EXO and plug it in</td>
+</tr>
+<tr>
+<td><code>aux_busy</code></td>
+<td>Another program has the EXO</td>
+<td>Press Stop there or close it</td>
+</tr>
+<tr>
+<td><code>sign_in_required</code></td>
+<td>Nobody signed in on this PC yet</td>
+<td>Call <code>ensure_ready</code></td>
+</tr>
+<tr>
+<td><code>signing_in</code></td>
+<td>The player is signing in now</td>
+<td>Wait for the call, do not poll</td>
+</tr>
+<tr>
+<td><code>sign_in_cancelled</code>, <code>sign_in_expired</code>, <code>sign_in_timeout</code>, <code>sign_in_failed</code></td>
+<td>The sign-in did not finish</td>
+<td>Offer it again. <a href="/pages/developers?view=dev-sign-in#errors">More</a></td>
+</tr>
+<tr>
+<td><code>update_required</code></td>
+<td>The EXO's firmware is too old for PC programs</td>
+<td>Update it in EXO Studio or the EXO app</td>
+</tr>
+<tr>
+<td><code>offline</code></td>
+<td>This PC must be online once</td>
+<td>Connect to the internet and try again</td>
+</tr>
+<tr>
+<td><code>device_limit</code></td>
+<td>The account is in use on too many EXOs</td>
+<td>The message says when it frees up</td>
+</tr>
+<tr>
+<td><code>subscription_required</code></td>
+<td>Not used today: the EXO needs no subscription</td>
+<td>Show the message, should you ever get it</td>
+</tr>
+</tbody>
+</table>
+<h2 id="developer">Errors in the program</h2>
+<table class="tbl">
+<thead>
+<tr>
+<th>Code</th>
+<th>What happened</th>
+<th>The fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>closed</code></td>
+<td>The connection to the Runtime ended</td>
+<td>Connect again, above</td>
+</tr>
+<tr>
+<td><code>timeout</code></td>
+<td>No answer from the Runtime in time</td>
+<td>Check that it still runs, try again</td>
+</tr>
+<tr>
+<td><code>no_session</code></td>
+<td>You sent something before start or after stop</td>
+<td>Call <code>start</code> first</td>
+</tr>
+<tr>
+<td><code>bad_request</code></td>
+<td>A value is wrong; the message names it</td>
+<td>Check slots (1 to 8), controls (0 to 41), and <code>size</code> in C structs</td>
+</tr>
+<tr>
+<td><code>compile_error</code></td>
+<td>The script does not compile</td>
+<td>The data has the line and column</td>
+</tr>
+<tr>
+<td><code>unsupported_format</code></td>
+<td>A script compiled for another device</td>
+<td>Install the <code>.gpc</code> source, or a file from <code>exo-gpc</code></td>
+</tr>
+<tr>
+<td><code>compiler_unavailable</code></td>
+<td>This Runtime has no script compiler</td>
+<td>Update the Runtime</td>
+</tr>
+<tr>
+<td><code>core_error</code></td>
+<td>The EXO refused the request</td>
+<td>The message says why</td>
+</tr>
+<tr>
+<td><code>core_busy</code></td>
+<td>Too many requests are waiting</td>
+<td>Wait for each answer</td>
+</tr>
+<tr>
+<td><code>capture_unavailable</code></td>
+<td>The Runtime could not open a capture card</td>
+<td><a href="/pages/developers?view=dev-capture-cv#frames">Bring your own pictures</a></td>
+</tr>
+<tr>
+<td><code>account_id_unavailable</code></td>
+<td>Signed in, but the id is not there yet</td>
+<td>Wait for <code>require_sign_in</code> to return</td>
+</tr>
+<tr>
+<td><code>unknown_op</code>, <code>not_implemented</code></td>
+<td>The Runtime is older than your SDK</td>
+<td>Ask the player to update it</td>
+</tr>
+<tr>
+<td><code>api_mismatch</code>, <code>protocol</code></td>
+<td>The SDK and the Runtime do not match</td>
+<td>Update both</td>
+</tr>
+<tr>
+<td><code>not_loopback</code></td>
+<td>You tried to reach another PC</td>
+<td>Leave the host alone. The Runtime takes programs on the same PC only</td>
+</tr>
+<tr>
+<td><code>not_allowed</code></td>
+<td>A web page asked for something only a program may do</td>
+<td>Call it from your program</td>
+</tr>
+<tr>
+<td><code>no_websocket</code></td>
+<td>This JavaScript is too old</td>
+<td>Node 22 or newer, or pass <code>WebSocket</code> to <code>connect</code></td>
+</tr>
+<tr>
+<td><code>buffer_too_small</code>, <code>out_of_memory</code></td>
+<td>A buffer or the PC ran out of room</td>
+<td>The message names the size</td>
+</tr>
+<tr>
+<td><code>internal</code>, <code>hello_first</code></td>
+<td>A fault that is not yours, or a hand-written client</td>
+<td>Try once more, then <a href="/pages/developers?view=dev-support">tell us</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="test">Test it well</h2>
 <ol>
-  <li>Open your <code>.py</code> in EXO Studio's Vision tab and pick the capture source.</li>
-  <li><b>Record</b> once while you play the moment you care about.</li>
-  <li><b>Replay</b> the recording after every edit: the same frames each time, so you can compare.</li>
-  <li><b>Data to the Core</b> shows your <code>gcvdata</code> bytes decoded the way your GPC script reads them (each <code>gcv_read</code> offset and type). Wrong offsets and wrong byte order show up here first.</li>
-  <li>Timing shows how long <code>process()</code> and each <code>exo.stage</code> took; Watch and Inspector show what you pass to <code>exo.watch</code>, <code>exo.box</code> and friends.</li>
+<li>Run it against <a href="/pages/developers?view=dev-test-without-exo">exo-sim</a>.</li>
+<li>Test your script alone with <a href="/pages/developers?view=dev-test-without-exo#trace"><code>exo-sim trace</code></a>.</li>
+<li>Close the Runtime while your program runs. It should wait and carry on.</li>
+<li>Sign out, then start your program. The player should see the sign-in.</li>
+<li>Play with it on a real EXO and a real console.</li>
 </ol>
-<p>For your own C, C++ or JS program, test the data path the same way: run the GPC half in Studio's simulator, and log the bytes you pass to <code>send_gcv</code>.</p>
-
-<h2 id="errors">Error codes and fixes</h2>
-<p>Every SDK reports the same codes (Python <code>ExoError.code</code>, JS <code>err.code</code>, C <code>exo_last_error_code()</code>, C++ <code>e.code()</code>). Show the error's message to the player as it is.</p>
-<div class="scroll"><table class="tbl">
-<thead><tr><th>Code (C result)</th><th>Means</th><th>Fix</th></tr></thead>
-<tbody>
-<tr><td><code>runtime_not_running</code> (<code>EXO_E_RUNTIME_NOT_RUNNING</code>)</td><td>no EXO Runtime answers on this PC</td><td>install or start the EXO Runtime (<a href="/pages/developers?view=dev-packaging#runtime">Packaging</a>)</td></tr>
-<tr><td><code>sign_in_cancelled</code>, <code>sign_in_expired</code>, <code>sign_in_failed</code></td><td>the player did not finish signing in</td><td>see <a href="/pages/developers?view=dev-sign-in#errors">Sign-in errors</a></td></tr>
-<tr><td><code>aux_busy</code> (<code>EXO_E_AUX_BUSY</code>)</td><td>another program drives the EXO; the error's data names it</td><td>tell the player which program to close, or ask with <code>seat.request</code></td></tr>
-<tr><td><code>no_session</code> (<code>EXO_E_NO_SESSION</code>)</td><td>you sent input or ran a slot before <code>start</code>, or after the session ended</td><td>call <code>start</code> first; listen for <code>session.ended</code></td></tr>
-<tr><td><code>link_unavailable</code> (<code>EXO_E_LINK_UNAVAILABLE</code>)</td><td>no EXO is plugged in to this PC</td><td>plug the EXO's PC port in; <code>ensure_ready</code> says <code>no_core</code></td></tr>
-<tr><td><code>link_down</code> (<code>EXO_E_LINK_DOWN</code>)</td><td>the link was lost (cable pulled, a write failed)</td><td>the Runtime is already reconnecting; wait for <code>link.connected</code></td></tr>
-<tr><td><code>link_timeout</code> (<code>EXO_E_LINK_TIMEOUT</code>)</td><td>the EXO did not answer in time; the link is up</td><td>try again</td></tr>
-<tr><td><code>core_error</code> (<code>EXO_E_CORE_ERROR</code>)</td><td>the EXO answered with an error</td><td>the message is the EXO's own; for <code>run_gpc_slot</code>, check a script is installed in that slot</td></tr>
-<tr><td><code>core_busy</code> (<code>EXO_E_CORE_BUSY</code>)</td><td>512 requests already waiting on the EXO</td><td>wait for answers before sending more requests</td></tr>
-<tr><td><code>capture_unavailable</code> (<code>EXO_E_CAPTURE_UNAVAILABLE</code>)</td><td>the Runtime has no capture support (the standard build)</td><td>capture frames in your own program (<a href="/pages/developers?view=dev-capture-cv#frames">Capture</a>)</td></tr>
-<tr><td><code>sign_in_required</code> (<code>EXO_E_SIGN_IN_REQUIRED</code>; Python / JS <code>SignInRequired</code>)</td><td>this PC has no EXO sign-in yet: the EXO Runtime refuses <code>start</code>, <code>join</code>, input, CV data, <code>run_gpc_slot</code> and <code>core_request</code> until it has one</td><td>call <code>require_sign_in</code> / <code>requireSignIn</code> / <code>exo_require_sign_in</code> (or <code>ensure_ready</code>), then start again. The Runtime also shows its own Sign in window</td></tr>
-<tr><td><code>subscription_required</code> (<code>EXO_E_SUBSCRIPTION_REQUIRED</code>)</td><td>reserved; it never happens today, because PC programs are free</td><td>show the message; the Runtime offers the next step itself</td></tr>
-<tr><td><code>unknown_op</code> (<code>EXO_E_UNKNOWN_OP</code>)</td><td>this Runtime is older than the operation you called</td><td>ask the player to update the EXO Runtime</td></tr>
-<tr><td><code>api_mismatch</code> (<code>EXO_E_API_MISMATCH</code>)</td><td>the SDK and Runtime speak different API versions</td><td>update the older of the two</td></tr>
-<tr><td><code>bad_request</code> (<code>EXO_E_BAD_REQUEST</code>)</td><td>an argument is wrong</td><td>the message names the argument</td></tr>
-<tr><td><code>timeout</code>, <code>closed</code> (<code>EXO_E_TIMEOUT</code>, <code>EXO_E_CLOSED</code>)</td><td>no answer within your timeout; or the connection to the Runtime ended</td><td>reconnect; <code>get_frame</code> timing out just means no new frame</td></tr>
-<tr><td><code>EXO_E_NOT_LOOPBACK</code></td><td>C: a host other than 127.0.0.1, ::1 or localhost</td><td>the Runtime is reachable from this PC only</td></tr>
-<tr><td><code>EXO_E_BUFFER_TOO_SMALL</code></td><td>C: your buffer is too small</td><td><code>exo_status_json</code> returns the size it needs</td></tr>
-</tbody></table></div>
-<p>Full lists: <a href="/pages/developers?view=dev-api-c#errors">C codes</a>, <a href="/pages/developers?view=dev-api-cpp#errors">C++ exceptions</a>, <a href="/pages/developers?view=dev-api-python">Python</a>, <a href="/pages/developers?view=dev-api-js">JavaScript</a>.</p>
-
-<h2 id="faq">FAQ</h2>
-<details class="help"><summary>My GPC script reads zeros from <code>gcv_read</code>.</summary><p>No data has arrived yet, or the offsets differ. Check that the script is running: <code>install_gpc</code> runs it, or call <code>run_gpc_slot</code> for the slot holding it. Check that you send big-endian, and that each offset matches the variable's size (1, 2 or 4 bytes). Data to the Core in Studio shows exactly what arrives.</p></details>
-<details class="help"><summary><code>gcv_ready()</code> is never TRUE.</summary><p>It is TRUE only in the 1 ms iteration where a new frame arrived. Read inside <code>if (gcv_ready()) { ... }</code> and keep the values in variables, as on other GPC2 hardware. Sending <code>None</code> / <code>NULL</code> means "nothing this frame" and does not make it TRUE.</p></details>
-<details class="help"><summary>A second program can't start.</summary><p>One program drives the EXO at a time. The second gets <code>aux_busy</code> with the first one's name in the error's data. Close the first, or have it call <code>stop</code>.</p></details>
-<details class="help"><summary>Does my program need Python?</summary><p>Only if you write it in Python. C and C++ programs ship <code>exo.dll</code> and nothing else from us. The EXO Runtime the player installs includes what it needs.</p></details>
-<details class="help"><summary>Does the player need an account?</summary><p>For your PC program, yes: signing in is required (<a href="/pages/developers?view=dev-sign-in">Sign-in</a>). The EXO itself, its phone app, GPC scripts and the EXO's own vision need no account.</p></details>
-<details class="help"><summary>Can I upload a GPC script from my program?</summary><p>Yes, since 1.0.0rc4: <code>install_gpc(source, slot)</code> (C <code>exo_install_gpc</code>, JS <code>installGpc</code>) saves it into a slot of the player's active config and runs it; installing the same script again writes nothing. Ship the <code>.gpc</code> source, or compile it at build time with <a href="/pages/developers?view=dev-packaging#exo-gpc"><code>exo-gpc</code></a> and install that output (<code>compiled=</code>). Bytecode compiled for other devices is not accepted.</p></details>
-<details class="help"><summary>The EXO Runtime restarted (or exited) while my program ran.</summary><p>Every call answers <code>closed</code> (C <code>EXO_E_CLOSED</code>, C++ <code>exo::Closed</code>). Stop your threads, close the client, then connect, check the sign-in and start again: <a href="/pages/developers?view=dev-api-python#reconnect">Python</a>, <a href="/pages/developers?view=dev-api-js#reconnect">JavaScript</a>. In C and C++ leave each thread's loop on <code>EXO_E_CLOSED</code> (only <code>EXO_E_TIMEOUT</code> means "try again": a <code>continue</code> on every error spins a whole core) and catch <code>exo::ExoError</code> inside every <code>std::thread</code>. An unplugged EXO is different: the session stays and the Runtime reconnects by itself.</p></details>
-<details class="help"><summary>My program sends input, but the player's controller still wins.</summary><p>By design: input from a PC program is merged under the player's own. A PC program can press but never release what the player holds. If your GPC script writes values from <code>gcv_read</code>, those go out as written.</p></details>
-<details class="help"><summary>Can I run it without an EXO plugged in?</summary><p>Signing in and connecting to the Runtime work without one. <code>start</code> answers <code>link_unavailable</code>. Use Studio's simulator for the GPC half.</p></details>
-<nav class="prevnext" aria-label="Previous and next page"><a class="pn prev" href="/pages/developers?view=dev-packaging"><small>Previous</small>Packaging &amp; distribution</a><a class="pn next" href="/pages/developers?view=dev-test-without-exo"><small>Next</small>Test without an EXO</a></nav></main></div>{% endraw %}
+<nav class="prevnext" aria-label="Previous and next page"><a class="pn prev" href="/pages/developers?view=dev-porting"><small>Previous</small>Porting guide</a><a class="pn next" href="/pages/developers?view=dev-packaging"><small>Next</small>Packaging and publishing</a></nav></div></div>{% endraw %}

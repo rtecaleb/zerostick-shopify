@@ -1,0 +1,16 @@
+// The partner of red_finder.py: nine bytes a frame.
+fix32 off_x;
+fix32 off_y;
+uint8 found;
+
+main {
+    if (gcv_ready()) {
+        gcv_read(0, &off_x);            // 4 bytes, because off_x is a fix32
+        gcv_read(4, &off_y);
+        gcv_read(8, &found);            // 1 byte
+    }
+    if (found && get_actual(BUTTON_8)) {        // while L2 / LT is held
+        set_val(STICK_1_X, clamp(get_actual(STICK_1_X) + off_x * 0.3, -100.0, 100.0));
+        set_val(STICK_1_Y, clamp(get_actual(STICK_1_Y) + off_y * 0.3, -100.0, 100.0));
+    }
+}

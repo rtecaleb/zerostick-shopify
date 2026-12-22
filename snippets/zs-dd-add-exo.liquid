@@ -1,34 +1,151 @@
-{% raw %}<div class="wrap wide doc"><aside><details class="sidenav" open><summary>Developer docs</summary><nav aria-label="Developer docs"><ul><li><a href="/pages/developers">Overview</a></li><li><a href="/pages/developers?view=dev-add-exo" aria-current="page">Add EXO in 5 minutes</a></li><li><a href="/pages/developers?view=dev-why-exo">Why support the EXO</a></li><li><a href="/pages/developers?view=dev-quickstart">Quick start</a></li><li><a href="/pages/developer-tutorial">Tutorial</a></li><li><a href="/pages/developers?view=dev-porting">Porting your scripts</a></li><li><a href="/pages/developers?view=dev-sign-in">Sign-in &amp; accounts</a></li><li><a href="/pages/developers?view=dev-capture-cv">Capture &amp; CV pipeline</a></li><li><a href="/pages/developers?view=dev-api-python">API: Python</a></li><li><a href="/pages/developers?view=dev-api-c">API: C</a></li><li><a href="/pages/developers?view=dev-api-cpp">API: C++</a></li><li><a href="/pages/developers?view=dev-api-js">API: JavaScript</a></li><li><a href="/pages/developers?view=dev-api-gpc-gcv">API: GPC &amp; GCV</a></li><li><a href="/pages/developers?view=dev-packaging">Packaging &amp; distribution</a></li><li><a href="/pages/developers?view=dev-testing">Testing &amp; troubleshooting</a></li><li><a href="/pages/developers?view=dev-test-without-exo">Simulator: test without an EXO</a></li><li><a href="/pages/developers?view=dev-downloads">Downloads &amp; versions</a></li><li><a href="/pages/developers?view=dev-support">Support &amp; apply</a></li><li><a href="/pages/trusted-developers">Trusted Developers</a></li></ul></nav></details></aside><main id="top" class="prose"><p class="crumb"><a href="/pages/developers">Developers</a> / Docs</p><h1>Add EXO support in 5 minutes</h1><p class="zsdd-compat">Compatible with most GPC scripts written for the Titan Two<a href="#zsdd-fn" class="zsdd-fnref" aria-label="footnote">*</a></p><p class="lead">Your program keeps working exactly as it does today. You add a few lines so the <b>same program</b> also drives a ZeroStick EXO when one is plugged in. <code>exo-check</code> reads your source, prints the exact lines, and says <b>READY</b> when you are done.</p><div class="callout warn"><p><b class="t">Not on PyPI, npm or NuGet yet.</b> Until they are, install the files from <a href="/pages/developers?view=dev-downloads">Downloads</a>: <code>pip install exo_sdk-&lt;version&gt;-py3-none-any.whl</code>, <code>npm install ./zerostick-exo-&lt;version&gt;.tgz</code>, or unzip <code>exo-sdk-dropin-&lt;version&gt;.zip</code> (everything in one folder).</p></div><h2 id="pick">1. Pick your language, 3 steps</h2><div class="tabs" data-tabs><div class="tablist" role="tablist" aria-label="Language"><button type="button" role="tab" id="tab-add-python" aria-controls="panel-add-python" aria-selected="true" tabindex="0">Python</button><button type="button" role="tab" id="tab-add-cmake" aria-controls="panel-add-cmake" aria-selected="false" tabindex="-1">C++ CMake</button><button type="button" role="tab" id="tab-add-vs" aria-controls="panel-add-vs" aria-selected="false" tabindex="-1">C++ Visual Studio</button><button type="button" role="tab" id="tab-add-js" aria-controls="panel-add-js" aria-selected="false" tabindex="-1">JavaScript</button><button type="button" role="tab" id="tab-add-gcv" aria-controls="panel-add-gcv" aria-selected="false" tabindex="-1">GCV script</button></div><div class="tabpanel" role="tabpanel" id="panel-add-python" aria-labelledby="tab-add-python" tabindex="0"><ol class="steps"><li><p><b>Install.</b></p><pre>pip install exo-sdk</pre></li><li><p><b>Run <code>exo-check .</code> in your project folder</b> and paste the block it prints where you <code>import hid</code> today (pywinusb, t2py and TitanBridge get the same shape):</p><pre data-file="your_program.py">import exo                                   # ZeroStick EXO SDK: pip install exo-sdk
-if exo.is_present():
-    from exo import hidbridge as hid         # the EXO: same hid.device() / write / read names
-else:
-    import hid                               # your device, unchanged</pre></li><li><p><b>Run <code>exo-check .</code> again:</b> <code>RESULT: EXO READY</code>. No edit at all is also possible: <code>python -m exo.shim your_program.py</code>.</p></li></ol></div><div class="tabpanel" role="tabpanel" id="panel-add-cmake" aria-labelledby="tab-add-cmake" tabindex="0" hidden><ol class="steps"><li><p><b>Get the SDK</b>, one of:</p><pre>pip install exo-sdk        then  cmake -B build -Dexo_DIR=&quot;$(python -m exo.native --cmake-dir)&quot;
-vcpkg install exo --overlay-ports=&lt;vcpkg-ports&gt;
-unzip exo-sdk-dropin.zip   then  cmake -B build -Dexo_DIR=&lt;exo-sdk&gt;/lib/cmake/exo</pre></li><li><p><b>Add the lines <code>exo-check .</code> prints.</b> Usually one <code>#include</code>, one condition on your vendor-ID check, and three CMake lines:</p><pre data-file="main.cpp">#include &quot;exo_hid_compat.h&quot;   /* ZeroStick EXO: one line; keep it ABOVE the HID calls */
-...
-if ((a.VendorID == MY_VID &amp;&amp; a.ProductID == MY_PID) || exo_hid_compat_is_exo(h)   /* ZeroStick EXO: it has no vendor ID */)</pre><pre data-file="CMakeLists.txt">find_package(exo CONFIG REQUIRED)                       # ZeroStick EXO SDK
-target_link_libraries(your_app PRIVATE exo::exo)        # exo.lib + headers (+ setupapi, hid)
-exo_copy_runtime(your_app)                              # puts exo.dll next to your .exe</pre></li><li><p><b>Build, then <code>exo-check .</code>:</b> <code>RESULT: EXO READY</code>.</p></li></ol></div><div class="tabpanel" role="tabpanel" id="panel-add-vs" aria-labelledby="tab-add-vs" tabindex="0" hidden><ol class="steps"><li><p><b>Get the SDK:</b> Project &gt; Manage NuGet Packages &gt; <code>ZeroStick.Exo.Native</code> &gt; Install. Or set <code>EXO_SDK</code> to the unzipped drop-in folder.</p></li><li><p><b>Add the same two lines</b> to the file that finds your device:</p><pre data-file="main.cpp">#include &quot;exo_hid_compat.h&quot;   /* ZeroStick EXO: one line; keep it ABOVE the HID calls */
-...
-|| exo_hid_compat_is_exo(h)   /* ZeroStick EXO: it has no vendor ID */</pre></li><li><p><b>Build, then <code>exo-check &lt;your project folder&gt;</code>:</b> <code>EXO READY</code>.</p></li></ol></div><div class="tabpanel" role="tabpanel" id="panel-add-js" aria-labelledby="tab-add-js" tabindex="0" hidden><ol class="steps"><li><p><b>Install.</b></p><pre>npm install @zerostick/exo</pre></li><li><p><b>Run <code>npx exo-check .</code></b> and put the block it prints beside your node-hid / WebHID code:</p><pre data-file="app.mjs">import { connect, ensureReady, isPresent } from &quot;@zerostick/exo&quot;;   // npm install @zerostick/exo
+{% raw %}<div class="wrap wide doc"><aside><details class="sidenav" open><summary>Developer pages</summary><nav aria-label="Developer pages"><ul class="top"><li><b>Start here</b><ul><li><a href="/pages/developers">Overview</a></li><li><a href="/pages/developers?view=dev-quickstart">Your first program</a></li><li><a href="/pages/developer-tutorial">A complete program</a></li><li><a href="/pages/developers?view=dev-test-without-exo">Test without an EXO</a></li><li><a href="/pages/developers?view=dev-sign-in">Player sign-in</a></li></ul></li><li><b>Build</b><ul><li><a href="/pages/developers?view=dev-capture-cv">Scripts and computer vision</a></li><li><a href="/pages/developers?view=dev-add-exo" aria-current="page">Add EXO to your program</a></li><li><a href="/pages/developers?view=dev-porting">Porting guide</a></li><li><a href="/pages/developers?view=dev-testing">Errors and reconnecting</a></li><li><a href="/pages/developers?view=dev-packaging">Packaging and publishing</a></li></ul></li><li><b>Reference</b><ul><li><a href="/pages/developers?view=dev-api-python">Python</a></li><li><a href="/pages/developers?view=dev-api-js">JavaScript</a></li><li><a href="/pages/developers?view=dev-api-c">C</a></li><li><a href="/pages/developers?view=dev-api-cpp">C++</a></li><li><a href="/pages/developers?view=dev-api-csharp">C#</a></li><li><a href="/pages/developers?view=dev-api-gpc-gcv">GPC and GCV</a></li></ul></li><li><b>More</b><ul><li><a href="/pages/developers?view=dev-downloads">Downloads</a></li><li><a href="/pages/developers?view=dev-support">Support</a></li><li><a href="/pages/trusted-developers">Trusted Developers</a></li></ul></li></ul></nav></details></aside><div id="top" class="prose"><p class="crumb"><a href="/pages/developers">Developers</a></p><h1>Add EXO to a program you have</h1><p class="lead">Your program keeps working with the device it drives today. A few lines let the same program drive an EXO when one is there. A checker tells you which lines.</p><nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#check">1. Ask the checker</a></li><li><a href="#lines">2. Add the lines</a></li><li><a href="#script">3. Your script</a></li><li><a href="#try">4. Try it</a></li><li><a href="#cmake">CMake and Visual Studio</a></li></ul></nav><h2 id="check">1. Ask the checker</h2>
+<p><code>exo-check</code> reads your project and never runs or changes it. It prints the lines to add, then says <strong>EXO READY</strong> when they are in.</p>
+<div class="tabs" data-tabs><div class="tablist" role="tablist" aria-label="Language"><button type="button" role="tab" id="tab-check-pythoncandcpp" aria-controls="panel-check-pythoncandcpp" aria-selected="true" tabindex="0">Python, C and C++</button><button type="button" role="tab" id="tab-check-javascript" aria-controls="panel-check-javascript" aria-selected="false" tabindex="-1">JavaScript</button></div><div class="tabpanel" role="tabpanel" id="panel-check-pythoncandcpp" aria-labelledby="tab-check-pythoncandcpp"><pre tabindex="0" role="region" aria-label="Code: sh" data-copy>pip install exo_sdk-1.0.0rc8-py3-none-any.whl
+exo-check .</pre>
+</div><div class="tabpanel" role="tabpanel" id="panel-check-javascript" aria-labelledby="tab-check-javascript" hidden><pre tabindex="0" role="region" aria-label="Code: sh" data-copy>npm install ./zerostick-exo-1.0.0-rc.8.tgz
+npx exo-check .</pre>
+</div></div>
+<h2 id="lines">2. Add the lines</h2>
+<div class="tabs" data-tabs><div class="tablist" role="tablist" aria-label="Language"><button type="button" role="tab" id="tab-lines-python" aria-controls="panel-lines-python" aria-selected="true" tabindex="0">Python</button><button type="button" role="tab" id="tab-lines-candcpp" aria-controls="panel-lines-candcpp" aria-selected="false" tabindex="-1">C and C++</button><button type="button" role="tab" id="tab-lines-javascript" aria-controls="panel-lines-javascript" aria-selected="false" tabindex="-1">JavaScript</button><button type="button" role="tab" id="tab-lines-agcvworker" aria-controls="panel-lines-agcvworker" aria-selected="false" tabindex="-1">A GCV worker</button></div><div class="tabpanel" role="tabpanel" id="panel-lines-python" aria-labelledby="tab-lines-python"><p><strong>A program that uses hidapi.</strong> Ask the SDK for the right module. It gives you the EXO when one is here, else your own <code>hid</code>.</p>
+<p class="codename">port_hid.py</p><pre tabindex="0" role="region" aria-label="Code: port_hid.py" data-copy data-file="port_hid.py"><span class="k">import</span> threading
+<span class="k">import</span> time
+<span class="k">import</span> exo.hidbridge
 
-if (await isPresent()) {                    // the EXO is plugged in
-  const exo = await connect({ appId: &quot;com.yourname.yourapp&quot;, appName: &quot;Your App&quot; });
-  const r = await ensureReady({ client: exo });    // EXO sign-in, once per PC
-  if (!r.ready) throw new Error(r.message);
-  await exo.start();
-  exo.sendGcv(report.subarray(1));            // the bytes your receiver reads with gcv_read(0..)
-} else {
-  // your existing node-hid / WebHID code, unchanged
-}</pre></li><li><p><b>Run <code>npx exo-check .</code> again:</b> <code>EXO READY</code>.</p></li></ol></div><div class="tabpanel" role="tabpanel" id="panel-add-gcv" aria-labelledby="tab-add-gcv" tabindex="0" hidden><ol class="steps"><li><p><b>Install.</b></p><pre>pip install exo-sdk</pre></li><li><p><b>Add one new file</b> next to your GCV script (your <code>GCVWorker</code> stays exactly as it is):</p><pre data-file="run_on_exo.py"># run_on_exo.py  (new file; your GCV script stays exactly as it is)
-import exo
-from your_script import GCVWorker
+exo.hidbridge.configure(app_id=<span class="s">"</span><span class="s">com.example.cvapp</span><span class="s">"</span>, app_name=<span class="s">"</span><span class="s">My CV App</span><span class="s">"</span>)
+hid = exo.hidbridge.either(<span class="s">"</span><span class="s">hid</span><span class="s">"</span>)            <span class="c"># the EXO when one is here, else your hid module</span>
 
-APP_ID = &quot;com.yourname.yourapp&quot;                          # keep it the same in every release
-r = exo.ensure_ready(app_id=APP_ID, app_name=&quot;Your App&quot;)   # EXO sign-in, once per PC
-if not r:
-    print(r.message)                         # plain words for the player
-else:
-    stats = exo.run_gcv(GCVWorker, app_id=APP_ID, capture={&quot;device&quot;: 0})
-    print(stats.summary())</pre></li><li><p><b>Run <code>exo-check .</code>:</b> <code>EXO READY</code>.</p></li></ol></div></div><h2 id="receiver">2. Your GPC receiver</h2><p>Your <code>.gpc</code> receiver is the same file on both devices (<code>gcv_ready()</code>, <code>gcv_read(offset, &amp;var)</code>). The EXO takes the <b>source</b>, not another device's bytecode: the player puts it in a slot once with EXO Studio or the phone app, or your program installs it (<code>install_gpc(source, 1)</code>; <code>exo-check</code> shows the line for your language).</p><h2 id="test">3. Test it in 30 seconds, without an EXO</h2><pre>exo-sim --start-runtime          (pip and npm install it; or tools\exo-sim\exo-sim.exe)
-&lt;run your program as usual&gt;</pre><p>exo-sim is a simulated EXO for developers: your program signs in, starts, installs its receiver and sends its bytes as on a real EXO, and exo-sim shows what the console would get (<a href="/pages/developers?view=dev-test-without-exo">Test without an EXO</a>). Test on a real EXO before you ship.</p><h2 id="starters">Starter projects</h2><p>One program for both devices, already READY: set your device's IDs and run. In <code>templates/</code> of the drop-in zip.</p><div class="scroll"><table class="tbl"><thead><tr><th>Starter</th><th>Build and run</th></tr></thead><tbody><tr><td>C++ CMake</td><td><code>cmake -B build -Dexo_DIR=&lt;exo-sdk&gt;/lib/cmake/exo &amp;&amp; cmake --build build</code></td></tr><tr><td>C++ Visual Studio</td><td>set <code>EXO_SDK</code>, open <code>ExoStarter.sln</code>, F5</td></tr><tr><td>Python</td><td><code>pip install -r requirements.txt</code>, <code>python app.py</code></td></tr><tr><td>JavaScript</td><td><code>npm install</code>, <code>node app.mjs</code></td></tr></tbody></table></div><h2 id="errors">When something fails</h2><p>Every error says what happened and the exact fix: <code>e.fix</code> in Python and JavaScript, <code>exo_last_error_fix()</code> in C and C++ (the SDK's <code>docs/ERRORS.md</code> lists them all). More help: <a href="/pages/developers?view=dev-testing">Testing &amp; troubleshooting</a>.</p><nav class="prevnext" aria-label="Previous and next page"><span></span><a class="pn next" href="/pages/developers?view=dev-why-exo"><small>Next</small>Why support the EXO</a></nav></main></div>{% endraw %}
+MY_VID, MY_PID = 0x0000, 0x0000              <span class="c"># your device's own IDs</span>
+entry = next((d <span class="k">for</span> d in hid.enumerate()
+              <span class="k">if</span> exo.hidbridge.is_exo(d) or (d[<span class="s">"</span><span class="s">vendor_id</span><span class="s">"</span>], d[<span class="s">"</span><span class="s">product_id</span><span class="s">"</span>]) == (MY_VID, MY_PID)), <span class="k">None</span>)
+<span class="k">if</span> entry is <span class="k">None</span>:
+    <span class="k">raise</span> SystemExit(<span class="s">"</span><span class="s">no device found</span><span class="s">"</span>)
+
+dev = hid.device()
+dev.open_path(entry[<span class="s">"</span><span class="s">path</span><span class="s">"</span>])                 <span class="c"># the EXO: the player signs in here, once per PC</span>
+stop = threading.Event()
+
+
+<span class="k">def</span> writer():                                <span class="c"># your packing code, unchanged</span>
+    n = 0
+    <span class="k">while</span> not stop.is_set():
+        report = bytearray(65)               <span class="c"># byte 0 = the report number</span>
+        report[1:6] = bytes([1, 0, n % 100, 0, 0])      <span class="c"># reaches gcv_read(0), gcv_read(1) ...</span>
+        dev.write(report)
+        n += 1
+        time.sleep(1 / 60)
+
+
+t = threading.Thread(target=writer)
+t.start()
+<span class="k">for</span> _ in range(120):
+    report = dev.read(64, 100)               <span class="c"># the EXO's own layout: controls 0..41 are bytes 2..43</span>
+    <span class="k">if</span> report:
+        print(<span class="s">"</span><span class="s">L2 / LT held</span><span class="s">"</span>, report[2 + exo.BUTTON_8])
+stop.set()
+t.join()
+dev.close()</pre>
+<p>No edit at all also works: <code>python -m exo.shim your_program.py</code>.</p>
+</div><div class="tabpanel" role="tabpanel" id="panel-lines-candcpp" aria-labelledby="tab-lines-candcpp" hidden><p><strong>A Windows program that finds and opens a HID device itself.</strong> Add one include after <code>windows.h</code>, one check where you look at the device's IDs, and link <code>exo.lib</code>.</p>
+<p class="codename">port_compat.c</p><pre tabindex="0" role="region" aria-label="Code: port_compat.c" data-copy data-file="port_compat.c"><span class="k">#</span><span class="k">include</span> <span class="s">&lt;stdio.h&gt;</span>
+<span class="k">#</span><span class="k">include</span> <span class="s">&lt;string.h&gt;</span>
+<span class="k">#</span><span class="k">include</span> <span class="s">&lt;windows.h&gt;</span>
+<span class="k">#</span><span class="k">include</span> <span class="s">"exo_hid_compat.h"</span><span class="c">                  /* the line you add, after windows.h */</span>
+<span class="k">#</span><span class="k">include</span> <span class="s">&lt;setupapi.h&gt;</span>
+<span class="k">#</span><span class="k">include</span> <span class="s">&lt;hidsdi.h&gt;</span>
+
+<span class="k">#</span><span class="k">define MY_VID 0x0000                        </span><span class="c">/* your device's own IDs */</span>
+<span class="k">#</span><span class="k">define MY_PID 0x0000</span>
+
+<span class="c">/* Your discovery, as it is today, with one extra check. */</span>
+<span class="k">static</span> HANDLE open_device(<span class="k">void</span>)
+{
+    GUID hid;
+    HDEVINFO set;
+    SP_DEVICE_INTERFACE_DATA item = { <span class="k">sizeof</span> item };
+    HANDLE found = INVALID_HANDLE_VALUE;
+    DWORD i;
+
+    HidD_GetHidGuid(&amp;hid);
+    set = SetupDiGetClassDevsW(&amp;hid, NULL, NULL, DIGCF_PRESENT | DIGCF_DEVICEINTERFACE);
+    <span class="k">if</span> (set == INVALID_HANDLE_VALUE) <span class="k">return</span> found;
+    <span class="k">for</span> (i = 0; found == INVALID_HANDLE_VALUE
+                &amp;&amp; SetupDiEnumDeviceInterfaces(set, NULL, &amp;hid, i, &amp;item); i++) {
+        <span class="k">union</span> { SP_DEVICE_INTERFACE_DETAIL_DATA_W d; BYTE room[1024]; } u;
+        HIDD_ATTRIBUTES a = { <span class="k">sizeof</span> a };
+        HANDLE h;
+        u.d.cbSize = <span class="k">sizeof</span> u.d;
+        <span class="k">if</span> (!SetupDiGetDeviceInterfaceDetailW(set, &amp;item, &amp;u.d, <span class="k">sizeof</span> u, NULL, NULL)) <span class="k">continue</span>;
+        h = CreateFileW(u.d.DevicePath, GENERIC_READ | GENERIC_WRITE,
+                        FILE_SHARE_READ | FILE_SHARE_WRITE, NULL, OPEN_EXISTING,
+                        FILE_FLAG_OVERLAPPED, NULL);
+        <span class="k">if</span> (h == INVALID_HANDLE_VALUE) <span class="k">continue</span>;
+        <span class="k">if</span> ((HidD_GetAttributes(h, &amp;a) &amp;&amp; a.VendorID == MY_VID &amp;&amp; a.ProductID == MY_PID)
+            || exo_hid_compat_is_exo(h))     <span class="c">/* the check you add */</span>
+            found = h;
+        <span class="k">else</span>
+            CloseHandle(h);
+    }
+    SetupDiDestroyDeviceInfoList(set);
+    <span class="k">return</span> found;
+}
+
+<span class="k">int</span> main(<span class="k">void</span>)
+{
+    HANDLE dev = open_device();
+    OVERLAPPED w = { 0 }, r = { 0 };
+    BYTE out[65], in[65];
+    DWORD n;
+    <span class="k">int</span> i;
+
+    <span class="k">if</span> (dev == INVALID_HANDLE_VALUE) { puts(<span class="s">"</span><span class="s">no device found</span><span class="s">"</span>); <span class="k">return</span> 1; }
+    w.hEvent = CreateEventW(NULL, TRUE, FALSE, NULL);
+    r.hEvent = CreateEventW(NULL, TRUE, FALSE, NULL);
+    <span class="k">for</span> (i = 0; i &lt; 120; i++) {
+        memset(out, 0, <span class="k">sizeof</span> out);          <span class="c">/* byte 0 = the report number */</span>
+        out[1] = 1;                          <span class="c">/* reaches gcv_read(0) */</span>
+        out[3] = (BYTE)(i % 100);            <span class="c">/* reaches gcv_read(2) */</span>
+        <span class="k">if</span> (!WriteFile(dev, out, <span class="k">sizeof</span> out, NULL, &amp;w) &amp;&amp; GetLastError() != ERROR_IO_PENDING) <span class="k">break</span>;
+        GetOverlappedResult(dev, &amp;w, &amp;n, TRUE);
+        <span class="k">if</span> (!ReadFile(dev, in, <span class="k">sizeof</span> in, NULL, &amp;r) &amp;&amp; GetLastError() != ERROR_IO_PENDING) <span class="k">break</span>;
+        <span class="k">if</span> (WaitForSingleObject(r.hEvent, 1000) != WAIT_OBJECT_0) { CancelIo(dev); <span class="k">continue</span>; }
+        <span class="k">if</span> (GetOverlappedResult(dev, &amp;r, &amp;n, FALSE) &amp;&amp; i % 30 == 29)
+            printf(<span class="s">"</span><span class="s">L2 / LT held %d</span><span class="s">\n</span><span class="s">"</span>, in[2 + 7]);   <span class="c">/* the EXO's own layout */</span>
+        Sleep(16);
+    }
+    CloseHandle(dev);
+    CloseHandle(w.hEvent);
+    CloseHandle(r.hEvent);
+    <span class="k">return</span> 0;
+}</pre>
+<pre tabindex="0" role="region" aria-label="Code: sh" data-copy>cl port_compat.c /I include hid.lib setupapi.lib lib\x64\exo.lib</pre>
+</div><div class="tabpanel" role="tabpanel" id="panel-lines-javascript" aria-labelledby="tab-lines-javascript" hidden><p>Ask before you open your own device.</p>
+<pre tabindex="0" role="region" aria-label="Code: js" data-copy><span class="k">import</span> { isPresent, connect, ensureReady } <span class="k">from</span> <span class="s">"@zerostick/exo"</span>;
+
+<span class="k">if</span> (<span class="k">await</span> isPresent()) {
+  <span class="k">const</span> c = <span class="k">await</span> connect({ appId: <span class="s">"com.example.cvapp"</span>, appName: <span class="s">"My CV App"</span> });
+  <span class="k">if</span> ((<span class="k">await</span> ensureReady({ client: c })).ready) <span class="k">await</span> c.start();
+  <span class="c">// the bytes you write to your device today, without the report number:</span>
+  <span class="c">// c.sendGcv(report.subarray(1));</span>
+}</pre>
+</div><div class="tabpanel" role="tabpanel" id="panel-lines-agcvworker" aria-labelledby="tab-lines-agcvworker" hidden><p>Your worker stays as it is. Start it from a small file of your own.</p>
+<p class="codename">port_worker.py</p><pre tabindex="0" role="region" aria-label="Code: port_worker.py" data-copy data-file="port_worker.py"><span class="k">import</span> exo
+<span class="k">from</span> red_finder <span class="k">import</span> GCVWorker            <span class="c"># your worker, unchanged</span>
+
+<span class="c"># Your program already owns the capture card: call process() 60 times a second</span>
+<span class="c"># with a blank frame, and take the picture from your own code.</span>
+stats = exo.run_gcv(GCVWorker, app_id=<span class="s">"</span><span class="s">com.example.redfinder</span><span class="s">"</span>,
+                    frames=exo.no_capture(fps=60), max_frames=120)
+print(stats.summary())</pre>
+</div></div>
+<p><code>is_present()</code> answers quickly, never asks the player to sign in and changes nothing.</p>
+<h2 id="script">3. Your script</h2>
+<p>The <code>.gpc</code> that reads your data is the same file. The EXO takes the <strong>source</strong>, or a file made with <a href="/pages/developers?view=dev-packaging#exo-gpc">exo-gpc</a>. It does not take scripts compiled for other devices. Put it in a slot once with EXO Studio or the EXO app, or from your program with <code>install_gpc(source, 1)</code>.</p>
+<h2 id="try">4. Try it</h2>
+<p>Start <a href="/pages/developers?view=dev-test-without-exo#run">the simulated EXO</a>, then run your program as usual. Before you ship, test on a real EXO.</p>
+<h2 id="cmake">CMake and Visual Studio</h2>
+<pre tabindex="0" role="region" aria-label="Code: cmake" data-copy>find_package(<span class="s">exo</span> <span class="s">CONFIG</span> <span class="s">REQUIRED</span>)
+target_link_libraries(<span class="s">your_app</span> <span class="s">PRIVATE</span> <span class="s">exo::exo</span>)
+exo_copy_runtime(<span class="s">your_app</span>)</pre>
+<p>The drop-in zip has the CMake package in <code>lib/cmake/exo</code>: pass <code>-Dexo_DIR=&lt;folder&gt;/lib/cmake/exo</code>. After <code>pip install</code>, <code>python -m exo.native --cmake-dir</code> prints its place. The zip's <code>templates</code> folder has starter projects for CMake, Visual Studio, Python and JavaScript, each one program for both devices.</p>
+<p>What changes in the details: <a href="/pages/developers?view=dev-porting">the porting guide</a>.</p>
+<nav class="prevnext" aria-label="Previous and next page"><a class="pn prev" href="/pages/developers?view=dev-capture-cv"><small>Previous</small>Scripts and computer vision</a><a class="pn next" href="/pages/developers?view=dev-porting"><small>Next</small>Porting guide</a></nav></div></div>{% endraw %}

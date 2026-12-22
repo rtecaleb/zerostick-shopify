@@ -1,67 +1,167 @@
-{% raw %}<div class="wrap wide doc"><aside><details class="sidenav" open><summary>Developer docs</summary><nav aria-label="Developer docs"><ul><li><a href="/pages/developers">Overview</a></li><li><a href="/pages/developers?view=dev-add-exo">Add EXO in 5 minutes</a></li><li><a href="/pages/developers?view=dev-why-exo">Why support the EXO</a></li><li><a href="/pages/developers?view=dev-quickstart">Quick start</a></li><li><a href="/pages/developer-tutorial">Tutorial</a></li><li><a href="/pages/developers?view=dev-porting">Porting your scripts</a></li><li><a href="/pages/developers?view=dev-sign-in">Sign-in &amp; accounts</a></li><li><a href="/pages/developers?view=dev-capture-cv">Capture &amp; CV pipeline</a></li><li><a href="/pages/developers?view=dev-api-python">API: Python</a></li><li><a href="/pages/developers?view=dev-api-c">API: C</a></li><li><a href="/pages/developers?view=dev-api-cpp">API: C++</a></li><li><a href="/pages/developers?view=dev-api-js">API: JavaScript</a></li><li><a href="/pages/developers?view=dev-api-gpc-gcv">API: GPC &amp; GCV</a></li><li><a href="/pages/developers?view=dev-packaging" aria-current="page">Packaging &amp; distribution</a></li><li><a href="/pages/developers?view=dev-testing">Testing &amp; troubleshooting</a></li><li><a href="/pages/developers?view=dev-test-without-exo">Simulator: test without an EXO</a></li><li><a href="/pages/developers?view=dev-downloads">Downloads &amp; versions</a></li><li><a href="/pages/developers?view=dev-support">Support &amp; apply</a></li><li><a href="/pages/trusted-developers">Trusted Developers</a></li></ul></nav></details></aside><main id="top" class="prose"><p class="crumb"><a href="/pages/developers">Developers</a> / Docs</p><h1>Packaging and distribution</h1><p class="lead">Your program is yours: ship it however and wherever you like (your site, your Discord, a store, free or paid). You need no permission, key, review or account from us to publish a program that uses the EXO SDK.</p>
-
-<h2 id="files">What to ship</h2>
-<div class="scroll"><table class="tbl">
-<thead><tr><th>Your program in</th><th>Ship with it</th><th>Build against</th></tr></thead>
+{% raw %}<div class="wrap wide doc"><aside><details class="sidenav" open><summary>Developer pages</summary><nav aria-label="Developer pages"><ul class="top"><li><b>Start here</b><ul><li><a href="/pages/developers">Overview</a></li><li><a href="/pages/developers?view=dev-quickstart">Your first program</a></li><li><a href="/pages/developer-tutorial">A complete program</a></li><li><a href="/pages/developers?view=dev-test-without-exo">Test without an EXO</a></li><li><a href="/pages/developers?view=dev-sign-in">Player sign-in</a></li></ul></li><li><b>Build</b><ul><li><a href="/pages/developers?view=dev-capture-cv">Scripts and computer vision</a></li><li><a href="/pages/developers?view=dev-add-exo">Add EXO to your program</a></li><li><a href="/pages/developers?view=dev-porting">Porting guide</a></li><li><a href="/pages/developers?view=dev-testing">Errors and reconnecting</a></li><li><a href="/pages/developers?view=dev-packaging" aria-current="page">Packaging and publishing</a></li></ul></li><li><b>Reference</b><ul><li><a href="/pages/developers?view=dev-api-python">Python</a></li><li><a href="/pages/developers?view=dev-api-js">JavaScript</a></li><li><a href="/pages/developers?view=dev-api-c">C</a></li><li><a href="/pages/developers?view=dev-api-cpp">C++</a></li><li><a href="/pages/developers?view=dev-api-csharp">C#</a></li><li><a href="/pages/developers?view=dev-api-gpc-gcv">GPC and GCV</a></li></ul></li><li><b>More</b><ul><li><a href="/pages/developers?view=dev-downloads">Downloads</a></li><li><a href="/pages/developers?view=dev-support">Support</a></li><li><a href="/pages/trusted-developers">Trusted Developers</a></li></ul></li></ul></nav></details></aside><div id="top" class="prose"><p class="crumb"><a href="/pages/developers">Developers</a></p><h1>Packaging and publishing</h1><p class="lead">Your program is yours. Ship it from your own site, a store or your Discord, free or paid. You need no key, review or permission from us.</p><nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#ship">What goes in your download</a></li><li><a href="#runtime">What players install</a></li><li><a href="#exo-gpc">Ship a script without its source</a></li><li><a href="#app-id">Your app id</a></li><li><a href="#versions">Versions</a></li><li><a href="#checklist">Before you publish</a></li></ul></nav><h2 id="ship">What goes in your download</h2>
+<table class="tbl">
+<thead>
+<tr>
+<th>Your program is in</th>
+<th>Put this in your download</th>
+</tr>
+</thead>
 <tbody>
-<tr><td>Python</td><td>the <code>exo</code> package (standard library only; bundle it, or <code>pip install</code> the wheel). Compiled Python, PyInstaller, Nuitka or Cython all work: the SDK never needs your source</td><td>Python 3.8+</td></tr>
-<tr><td>JavaScript / TypeScript</td><td><code>@zerostick/exo</code> (no dependencies) inside your app (Node 22+, Electron, or a page served from the player's PC)</td><td>the npm tarball</td></tr>
-<tr><td>C</td><td><code>exo.dll</code> next to your <code>.exe</code>, of the same bitness</td><td><code>exo.h</code> (+ <code>exo_t2.h</code>), link <code>exo.lib</code></td></tr>
-<tr><td>C++</td><td><code>exo.dll</code> next to your <code>.exe</code> (the wrapper is header-only)</td><td><code>exo.hpp</code> (+ <code>exo_t2.hpp</code>), C++17, link <code>exo.lib</code></td></tr>
-</tbody></table></div>
-<ul>
-  <li><b>x64 or x86:</b> the C SDK zip has both (<code>lib/x64</code>, <code>lib/x86</code>). Ship the <code>exo.dll</code> that matches your program. One <code>exo.dll</code> serves C and C++.</li>
-  <li><b>Any compiler:</b> plain C99 and <code>__cdecl</code>, no C++ types across the DLL boundary, so MSVC, clang, zig and MinGW all link it.</li>
-  <li><b>No Python for C/C++:</b> a C or C++ program ships <code>exo.dll</code> and nothing else from us.</li>
-  <li><b>Licences:</b> the SDK zip carries its <code>LICENSES</code> file; keep it with what you ship.</li>
-</ul>
+<tr>
+<td>Python</td>
+<td>the <code>exo</code> package. PyInstaller, Nuitka and Cython builds are fine</td>
+</tr>
+<tr>
+<td>JavaScript</td>
+<td><code>@zerostick/exo</code>, for Node 22 or newer and Electron</td>
+</tr>
+<tr>
+<td>C or C++</td>
+<td><code>exo.dll</code> beside your program</td>
+</tr>
+<tr>
+<td>C#</td>
+<td><code>ZeroStick.Exo.dll</code> and <code>exo.dll</code> beside your program</td>
+</tr>
+<tr>
+<td>Any, with a script</td>
+<td>your <code>.gpc</code>, or the compiled <code>.exogpc</code></td>
+</tr>
+</tbody>
+</table>
+<p>Take the <code>exo.dll</code> that matches your program: <code>x64</code> or <code>x86</code>. Keep the SDK's licence file with it.</p>
+<h2 id="runtime">What players install</h2>
+<p>The <strong>EXO Runtime</strong>, once. It is free, needs no administrator rights and starts with Windows. EXO Studio brings the same one. Send players to our download rather than packing your own copy: every EXO program on a PC shares one Runtime.</p>
+<p>If it is missing, <code>ensure_ready</code> says so in a sentence you can show.</p>
+<div class="callout "><p>Windows may say &quot;unknown publisher&quot; the first time a new program runs. Tell your players where your download comes from. Do not tell them to turn protection off.</p></div>
+<h2 id="exo-gpc">Ship a script without its source</h2>
+<p><code>exo-gpc</code> is EXO's script compiler as a program of its own. It needs no EXO, no Runtime and no sign-in, so it runs on a build machine. It comes with the Python package, and in <code>bin</code> of the C zip for Windows and Linux.</p>
+<pre tabindex="0" role="region" aria-label="Code: sh" data-copy>exo-gpc receiver.gpc
+exo-gpc receiver.gpc --check --report
+exo-gpc receiver.gpc --json</pre>
+<p>The first line writes <code>receiver.exogpc</code>. The second writes nothing and tells you what runs, what differs, and what other GPC2 hardware would refuse. The third is for build scripts.</p>
+<table class="tbl">
+<thead>
+<tr>
+<th>Option</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-o FILE</code></td>
+<td>where to write</td>
+</tr>
+<tr>
+<td><code>--dialect auto</code>, <code>t2</code>, <code>gpc1</code> or <code>gpc32</code></td>
+<td>which GPC. <code>auto</code> works it out</td>
+</tr>
+<tr>
+<td><code>-I DIR</code></td>
+<td>another folder for <code>#include</code> files</td>
+</tr>
+<tr>
+<td><code>--macro-dir DIR</code></td>
+<td>another folder for EXO Studio macros</td>
+</tr>
+<tr>
+<td><code>--check</code></td>
+<td>write no file</td>
+</tr>
+<tr>
+<td><code>--report</code>, <code>--json</code>, <code>-q</code></td>
+<td>say more, say it as JSON, say nothing</td>
+</tr>
+</tbody>
+</table>
+<p>It ends with 0 when it worked, 1 for an error in the script (with file, line and column), and 2 for a wrong option or a missing file.</p>
+<p>Then install the compiled file from your program:</p>
+<div class="tabs" data-tabs><div class="tablist" role="tablist" aria-label="Language"><button type="button" role="tab" id="tab-ship-python" aria-controls="panel-ship-python" aria-selected="true" tabindex="0">Python</button><button type="button" role="tab" id="tab-ship-javascript" aria-controls="panel-ship-javascript" aria-selected="false" tabindex="-1">JavaScript</button><button type="button" role="tab" id="tab-ship-c" aria-controls="panel-ship-c" aria-selected="false" tabindex="-1">C</button><button type="button" role="tab" id="tab-ship-csharp" aria-controls="panel-ship-csharp" aria-selected="false" tabindex="-1">C#</button></div><div class="tabpanel" role="tabpanel" id="panel-ship-python" aria-labelledby="tab-ship-python"><p class="codename">ship.py</p><pre tabindex="0" role="region" aria-label="Code: ship.py" data-copy data-file="ship.py"><span class="k">import</span> exo
 
-<h2 id="exo-gpc">Your GPC receiver without its source: exo-gpc</h2>
-<p><code>exo-gpc</code> (SDK 1.0.0rc7 and later) is EXO's GPC compiler as a program of its own: the one EXO Studio and the EXO Runtime use, so it makes the same bytes. It needs <b>no EXO Runtime, no EXO and no sign-in</b>, so it runs on any build machine or CI. Windows x64 (<code>exo-gpc.exe</code>) and Linux x64 (<code>exo-gpc</code>): in the C SDK zip under <code>bin/</code>, and in the Python wheel as the <code>exo-gpc</code> command (<code>python -m exo.gpc compile</code> uses it too).</p>
-<pre data-file="exogpc.txt">exo-gpc receiver.gpc                              -&gt; receiver.exogpc
-exo-gpc receiver.gpc -o build/receiver.exogpc -q
-exo-gpc receiver.gpc --check --report             what runs, what differs; no file
-exo-gpc receiver.gpc --json                       <span class="k">for</span> build scripts</pre>
-<ul>
-  <li><b>Output:</b> EXO compiled GPC (<code>.exogpc</code>, our own format: it starts with <code>ZGPC</code>). Install it with <code>exo_install_gpc_ex</code> (<code>.compiled</code>), <code>install_gpc(compiled=...)</code> or <code>installGpc({ compiled })</code>. Bytecode compiled for other devices (<code>.gbc</code>) is not accepted anywhere.</li>
-  <li><b>Options:</b> <code>-o FILE</code>; <code>--dialect auto|t2|gpc1|gpc32</code> (<code>t2</code> GPC2, <code>gpc1</code> 16-bit GPC1, <code>gpc32</code> 32-bit GPC); <code>-I DIR</code> for <code>#include</code> files (the script's folder is always first); <code>--macro-dir DIR</code> for <code>.exomacro</code> files; <code>--report</code> (what runs, what differs, portability notes); <code>--json</code> (one JSON object for build scripts); <code>--check</code> (no file).</li>
-  <li><b>Exit status:</b> 0 compiled, 1 the script has an error (<code>file:line:col: message</code>), 2 a usage or file problem.</li>
-  <li><b>The player's EXO</b> must have firmware with the GPC runtime the output needs (<code>--json</code> says <code>min_runtime</code>); an older EXO refuses the install with a plain message.</li>
-</ul>
+c = exo.connect(<span class="s">"</span><span class="s">com.example.tracker</span><span class="s">"</span>, app_name=<span class="s">"</span><span class="s">Tracker</span><span class="s">"</span>)
+<span class="k">if</span> exo.ensure_ready(c):
+    c.start()
+    c.install_gpc(compiled=open(<span class="s">"</span><span class="s">receiver.exogpc</span><span class="s">"</span>, <span class="s">"</span><span class="s">rb</span><span class="s">"</span>).read(), slot=1)
+    c.stop()
+c.close()</pre></div><div class="tabpanel" role="tabpanel" id="panel-ship-javascript" aria-labelledby="tab-ship-javascript" hidden><p class="codename">ship.mjs</p><pre tabindex="0" role="region" aria-label="Code: ship.mjs" data-copy data-file="ship.mjs"><span class="k">import</span> { readFileSync } <span class="k">from</span> <span class="s">"node:fs"</span>;
+<span class="k">import</span> { connect, ensureReady } <span class="k">from</span> <span class="s">"@zerostick/exo"</span>;
 
-<h2 id="runtime">What players install: the EXO Runtime</h2>
-<p>Every program talks to the EXO through the <b>EXO Runtime</b>, which the player installs once (free). Tell your players to install it; when it is missing, <code>ensure_ready</code> answers <code>runtime_not_running</code> with a sentence saying so (JS: <code>RUNTIME_MISSING</code>).</p>
-<ul>
-  <li>Installs <b>per user, without admin rights</b>, to <code>%LOCALAPPDATA%\Programs\ZeroStick\EXO Runtime</code>, with an entry in Settings &gt; Apps.</li>
-  <li>Starts when the player signs in to Windows (in the background), so your program finds it already running.</li>
-  <li>The player's settings and EXO sign-in are kept in <code>%LOCALAPPDATA%\ZeroStick\EXO Runtime</code>; reinstalling or updating keeps them.</li>
-  <li>An update stops the running Runtime cleanly first (programs get <code>runtime.exiting</code>, the EXO gets neutral input), then replaces it.</li>
-  <li>Only one Runtime runs per Windows user. With EXO Studio installed, Studio can host it; both share the same sign-in.</li>
-  <li>The Runtime listens on this PC only (<code>ws://127.0.0.1:47821</code>; the port it really uses is written to <code>runtime.json</code> in its settings folder, and the SDKs read it). Nothing on the network can reach it.</li>
-</ul>
-<p>Every EXO program on a PC shares the one Runtime, so send players to the official download rather than bundling your own copy. The official download is available at launch.</p>
+<span class="k">const</span> c = <span class="k">await</span> connect({ appId: <span class="s">"com.example.tracker"</span>, appName: <span class="s">"Tracker"</span> });
+<span class="k">if</span> ((<span class="k">await</span> ensureReady({ client: c })).ready) {
+  <span class="k">await</span> c.start();
+  <span class="k">await</span> c.installGpc({ compiled: readFileSync(<span class="s">"receiver.exogpc"</span>), slot: 1 });
+  <span class="k">await</span> c.stop();
+}
+c.close();</pre></div><div class="tabpanel" role="tabpanel" id="panel-ship-c" aria-labelledby="tab-ship-c" hidden><p class="codename">ship.c</p><pre tabindex="0" role="region" aria-label="Code: ship.c" data-copy data-file="ship.c"><span class="k">#</span><span class="k">include</span> <span class="s">&lt;stdio.h&gt;</span>
+<span class="k">#</span><span class="k">include</span> <span class="s">"exo.h"</span>
 
-<h2 id="appid">Your app id</h2>
-<ul>
-  <li>Reverse-DNS style: <code>com.yourname.tool</code>, 1-64 of <code>A-Z a-z 0-9 . _ -</code>.</li>
-  <li>Used for statistics only (which programs people use). It never decides whether your program works.</li>
-  <li><b>Never change it</b> between versions: the player's <a href="/pages/developers?view=dev-sign-in#id">account id</a> in your program is made from it.</li>
-</ul>
+<span class="k">int</span> main(<span class="k">void</span>)
+{
+    <span class="k">static</span> <span class="k">unsigned</span> <span class="k">char</span> bytes[262144];
+    exo_gpc_install job = { 0 };
+    exo_client *c;
+    <span class="k">FILE</span> *f = fopen(<span class="s">"</span><span class="s">receiver.exogpc</span><span class="s">"</span>, <span class="s">"</span><span class="s">rb</span><span class="s">"</span>);
 
-<h2 id="versions">Versions and compatibility</h2>
-<ul>
-  <li>The Runtime API is version 1 and frozen: within it, changes are additive only (new operations, optional arguments, fields, events, codes). Ignore fields and events you do not know.</li>
-  <li>Every SDK 1.x works with every Runtime 1.x. An operation a Runtime does not know answers <code>unknown_op</code>, never a crash.</li>
-  <li>The C ABI keeps <code>__cdecl</code>; structs only grow at the end (set <code>size = sizeof(...)</code> where a struct has one); error codes are never renumbered; exported names are never removed within ABI 1.</li>
-</ul>
+    <span class="k">if</span> (!f) { puts(<span class="s">"</span><span class="s">receiver.exogpc is not here</span><span class="s">"</span>); <span class="k">return</span> 1; }
+    job.size = <span class="k">sizeof</span> job;
+    job.compiled = bytes;
+    job.compiled_len = fread(bytes, 1, <span class="k">sizeof</span> bytes, f);
+    job.slot = 1;
+    fclose(f);
 
-<h2 id="checklist">Before you ship: a checklist</h2>
-<ul class="ticks">
-  <li>Your program asks for the player's EXO sign-in (<a href="/pages/developers?view=dev-sign-in">one call</a>) before it drives the EXO; the EXO Runtime refuses it with <code>sign_in_required</code> otherwise.</li>
-  <li><code>ensure_ready</code> before the first session, and you show its <code>message</code> when not ready.</li>
-  <li>You handle <code>aux_busy</code> (another program has the EXO) with the holder's name from its data.</li>
-  <li>You call <code>stop</code> (or close the client) when your program stops driving.</li>
-  <li>Your GPC script compiles with <code>exo-gpc --check --report</code>, with no portability notes if you also sell it for other GPC2 devices.</li>
-  <li>Your app id is the same as in your last version.</li>
+    <span class="k">if</span> (exo_connect(<span class="s">"</span><span class="s">com.example.tracker</span><span class="s">"</span>, <span class="s">"</span><span class="s">Tracker</span><span class="s">"</span>, <span class="s">"</span><span class="s">1.0</span><span class="s">"</span>, &amp;c) != EXO_OK) {
+        puts(exo_last_error());
+        <span class="k">return</span> 1;
+    }
+    <span class="k">if</span> (exo_ensure_ready(c, NULL, 1, 900000, NULL) != EXO_OK || exo_start(c) != EXO_OK
+        || exo_install_gpc_ex(c, &amp;job, NULL) != EXO_OK)
+        puts(exo_last_error());
+    <span class="k">else</span>
+        puts(<span class="s">"</span><span class="s">installed</span><span class="s">"</span>);
+    exo_close(c);
+    <span class="k">return</span> 0;
+}</pre></div><div class="tabpanel" role="tabpanel" id="panel-ship-csharp" aria-labelledby="tab-ship-csharp" hidden><p class="codename">ship.cs</p><pre tabindex="0" role="region" aria-label="Code: ship.cs" data-copy data-file="ship.cs"><span class="k">using</span> System;
+<span class="k">using</span> System.IO;
+<span class="k">using</span> ZeroStick.Exo;
+
+<span class="k">static</span> <span class="k">class</span> Program
+{
+    <span class="k">static</span> <span class="k">void</span> Main()
+    {
+        <span class="k">using</span> (<span class="k">var</span> c = <span class="k">new</span> Client(<span class="s">"com.example.tracker"</span>, <span class="s">"Tracker"</span>, <span class="s">"1.0"</span>))
+        {
+            <span class="k">if</span> (!c.EnsureReady().Ready) <span class="k">return</span>;
+            c.Start();
+            c.InstallGpcCompiled(File.ReadAllBytes(<span class="s">"receiver.exogpc"</span>), 1);
+            c.Stop();
+            Console.WriteLine(<span class="s">"installed"</span>);
+        }
+    }
+}</pre></div></div>
+<p>An EXO with older firmware refuses a file it cannot run, and says so. Updating the EXO fixes it.</p>
+<p>In a CMake build:</p>
+<pre tabindex="0" role="region" aria-label="Code: cmake" data-copy>add_custom_command(<span class="s">OUTPUT</span> <span class="s">receiver.exogpc</span>
+  <span class="s">COMMAND</span> ${EXO_SDK}<span class="s">/bin/windows-x64/exo-gpc.exe</span>
+          ${CMAKE_CURRENT_SOURCE_DIR}<span class="s">/receiver.gpc</span>
+          <span class="s">-o</span> ${CMAKE_CURRENT_BINARY_DIR}<span class="s">/receiver.exogpc</span> <span class="s">-q</span>
+  <span class="s">DEPENDS</span> <span class="s">receiver.gpc</span>)</pre>
+<h2 id="app-id">Your app id</h2>
+<p>Use <code>com.yourname.yourapp</code>: 1 to 64 letters, digits, <code>.</code>, <code>_</code> or <code>-</code>. Keep it for ever, because each player's id in your program is made from it. It never decides whether your program works.</p>
+<h2 id="versions">Versions</h2>
+<ul>
+<li>The Runtime API is version 1 and frozen. We add, we do not remove.</li>
+<li>Every SDK 1.x works with every Runtime 1.x. A call the Runtime does not know answers <code>unknown_op</code>.</li>
+<li>Ignore events and fields you do not know.</li>
+<li>C structs with a <code>size</code> field only grow at the end. Set <code>size</code> before every call.</li>
 </ul>
-<nav class="prevnext" aria-label="Previous and next page"><a class="pn prev" href="/pages/developers?view=dev-api-gpc-gcv"><small>Previous</small>API: GPC &amp; GCV</a><a class="pn next" href="/pages/developers?view=dev-testing"><small>Next</small>Testing &amp; troubleshooting</a></nav></main></div>{% endraw %}
+<h2 id="checklist">Before you publish</h2>
+<ul>
+<li>You call <code>ensure_ready</code> before the first start, and show its message.</li>
+<li>You show who has the EXO when you get <code>aux_busy</code>.</li>
+<li>You call <code>stop</code>, or close the client, when your program stops driving.</li>
+<li>You connect again after <code>closed</code>, and never spin on it. <a href="/pages/developers?view=dev-testing#reconnect">How</a></li>
+<li>You tried it on a real EXO, not only on exo-sim.</li>
+<li><code>exo-gpc --check --report</code> has no errors for your script.</li>
+</ul>
+<p>Would you like players to find you? <a href="/pages/developers?view=dev-support#apply">Ask to be listed</a></p>
+<nav class="prevnext" aria-label="Previous and next page"><a class="pn prev" href="/pages/developers?view=dev-testing"><small>Previous</small>Errors and reconnecting</a><a class="pn next" href="/pages/developers?view=dev-api-python"><small>Next</small>Python</a></nav></div></div>{% endraw %}

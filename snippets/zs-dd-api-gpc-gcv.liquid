@@ -1,86 +1,345 @@
-{% raw %}<div class="wrap wide doc"><aside><details class="sidenav" open><summary>Developer docs</summary><nav aria-label="Developer docs"><ul><li><a href="/pages/developers">Overview</a></li><li><a href="/pages/developers?view=dev-add-exo">Add EXO in 5 minutes</a></li><li><a href="/pages/developers?view=dev-why-exo">Why support the EXO</a></li><li><a href="/pages/developers?view=dev-quickstart">Quick start</a></li><li><a href="/pages/developer-tutorial">Tutorial</a></li><li><a href="/pages/developers?view=dev-porting">Porting your scripts</a></li><li><a href="/pages/developers?view=dev-sign-in">Sign-in &amp; accounts</a></li><li><a href="/pages/developers?view=dev-capture-cv">Capture &amp; CV pipeline</a></li><li><a href="/pages/developers?view=dev-api-python">API: Python</a></li><li><a href="/pages/developers?view=dev-api-c">API: C</a></li><li><a href="/pages/developers?view=dev-api-cpp">API: C++</a></li><li><a href="/pages/developers?view=dev-api-js">API: JavaScript</a></li><li><a href="/pages/developers?view=dev-api-gpc-gcv" aria-current="page">API: GPC &amp; GCV</a></li><li><a href="/pages/developers?view=dev-packaging">Packaging &amp; distribution</a></li><li><a href="/pages/developers?view=dev-testing">Testing &amp; troubleshooting</a></li><li><a href="/pages/developers?view=dev-test-without-exo">Simulator: test without an EXO</a></li><li><a href="/pages/developers?view=dev-downloads">Downloads &amp; versions</a></li><li><a href="/pages/developers?view=dev-support">Support &amp; apply</a></li><li><a href="/pages/trusted-developers">Trusted Developers</a></li></ul></nav></details></aside><main id="top" class="prose"><p class="crumb"><a href="/pages/developers">Developers</a> / Docs</p><h1>API reference: GPC and GCV</h1><p class="zsdd-compat">Compatible with most GPC scripts written for the Titan Two<a href="#zsdd-fn" class="zsdd-fnref" aria-label="footnote">*</a></p><p class="lead">Every published GPC2 built-in compiles on the EXO with its published arguments (all 113). This page lists the ones porting questions are about and what the EXO does with each. <b>As standard</b> means measured equal on real hardware in our tests, or taken from the published page where no measurement differs.</p>
-
-<h2 id="timing">GPC: timing and flow</h2>
-<div class="scroll"><table class="tbl">
-<thead><tr><th>Built-in / block</th><th>On the EXO</th></tr></thead>
+{% raw %}<div class="wrap wide doc"><aside><details class="sidenav" open><summary>Developer pages</summary><nav aria-label="Developer pages"><ul class="top"><li><b>Start here</b><ul><li><a href="/pages/developers">Overview</a></li><li><a href="/pages/developers?view=dev-quickstart">Your first program</a></li><li><a href="/pages/developer-tutorial">A complete program</a></li><li><a href="/pages/developers?view=dev-test-without-exo">Test without an EXO</a></li><li><a href="/pages/developers?view=dev-sign-in">Player sign-in</a></li></ul></li><li><b>Build</b><ul><li><a href="/pages/developers?view=dev-capture-cv">Scripts and computer vision</a></li><li><a href="/pages/developers?view=dev-add-exo">Add EXO to your program</a></li><li><a href="/pages/developers?view=dev-porting">Porting guide</a></li><li><a href="/pages/developers?view=dev-testing">Errors and reconnecting</a></li><li><a href="/pages/developers?view=dev-packaging">Packaging and publishing</a></li></ul></li><li><b>Reference</b><ul><li><a href="/pages/developers?view=dev-api-python">Python</a></li><li><a href="/pages/developers?view=dev-api-js">JavaScript</a></li><li><a href="/pages/developers?view=dev-api-c">C</a></li><li><a href="/pages/developers?view=dev-api-cpp">C++</a></li><li><a href="/pages/developers?view=dev-api-csharp">C#</a></li><li><a href="/pages/developers?view=dev-api-gpc-gcv" aria-current="page">GPC and GCV</a></li></ul></li><li><b>More</b><ul><li><a href="/pages/developers?view=dev-downloads">Downloads</a></li><li><a href="/pages/developers?view=dev-support">Support</a></li><li><a href="/pages/trusted-developers">Trusted Developers</a></li></ul></li></ul></nav></details></aside><div id="top" class="prose"><p class="crumb"><a href="/pages/developers">Developers</a></p><h1>GPC and GCV</h1><p class="lead">The controls, the script functions people ask about most, and the GCV worker.</p><nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#controls">The 42 controls</a></li><li><a href="#timing">Timing</a></li><li><a href="#io">The controller</a></li><li><a href="#gcv">Vision data</a></li><li><a href="#more">Memory, slots and output</a></li><li><a href="#nothing">Compile and do nothing</a></li><li><a href="#worker">The GCV worker</a></li></ul></nav><h2 id="controls">The 42 controls</h2>
+<p>The same numbers everywhere: <code>BUTTON_16</code> in GPC, <code>exo.BUTTON_16</code> in Python, <code>EXO_BUTTON_16</code> in C, <code>exo::BUTTON_16</code> in C++, <code>Controls.Button16</code> in C#.</p>
+<table class="tbl">
+<thead>
+<tr>
+<th>Name</th>
+<th>Number</th>
+<th>PlayStation</th>
+<th>Xbox</th>
+<th>Values</th>
+</tr>
+</thead>
 <tbody>
-<tr><td><code>init { }</code>, <code>main { }</code></td><td>as standard: <code>init</code> once, <code>main</code> every <b>1 ms</b></td></tr>
-<tr><td><code>combo Name { }</code>, <code>combo_run</code>, <code>combo_stop</code>, <code>combo_pause</code></td><td>as standard: combos run <b>before</b> <code>main</code> in each iteration; <code>combo_run</code> shows from the next iteration, <code>combo_stop</code> still shows this one; a combo's name reads 1 while it runs; <code>Name[0] = 0</code> pauses it</td></tr>
-<tr><td><code>wait(ms)</code></td><td>as standard: 0..32767 (constant); <code>wait(0)</code> = one iteration</td></tr>
-<tr><td><code>call(Combo)</code></td><td>as standard: returns two iterations after the called combo ends</td></tr>
-<tr><td><code>system_time()</code>, <code>elapsed_time()</code>, <code>time_active()</code>, <code>time_release()</code>, <code>check_active()</code>, <code>check_release()</code></td><td>as standard, in ms of the 1 ms clock</td></tr>
-<tr><td><code>is_active</code>, <code>is_release</code>, <code>event_active</code>, <code>event_release</code></td><td>as standard</td></tr>
-<tr><td><code>get_val</code>, <code>get_actual</code>, <code>get_prev</code>, <code>set_val</code></td><td>as standard; <code>set_val</code> writes go out as written (no bound) and become the reference hardware's exact output byte, including wrap-around</td></tr>
-</tbody></table></div>
-
-<h2 id="cv">GPC: computer vision</h2>
-<div class="scroll"><table class="tbl">
-<thead><tr><th>Built-in</th><th>On the EXO</th></tr></thead>
+<tr>
+<td><code>BUTTON_1</code></td>
+<td>0</td>
+<td>PS</td>
+<td>Xbox</td>
+<td>0..100</td>
+</tr>
+<tr>
+<td><code>BUTTON_2</code></td>
+<td>1</td>
+<td>Touchpad press</td>
+<td>View</td>
+<td>0..100</td>
+</tr>
+<tr>
+<td><code>BUTTON_3</code></td>
+<td>2</td>
+<td>Options</td>
+<td>Menu</td>
+<td>0..100</td>
+</tr>
+<tr>
+<td><code>BUTTON_4</code>, <code>BUTTON_5</code></td>
+<td>3, 4</td>
+<td>R1, R2</td>
+<td>RB, RT</td>
+<td>0..100</td>
+</tr>
+<tr>
+<td><code>BUTTON_6</code></td>
+<td>5</td>
+<td>R3</td>
+<td>Right stick press</td>
+<td>0..100</td>
+</tr>
+<tr>
+<td><code>BUTTON_7</code>, <code>BUTTON_8</code></td>
+<td>6, 7</td>
+<td>L1, L2</td>
+<td>LB, LT</td>
+<td>0..100</td>
+</tr>
+<tr>
+<td><code>BUTTON_9</code></td>
+<td>8</td>
+<td>L3</td>
+<td>Left stick press</td>
+<td>0..100</td>
+</tr>
+<tr>
+<td><code>BUTTON_10</code> to <code>BUTTON_13</code></td>
+<td>9 to 12</td>
+<td>Up, Down, Left, Right</td>
+<td>the same</td>
+<td>0..100</td>
+</tr>
+<tr>
+<td><code>BUTTON_14</code>, <code>BUTTON_15</code></td>
+<td>13, 14</td>
+<td>Triangle, Circle</td>
+<td>Y, B</td>
+<td>0..100</td>
+</tr>
+<tr>
+<td><code>BUTTON_16</code>, <code>BUTTON_17</code></td>
+<td>15, 16</td>
+<td>Cross, Square</td>
+<td>A, X</td>
+<td>0..100</td>
+</tr>
+<tr>
+<td><code>BUTTON_18</code></td>
+<td>17</td>
+<td>Share or Create</td>
+<td>none</td>
+<td>0..100</td>
+</tr>
+<tr>
+<td><code>BUTTON_19</code>, <code>BUTTON_20</code></td>
+<td>18, 19</td>
+<td>Finger 1 and 2 on the touchpad</td>
+<td>none</td>
+<td>0..100</td>
+</tr>
+<tr>
+<td><code>BUTTON_21</code></td>
+<td>20</td>
+<td>none</td>
+<td>Pair button</td>
+<td>0..100</td>
+</tr>
+<tr>
+<td><code>STICK_1_X</code>, <code>STICK_1_Y</code></td>
+<td>21, 22</td>
+<td><strong>Right</strong> stick</td>
+<td><strong>Right</strong> stick</td>
+<td>-100..100, down is +</td>
+</tr>
+<tr>
+<td><code>STICK_2_X</code>, <code>STICK_2_Y</code></td>
+<td>23, 24</td>
+<td><strong>Left</strong> stick</td>
+<td><strong>Left</strong> stick</td>
+<td>-100..100, down is +</td>
+</tr>
+<tr>
+<td><code>POINT_1_X</code> to <code>POINT_2_Y</code></td>
+<td>25 to 28</td>
+<td>Touchpad places</td>
+<td>none</td>
+<td>-100..100</td>
+</tr>
+<tr>
+<td><code>ACCEL_1_X</code> to <code>ACCEL_2_Z</code></td>
+<td>29 to 34</td>
+<td>Movement</td>
+<td>none</td>
+<td>-100..100</td>
+</tr>
+<tr>
+<td><code>GYRO_1_X</code> to <code>GYRO_1_Z</code></td>
+<td>35 to 37</td>
+<td>Turning</td>
+<td>none</td>
+<td>-100..100</td>
+</tr>
+<tr>
+<td><code>PADDLE_1</code> to <code>PADDLE_4</code></td>
+<td>38 to 41</td>
+<td>Paddles</td>
+<td>Paddles</td>
+<td>0..100</td>
+</tr>
+</tbody>
+</table>
+<p>A console gets only what its own controller has.</p>
+<h2 id="timing">Timing</h2>
+<table class="tbl">
+<thead>
+<tr>
+<th>Function</th>
+<th>What it does</th>
+</tr>
+</thead>
 <tbody>
-<tr><td><code>bool gcv_ready()</code></td><td>TRUE only in an iteration where a new gcvdata frame arrived from EXO Studio or an SDK program</td></tr>
-<tr><td><code>gcv_read(uint8 offset, &lt;any&gt; *v)</code> / <code>uint8 gcv_read(uint8 offset)</code></td><td>reads the last frame received, big-endian, <code>sizeof(*v)</code> bytes; <code>fix32</code> is 16.16. With no PC feeding it, it reads 0</td></tr>
-</tbody></table></div>
-
-<h2 id="saved">GPC: saved values</h2>
-<div class="scroll"><table class="tbl">
-<thead><tr><th>Built-in</th><th>On the EXO</th></tr></thead>
+<tr>
+<td><code>init { }</code>, <code>main { }</code></td>
+<td>once at the start, then every millisecond</td>
+</tr>
+<tr>
+<td><code>combo_run</code>, <code>combo_stop</code>, <code>combo_running</code></td>
+<td>start and stop a combo, and ask if it runs. Combos run before <code>main</code></td>
+</tr>
+<tr>
+<td><code>wait(ms)</code></td>
+<td>in a combo. <code>wait(0)</code> is one pass</td>
+</tr>
+<tr>
+<td><code>call(Other)</code></td>
+<td>runs another combo, then carries on two passes after it ends</td>
+</tr>
+<tr>
+<td><code>system_time()</code>, <code>elapsed_time()</code></td>
+<td>milliseconds</td>
+</tr>
+<tr>
+<td><code>time_active(b)</code>, <code>time_release(b)</code></td>
+<td>how long a control is held, or let go</td>
+</tr>
+</tbody>
+</table>
+<h2 id="io">The controller</h2>
+<table class="tbl">
+<thead>
+<tr>
+<th>Function</th>
+<th>What it does</th>
+</tr>
+</thead>
 <tbody>
-<tr><td><code>pmem_load()</code>, <code>pmem_read</code>, <code>pmem_write</code>, <code>pmem_save</code></td><td>as standard: 128 bytes a slot, kept <b>with the config</b> (move the config, the values move)</td></tr>
-<tr><td><code>get_pvar</code> / <code>set_pvar</code> (<code>&lt;titanone.gph&gt;</code>)</td><td>PVAR 1..16 are one set for every slot</td></tr>
-</tbody></table></div>
-
-<h2 id="slots">GPC: slots, output, feedback</h2>
-<div class="scroll"><table class="tbl">
-<thead><tr><th>Built-in</th><th>On the EXO</th></tr></thead>
+<tr>
+<td><code>get_actual(c)</code></td>
+<td>what the player does</td>
+</tr>
+<tr>
+<td><code>get_val(c)</code></td>
+<td>what the console will get</td>
+</tr>
+<tr>
+<td><code>set_val(c, v)</code></td>
+<td>change it. Goes out as written</td>
+</tr>
+<tr>
+<td><code>is_active(c)</code>, <code>is_release(c)</code></td>
+<td>held, not held</td>
+</tr>
+<tr>
+<td><code>event_active(c)</code>, <code>event_release(c)</code></td>
+<td>true once, at the moment it changes</td>
+</tr>
+</tbody>
+</table>
+<h2 id="gcv">Vision data</h2>
+<table class="tbl">
+<thead>
+<tr>
+<th>Function</th>
+<th>What it does</th>
+</tr>
+</thead>
 <tbody>
-<tr><td><code>mslot_get()</code>, <code>mslot_load(n)</code>, <code>mslot_check(n)</code> (and <code>get_slot</code>, <code>load_slot</code>)</td><td>slots 1..8 of the <b>active config</b> (other GPC2 hardware has 9); loading halts this script and starts slot n</td></tr>
-<tr><td><code>ffb_set</code>, <code>ffb_get</code>, <code>ffb_reset</code>, <code>led_set</code>, <code>led_get</code>, <code>led_get_actual</code>, <code>ffb_get_actual</code></td><td>as standard; <code>led_get_actual</code> reads the console's light-bar colour</td></tr>
-<tr><td><code>printf(fmt, ...)</code></td><td>as standard (8 values, <code>%f</code> 6 digits, widths), shown in EXO Studio. <code>GCMD:ComputerVision.Start</code> / <code>Stop</code> / <code>PY:</code> and <code>SPEECH:</code> work in Studio</td></tr>
-<tr><td><code>key_set</code> .. <code>mouse_passthru</code></td><td>keyboard and mouse output</td></tr>
-<tr><td><code>macro_run</code>, <code>macro_stop</code>, <code>macro_time</code></td><td>play EXO Studio macros (<code>name.exomacro</code> beside the script for <code>macro_run("name.gmk")</code>, built into the bytecode). <code>macro_rec</code> compiles, does nothing, returns FALSE</td></tr>
-<tr><td><code>remapper</code>, <code>keymapping</code>, <code>mousemapping</code>, <code>mxyconverter</code> with <code>#import "x.git"</code></td><td>Studio reads its own <code>x.exomap</code> for <code>x.git</code></td></tr>
-</tbody></table></div>
-<p><b>Compile but do nothing</b> (no such hardware on the EXO): <code>device_poweroff</code>, <code>display_overlay</code>, <code>macro_rec</code>, <code>port_connect</code>, <code>port_disconnect</code>, <code>port_usb_poweroff</code>, <code>port_usb_poweron</code>.</p>
-<p><b>Not measured on reference hardware yet</b>: <code>asin</code>, <code>acos</code>, <code>exp</code>, <code>log</code>, <code>atan2(0,0)</code>; the reference hardware's own recursion depth (the EXO stops cleanly at 48 nested calls); macro start delay and loop gap. These follow the published pages.</p>
-
-<h2 id="compiler">The compiler's two reports</h2>
-<p><code>exo-gpc --check --report script.gpc</code> (<a href="/pages/developers?view=dev-packaging#exo-gpc">exo-gpc</a>; in EXO Studio: the Problems list and the badge) says whether the script runs on the EXO and, as notes, what other GPC2 hardware would refuse (<a href="/pages/developers?view=dev-porting#gpc">Portability warnings</a>). <code>--dialect t2</code> forces strict GPC2 rules; otherwise the dialect is worked out from the script.</p>
-
-<h2 id="worker">GCV: the worker (unchanged)</h2>
-<pre><span class="k">class</span> GCVWorker:
+<tr>
+<td><code>gcv_ready()</code></td>
+<td>true once for each new frame of data</td>
+</tr>
+<tr>
+<td><code>gcv_read(place, &amp;variable)</code></td>
+<td>reads as many bytes as the variable has, biggest first</td>
+</tr>
+<tr>
+<td><code>gcv_read(place)</code></td>
+<td>reads one byte</td>
+</tr>
+</tbody>
+</table>
+<p>With nothing sent yet, reads give 0. Later they keep the last frame.</p>
+<h2 id="more">Memory, slots and output</h2>
+<table class="tbl">
+<thead>
+<tr>
+<th>Function</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pmem_load()</code>, <code>pmem_read</code>, <code>pmem_write</code>, <code>pmem_save()</code></td>
+<td>128 bytes for each slot, saved with the config</td>
+</tr>
+<tr>
+<td><code>mslot_get()</code>, <code>mslot_load(n)</code>, <code>mslot_check(n)</code></td>
+<td>the eight slots</td>
+</tr>
+<tr>
+<td><code>ffb_set</code>, <code>ffb_get</code>, <code>led_set</code>, <code>led_get</code></td>
+<td>rumble and lights</td>
+</tr>
+<tr>
+<td><code>printf(&quot;...&quot;)</code></td>
+<td>text, shown in EXO Studio</td>
+</tr>
+<tr>
+<td><code>macro_run(&quot;Dodge.gmk&quot;)</code>, <code>macro_stop()</code></td>
+<td>an EXO Studio macro beside the script</td>
+</tr>
+<tr>
+<td><code>key_set</code>, <code>mouse_set</code></td>
+<td>keyboard and mouse output</td>
+</tr>
+</tbody>
+</table>
+<p>Text that starts with <code>GCMD:ComputerVision.Start</code>, <code>.Stop</code> or <code>.PY:</code> controls the vision half in EXO Studio. <code>SPEECH:</code> is read aloud.</p>
+<h2 id="nothing">Compile and do nothing</h2>
+<p>The EXO has no such part: <code>device_poweroff</code>, <code>display_overlay</code>, <code>macro_rec</code>, <code>port_connect</code>, <code>port_disconnect</code>, <code>port_usb_poweroff</code>, <code>port_usb_poweron</code>.</p>
+<h2 id="worker">The GCV worker</h2>
+<pre tabindex="0" role="region" aria-label="Code: python" data-copy><span class="k">class</span> GCVWorker:
     <span class="k">def</span> __init__(self, width, height): ...
     <span class="k">def</span> __del__(self): ...
-    <span class="k">def</span> process(self, frame):            <span class="c"># frame: BGR uint8 NumPy array</span>
-        <span class="k">return</span> frame, gcvdata            <span class="c"># frame or None (show the original); gcvdata: bytearray &lt;= 255, or None</span></pre>
-<ul>
-  <li>Python 3.8, OpenCV 4.2, NumPy: the standard GCV environment, and what EXO Studio bundles.</li>
-  <li><code>gcvdata</code> reaches <code>gcv_read()</code> big-endian: <code>v.to_bytes(n, "big", signed=True)</code>; a <code>fix32</code> is <code>int(v * 65536).to_bytes(4, "big", signed=True)</code>. <code>None</code> = nothing this frame.</li>
-  <li>Where it runs: EXO Studio (Vision tab), your own program via <code>exo.run_gcv(GCVWorker, app_id=...)</code>, or hosted by the Runtime (<code>client.host_gcv(path)</code>).</li>
-</ul>
-
-<h2 id="gtuner"><code>import gtuner</code> (both devices)</h2>
-<div class="scroll"><table class="tbl">
-<thead><tr><th>Call</th><th>Gives</th></tr></thead>
+    <span class="k">def</span> process(self, frame):       <span class="c"># BGR picture, a NumPy array</span>
+        <span class="k">return</span> frame, gcvdata       <span class="c"># up to 255 bytes, or None</span></pre>
+<p>Return <code>None</code> for the frame to show the original.</p>
+<h3>Read the controller from the worker</h3>
+<p><code>import gtuner</code> works in EXO Studio and under <code>exo.run_gcv</code>. With nothing connected everything reads 0.</p>
+<table class="tbl">
+<thead>
+<tr>
+<th>Call</th>
+<th>Gives</th>
+</tr>
+</thead>
 <tbody>
-<tr><td><code>gtuner.get_actual(id)</code></td><td>what the player does: buttons and triggers 0..100, sticks -100..100</td></tr>
-<tr><td><code>gtuner.get_val(id)</code></td><td>what the console gets, after the GPC script</td></tr>
-<tr><td><code>gtuner.led_get(n)</code>, <code>gtuner.ffb_get(n)</code></td><td>lights <code>LED_1..4</code>, rumble <code>FFB_1..4</code></td></tr>
-<tr><td><code>gtuner.gpc_string()</code></td><td>the oldest <code>printf("GCMD:ComputerVision.PY:...")</code> text, or <code>None</code></td></tr>
-<tr><td>constants</td><td><code>BUTTON_1..21</code>, <code>STICK_1_X/Y</code> (right), <code>STICK_2_X/Y</code> (left), <code>POINT_*</code>, <code>ACCEL_*</code>, <code>GYRO_*</code>, <code>PADDLE_1..4</code>, <code>LED_1..4</code>, <code>FFB_1..4</code>, <code>CONTROLS</code></td></tr>
-</tbody></table></div>
-<p>In EXO Studio this is Studio's module; under the SDK, <code>run_gcv</code> installs a stand-in with the same names that reads the EXO. With no device everything reads 0, as on other GCV hosts.</p>
-
-<h2 id="exo-in-worker"><code>import exo</code> inside a worker (optional, EXO only)</h2>
-<p>Always <code>try: import exo</code> / <code>except ImportError: exo = None</code> and <code>if exo:</code>, so the file still runs on other GCV hosts.</p>
-<div class="scroll"><table class="tbl">
-<thead><tr><th>Call</th><th>Does</th></tr></thead>
+<tr>
+<td><code>gtuner.get_actual(gtuner.BUTTON_5)</code></td>
+<td>what the player does</td>
+</tr>
+<tr>
+<td><code>gtuner.get_val(id)</code></td>
+<td>what the console gets</td>
+</tr>
+<tr>
+<td><code>gtuner.led_get(n)</code>, <code>gtuner.ffb_get(n)</code></td>
+<td>lights and rumble</td>
+</tr>
+<tr>
+<td><code>gtuner.gpc_string()</code></td>
+<td>text the script sent with <code>GCMD:ComputerVision.PY:</code></td>
+</tr>
+</tbody>
+</table>
+<h3>EXO extras</h3>
+<p>Inside <code>try</code>, so the file still runs elsewhere. The names for finding problems are on <a href="/pages/developers?view=dev-capture-cv#debug">Scripts and computer vision</a>.</p>
+<table class="tbl">
+<thead>
+<tr>
+<th>Call</th>
+<th>Gives</th>
+</tr>
+</thead>
 <tbody>
-<tr><td><code>exo.frame_time()</code>, <code>exo.frame_number()</code></td><td>capture time (on <code>time.perf_counter()</code>'s clock) and number of this frame</td></tr>
-<tr><td><code>exo.setting(name, default)</code>, <code>exo.settings()</code></td><td>the script's own settings screen (a <code>&lt;cfgdesc&gt;</code> block in the <code>.py</code>)</td></tr>
-<tr><td><code>exo.model_path(name)</code></td><td>a model EXO Studio downloaded for the script</td></tr>
-<tr><td><code>exo.stage</code>, <code>exo.watch</code>, <code>exo.box</code> / <code>point</code> / <code>line</code> / <code>text</code>, <code>exo.log</code></td><td>debugging in Studio (Timing, Watch, Inspector, Output)</td></tr>
-<tr><td><code>exo.between(fn, hz)</code> (EXO Studio only)</td><td>Studio calls <code>fn(t)</code> between capture frames to send predicted gcvdata (for example 120 a second from a 60 fps card)</td></tr>
-<tr><td><code>exo.link_info()</code>, <code>exo.capabilities()</code></td><td>the link, and what this host offers</td></tr>
-</tbody></table></div>
-<p>The full Python list with signatures: <a href="/pages/developers?view=dev-api-python">API: Python</a>.</p>
-<nav class="prevnext" aria-label="Previous and next page"><a class="pn prev" href="/pages/developers?view=dev-api-js"><small>Previous</small>API: JavaScript</a><a class="pn next" href="/pages/developers?view=dev-packaging"><small>Next</small>Packaging &amp; distribution</a></nav></main></div>{% endraw %}
+<tr>
+<td><code>exo.frame_time()</code>, <code>exo.frame_number()</code></td>
+<td>when this frame was captured, and its number</td>
+</tr>
+<tr>
+<td><code>exo.link_info()</code>, <code>exo.capabilities()</code></td>
+<td>the connection, and what this program offers</td>
+</tr>
+<tr>
+<td><code>exo.model_path(&quot;name.onnx&quot;)</code></td>
+<td>a model Studio downloaded, or <code>None</code></td>
+</tr>
+<tr>
+<td><code>exo.capture_delay()</code>, <code>exo.capture_mode()</code></td>
+<td>Studio only: how old the picture is, and what the card really sends</td>
+</tr>
+<tr>
+<td><code>exo.between(fn, 120)</code></td>
+<td>Studio only: calls <code>fn(t)</code> between frames to send more often</td>
+</tr>
+</tbody>
+</table>
+<nav class="prevnext" aria-label="Previous and next page"><a class="pn prev" href="/pages/developers?view=dev-api-csharp"><small>Previous</small>C#</a><a class="pn next" href="/pages/developers?view=dev-downloads"><small>Next</small>Downloads</a></nav></div></div>{% endraw %}

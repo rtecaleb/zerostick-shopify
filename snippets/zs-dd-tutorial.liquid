@@ -1,213 +1,393 @@
-{% raw %}<div class="wrap wide doc"><aside><details class="sidenav" open><summary>Developer docs</summary><nav aria-label="Developer docs"><ul><li><a href="/pages/developers">Overview</a></li><li><a href="/pages/developers?view=dev-add-exo">Add EXO in 5 minutes</a></li><li><a href="/pages/developers?view=dev-why-exo">Why support the EXO</a></li><li><a href="/pages/developers?view=dev-quickstart">Quick start</a></li><li><a href="/pages/developer-tutorial" aria-current="page">Tutorial</a></li><li><a href="/pages/developers?view=dev-porting">Porting your scripts</a></li><li><a href="/pages/developers?view=dev-sign-in">Sign-in &amp; accounts</a></li><li><a href="/pages/developers?view=dev-capture-cv">Capture &amp; CV pipeline</a></li><li><a href="/pages/developers?view=dev-api-python">API: Python</a></li><li><a href="/pages/developers?view=dev-api-c">API: C</a></li><li><a href="/pages/developers?view=dev-api-cpp">API: C++</a></li><li><a href="/pages/developers?view=dev-api-js">API: JavaScript</a></li><li><a href="/pages/developers?view=dev-api-gpc-gcv">API: GPC &amp; GCV</a></li><li><a href="/pages/developers?view=dev-packaging">Packaging &amp; distribution</a></li><li><a href="/pages/developers?view=dev-testing">Testing &amp; troubleshooting</a></li><li><a href="/pages/developers?view=dev-test-without-exo">Simulator: test without an EXO</a></li><li><a href="/pages/developers?view=dev-downloads">Downloads &amp; versions</a></li><li><a href="/pages/developers?view=dev-support">Support &amp; apply</a></li><li><a href="/pages/trusted-developers">Trusted Developers</a></li></ul></nav></details></aside><main id="top" class="prose"><p class="crumb"><a href="/pages/developers">Developers</a> / Tutorial</p><h1>Your first EXO app</h1><div class="lead"><p>From install to a working app: how the pieces fit together, the code, and exactly what your players see.</p></div><nav class="card" aria-label="On this page" style="margin:18px 0 8px"><b>On this page</b><ol><li><a href="#how-it-works">How it works</a></li><li><a href="#install">Install the Runtime and the SDK</a></li><li><a href="#hello-exo">Hello EXO</a></li><li><a href="#what-players-see">ensure_ready() and what your players see</a></li><li><a href="#input-and-errors">Send input, let go, handle errors</a></li><li><a href="#porting">Porting your existing scripts</a></li><li><a href="#get-listed">Get listed as a Trusted Developer</a></li></ol></nav><h2 id="how-it-works"><span class="count">Step 1</span><br>How it works</h2><p>Your app never talks to the EXO directly. It calls the <strong>EXO library</strong> (the SDK) for your language. The library talks to the <strong>EXO Runtime</strong>, a small helper that runs in the background on the player's PC. The Runtime talks to the EXO over its USB cable.</p><p>The Runtime also looks after the player's ZeroStick account. Sign-in happens in the player's own browser. Your app never sees a password, a token or a key, and can't ask for one.</p><details class="help"><summary>More about the Runtime</summary><div class="body"><p>The Runtime only listens on the player's own PC. One app drives the EXO at a time: a second app is told which app has it. Stopping, closing your app, or the Runtime shutting down always leaves the controller neutral, so nothing stays pressed.</p></div></details>
-<figure class="card zsdd-fig zsdd-fig--full" style="margin:12px 0 18px"><img src="{% endraw %}{{ 'dev-tut-01-how-it-works.png' | asset_url }}{% raw %}" alt="Diagram: your PC app, then the EXO library inside it, then the EXO Runtime on the player&#x27;s PC, then the ZeroStick EXO over USB. The player&#x27;s ZeroStick account is handled by the Runtime." width="1400" height="500" loading="lazy" style="border-radius:10px"><figcaption class="count">Your app, the EXO library, the EXO Runtime, the EXO. The account stays with the Runtime.</figcaption></figure>
-<h2 id="install"><span class="count">Step 2</span><br>Install the Runtime and the SDK</h2><p><strong>Players</strong> install the EXO Runtime once. It starts by itself when they sign in to Windows. <strong>You</strong> add the SDK for your language. It needs no other packages.</p><details class="help"><summary>Using it from a web page</summary><div class="body"><p>A web page can talk to the Runtime only when it is opened from <code>http://localhost</code> or <code>127.0.0.1</code> on the same PC, or from an address the player has allowed in the Runtime's settings.</p></div></details>
-<div class="callout"><b class="t">Downloads</b><p>The EXO Runtime and the SDKs for Python, JavaScript, C / C++ and C# are available at launch. See <a href="/pages/developers?view=dev-downloads">Downloads &amp; versions</a>.</p></div>
-<div style="margin:14px 0 18px"><div class="codehead"><span>Python 3.8 or newer</span><span>Python</span></div><pre tabindex="0"><code>pip install exo_sdk-1.0.0rc2-py3-none-any.whl</code></pre><p class="count">The file comes in the SDK download. Once the SDK is on PyPI this becomes: pip install exo-sdk</p></div>
-<div style="margin:14px 0 18px"><div class="codehead"><span>Node 22 or newer, or a web page on the same PC</span><span>JavaScript</span></div><pre tabindex="0"><code>npm install ./zerostick-exo-1.0.0-rc.2.tgz</code></pre><p class="count">The file comes in the SDK download. Once the SDK is on npm this becomes: npm install @zerostick/exo</p></div>
-<div style="margin:14px 0 18px"><div class="codehead"><span>C and C++ (exo.dll, Windows x64 and x86)</span><span>C / C++</span></div><pre tabindex="0"><code>exo-sdk-c-1.0.0rc2.zip
-  include/exo.h       C99 header
-  include/exo.hpp     C++17 wrapper (header only)
-  lib/x64/exo.dll     lib/x64/exo.lib
-  lib/x86/exo.dll     lib/x86/exo.lib
+{% raw %}<div class="wrap wide doc"><aside><details class="sidenav" open><summary>Developer pages</summary><nav aria-label="Developer pages"><ul class="top"><li><b>Start here</b><ul><li><a href="/pages/developers">Overview</a></li><li><a href="/pages/developers?view=dev-quickstart">Your first program</a></li><li><a href="/pages/developer-tutorial" aria-current="page">A complete program</a></li><li><a href="/pages/developers?view=dev-test-without-exo">Test without an EXO</a></li><li><a href="/pages/developers?view=dev-sign-in">Player sign-in</a></li></ul></li><li><b>Build</b><ul><li><a href="/pages/developers?view=dev-capture-cv">Scripts and computer vision</a></li><li><a href="/pages/developers?view=dev-add-exo">Add EXO to your program</a></li><li><a href="/pages/developers?view=dev-porting">Porting guide</a></li><li><a href="/pages/developers?view=dev-testing">Errors and reconnecting</a></li><li><a href="/pages/developers?view=dev-packaging">Packaging and publishing</a></li></ul></li><li><b>Reference</b><ul><li><a href="/pages/developers?view=dev-api-python">Python</a></li><li><a href="/pages/developers?view=dev-api-js">JavaScript</a></li><li><a href="/pages/developers?view=dev-api-c">C</a></li><li><a href="/pages/developers?view=dev-api-cpp">C++</a></li><li><a href="/pages/developers?view=dev-api-csharp">C#</a></li><li><a href="/pages/developers?view=dev-api-gpc-gcv">GPC and GCV</a></li></ul></li><li><b>More</b><ul><li><a href="/pages/developers?view=dev-downloads">Downloads</a></li><li><a href="/pages/developers?view=dev-support">Support</a></li><li><a href="/pages/trusted-developers">Trusted Developers</a></li></ul></li></ul></nav></details></aside><div id="top" class="prose"><p class="crumb"><a href="/pages/developers">Developers</a></p><h1>A complete program</h1><p class="lead">A small vision program built in six steps. It finds a target in a picture, sends its place to a script on the EXO, reads the controller back, and carries on by itself when the Runtime restarts.</p><nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#receiver">1. The script on the EXO</a></li><li><a href="#vision">2. Find something in the picture</a></li><li><a href="#pack">3. Pack the answer</a></li><li><a href="#feedback">4. Read the controller back</a></li><li><a href="#session">5. The session</a></li><li><a href="#main">6. Carry on after a restart</a></li><li><a href="#run">Run it</a></li><li><a href="#whole">The whole file</a></li><li><a href="#languages">The same in other languages</a></li></ul></nav><figure class="zsdd-dia"><ol class="flow"><li><b>Picture</b><span>your capture code</span></li><li class="you"><b>Your vision code</b><span>finds the target</span></li><li><b>Up to 255 bytes</b><span>send_gcv, each frame</span></li><li class="hot"><b>Script on the EXO</b><span>gcv_ready, gcv_read</span></li><li><b>Console</b><span>set_val</span></li></ol><figcaption>One trip: a picture goes in, a few bytes go out, the script on the EXO decides what the console gets.</figcaption></figure>
+<p>It is in Python, with practice pictures, so you need no capture card and no EXO (<a href="/pages/developers?view=dev-test-without-exo">the simulated one</a> works). The same steps in other languages are at the end.</p>
+<pre tabindex="0" role="region" aria-label="Code: sh" data-copy>pip install exo_sdk-1.0.0rc8-py3-none-any.whl numpy</pre>
+<p>Make a folder with three files: <code>receiver.gpc</code>, <code>vision.py</code> and <code>tracker.py</code>.</p>
+<h2 id="receiver">1. The script on the EXO</h2>
+<p><code>receiver.gpc</code> reads five bytes a frame. While the player holds L2 / LT, it moves the right stick a little toward the target.</p>
+<p class="codename">receiver.gpc</p><pre tabindex="0" role="region" aria-label="Code: receiver.gpc" data-copy data-file="receiver.gpc"><span class="c">// Reads five bytes a frame from the program on your PC:</span>
+<span class="c">// byte 0 = found, bytes 1-2 = dx, bytes 3-4 = dy (big-endian int16, -100..100).</span>
+<span class="k">int</span> found;
+int16 dx, dy;
 
-zig cc main.c -I include lib/x64/exo.lib -o hello.exe
-cl main.c /I include lib\x64\exo.lib                    (MSVC)</code></pre><p class="count">Copy exo.dll next to your app. Any compiler that can call a C function works: MSVC, MinGW, clang, Zig, and languages like Rust, Go or Delphi through their C interface.</p></div>
-<div style="margin:14px 0 18px"><div class="codehead"><span>C# and .NET (netstandard2.0)</span><span>C#</span></div><pre tabindex="0"><code>exo-sdk-dotnet-1.0.0rc2.zip
-  lib/net45/ZeroStick.Exo.dll    add a reference, or add src/Exo.cs to your project
-  native/x64/exo.dll             copy next to your exe (native/x86 for 32-bit apps)</code></pre><p class="count">Works on .NET Framework 4.6.1+, .NET Core and .NET 5 to 8.</p></div>
-<h2 id="hello-exo"><span class="count">Step 3</span><br>Hello EXO</h2><p>The same small app in Python, JavaScript, C, C++ and C#. Every one was built and run against a test EXO Runtime before it went on this page.</p><p>Connect, check that everything is ready, take the EXO, press Cross / A for half a second, let go, and hand it back. Control numbers and units are the standard GPC set: buttons and triggers go from 0 to 100, sticks from -100 to 100. <code>BUTTON_16</code> is Cross / A (<code>EXO_BUTTON_16</code> in C, <code>Controls.Button16</code> in C#).</p><details class="help"><summary>What &quot;app_id&quot; is for</summary><div class="body"><p>Pick an id for your app in reverse-domain style, like <code>com.example.mytool</code>. It is used for statistics only. Nothing can refuse or switch off an app by its id.</p></div></details>
-<div style="margin:14px 0 18px"><div class="codehead"><span>hello_exo.py</span><span>Python</span></div><pre tabindex="0"><code>import time
-import exo
+main {
+    <span class="k">if</span> (gcv_ready()) {                  <span class="c">// a new frame of data arrived</span>
+        found = gcv_read(0);
+        gcv_read(1, &amp;dx);
+        gcv_read(3, &amp;dy);
+    }
+    <span class="k">if</span> (found &amp;&amp; get_actual(BUTTON_8)) {        <span class="c">// only while the player holds L2 / LT</span>
+        set_val(STICK_1_X, clamp(get_actual(STICK_1_X) + (fix32)dx * 0.3, -100.0, 100.0));
+        set_val(STICK_1_Y, clamp(get_actual(STICK_1_Y) + (fix32)dy * 0.3, -100.0, 100.0));
+    }
+}</pre>
+<p><code>gcv_ready()</code> is true once for each new frame. <code>gcv_read()</code> takes 1, 2 or 4 bytes, as many as the variable has.</p>
+<h2 id="vision">2. Find something in the picture</h2>
+<p><code>vision.py</code> stands in for your game and your vision code: a red square that moves, and a function that finds it.</p>
+<p class="codename">vision.py</p><pre tabindex="0" role="region" aria-label="Code: vision.py" data-copy data-file="vision.py"><span class="s">"""Practice frames and a small target finder. Needs only NumPy."""</span>
+<span class="k">import</span> math
+<span class="k">import</span> time
+<span class="k">import</span> numpy <span class="k">as</span> np
 
-c = exo.connect(&quot;com.example.mytool&quot;, app_name=&quot;My Tool&quot;, app_version=&quot;1.0&quot;)
-r = exo.ensure_ready(c)          # signs the player in if the EXO ever needs it (today: never)
-if not r:
-    print(r.message)             # plain words for the player; show them in your UI
-else:
-    c.start()                    # take the EXO (one app at a time)
-    c.send_input({exo.BUTTON_16: 100})
-    time.sleep(0.5)
-    c.release()                  # everything neutral
-    c.stop()
-c.close()</code></pre></div>
-<div style="margin:14px 0 18px"><div class="codehead"><span>hello_exo.mjs</span><span>JavaScript</span></div><pre tabindex="0"><code>import { connect, ensureReady, BUTTON_16 } from &quot;@zerostick/exo&quot;;
 
-const c = await connect({ appId: &quot;com.example.tool&quot;, appName: &quot;My Tool&quot; });
-const r = await ensureReady({ client: c });
-if (!r.ready) console.log(r.message);
-else {
-  await c.start();
-  c.sendInput({ [BUTTON_16]: 100 });
-  await c.release(); await c.stop();
+<span class="k">def</span> practice_frames(fps=60, width=640, height=360):
+    <span class="s">"""A red square moving on black: (frame, capture time in ns) pairs."""</span>
+    n = 0
+    <span class="k">while</span> <span class="k">True</span>:
+        frame = np.zeros((height, width, 3), np.uint8)      <span class="c"># BGR, as OpenCV gives</span>
+        x = int(width / 2 + width / 4 * math.sin(n / 40))
+        frame[170:190, x - 10:x + 10] = (0, 0, 255)
+        <span class="k">yield</span> frame, time.perf_counter_ns()
+        n += 1
+        time.sleep(1 / fps)
+
+
+<span class="k">def</span> find_red(frame):
+    <span class="s">"""(dx, dy) from the middle of the picture, -100..100, or None."""</span>
+    b, g, r = frame[..., 0], frame[..., 1], frame[..., 2]
+    ys, xs = np.nonzero((r &gt; 180) &amp; (g &lt; 80) &amp; (b &lt; 80))
+    <span class="k">if</span> len(xs) == 0:
+        <span class="k">return</span> <span class="k">None</span>
+    h, w = frame.shape[:2]
+    <span class="k">return</span> (int((xs.mean() - w / 2) * 200 / w), int((ys.mean() - h / 2) * 200 / h))</pre>
+<h2 id="pack">3. Pack the answer</h2>
+<p>Now <code>tracker.py</code>. It starts like this:</p>
+<p class="codename">tracker.py</p><pre tabindex="0" role="region" aria-label="Code: tracker.py" data-copy data-file="tracker.py"><span class="k">import</span> time
+<span class="k">import</span> exo
+<span class="k">from</span> vision <span class="k">import</span> practice_frames, find_red
+
+APP_ID = <span class="s">"</span><span class="s">com.example.tracker</span><span class="s">"</span>
+RUN_FOR = 20                                <span class="c"># seconds; None = until Ctrl+C</span></pre>
+<p>The bytes must be in the order the script reads them, biggest part first (big-endian).</p>
+<p class="codename">tracker.py</p><pre tabindex="0" role="region" aria-label="Code: tracker.py" data-copy data-file="tracker.py"><span class="k">def</span> pack(target):
+    <span class="s">"""What receiver.gpc reads: found, dx, dy. Big-endian, at most 255 bytes."""</span>
+    <span class="k">if</span> target is <span class="k">None</span>:
+        <span class="k">return</span> <span class="k">None</span>                         <span class="c"># nothing this frame</span>
+    dx, dy = target
+    <span class="k">return</span> bytes([1]) + dx.to_bytes(2, <span class="s">"</span><span class="s">big</span><span class="s">"</span>, signed=<span class="k">True</span>) + dy.to_bytes(2, <span class="s">"</span><span class="s">big</span><span class="s">"</span>, signed=<span class="k">True</span>)</pre>
+<h2 id="feedback">4. Read the controller back</h2>
+<p>While your data flows, the EXO reports what the player does (<code>actual</code>) and what the console gets after the script (<code>val</code>). It costs nothing until you ask for it.</p>
+<p class="codename">tracker.py</p><pre tabindex="0" role="region" aria-label="Code: tracker.py" data-copy data-file="tracker.py"><span class="k">def</span> show(fb):
+    <span class="s">"""The controller, read back from the EXO. Runs on the SDK's own thread."""</span>
+    <span class="k">global</span> last
+    <span class="k">if</span> time.monotonic() - last &gt; 1:
+        last = time.monotonic()
+        x = exo.STICK_1_X
+        print(<span class="s">"</span><span class="s">player holds </span><span class="s">%4.0f</span><span class="s">   console gets </span><span class="s">%4.0f</span><span class="s">"</span> % (fb.actual[x], fb.val[x]))
+
+
+last = 0.0</pre>
+<h2 id="session">5. The session</h2>
+<p>Connect, make sure the player is ready, take the EXO, install the script, send.</p>
+<p class="codename">tracker.py</p><pre tabindex="0" role="region" aria-label="Code: tracker.py" data-copy data-file="tracker.py"><span class="k">def</span> session():
+    <span class="s">"""One connection, from start to end."""</span>
+    c = exo.connect(APP_ID, app_name=<span class="s">"</span><span class="s">Tracker</span><span class="s">"</span>, app_version=<span class="s">"</span><span class="s">1.0</span><span class="s">"</span>)
+    <span class="k">try</span>:
+        ready = exo.ensure_ready(c)         <span class="c"># signs the player in, once per PC</span>
+        <span class="k">if</span> not ready:
+            print(ready.message)
+            <span class="k">return</span>
+        c.start()
+        c.install_gpc(open(<span class="s">"</span><span class="s">receiver.gpc</span><span class="s">"</span>).read(), 1)    <span class="c"># same script again: nothing written</span>
+        c.on_feedback(show)
+        started = time.monotonic()
+        <span class="k">for</span> frame, _ in practice_frames():               <span class="c"># your capture code goes here</span>
+            c.send_gcv(pack(find_red(frame)))            <span class="c"># never waits</span>
+            <span class="k">if</span> RUN_FOR and time.monotonic() - started &gt; RUN_FOR:
+                <span class="k">break</span>
+        c.stop()                            <span class="c"># the EXO lets go of everything</span>
+    <span class="k">finally</span>:
+        c.close()</pre>
+<ul>
+<li><code>ensure_ready</code> returns a plain sentence when something is missing. Show it as it is.</li>
+<li><code>install_gpc</code> puts the script in slot 1 of the player's active config. Installing the same script again writes nothing.</li>
+<li><code>send_gcv</code> never waits, so your vision loop keeps its speed.</li>
+<li>Your own capture goes in place of <code>practice_frames()</code>. <a href="/pages/developers?view=dev-capture-cv#frames">How to do that</a></li>
+</ul>
+<h2 id="main">6. Carry on after a restart</h2>
+<p>The Runtime can go away for a moment, for example during an update. Then every call answers <code>closed</code>. Connect again and start over.</p>
+<p class="codename">tracker.py</p><pre tabindex="0" role="region" aria-label="Code: tracker.py" data-copy data-file="tracker.py"><span class="k">def</span> main():
+    <span class="k">while</span> <span class="k">True</span>:
+        <span class="k">try</span>:
+            <span class="k">return</span> session()
+        <span class="k">except</span> exo.RuntimeNotRunning <span class="k">as</span> e:
+            print(e.message)                <span class="c"># "The EXO Runtime is not running..."</span>
+        <span class="k">except</span> exo.ExoError <span class="k">as</span> e:
+            <span class="k">if</span> e.code != <span class="s">"</span><span class="s">closed</span><span class="s">"</span>:          <span class="c"># closed = the Runtime went away: try again</span>
+                print(e.message)            <span class="c"># for the player</span>
+                print(<span class="s">"</span><span class="s">fix:</span><span class="s">"</span>, e.fix)        <span class="c"># for you</span>
+                <span class="k">return</span>
+        time.sleep(1)
+
+
+<span class="k">if</span> __name__ == <span class="s">"</span><span class="s">__main__</span><span class="s">"</span>:
+    <span class="k">try</span>:
+        main()
+    <span class="k">except</span> KeyboardInterrupt:
+        <span class="k">pass</span></pre>
+<h2 id="run">Run it</h2>
+<pre tabindex="0" role="region" aria-label="Code: sh" data-copy>python tracker.py</pre>
+<p>With the simulated EXO, start it with a player who holds L2 / LT:</p>
+<pre tabindex="0" role="region" aria-label="Code: sh" data-copy>exo-sim.exe --input examples\player_lt_held.csv --start-runtime</pre>
+<p>Your program prints a line each second. The player holds the stick still, and the console gets the script's push:</p>
+<pre class="out" tabindex="0" role="region" aria-label="What it prints">player holds    0   console gets  -11
+player holds    0   console gets    8
+player holds    0   console gets   14</pre>
+<h2 id="whole">The whole file</h2>
+<p class="codename">tracker.py</p><pre tabindex="0" role="region" aria-label="Code: tracker.py" data-copy data-file="tracker.py"><span class="k">import</span> time
+<span class="k">import</span> exo
+<span class="k">from</span> vision <span class="k">import</span> practice_frames, find_red
+
+APP_ID = <span class="s">"</span><span class="s">com.example.tracker</span><span class="s">"</span>
+RUN_FOR = 20                                <span class="c"># seconds; None = until Ctrl+C</span>
+
+
+<span class="k">def</span> pack(target):
+    <span class="s">"""What receiver.gpc reads: found, dx, dy. Big-endian, at most 255 bytes."""</span>
+    <span class="k">if</span> target is <span class="k">None</span>:
+        <span class="k">return</span> <span class="k">None</span>                         <span class="c"># nothing this frame</span>
+    dx, dy = target
+    <span class="k">return</span> bytes([1]) + dx.to_bytes(2, <span class="s">"</span><span class="s">big</span><span class="s">"</span>, signed=<span class="k">True</span>) + dy.to_bytes(2, <span class="s">"</span><span class="s">big</span><span class="s">"</span>, signed=<span class="k">True</span>)
+
+
+<span class="k">def</span> show(fb):
+    <span class="s">"""The controller, read back from the EXO. Runs on the SDK's own thread."""</span>
+    <span class="k">global</span> last
+    <span class="k">if</span> time.monotonic() - last &gt; 1:
+        last = time.monotonic()
+        x = exo.STICK_1_X
+        print(<span class="s">"</span><span class="s">player holds </span><span class="s">%4.0f</span><span class="s">   console gets </span><span class="s">%4.0f</span><span class="s">"</span> % (fb.actual[x], fb.val[x]))
+
+
+last = 0.0
+
+
+<span class="k">def</span> session():
+    <span class="s">"""One connection, from start to end."""</span>
+    c = exo.connect(APP_ID, app_name=<span class="s">"</span><span class="s">Tracker</span><span class="s">"</span>, app_version=<span class="s">"</span><span class="s">1.0</span><span class="s">"</span>)
+    <span class="k">try</span>:
+        ready = exo.ensure_ready(c)         <span class="c"># signs the player in, once per PC</span>
+        <span class="k">if</span> not ready:
+            print(ready.message)
+            <span class="k">return</span>
+        c.start()
+        c.install_gpc(open(<span class="s">"</span><span class="s">receiver.gpc</span><span class="s">"</span>).read(), 1)    <span class="c"># same script again: nothing written</span>
+        c.on_feedback(show)
+        started = time.monotonic()
+        <span class="k">for</span> frame, _ in practice_frames():               <span class="c"># your capture code goes here</span>
+            c.send_gcv(pack(find_red(frame)))            <span class="c"># never waits</span>
+            <span class="k">if</span> RUN_FOR and time.monotonic() - started &gt; RUN_FOR:
+                <span class="k">break</span>
+        c.stop()                            <span class="c"># the EXO lets go of everything</span>
+    <span class="k">finally</span>:
+        c.close()
+
+
+<span class="k">def</span> main():
+    <span class="k">while</span> <span class="k">True</span>:
+        <span class="k">try</span>:
+            <span class="k">return</span> session()
+        <span class="k">except</span> exo.RuntimeNotRunning <span class="k">as</span> e:
+            print(e.message)                <span class="c"># "The EXO Runtime is not running..."</span>
+        <span class="k">except</span> exo.ExoError <span class="k">as</span> e:
+            <span class="k">if</span> e.code != <span class="s">"</span><span class="s">closed</span><span class="s">"</span>:          <span class="c"># closed = the Runtime went away: try again</span>
+                print(e.message)            <span class="c"># for the player</span>
+                print(<span class="s">"</span><span class="s">fix:</span><span class="s">"</span>, e.fix)        <span class="c"># for you</span>
+                <span class="k">return</span>
+        time.sleep(1)
+
+
+<span class="k">if</span> __name__ == <span class="s">"</span><span class="s">__main__</span><span class="s">"</span>:
+    <span class="k">try</span>:
+        main()
+    <span class="k">except</span> KeyboardInterrupt:
+        <span class="k">pass</span></pre>
+<h2 id="languages">The same in other languages</h2>
+<p>Each of these installs <code>receiver.gpc</code>, sends data for ten seconds and reads the controller back. Put your own vision code in the first function.</p>
+<div class="tabs" data-tabs><div class="tablist" role="tablist" aria-label="Language"><button type="button" role="tab" id="tab-loop-javascript" aria-controls="panel-loop-javascript" aria-selected="true" tabindex="0">JavaScript</button><button type="button" role="tab" id="tab-loop-c" aria-controls="panel-loop-c" aria-selected="false" tabindex="-1">C</button><button type="button" role="tab" id="tab-loop-cpp" aria-controls="panel-loop-cpp" aria-selected="false" tabindex="-1">C++</button><button type="button" role="tab" id="tab-loop-csharp" aria-controls="panel-loop-csharp" aria-selected="false" tabindex="-1">C#</button></div><div class="tabpanel" role="tabpanel" id="panel-loop-javascript" aria-labelledby="tab-loop-javascript"><p class="codename">cv_loop.mjs</p><pre tabindex="0" role="region" aria-label="Code: cv_loop.mjs" data-copy data-file="cv_loop.mjs"><span class="k">import</span> { readFileSync } <span class="k">from</span> <span class="s">"node:fs"</span>;
+<span class="k">import</span> { connect, ensureReady, STICK_1_X } <span class="k">from</span> <span class="s">"@zerostick/exo"</span>;
+
+<span class="c">// Yours: look at a frame; null = nothing found.</span>
+<span class="c">// This stand-in moves a pretend target from side to side.</span>
+<span class="k">function</span> findTarget(frame) {
+  <span class="k">const</span> data = Buffer.alloc(5);
+  data[0] = 1;
+  data.writeInt16BE(Math.round(60 * Math.sin(frame / 40)), 1);   <span class="c">// dx</span>
+  data.writeInt16BE(0, 3);                                       <span class="c">// dy</span>
+  <span class="k">return</span> data;
 }
-c.close();</code></pre></div>
-<div style="margin:14px 0 18px"><div class="codehead"><span>main.c</span><span>C</span></div><pre tabindex="0"><code>/* Hello EXO in C: make sure the player is ready, take the EXO,
- * press Cross / A for half a second, let go.
- *
- *   zig cc main.c -I include lib/x64/exo.lib -o hello.exe
- *   (MSVC: cl main.c /I include lib\x64\exo.lib)
- *   copy lib\x64\exo.dll next to hello.exe */
-#include &lt;stdio.h&gt;
-#include &lt;windows.h&gt;
-#include &quot;exo.h&quot;
 
-int main(void)
+<span class="k">const</span> c = <span class="k">await</span> connect({ appId: <span class="s">"com.example.cvloop"</span>, appName: <span class="s">"CV loop"</span> });
+<span class="k">const</span> ready = <span class="k">await</span> ensureReady({ client: c });
+<span class="k">if</span> (ready.ready) {
+  <span class="k">await</span> c.start();
+  <span class="k">await</span> c.installGpc({ source: readFileSync(<span class="s">"receiver.gpc"</span>, <span class="s">"utf8"</span>), slot: 1 });
+  <span class="k">for</span> (<span class="k">let</span> i = 0; i &lt; 600; i++) {                 <span class="c">// ten seconds at 60 a second</span>
+    c.sendGcv(findTarget(i));                     <span class="c">// never waits</span>
+    <span class="k">const</span> fb = <span class="k">await</span> c.nextFeedback(16);          <span class="c">// null = nothing new in 16 ms</span>
+    <span class="k">if</span> (fb &amp;&amp; i % 60 === 59) console.log(<span class="s">"console gets"</span>, Math.round(fb.val[STICK_1_X]));
+  }
+  <span class="k">await</span> c.stop();
+} <span class="k">else</span> {
+  console.log(ready.message);
+}
+c.close();</pre></div><div class="tabpanel" role="tabpanel" id="panel-loop-c" aria-labelledby="tab-loop-c" hidden><p class="codename">cv_loop.c</p><pre tabindex="0" role="region" aria-label="Code: cv_loop.c" data-copy data-file="cv_loop.c"><span class="k">#</span><span class="k">include</span> <span class="s">&lt;math.h&gt;</span>
+<span class="k">#</span><span class="k">include</span> <span class="s">&lt;stdio.h&gt;</span>
+<span class="k">#</span><span class="k">include</span> <span class="s">&lt;stdlib.h&gt;</span>
+<span class="k">#</span><span class="k">include</span> <span class="s">&lt;windows.h&gt;</span>
+<span class="k">#</span><span class="k">include</span> <span class="s">"exo.h"</span>
+
+<span class="c">/* Yours: look at a frame, return 1 when you found something.</span>
+<span class="c"> * This stand-in moves a pretend target from side to side. */</span>
+<span class="k">static</span> <span class="k">int</span> find_target(<span class="k">int</span> frame, <span class="k">int</span> *dx, <span class="k">int</span> *dy)
+{
+    *dx = (<span class="k">int</span>)(60.0 * sin(frame / 40.0));
+    *dy = 0;
+    <span class="k">return</span> 1;
+}
+
+<span class="k">static</span> <span class="k">void</span> put_i16(<span class="k">unsigned</span> <span class="k">char</span> *p, <span class="k">int</span> v)      <span class="c">/* gcv_read() is big-endian */</span>
+{
+    p[0] = (<span class="k">unsigned</span> <span class="k">char</span>)((v &gt;&gt; 8) &amp; 0xFF);
+    p[1] = (<span class="k">unsigned</span> <span class="k">char</span>)(v &amp; 0xFF);
+}
+
+<span class="k">static</span> <span class="k">char</span> *read_file(<span class="k">const</span> <span class="k">char</span> *path)
+{
+    <span class="k">FILE</span> *f = fopen(path, <span class="s">"</span><span class="s">rb</span><span class="s">"</span>);
+    <span class="k">char</span> *s = f ? (<span class="k">char</span> *)calloc(1, 65536) : NULL;
+    <span class="k">if</span> (f) { <span class="k">if</span> (s) fread(s, 1, 65535, f); fclose(f); }
+    <span class="k">return</span> s;
+}
+
+<span class="k">int</span> main(<span class="k">void</span>)
 {
     exo_client *c;
-    exo_ready r = { 0 };
+    exo_ready ready = { 0 };
+    exo_feedback fb = { 0 };
+    <span class="k">char</span> *script = read_file(<span class="s">"</span><span class="s">receiver.gpc</span><span class="s">"</span>);
+    <span class="k">int</span> i;
 
-    r.size = sizeof r;                          /* the struct may grow */
-    printf(&quot;Hello EXO (exo.dll %s)\n&quot;, exo_version());
-    if (exo_connect(&quot;org.example.c-app&quot;, &quot;C example&quot;, &quot;1.0&quot;, &amp;c) != EXO_OK) {
-        printf(&quot;%s\n&quot;, exo_last_error());      /* the Runtime is not running */
-        return 1;
+    ready.size = <span class="k">sizeof</span> ready;
+    fb.size = <span class="k">sizeof</span> fb;
+    <span class="k">if</span> (!script) { puts(<span class="s">"</span><span class="s">receiver.gpc is not here</span><span class="s">"</span>); <span class="k">return</span> 1; }
+    <span class="k">if</span> (exo_connect(<span class="s">"</span><span class="s">com.example.cvloop</span><span class="s">"</span>, <span class="s">"</span><span class="s">CV loop</span><span class="s">"</span>, <span class="s">"</span><span class="s">1.0</span><span class="s">"</span>, &amp;c) != EXO_OK) {
+        puts(exo_last_error());
+        <span class="k">return</span> 1;
     }
-    if (exo_ensure_ready(c, NULL, 1, 900000, &amp;r) != EXO_OK) {
-        printf(&quot;%s\n&quot;, r.message);             /* the Runtime&#x27;s own words */
+    <span class="k">if</span> (exo_ensure_ready(c, NULL, 1, 900000, &amp;ready) != EXO_OK) {
+        puts(ready.message);
         exo_close(c);
-        return 1;
+        <span class="k">return</span> 1;
     }
-    if (exo_start(c) == EXO_OK) {
-        int   ids[] = { EXO_BUTTON_16 };        /* Cross / A */
-        float on[] = { 100.0f };
-        exo_send_controls(c, ids, on, 1);
-        Sleep(500);
-        exo_release(c);                         /* everything neutral */
-        exo_stop(c);
-        printf(&quot;done\n&quot;);
-    } else {
-        printf(&quot;%s\n&quot;, exo_last_error());
+    <span class="k">if</span> (exo_start(c) != EXO_OK || exo_install_gpc(c, script, 1) != EXO_OK) {
+        puts(exo_last_error());
+        exo_close(c);
+        <span class="k">return</span> 1;
     }
+    <span class="k">for</span> (i = 0; i &lt; 600; i++) {                   <span class="c">/* ten seconds at 60 a second */</span>
+        <span class="k">unsigned</span> <span class="k">char</span> data[5];
+        <span class="k">int</span> dx, dy;
+        <span class="k">if</span> (find_target(i, &amp;dx, &amp;dy)) {
+            data[0] = 1;
+            put_i16(data + 1, dx);
+            put_i16(data + 3, dy);
+            exo_send_gcv(c, data, <span class="k">sizeof</span> data);   <span class="c">/* never waits */</span>
+        } <span class="k">else</span> {
+            exo_send_gcv(c, NULL, 0);             <span class="c">/* nothing this frame */</span>
+        }
+        <span class="k">if</span> (exo_wait_feedback(c, 16, &amp;fb) == EXO_E_CLOSED) <span class="k">break</span>;
+        <span class="k">if</span> (i % 60 == 59)
+            printf(<span class="s">"</span><span class="s">console gets %.0f</span><span class="s">\n</span><span class="s">"</span>, fb.val[EXO_STICK_1_X]);
+    }
+    exo_stop(c);
     exo_close(c);
-    return 0;
-}</code></pre></div>
-<div style="margin:14px 0 18px"><div class="codehead"><span>main.cpp</span><span>C++</span></div><pre tabindex="0"><code>// Hello EXO in C++17: make sure the player is ready, take the EXO,
-// press Cross / A for half a second, let go.
-//
-//   zig c++ -std=c++17 main.cpp -I include lib/x64/exo.lib -o hello.exe
-//   (MSVC: cl /std:c++17 /EHsc main.cpp /I include lib\x64\exo.lib)
-//   copy lib\x64\exo.dll next to hello.exe
-#include &lt;chrono&gt;
-#include &lt;cstdio&gt;
-#include &lt;thread&gt;
-#include &quot;exo.hpp&quot;
+    free(script);
+    <span class="k">return</span> 0;
+}</pre></div><div class="tabpanel" role="tabpanel" id="panel-loop-cpp" aria-labelledby="tab-loop-cpp" hidden><p class="codename">cv_loop.cpp</p><pre tabindex="0" role="region" aria-label="Code: cv_loop.cpp" data-copy data-file="cv_loop.cpp"><span class="k">#</span><span class="k">include</span> <span class="s">&lt;chrono&gt;</span>
+<span class="k">#</span><span class="k">include</span> <span class="s">&lt;cmath&gt;</span>
+<span class="k">#</span><span class="k">include</span> <span class="s">&lt;cstdio&gt;</span>
+<span class="k">#</span><span class="k">include</span> <span class="s">&lt;fstream&gt;</span>
+<span class="k">#</span><span class="k">include</span> <span class="s">&lt;iterator&gt;</span>
+<span class="k">#</span><span class="k">include</span> <span class="s">&lt;optional&gt;</span>
+<span class="k">#</span><span class="k">include</span> <span class="s">&lt;string&gt;</span>
+<span class="k">#</span><span class="k">include</span> <span class="s">&lt;thread&gt;</span>
+<span class="k">#</span><span class="k">include</span> <span class="s">&lt;vector&gt;</span>
+<span class="k">#</span><span class="k">include</span> <span class="s">"exo.hpp"</span>
 
-int main()
+<span class="c">// Yours: look at a frame; std::nullopt = nothing found.</span>
+<span class="c">// This stand-in moves a pretend target from side to side.</span>
+<span class="k">static</span> std::optional&lt;std::vector&lt;<span class="k">uint8_t</span>&gt;&gt; find_target(<span class="k">int</span> frame)
 {
-    try {
-        exo::Client c(&quot;org.example.cpp-app&quot;, &quot;C++ example&quot;, &quot;1.0&quot;);
-        std::printf(&quot;Hello EXO (exo.dll %s)\n&quot;, exo::version().c_str());
-        if (auto r = c.ensure_ready(); !r) {
-            std::printf(&quot;%s\n&quot;, r.message.c_str());      // the Runtime&#x27;s own words
-            return 1;
+    <span class="k">auto</span> dx = <span class="k">static_cast</span>&lt;<span class="k">int16_t</span>&gt;(60 * std::sin(frame / 40.0));
+    <span class="k">int16_t</span> dy = 0;
+    <span class="k">return</span> std::vector&lt;<span class="k">uint8_t</span>&gt;{1, <span class="k">uint8_t</span>(dx &gt;&gt; 8), <span class="k">uint8_t</span>(dx), <span class="k">uint8_t</span>(dy &gt;&gt; 8), <span class="k">uint8_t</span>(dy)};
+}
+
+<span class="k">int</span> main()
+{
+    <span class="k">try</span> {
+        std::ifstream f(<span class="s">"</span><span class="s">receiver.gpc</span><span class="s">"</span>);
+        std::string script{std::istreambuf_iterator&lt;<span class="k">char</span>&gt;(f), {}};
+
+        exo::Client c(<span class="s">"</span><span class="s">com.example.cvloop</span><span class="s">"</span>, <span class="s">"</span><span class="s">CV loop</span><span class="s">"</span>, <span class="s">"</span><span class="s">1.0</span><span class="s">"</span>);
+        <span class="k">if</span> (<span class="k">auto</span> ready = c.ensure_ready(); !ready) {
+            std::puts(ready.message.c_str());
+            <span class="k">return</span> 1;
         }
         c.start();
-        c.send_input({{exo::BUTTON_16, 100}});            // Cross / A
-        std::this_thread::sleep_for(std::chrono::milliseconds(500));
-        c.release();                                      // everything neutral
+        c.install_gpc(script, 1);
+        <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; 600; i++) {               <span class="c">// ten seconds at 60 a second</span>
+            c.send_gcv(find_target(i));               <span class="c">// never waits</span>
+            <span class="k">auto</span> fb = c.wait_feedback(16);            <span class="c">// empty = nothing new in 16 ms</span>
+            <span class="k">if</span> (fb &amp;&amp; i % 60 == 59)
+                std::printf(<span class="s">"</span><span class="s">console gets %.0f</span><span class="s">\n</span><span class="s">"</span>, fb-&gt;val[exo::STICK_1_X]);
+        }
         c.stop();
-        std::printf(&quot;done\n&quot;);
-    } catch (const exo::ExoError&amp; e) {                    // RuntimeNotRunning, AuxBusy...
-        std::printf(&quot;%s\n&quot;, e.what());
-        return 1;
+    } <span class="k">catch</span> (<span class="k">const</span> exo::ExoError&amp; e) {
+        std::puts(e.what());
+        <span class="k">return</span> 1;
     }
-    return 0;
-}</code></pre></div>
-<div style="margin:14px 0 18px"><div class="codehead"><span>Program.cs</span><span>C#</span></div><pre tabindex="0"><code>// Hello EXO in C#: make sure the player is ready, take the EXO,
-// press Cross / A for half a second, let go.
-//
-//   dotnet run                            (exo.dll x64 next to the exe)
-//   csc -platform:x64 Program.cs Exo.cs   (no .NET SDK needed)
-using System;
-using System.Collections.Generic;
-using System.Threading;
-using ZeroStick.Exo;
+    <span class="k">return</span> 0;
+}</pre></div><div class="tabpanel" role="tabpanel" id="panel-loop-csharp" aria-labelledby="tab-loop-csharp" hidden><p class="codename">cv_loop.cs</p><pre tabindex="0" role="region" aria-label="Code: cv_loop.cs" data-copy data-file="cv_loop.cs"><span class="k">using</span> System;
+<span class="k">using</span> System.IO;
+<span class="k">using</span> ZeroStick.Exo;
 
-static class Program
+<span class="k">static</span> <span class="k">class</span> Program
 {
-    static int Main()
+    <span class="c">// Yours: look at a frame; null = nothing found.</span>
+    <span class="c">// This stand-in moves a pretend target from side to side.</span>
+    <span class="k">static</span> <span class="k">byte</span>[] FindTarget(<span class="k">int</span> frame)
     {
-        try
+        <span class="k">short</span> dx = (<span class="k">short</span>)(60 * Math.Sin(frame / 40.0)), dy = 0;
+        <span class="k">return</span> <span class="k">new</span> <span class="k">byte</span>[] { 1, (<span class="k">byte</span>)(dx &gt;&gt; 8), (<span class="k">byte</span>)dx, (<span class="k">byte</span>)(dy &gt;&gt; 8), (<span class="k">byte</span>)dy };
+    }
+
+    <span class="k">static</span> <span class="k">int</span> Main()
+    {
+        <span class="k">try</span>
         {
-            using (var c = new Client(&quot;org.example.dotnet-app&quot;, &quot;C# example&quot;, &quot;1.0&quot;))
+            <span class="k">using</span> (<span class="k">var</span> c = <span class="k">new</span> Client(<span class="s">"com.example.cvloop"</span>, <span class="s">"CV loop"</span>, <span class="s">"1.0"</span>))
             {
-                Console.WriteLine(&quot;Hello EXO (exo.dll &quot; + Exo.Version + &quot;)&quot;);
-                var r = c.EnsureReady();
-                if (!r.Ready)
-                {
-                    Console.WriteLine(r.Message);             // the Runtime&#x27;s own words
-                    return 1;
-                }
+                <span class="k">var</span> ready = c.EnsureReady();
+                <span class="k">if</span> (!ready.Ready) { Console.WriteLine(ready.Message); <span class="k">return</span> 1; }
                 c.Start();
-                var press = new Dictionary&lt;int, float&gt; { { Controls.Button16, 100 } };
-                c.SendInput(press);                           // Cross / A
-                Thread.Sleep(500);
-                c.Release();                                  // everything neutral
+                c.InstallGpc(File.ReadAllText(<span class="s">"receiver.gpc"</span>), 1);
+                <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; 600; i++)              <span class="c">// ten seconds at 60 a second</span>
+                {
+                    c.SendGcv(FindTarget(i));              <span class="c">// never waits</span>
+                    <span class="k">var</span> fb = c.WaitFeedback(16);           <span class="c">// null = nothing new in 16 ms</span>
+                    <span class="k">if</span> (fb != <span class="k">null</span> &amp;&amp; i % 60 == 59)
+                        Console.WriteLine(<span class="s">"console gets {0:0}"</span>, fb.Val[Controls.Stick1X]);
+                }
                 c.Stop();
-                Console.WriteLine(&quot;done&quot;);
             }
         }
-        catch (ExoException e)                                // RuntimeNotRunning, AuxBusy...
+        <span class="k">catch</span> (ExoException e)
         {
             Console.WriteLine(e.Message);
-            return 1;
+            <span class="k">return</span> 1;
         }
-        return 0;
+        <span class="k">return</span> 0;
     }
-}</code></pre></div>
-<h2 id="what-players-see"><span class="count">Step 4</span><br>ensure_ready() and what your players see</h2><p><strong>The EXO needs no subscription. PC programs are free today.</strong> <code>ensure_ready()</code> checks that the EXO Runtime is running, the EXO is plugged in and the player has signed in once on this PC. If something is missing, it shows the player the right screen for you. Call it once before you start.</p><p>These are real screens from a test run on a test server, with a stand-in app called "Example Aim Tool".</p><details class="help"><summary>Every answer ensure_ready() can give</summary><div class="body"><p>The result is true when you can start. If it isn't, show its <code>message</code>: the Runtime writes it, so every app says the same thing. Its <code>state</code> is one of <code>ready</code>, <code>runtime_not_running</code>, <code>no_core</code> (EXO not plugged in), <code>sign_in_required</code>, <code>signing_in</code>, <code>device_limit</code>, <code>update_required</code> or <code>offline</code>. (The SDK also reserves <code>subscription_required</code>; it is never used today.)</p><p>If your app skips <code>ensure_ready()</code>, the Runtime still shows the player its own window when <code>start()</code> needs a sign-in. Your app only has to show the error's message.</p></div></details>
-<figure class="card zsdd-fig zsdd-fig--small" style="margin:12px 0 18px"><img src="{% endraw %}{{ 'dev-tut-10-app-run.png' | asset_url }}{% raw %}" alt="A third-party app window with a Run button and the word Ready." width="357" height="308" loading="lazy" style="border-radius:10px"><figcaption class="count">1. The player presses Run in your app.</figcaption></figure>
-<figure class="card zsdd-fig zsdd-fig--half" style="margin:12px 0 18px"><img src="{% endraw %}{{ 'dev-tut-11-browser-sign-in.png' | asset_url }}{% raw %}" alt="A web page titled Connect your PC asking for the player&#x27;s email and password." width="476" height="491" loading="lazy" style="border-radius:10px"><figcaption class="count">2. Not signed in: the SDK opens the player's browser at the ZeroStick sign-in page. The code from the PC is filled in for them.</figcaption></figure>
-<figure class="card zsdd-fig zsdd-fig--half" style="margin:12px 0 18px"><img src="{% endraw %}{{ 'dev-tut-12-browser-connected.png' | asset_url }}{% raw %}" alt="The Connect your PC page saying: Done. Your PC is connected." width="476" height="237" loading="lazy" style="border-radius:10px"><figcaption class="count">3. After they press Connect this PC, they go back to your app. They do this once per PC.</figcaption></figure>
-<figure class="card zsdd-fig zsdd-fig--half" style="margin:12px 0 18px"><img src="{% endraw %}{{ 'dev-tut-13-prompt-sign-in.png' | asset_url }}{% raw %}" alt="A small ZeroStick EXO window: PC apps can&#x27;t control your EXO until you sign in, with Sign in and Not now." width="405" height="181" loading="lazy" style="border-radius:10px"><figcaption class="count">If an app skips <code>ensure_ready()</code>, the Runtime still shows this window when the app starts.</figcaption></figure>
-<h2 id="input-and-errors"><span class="count">Step 5</span><br>Send input, let go, handle errors</h2><p><code>start()</code> takes the EXO. <code>send_input()</code> sets controls by number. <code>release()</code> puts everything back to neutral. <code>stop()</code> hands the EXO back, also neutral. If your app crashes or closes, the Runtime leaves the controller neutral for you.</p><p>The errors worth handling:</p><ul><li><code>SignInRequired</code>: the player has not signed in on this PC yet. Show <code>e.data["message"]</code>. The player's controller keeps working.</li><li><code>link_down</code>: the EXO's cable was pulled or the link dropped. The session survives and the Runtime reconnects by itself.</li><li><code>aux_busy</code>: another app is driving the EXO. The error names it.</li><li><code>runtime_not_running</code>: the EXO Runtime isn't installed or isn't running.</li></ul><details class="help"><summary>Why send_input() errors come as an event</summary><div class="body"><p><code>send_input()</code> doesn't wait for an answer, so you can send it every frame. Its problems arrive as an <code>error</code> event, at most one a second, with a <code>code</code> and a <code>message</code>. Calls that wait, like <code>start()</code> and <code>release()</code>, raise the error straight away.</p></div></details>
-<div style="margin:14px 0 18px"><div class="codehead"><span>input_and_errors.py</span><span>Python</span></div><pre tabindex="0"><code>import time
-import exo
-
-def on_error(err):                    # send_input problems arrive here
-    if err[&quot;code&quot;] == &quot;link_down&quot;:
-        print(&quot;EXO unplugged: the Runtime is reconnecting&quot;)
-
-c = exo.connect(&quot;com.example.mytool&quot;, app_name=&quot;My Tool&quot;)
-c.on(&quot;error&quot;, on_error)
-try:
-    c.start()                         # take the EXO (one app at a time)
-    for _ in range(50):               # hold Cross / A, left stick right
-        c.send_input({exo.BUTTON_16: 100, exo.STICK_1_X: 60})
-        time.sleep(0.01)
-    c.release()                       # everything back to neutral
-    c.stop()                          # hand the EXO back (neutral too)
-except exo.SignInRequired as e:      # not signed in on this PC yet
-    print(e.data.get(&quot;message&quot;) or e.message)
-except exo.ExoError as e:             # link_down, aux_busy, ...
-    print(&quot;Couldn&#x27;t run:&quot;, e.code, e.message)
-finally:
-    c.close()                         # also leaves the controller neutral</code></pre></div>
-<div style="margin:14px 0 18px"><div class="codehead"><span>input_and_errors.mjs</span><span>JavaScript</span></div><pre tabindex="0"><code>import { connect, BUTTON_16, STICK_1_X, SignInRequired } from &quot;@zerostick/exo&quot;;
-
-const c = await connect({ appId: &quot;com.example.tool&quot;, appName: &quot;My Tool&quot; });
-c.on(&quot;error&quot;, (err) =&gt; {                  // sendInput problems arrive here
-  if (err.code === &quot;link_down&quot;) console.log(&quot;EXO unplugged: the Runtime is reconnecting&quot;);
-});
-try {
-  await c.start();
-  c.sendInput({ [BUTTON_16]: 100, [STICK_1_X]: 60 });
-  await c.release();                      // everything back to neutral
-  await c.stop();
-} catch (e) {
-  if (e instanceof SignInRequired) console.log(e.data.message || e.message);
-  else console.log(&quot;Couldn&#x27;t run:&quot;, e.message);   // e.code: link_down, aux_busy, ...
-} finally {
-  c.close();
-}</code></pre></div>
-<h2 id="porting"><span class="count">Step 6</span><br>Porting your existing scripts</h2><p>Compatible with most GPC scripts written for other GPC2 hardware*. The goal is one version of your tool for every device you support. Your GCV-style Python worker and your GPC script stay the same; only the few lines that start things change.</p><ul><li>Your <code>GCVWorker</code> runs with <code>exo.run_gcv(GCVWorker, app_id=...)</code> in your own app. The class is unchanged.</li><li>The <code>gcvdata</code> bytes (up to 255) reach your GPC script the same way, and <code>gcv_ready()</code> / <code>gcv_read()</code> work the same in GPC.</li><li>Control numbers and units are the same.</li><li>The player puts your <code>.gpc</code> file in a slot once, with EXO Studio or the phone app.</li><li>Ship your app however you like (PyInstaller, Nuitka, .pyc). Licensing stays your business.</li></ul><details class="help"><summary>Differences worth knowing</summary><div class="body"><p>One app drives the EXO at a time; a second app's <code>start()</code> is told which app has it. The player always wins: the EXO limits what a PC app can do while the player is using the controller. Ending is always safe: nothing stays pressed. The player signs in once per PC, and <code>ensure_ready()</code> handles that.</p></div></details>
-<div style="margin:14px 0 18px"><div class="codehead"><span>tracker_app.py</span><span>Python</span></div><pre tabindex="0"><code>import exo
-from tracker import GCVWorker                 # the same file you ship today
-
-def run_on_exo():
-    r = exo.ensure_ready(app_id=&quot;com.example.tracker&quot;, app_name=&quot;Tracker&quot;)
-    if not r:
-        return r.message                      # show it to the player
-    stats = exo.run_gcv(GCVWorker, app_id=&quot;com.example.tracker&quot;, capture={&quot;device&quot;: 0})
-    return stats.summary()</code></pre><p class="count">The player puts tracker.gpc in a slot (EXO Studio or the phone app) once.</p></div>
-<h2 id="get-listed"><span class="count">Step 7</span><br>Get listed as a Trusted Developer</h2><p>When your app is ready, apply to be listed on our Trusted Developers page. Audited developers are listed with what they make and links to their own site and Discord. We sell nothing there and take no cut, and we never switch off a developer's app remotely.</p><nav class="prevnext" aria-label="Previous and next page"><a class="pn prev" href="/pages/developers?view=dev-quickstart"><small>Previous</small>Quick start</a><a class="pn next" href="/pages/developers?view=dev-porting"><small>Next</small>Porting your scripts</a></nav></main></div>{% endraw %}
+}</pre></div></div>
+<nav class="prevnext" aria-label="Previous and next page"><a class="pn prev" href="/pages/developers?view=dev-quickstart"><small>Previous</small>Your first program</a><a class="pn next" href="/pages/developers?view=dev-test-without-exo"><small>Next</small>Test without an EXO</a></nav></div></div>{% endraw %}

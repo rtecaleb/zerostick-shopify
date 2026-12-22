@@ -1,83 +1,139 @@
-{% raw %}<div class="wrap wide doc"><aside><details class="sidenav" open><summary>Developer docs</summary><nav aria-label="Developer docs"><ul><li><a href="/pages/developers">Overview</a></li><li><a href="/pages/developers?view=dev-add-exo">Add EXO in 5 minutes</a></li><li><a href="/pages/developers?view=dev-why-exo">Why support the EXO</a></li><li><a href="/pages/developers?view=dev-quickstart">Quick start</a></li><li><a href="/pages/developer-tutorial">Tutorial</a></li><li><a href="/pages/developers?view=dev-porting">Porting your scripts</a></li><li><a href="/pages/developers?view=dev-sign-in">Sign-in &amp; accounts</a></li><li><a href="/pages/developers?view=dev-capture-cv">Capture &amp; CV pipeline</a></li><li><a href="/pages/developers?view=dev-api-python">API: Python</a></li><li><a href="/pages/developers?view=dev-api-c">API: C</a></li><li><a href="/pages/developers?view=dev-api-cpp">API: C++</a></li><li><a href="/pages/developers?view=dev-api-js">API: JavaScript</a></li><li><a href="/pages/developers?view=dev-api-gpc-gcv">API: GPC &amp; GCV</a></li><li><a href="/pages/developers?view=dev-packaging">Packaging &amp; distribution</a></li><li><a href="/pages/developers?view=dev-testing">Testing &amp; troubleshooting</a></li><li><a href="/pages/developers?view=dev-test-without-exo" aria-current="page">Simulator: test without an EXO</a></li><li><a href="/pages/developers?view=dev-downloads">Downloads &amp; versions</a></li><li><a href="/pages/developers?view=dev-support">Support &amp; apply</a></li><li><a href="/pages/trusted-developers">Trusted Developers</a></li></ul></nav></details></aside><main id="top" class="prose"><p class="crumb"><a href="/pages/developers">Developers</a> / Docs</p><h1>Test without an EXO (exo-sim)</h1><div class="callout warn"><b class="t">A developer tool, not an EXO</b><p>exo-sim never drives a console and never captures video, and its timing is approximate. Test on a real EXO before you ship. exo-sim is only in the SDK downloads: players never see it.</p></div>
-
-<h2 id="what">What it is</h2>
-<p><b>exo-sim</b> is a simulated EXO. Your program talks to the real EXO Runtime exactly as it will on a player's PC; the Runtime, started in <b>developer mode</b>, connects to exo-sim instead of an EXO. exo-sim runs your GPC script on the EXO's own GPC engine, takes the CV data your program sends, and answers with the same controller feedback a real EXO sends.</p>
-<pre>your program  --EXO SDK-->  EXO Runtime --developer-sim  --127.0.0.1-->  exo-sim (your GPC script)</pre>
-<div class="scroll"><table class="tbl">
-<thead><tr><th>You can</th><th>You cannot (a real EXO is still required)</th></tr></thead>
-<tbody>
-<tr><td>sign in, start a session, <code>install_gpc</code> your receiver into a slot</td><td>drive a console: nothing leaves your PC</td></tr>
-<tr><td>send CV data (<code>send_gcv</code>) and see your receiver act on it</td><td>capture the console's video through the EXO</td></tr>
-<tr><td>read the feedback stream: <code>actual</code>, <code>val</code>, LEDs, rumble, every <code>printf</code></td><td>measure real latency: timing is approximate</td></tr>
-<tr><td>feed a "player": a recorded input file, or an XInput pad on your PC</td><td>the engine's other stages: bindings, Smart Actions, mouse translation, safety limits</td></tr>
-<tr><td>run a script offline, millisecond by millisecond (<code>exo-sim trace</code>)</td><td>keyboard and mouse from your program (counted, not applied), motion and touchpad</td></tr>
-</tbody></table></div>
-<p><b>Timing.</b> The script runs at the EXO's 1 ms tick, as on the device, but Windows paces the ticks, not the EXO's clock: expect a millisecond or two of jitter and short catch-ups when your PC is busy. Feedback follows the EXO's rules (one line per CV frame, never two within 7 ms). Numbers you measure here are not the EXO's latency.</p>
-<p><b>Same answers as the device.</b> exo-sim's engine is built from the same C sources as the EXO's firmware (compiler, verifier, VM). On the GPC2 match probe suites it gives the same results as a real EXO and as real reference hardware: v1 50 of 50, v2 54 of 54, v3 70 of 72 with none different (the reference hardware lost 2 reports). The SDK's tests check this on every build.</p>
-
-<h2 id="setup">Set up (once)</h2>
+{% raw %}<div class="wrap wide doc"><aside><details class="sidenav" open><summary>Developer pages</summary><nav aria-label="Developer pages"><ul class="top"><li><b>Start here</b><ul><li><a href="/pages/developers">Overview</a></li><li><a href="/pages/developers?view=dev-quickstart">Your first program</a></li><li><a href="/pages/developer-tutorial">A complete program</a></li><li><a href="/pages/developers?view=dev-test-without-exo" aria-current="page">Test without an EXO</a></li><li><a href="/pages/developers?view=dev-sign-in">Player sign-in</a></li></ul></li><li><b>Build</b><ul><li><a href="/pages/developers?view=dev-capture-cv">Scripts and computer vision</a></li><li><a href="/pages/developers?view=dev-add-exo">Add EXO to your program</a></li><li><a href="/pages/developers?view=dev-porting">Porting guide</a></li><li><a href="/pages/developers?view=dev-testing">Errors and reconnecting</a></li><li><a href="/pages/developers?view=dev-packaging">Packaging and publishing</a></li></ul></li><li><b>Reference</b><ul><li><a href="/pages/developers?view=dev-api-python">Python</a></li><li><a href="/pages/developers?view=dev-api-js">JavaScript</a></li><li><a href="/pages/developers?view=dev-api-c">C</a></li><li><a href="/pages/developers?view=dev-api-cpp">C++</a></li><li><a href="/pages/developers?view=dev-api-csharp">C#</a></li><li><a href="/pages/developers?view=dev-api-gpc-gcv">GPC and GCV</a></li></ul></li><li><b>More</b><ul><li><a href="/pages/developers?view=dev-downloads">Downloads</a></li><li><a href="/pages/developers?view=dev-support">Support</a></li><li><a href="/pages/trusted-developers">Trusted Developers</a></li></ul></li></ul></nav></details></aside><div id="top" class="prose"><p class="crumb"><a href="/pages/developers">Developers</a></p><h1>Test without an EXO</h1><p class="lead">exo-sim is a simulated EXO for developers. Your program, the EXO Runtime and the sign-in are the real ones. Only the box is pretend.</p><nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#setup">Set up once</a></li><li><a href="#run">Run your program</a></li><li><a href="#player">Pretend to be the player</a></li><li><a href="#trace">Run a script with no program at all</a></li><li><a href="#limits">What it cannot show you</a></li><li><a href="#options">Options</a></li><li><a href="#help">If something is wrong</a></li></ul></nav><figure class="zsdd-dia"><div class="flowname">While you build</div><ol class="flow"><li class="you"><b>Your program</b><span>unchanged</span></li><li><b>EXO Runtime</b><span>developer mode</span></li><li class="sim"><b>exo-sim</b><span>shows what the console would get</span></li></ol><div class="flowname">For players</div><ol class="flow"><li class="you"><b>Your program</b><span>the same file</span></li><li><b>EXO Runtime</b><span>as installed</span></li><li class="hot"><b>EXO</b><span>drives the console</span></li></ol><figcaption>The same program, the same Runtime. In developer mode the Runtime talks to exo-sim and to nothing else.</figcaption></figure>
+<p>exo-sim runs your script on the EXO's own script engine, takes your vision data and answers like an EXO does. It is a developer tool: players never see it, and it is in no player download.</p>
+<h2 id="setup">Set up once</h2>
 <ol>
-  <li>Install the EXO Runtime (<a href="/pages/developers?view=dev-downloads#files">Downloads</a>: <code>EXO-Runtime-1.0.0rc6-setup.zip</code>, <code>Install.cmd</code>).</li>
-  <li>Unzip <code>exo-sim-1.0.0rc7.zip</code> anywhere. <code>exo-sim.exe</code> needs nothing else.</li>
+<li>Install the EXO Runtime.</li>
+<li>Unzip <code>exo-sim-1.0.0rc8.zip</code> anywhere. It needs nothing else.</li>
 </ol>
-
-<h2 id="run">Run your program against it</h2>
+<p>Both are on <a href="/pages/developers?view=dev-downloads">Downloads</a>.</p>
+<h2 id="run">Run your program</h2>
 <ol>
-  <li><b>Exit the Runtime that is running</b> (it waits for a real EXO):
-<pre>"%LOCALAPPDATA%\Programs\ZeroStick\EXO Runtime\EXO Runtime.exe" --exit</pre></li>
-  <li><b>Start exo-sim</b>, here with a player who holds LT / L2 (the example file); <code>--start-runtime</code> starts the installed Runtime in developer mode for you:
-<pre>exo-sim.exe --input examples\player_lt_held.csv --start-runtime</pre>
-  Or start the Runtime yourself: <code>"EXO Runtime.exe" --developer-sim</code>.</li>
-  <li><b>Run your program as usual.</b> Nothing in it changes. Sign-in is required exactly as with a real EXO: the first time, the Runtime opens the EXO sign-in page.</li>
-  <li><b>Stop</b>: Ctrl+C in exo-sim, then <code>"EXO Runtime.exe" --exit</code> and start the Runtime normally again.</li>
+<li><strong>Stop the Runtime</strong> if it is running. It is waiting for a real EXO.</li>
 </ol>
-<p>exo-sim prints, twice a second, what the console would get (or <code>--window</code> shows it in a small window):</p>
-<pre>[SIM    12.0s] slot 1 'AimBridge' running | CV 60/s | feedback 120/s | console gets: BUTTON_8 100, STICK_1_X 30 (player 0), STICK_1_Y -15 (player 0)
-[SIM printf] target lost</pre>
-
-<h2 id="simulated">Your program can always tell</h2>
-<ul>
-  <li>Every reply and every event from the Runtime carries <code>"simulated": true</code>; <code>hello</code> and <code>status</code> say <code>"simulated": true</code> (<code>false</code> on a real EXO).</li>
-  <li>Python <code>client.simulated</code>, C <code>exo_is_simulated(c)</code>, C++ <code>client.simulated()</code>.</li>
-  <li>The core info reads <code>"fw": "exo-sim 1.0.0rc7 (SIMULATED)"</code>; the Runtime prints a SIMULATED EXO banner.</li>
-</ul>
-<p>Do not ship code that behaves differently when it sees <code>simulated</code>: test the code players will run.</p>
-
-<h2 id="player">The player: an input file or a pad</h2>
-<p><code>--input FILE.csv</code>: the controller over time, in standard GPC control names and the values a GPC script reads (buttons and triggers 0..100, sticks -100..100, +Y down). Each row holds until the next; <code>--loop</code> repeats the file.</p>
-<pre>t_ms,BUTTON_8,STICK_1_X,STICK_1_Y
+<pre tabindex="0" role="region" aria-label="Code: sh" data-copy>"%LOCALAPPDATA%\Programs\ZeroStick\EXO Runtime\EXO Runtime.exe" --exit</pre>
+<ol start="2">
+<li><strong>Start exo-sim</strong> in its folder. This example has a pretend player who holds L2 / LT. The last part starts the Runtime in developer mode.</li>
+</ol>
+<pre tabindex="0" role="region" aria-label="Code: sh" data-copy>exo-sim.exe --input examples\player_lt_held.csv --start-runtime</pre>
+<ol start="3">
+<li><strong>Run your program</strong> in another window, as usual. Nothing in it changes. The first time, sign in as a player would.</li>
+</ol>
+<p>Twice a second, exo-sim prints what the console would get:</p>
+<pre class="out" tabindex="0" role="region" aria-label="What it prints">[SIM    12.0s] slot 1 'Tracker' running | CV 60/s | feedback 76/s | console gets: BUTTON_8 100, STICK_1_X 14 (player 0)</pre>
+<p>Add <code>--window</code> for a small window instead.</p>
+<ol start="4">
+<li><strong>When you are done</strong>, press Ctrl+C in exo-sim, run the <code>--exit</code> line again, and start EXO Runtime from the Start menu.</li>
+</ol>
+<h2 id="player">Pretend to be the player</h2>
+<p><strong>From a file.</strong> A row holds until the next one. Times are in milliseconds. <code>--loop</code> repeats it.</p>
+<pre tabindex="0" role="region" aria-label="Code: text" data-copy>t_ms,BUTTON_8,STICK_1_X,STICK_1_Y
 0,0,0,0
 1000,100,0,0
 4000,100,20,0
 6000,0,0,0</pre>
-<p><code>--xinput [N]</code>: a controller plugged into your PC is the player (read only). Input your program sends with <code>send_input</code> is merged after the script, the player first, as on the EXO.</p>
-
-<h2 id="trace">Offline: exo-sim trace</h2>
-<p>No Runtime, no program, no sign-in: a script, a player file and a file of CV frames (<code>t_ms,hex</code>: the bytes your program would send), as fast as your PC runs.</p>
-<pre>exo-sim.exe trace examples\receiver.gpc --ms 2500 --input examples\player_lt_held.csv --gcv examples\cv_frames.csv
-
-     0  -
+<p><strong>From a real controller</strong> plugged into your PC (one that Windows sees as an Xbox controller): add <code>--xinput</code>.</p>
+<h2 id="trace">Run a script with no program at all</h2>
+<p><code>exo-sim trace</code> runs a script from two files, one for the player and one for the vision data, as fast as your PC can. No Runtime and no sign-in.</p>
+<pre tabindex="0" role="region" aria-label="Code: sh" data-copy>exo-sim.exe trace examples\receiver.gpc --ms 2500 --input examples\player_lt_held.csv --gcv examples\cv_frames.csv</pre>
+<pre class="out" tabindex="0" role="region" aria-label="What it prints">     0  -
   1000  BUTTON_8 100
   1200  BUTTON_8 100, STICK_1_X 30
   1500  BUTTON_8 100, STICK_1_X 50, STICK_1_Y -20
   2100  BUTTON_8 100</pre>
-<p><code>--out FILE.csv</code> writes every change; <code>--every-ms</code> a row every millisecond. Every <code>printf</code> is listed.</p>
-
-<h2 id="safety">Safety</h2>
-<ul>
-  <li>exo-sim listens on 127.0.0.1 only; only a Runtime holding its one-time token connects, one at a time.</li>
-  <li>It never opens a COM port, a USB device or a console; the Runtime in developer mode never looks for an EXO's port either.</li>
-  <li>Configs you install live in exo-sim's memory and are gone when it exits. The sign-in is the real one.</li>
-</ul>
-
-<h2 id="trouble">Troubleshooting</h2>
-<div class="scroll"><table class="tbl">
-<thead><tr><th>You see</th><th>Do this</th></tr></thead>
+<p>Each line of the vision file is a time and bytes in hex: <code>1200,0101012c0000</code>. Add <code>--out result.csv</code> to save the changes, which makes a good automatic test for a script.</p>
+<h2 id="limits">What it cannot show you</h2>
+<table class="tbl">
+<thead>
+<tr>
+<th>Works</th>
+<th>Needs a real EXO</th>
+</tr>
+</thead>
 <tbody>
-<tr><td><code>link_unavailable</code> from <code>start</code></td><td>exo-sim is not running, or the Runtime is not in developer mode (<code>--developer-sim</code>)</td></tr>
-<tr><td>exo-sim says a Runtime is running for a real EXO</td><td><code>"EXO Runtime.exe" --exit</code>, then start it with <code>--developer-sim</code></td></tr>
-<tr><td><code>sign_in_required</code></td><td>expected: sign in as on a real EXO</td></tr>
-<tr><td>the script runs but nothing changes</td><td>your receiver acts only while its condition holds (the example needs LT held: <code>--input examples\player_lt_held.csv</code>)</td></tr>
-<tr><td>"the EXO would refuse this script"</td><td>the device's own verifier refused it; the message says why</td></tr>
-</tbody></table></div>
-<nav class="prevnext" aria-label="Previous and next page"><a class="pn prev" href="/pages/developers?view=dev-testing"><small>Previous</small>Testing &amp; troubleshooting</a><a class="pn next" href="/pages/developers?view=dev-downloads"><small>Next</small>Downloads &amp; versions</a></nav></main></div>{% endraw %}
+<tr>
+<td>Sign-in, sessions, installing scripts</td>
+<td>Driving a console: nothing leaves your PC</td>
+</tr>
+<tr>
+<td>Vision data in, controller feedback out</td>
+<td>The console's picture</td>
+</tr>
+<tr>
+<td>The script engine, <code>printf</code>, lights and rumble values</td>
+<td>Real delay. The pace here comes from Windows, so expect a millisecond or two of jitter</td>
+</tr>
+<tr>
+<td>Controller input from your program</td>
+<td>Keyboard and mouse frames, motion, the touchpad, the player's own EXO settings</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Test on a real EXO before you ship.</strong> Numbers measured against exo-sim are not the EXO's delay.</p>
+<p>Every reply says <code>&quot;simulated&quot;: true</code>, and Python and C++ have <code>client.simulated</code>. Do not ship code that acts differently when it is true: you would be testing something players never run.</p>
+<h2 id="options">Options</h2>
+<table class="tbl">
+<thead>
+<tr>
+<th>Option</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--script FILE</code>, <code>--slot N</code></td>
+<td>run this script from the start, without your program</td>
+</tr>
+<tr>
+<td><code>--input FILE.csv</code>, <code>--loop</code></td>
+<td>the player, from a file</td>
+</tr>
+<tr>
+<td><code>--xinput [N]</code></td>
+<td>the player, from a controller on this PC</td>
+</tr>
+<tr>
+<td><code>--every 500</code></td>
+<td>milliseconds between lines; 0 = none</td>
+</tr>
+<tr>
+<td><code>--window</code></td>
+<td>a small window instead of lines</td>
+</tr>
+<tr>
+<td><code>--seconds S</code></td>
+<td>stop after S seconds</td>
+</tr>
+<tr>
+<td><code>--start-runtime</code></td>
+<td>start the installed Runtime in developer mode</td>
+</tr>
+</tbody>
+</table>
+<h2 id="help">If something is wrong</h2>
+<table class="tbl">
+<thead>
+<tr>
+<th>You see</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>link_unavailable</code> when your program starts</td>
+<td>exo-sim is not running, or the Runtime is not in developer mode.</td>
+</tr>
+<tr>
+<td>An EXO Runtime is running for a real EXO</td>
+<td>Run the <code>--exit</code> line, then start again.</td>
+</tr>
+<tr>
+<td>The script runs but nothing changes</td>
+<td>The example acts only while L2 / LT is held. Use <code>--input</code>.</td>
+</tr>
+<tr>
+<td>The EXO would refuse this script</td>
+<td>The message says why. <a href="/pages/developers?view=dev-packaging#exo-gpc">Check it with exo-gpc</a>.</td>
+</tr>
+</tbody>
+</table>
+<nav class="prevnext" aria-label="Previous and next page"><a class="pn prev" href="/pages/developer-tutorial"><small>Previous</small>A complete program</a><a class="pn next" href="/pages/developers?view=dev-sign-in"><small>Next</small>Player sign-in</a></nav></div></div>{% endraw %}

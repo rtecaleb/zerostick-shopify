@@ -1,0 +1,16 @@
+// A receiver for the bridge's report: byte 0 = 0xAA, byte 1 = command,
+// bytes 2-5 = left X, left Y, right X, right Y (int8), byte 6 = buttons.
+uint8 command, buttons;
+int8 lx;
+
+main {
+    if (gcv_ready() && gcv_read(0) == 0xAA) {
+        gcv_read(1, &command);
+        gcv_read(2, &lx);
+        gcv_read(6, &buttons);
+    }
+    if (command == 1) {
+        set_val(STICK_2_X, clamp(get_actual(STICK_2_X) + (fix32)lx, -100.0, 100.0));
+        if (buttons & 1) set_val(BUTTON_16, 100.0);     // A
+    }
+}
