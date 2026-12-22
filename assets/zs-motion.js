@@ -144,8 +144,8 @@
     each(rows, function (r) {
       var x = parseFloat(r.getAttribute('data-x')) || 0;
       way.push(r.getAttribute('data-face') === 'front'
-        ? { th: 360, ph: 70, x: 0, z: 0.02, fov: 14 }
-        : { th: 180 - x * 450, ph: 72, x: x * 0.7, z: -0.02, fov: 11 });
+        ? { th: 360, ph: 70, x: 0, z: 0.02, fov: 12 }
+        : { th: 180 - x * 450, ph: 72, x: x * 0.7, z: -0.02, fov: 10 });
     });
 
     var active = -1, near = !hasIO, queued = false, held = -1;
@@ -167,7 +167,7 @@
       var i0 = Math.floor(f), i1 = Math.min(i0 + 1, way.length - 1), t = f - i0, a = way[i0], b = way[i1];
       function mix(k) { return a[k] + (b[k] - a[k]) * t; }
       mv.cameraOrbit = mix('th').toFixed(1) + 'deg ' + mix('ph').toFixed(1) + 'deg auto';
-      mv.cameraTarget = mix('x').toFixed(4) + 'm 0.005m ' + mix('z').toFixed(4) + 'm';
+      mv.cameraTarget = mix('x').toFixed(4) + 'm 0.012m ' + mix('z').toFixed(4) + 'm';
       mv.fieldOfView = mix('fov').toFixed(1) + 'deg';
       if (reduce && mv.jumpCameraToGoal) mv.jumpCameraToGoal();
     }

@@ -145,8 +145,10 @@
    One slow loop: gun A, cross-fade to gun B, back. .zm-gB starts hidden so a
    still picture (reduced motion) shows gun A and its Scripts chip. */
 .zm-gun{ margin:3.2rem 0 0; max-width:56rem; }
+/* bigger lettering than the other drawings: this one is shown small on phones */
+.zm-gun .zm-t{ font-size:17px; } .zm-gun .zm-t--hud{ font-size:20px; } .zm-gun .zm-tag{ font-size:14px; }
 .zm-gun figcaption{ margin-top:.8rem; font-size:1.3rem; color:rgba(238,243,250,.5); }
-.zm-hud{ fill:rgba(5,7,13,.72); stroke:rgba(255,255,255,.18); stroke-width:1; }
+.zm-hud{ fill:#0a0f1c; stroke:rgba(255,255,255,.18); stroke-width:1; }
 .zm-gunshape{ fill:currentColor; fill-opacity:.9; }
 .zm-read{ fill:rgba(94,231,255,.06); stroke:var(--zm-cyan); stroke-width:2; stroke-dasharray:7 6; stroke-linecap:round; }
 .zm-chip{ fill:rgba(61,220,151,.1); stroke:rgba(61,220,151,.5); stroke-width:1.5; }
@@ -201,6 +203,7 @@
 .zm-tour[data-face="front"] .x2-stage:not(.is-live) .zm-tour-photo--front{ opacity:1; }
 .zm-tour-maps{ display:grid; gap:1.2rem; margin-top:1.6rem; }
 .zm-tour-map{ display:grid; grid-template-columns:5.6rem 1fr; align-items:center; gap:1.2rem; }
+.zm-tour-map .zm-f{ stroke-opacity:.45; }
 .zm-tour-map span{ font-size:1.2rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:rgba(238,243,250,.5); }
 .zm-port rect, .zm-port path{ fill:#05070d; stroke:currentColor; stroke-opacity:.55; stroke-width:2; stroke-linejoin:round; stroke-linecap:round;
   transition:stroke .25s, stroke-opacity .25s, fill .25s, filter .25s; }
@@ -210,9 +213,9 @@
 .zm-tour-list{ list-style:none; margin:0; padding:0; display:grid; gap:1.6rem; }
 .zm-tour-list li{ padding:2.4rem; border-radius:2rem; border:1px solid rgba(255,255,255,.09); background:#0e1524;
   transition:border-color .3s, background-color .3s, transform .5s var(--zm-spring), box-shadow .3s; }
-.zm-tour-list b{ display:flex; align-items:center; gap:1.2rem; font-size:1.8rem; color:#eef3fa; }
-.zm-tour-list b small{ margin-left:auto; font-size:1.4rem; font-weight:600; color:rgba(238,243,250,.5); }
-.zm-tour-list b i{ font-style:normal; display:grid; place-items:center; min-width:3rem; height:3rem; padding:0 .8rem; border-radius:99rem; font-size:1.3rem; font-weight:800;
+.zm-tour-list b{ display:flex; flex-wrap:wrap; align-items:center; gap:.4rem 1.2rem; font-size:1.8rem; color:#eef3fa; }
+.zm-tour-list b small{ margin-left:auto; white-space:nowrap; font-size:1.4rem; font-weight:600; color:rgba(238,243,250,.5); }
+.zm-tour-list b i{ font-style:normal; display:grid; place-items:center; min-width:3rem; height:3rem; padding:0 .8rem; border-radius:99rem; font-size:1.3rem; font-weight:800; flex:none; white-space:nowrap;
   color:#05070d; background:var(--zm-acc); transition:background-color .3s, box-shadow .3s; }
 .zm-tour-list p{ margin:.8rem 0 0; font-size:1.6rem; line-height:1.55; color:rgba(238,243,250,.72); }
 /* with the script running: one map at a time, and the row in the middle of the screen is lit */
