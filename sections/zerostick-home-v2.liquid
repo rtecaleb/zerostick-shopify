@@ -4,9 +4,7 @@
   (templates/index.json -> sections/zerostick-home.liquid) is untouched.
 
   What changed (see C:\zsg\overhaul\manual-redesign\VISUAL.md)
-  - One hero, no auto-rotating slideshow: the EXO with its lit logo, two clear
-    buttons (Pre-order, See how it works). The DSE banner becomes its own band
-    below, so neither product is hidden behind a dot.
+  - The two-slide hero (DSE modules first, then the EXO) stays, by the owner's order.
   - One shop grid with all four products in the same card shape, each with one
     button. The separate "8K PC only" bar is folded into the 8K card.
   - "Why ZeroStick" is real text instead of a picture of text (readable,
@@ -30,35 +28,60 @@
 
 <div class="zh">
 
-  {%- comment -%} 1. HERO: the EXO only. Studio renders (ZS CORE/swarm-1221/site-media, Blender, rev 3 case CAD).
-       Art direction: phones get the 9:16 render with the words on top; wider screens the 21:9 render with the words
-       on the left. Each <source> carries its own width/height and the CSS gives the box the same shape, so nothing
-       jumps while it loads. Not lazy, fetchpriority high. Styles: assets/zs-media.css. {%- endcomment -%}
-  <section class="zm-hero" aria-label="ZeroStick EXO">
-    <picture class="zm-hero-pic">
-      <source media="(max-width: 767px)" type="image/avif" width="1440" height="2560" sizes="100vw"
-        srcset="{{ 'zs-media-exo-hero-mobile-480.avif' | asset_url }} 480w, {{ 'zs-media-exo-hero-mobile-800.avif' | asset_url }} 800w, {{ 'zs-media-exo-hero-mobile-1200.avif' | asset_url }} 1200w">
-      <source media="(max-width: 767px)" type="image/webp" width="1440" height="2560" sizes="100vw"
-        srcset="{{ 'zs-media-exo-hero-mobile-480.webp' | asset_url }} 480w, {{ 'zs-media-exo-hero-mobile-800.webp' | asset_url }} 800w, {{ 'zs-media-exo-hero-mobile-1200.webp' | asset_url }} 1200w">
-      <source type="image/avif" width="2400" height="1029" sizes="100vw"
-        srcset="{{ 'zs-media-exo-hero-desktop-800.avif' | asset_url }} 800w, {{ 'zs-media-exo-hero-desktop-1600.avif' | asset_url }} 1600w, {{ 'zs-media-exo-hero-desktop-2400.avif' | asset_url }} 2400w">
-      <source type="image/webp" width="2400" height="1029" sizes="100vw"
-        srcset="{{ 'zs-media-exo-hero-desktop-800.webp' | asset_url }} 800w, {{ 'zs-media-exo-hero-desktop-1600.webp' | asset_url }} 1600w, {{ 'zs-media-exo-hero-desktop-2400.webp' | asset_url }} 2400w">
-      <img src="{{ 'zs-media-exo-hero-desktop-1600.webp' | asset_url }}" width="2400" height="1029" fetchpriority="high" decoding="async"
-        alt="The ZeroStick EXO controller adapter on a dark surface, its black lid and ZS EXO logo glowing blue, front USB ports facing you">
-    </picture>
-    <div class="zm-hero-copy"><div class="zm-hero-in">
-      <p class="zm-hero-eyebrow">ZeroStick EXO · Pre-order</p>
-      <h1 class="zm-hero-title">It sees <span>your game.</span></h1>
-      <p class="zm-hero-sub">Built-in AI reads your screen and changes to the right weapon profile when you swap guns. Any controller. PS5, Xbox and PC.</p>
-      <div class="zh-ctas">
-        <a href="/products/zerostick-exo" class="zh-btn zh-btn--primary">Pre-order</a>
-        <a href="/pages/zerostick-exo" class="zh-btn">See how it works</a>
-      </div>
-      <p class="zm-hero-small">Ships January&nbsp;22,&nbsp;2027 · PS5 / PC and Xbox / PC</p>
-      <p class="zm-render-note">Product renders. Final product may look slightly different.</p>
+  {%- comment -%} 1. HERO SLIDESHOW, brought back 2026-12-22 on the owner's order. DualSense Edge modules ALWAYS first (best
+       seller), then the EXO. The single EXO hero it replaced: git 7f3b469. Styles: zs-home-exo.css + the shared hero-slide CSS. {%- endcomment -%}
+  <h1 class="visually-hidden">ZeroStick: drift-free stick modules and the ZeroStick EXO</h1>
+  <section class="hero-slider" aria-label="Featured products">
+  <div class="hero-slide hero-slide--banner hero-slide--link active">
+    <div class="hero-banner-link">
+      {%- comment -%} Desktop gets the wide 12:5-ish banner; phones (<=767px) get the 2:3 portrait cut {%- endcomment -%}
+      <picture>
+        <source media="(max-width: 767px)" type="image/webp" srcset="{{ 'zs-banner-dse-mobile.webp' | asset_url }}">
+        <source media="(max-width: 767px)" srcset="{{ 'zs-banner-dse-mobile.png' | asset_url }}">
+        <source type="image/webp" srcset="{{ 'zs-banner-dse.webp' | asset_url }}">
+        <img
+          src="{{ 'zs-banner-dse.png' | asset_url }}"
+          alt="ZeroStick TMR replacement stick modules for the PS5 DualSense Edge"
+          width="1752" height="725"
+          fetchpriority="high" decoding="async" />
+      </picture>
+    </div>
+    <div class="hero-cta-wrap hero-cta-wrap--dse">
+      <div class="hero-cta-back"><span class="hero-cta-note">Drift-free TMR stick modules</span><a href="/products/zerostick-pro-custom-tmr-hall-effect-joystick-module-compatible-with-ps5-dualsense-edge-tmr-drift-free-magnetic-stick-replacement-1x-high-precision-long-life-design" class="hero-cta hero-stretch">Shop now<span class="visually-hidden"> ZeroStick DualSense Edge Modules</span></a></div>
+    </div>
+  </div>
+  <div class="hero-slide hero-slide--exo hero-slide--link">
+    {%- comment -%} ZeroStick EXO banner (second slide). The device is the rev 3 render with the logo
+      UNLIT; the light is drawn on top exactly like the app's exo-rgb.js: one colour at a time, each new colour sweeps in
+      from the right, 2.5 s per colour (17.5 s cycle), logo opacity breathes .5-1, glow .22-.85. Masks
+      (zs-exo-rgb-logo/glow.webp) are cut from the same render and framing. Only transform/opacity animate.
+      Styles: assets/zs-home-exo.css {%- endcomment -%}
+    <div class="exo-stage" aria-hidden="true"><span class="exo-glow exo-glow--a"></span><span class="exo-glow exo-glow--b"></span><span class="exo-floor"></span></div>
+    <div class="exo-shot">
+      <picture>
+        <source type="image/webp" sizes="(max-width: 767px) 108vw, 58vw"
+          srcset="{{ 'zs-banner-exo-unlit-640.webp' | asset_url }} 640w, {{ 'zs-banner-exo-unlit-1000.webp' | asset_url }} 1000w, {{ 'zs-banner-exo-unlit-1500.webp' | asset_url }} 1500w">
+        <img src="{{ 'zs-banner-exo-unlit-1000.jpg' | asset_url }}" alt="ZeroStick EXO controller adapter with its logo lit" width="1000" height="515" loading="lazy" decoding="async">
+      </picture>
+      <span class="exr" aria-hidden="true"><span class="exr-lt exr-glowl"><span class="exr-flow exr-h0"></span><span class="exr-flow exr-h1"></span><span class="exr-flow exr-h2"></span><span class="exr-flow exr-h3"></span><span class="exr-flow exr-h4"></span><span class="exr-flow exr-h5"></span><span class="exr-flow exr-h6"></span><span class="exr-flow exr-h7"></span></span><span class="exr-lt exr-logo"><span class="exr-flow exr-h0"></span><span class="exr-flow exr-h1"></span><span class="exr-flow exr-h2"></span><span class="exr-flow exr-h3"></span><span class="exr-flow exr-h4"></span><span class="exr-flow exr-h5"></span><span class="exr-flow exr-h6"></span><span class="exr-flow exr-h7"></span></span></span>
+    </div>
+    {%- comment -%} Real app UI (AI Scripts: the gun out now + the per-gun rows), zoomed in, under the EXO {%- endcomment -%}
+    <div class="exo-crop">
+      <img src="{{ 'zs-app-weapons-wide.webp' | asset_url }}" alt="The ZeroStick app's AI Scripts page: gun out now Carbon 57, above the Assault Rifles, SMGs and Shotguns weapon lists" width="1200" height="600" loading="lazy" decoding="async" fetchpriority="low">
+    </div>
+    <div class="exo-copy"><div class="exo-copy-in">
+      <p class="exo-eyebrow">ZeroStick EXO</p>
+      <h2 class="exo-title">It sees <span>your game.</span></h2>
+      <p class="exo-sub">Built-in AI reads your screen and switches to the right weapon profile the moment you swap guns. Any controller. PS5, Xbox and PC.</p>
+      <p class="exo-small">Pre-order &middot; Ships January&nbsp;22,&nbsp;2027</p>
+      <a href="/pages/zerostick-exo" class="exo-btn hero-stretch">Learn more about the EXO</a>
     </div></div>
-  </section>
+  </div>
+  <div class="hero-dots">
+    <button class="hero-dot active" data-i="0" aria-label="Slide 1: DualSense Edge Modules"></button>
+    <button class="hero-dot" data-i="1" aria-label="Slide 2: ZeroStick EXO"></button>
+  </div>
+</section>
 
   {%- comment -%} 1b. HOW IT CONNECTS: the home page's one big moment. The drawing completes as you scroll
        (data-zm-progress, assets/zs-motion.js). Words are the same claims as the EXO page. Shows complete
@@ -97,7 +120,7 @@
     <div class="zh-wrap">
       <p class="zh-eyebrow">Shop</p>
       <h2 class="zh-h2">Pick your upgrade.</h2>
-      {%- comment -%} DSE, Switch 2 and 8K card pictures: renders from ZS CORE/swarm-1221/site-media (manifest.json), copied in as
+      {%- comment -%} Switch 2 = the product's own white-box photo (owner, 2026-12-22). DSE and 8K card pictures: renders from ZS CORE/swarm-1221/site-media (manifest.json), copied in as
            assets/zs-media-NAME-WIDTH.avif/.webp and drawn by snippets/zs-media-pic.liquid. The 8K card stays the blue board. {%- endcomment -%}
       <ul class="zh-grid">
         <li class="zh-card zh-card--exo" data-zm-reveal style="--i:0">
@@ -119,7 +142,7 @@
         </li>
         <li class="zh-card" data-zm-reveal style="--i:2">
           <a href="{{ swp.url | default: '/collections/all' }}">
-            <span class="zh-card-img">{% render 'zs-media-pic', name: 'switch2-controllers', w: 1600, h: 1067, sizes: '(max-width: 599px) 12rem, (max-width: 989px) 46vw, 28rem', alt: 'ZeroStick Switch 2 controller pair in grey with blue and coral rails, next to the box' %}</span>
+            <span class="zh-card-img zh-card-img--sq">{% if swp.featured_image %}<img src="{{ swp.featured_image | image_url: width: 800 }}" srcset="{{ swp.featured_image | image_url: width: 400 }} 400w, {{ swp.featured_image | image_url: width: 800 }} 800w" sizes="(max-width: 599px) 12rem, (max-width: 989px) 46vw, 28rem" width="800" height="{{ 800 | divided_by: swp.featured_image.aspect_ratio | round }}" loading="lazy" alt="ZeroStick Nintendo Switch 2 controller pair">{% endif %}</span>
             <b class="zh-card-t">Nintendo Switch 2</b>
             <span class="zh-card-p">A Joy-Con-style pair for Switch 2 with TMR magnetic sticks and an upgraded D-pad. Backed by our 5 year stick warranty.</span>
             <span class="zh-btn">Shop Nintendo</span>
@@ -163,8 +186,21 @@
     var el=document.querySelector('.zh .exr'); if(!el) return;
     var out=false;
     function upd(){ var off=out||document.hidden; if(!off) el.style.setProperty('--exr-d','-'+((Date.now()%17500)/1000).toFixed(3)+'s'); el.classList.toggle('exr-paused',off); }
-    upd(); document.addEventListener('visibilitychange',upd);
+    window.zsExr=upd; upd(); document.addEventListener('visibilitychange',upd);
     if('IntersectionObserver' in window) new IntersectionObserver(function(es){ out=!es[0].isIntersecting; upd(); }).observe(el);
+  })();
+  /* Hero slideshow: always starts on slide 1 (DualSense Edge modules). Waits while the mouse or keyboard is on it. */
+  (function(){
+    var hs=document.querySelector('.hero-slider'); if(!hs) return;
+    var slides=hs.querySelectorAll('.hero-slide'), dots=hs.querySelectorAll('.hero-dot'), cur=0, tx=null, swiped=0, timer=null;
+    var still=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function go(n){ slides[cur].classList.remove('active'); dots[cur].classList.remove('active'); cur=(n+slides.length)%slides.length; slides[cur].classList.add('active'); dots[cur].classList.add('active'); if(window.zsExr) window.zsExr(); }
+    function arm(){ clearInterval(timer); if(!still) timer=setInterval(function(){ if(!document.hidden && !hs.matches(':hover') && !hs.querySelector(':focus-visible')) go(cur+1); },6000); }
+    dots.forEach(function(d){ d.addEventListener('click',function(){ go(+d.dataset.i); arm(); }); });
+    hs.addEventListener('click',function(e){ if(Date.now()-swiped<600 && e.target.closest('a')){ e.preventDefault(); e.stopPropagation(); } },true);
+    hs.addEventListener('touchstart',function(e){ tx=e.touches[0].clientX; },{passive:true});
+    hs.addEventListener('touchend',function(e){ if(tx===null) return; var dx=e.changedTouches[0].clientX-tx; tx=null; if(Math.abs(dx)<40) return; swiped=Date.now(); go(cur+(dx<0?1:-1)); arm(); },{passive:true});
+    arm();
   })();
 </script>
 
