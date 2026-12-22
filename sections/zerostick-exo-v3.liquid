@@ -404,17 +404,17 @@
       </div>
       <ol class="zr-rail" aria-label="What you do in the app">
         <li class="zr-card"><p class="zr-num">01 · Connect</p><h3 class="x2-h3">Pair once. Done.</h3><p>Open the app and tap Connect. Next time it reconnects by itself.</p>
-          {% render 'zs-man3-shot', id: 'EX-01', ready: ready, screen: 'Connect to your ZeroStick', kind: 'phone' %}</li>
+          {% render 'zs-man3-shot', id: 'EX-01', ready: ready, screen: 'Select your device: ZeroStick EXO', kind: 'phone' %}</li>
         <li class="zr-card"><p class="zr-num">02 · Your game</p><h3 class="x2-h3">Start from your game.</h3><p>Pick your game and get a config made for it, with the settings to match.</p>
           {% render 'zs-man3-shot', id: 'EX-02', ready: ready, screen: 'New config: pick the game', kind: 'phone' %}</li>
         <li class="zr-card"><p class="zr-num">03 · Aim</p><h3 class="x2-h3">Speed in real cm/360.</h3><p>Separate hip and ADS speed, and a feel that suits you.</p>
-          {% render 'zs-man3-shot', id: 'EX-03', ready: ready, pending: true, screen: 'Aim, new mouse feel settings', kind: 'phone' %}</li>
+          {% render 'zs-man3-shot', id: 'EX-03', ready: ready, pending: true, screen: 'Aim: speed with cm/360 and smoothing', kind: 'phone' %}</li>
         <li class="zr-card"><p class="zr-num">04 · Gun detection</p><h3 class="x2-h3">It sees your gun.</h3><p>With HDMI through the EXO, it reads the gun you're holding.</p>
           {% render 'zs-man3-shot', id: 'EX-04', ready: ready, screen: 'AI Scripts: Gun out now', kind: 'phone' %}</li>
         <li class="zr-card"><p class="zr-num">05 · Per-gun Scripts</p><h3 class="x2-h3">Every gun, its own Scripts.</h3><p>Anti-Recoil Lab, Record script and quick Scripts, right on the gun's page.</p>
           {% render 'zs-man3-shot', id: 'EX-05', ready: ready, screen: 'A weapon page with its Scripts', kind: 'phone' %}</li>
         <li class="zr-card"><p class="zr-num">06 · Pass-through</p><h3 class="x2-h3">Menus, chat, typing.</h3><p>Press 1 + 5 to pause your config for menus, chat and typing. Press it again to come back.</p>
-          {% render 'zs-man3-shot', id: 'EX-06', ready: ready, screen: 'HOME: Passthrough mode active', kind: 'phone' %}</li>
+          {% render 'zs-man3-shot', id: 'EX-06', ready: ready, screen: 'HOME: Pass-through mode active', kind: 'phone' %}</li>
       </ol>
       {%- if app_store_ready or play_store_ready -%}
         <div class="x2-btns zr-applinks">
@@ -446,10 +446,12 @@
           <div data-reveal style="--d:.24s">{% render 'zs-motion-illo', kind: 'gun' %}</div>
         </div>
         <div data-reveal="right">
+          {%- if ready contains 'EX-07' -%}
           <figure class="x2l-scan" style="margin:0 auto">
-            {% render 'zs-man3-shot', id: 'EX-07', ready: ready, screen: 'Live gun reader: previous / expected next weapon', kind: 'crop' %}
+            {% render 'zs-man3-shot', id: 'EX-07', ready: ready, screen: 'The gun in your hands and its AI Scripts, both on', kind: 'crop' %}
             <figcaption class="x2l-scan-cap"><b>LIVE READER</b><span>App screen · MW4</span></figcaption>
           </figure>
+          {%- endif -%}
           <div class="x2l-mini">
             <article class="x2-card" data-reveal style="--d:.1s">
               <h3 class="x2-h3">Fast swap and pickup <span class="x2-badge x2-badge--ready">MW4</span></h3>
@@ -489,7 +491,7 @@
             <li>Sync to game and smoothing for steady tracking</li>
             <li>Controllers: response curve, deadzones and triggers</li>
           </ul>
-          {% render 'zs-man3-shot', id: 'EX-08', ready: ready, pending: true, screen: 'Aim, new mouse feel settings', kind: 'crop' %}
+          {% render 'zs-man3-shot', id: 'EX-08', ready: ready, pending: true, screen: 'Aim: speed with cm/360 and smoothing', kind: 'crop' %}
           <a class="x2-link" href="{{ manual_url }}#aim">How to tune your aim</a>
         </article>
         <article class="x2-card x2-card--glow zr-feat" id="scripts" data-x2-glow data-reveal style="--d:.08s">
