@@ -5,9 +5,10 @@
   Template: templates/page.trusted-developers.json
   Styles:   assets/zs-exo2.css (shared dark EXO look) + assets/zs-exo2-info.css
 
-  A directory of developers the owner has audited: one "Developer" block per
+  A directory of developers we have checked: one "Developer" block per
   developer, with links to THEIR website and Discord. ZeroStick sells
-  nothing here, takes no cut and hosts no downloads (owner, 2026-12-06).
+  nothing here, takes no cut and hosts no downloads. Nothing reads this list:
+  a listing never decides whether a program works.
 
   Placeholder cards: a card is a placeholder while its "Placeholder card"
   box is ticked. Placeholder cards show ONLY inside the theme editor (with an
@@ -99,7 +100,7 @@
                 <div>
                   <h3>{{ dev_name | escape }}</h3>
                   {%- if block.settings.audited != blank -%}
-                    <p class="x2i-dev-meta">Audited {{ block.settings.audited | escape }}</p>
+                    <p class="x2i-dev-meta">Checked {{ block.settings.audited | escape }}</p>
                   {%- endif -%}
                 </div>
               </div>
@@ -123,7 +124,7 @@
           {%- endfor -%}
         </ul>
         {%- if request.design_mode and real_count == 0 -%}
-          <p class="x2i-owner"><b>[OWNER]</b> All cards are placeholders, so shoppers see the "No developers listed yet" message instead. For each audited developer: fill in a card, untick "Placeholder card", save.</p>
+          <p class="x2i-owner"><b>[OWNER]</b> All cards are placeholders, so shoppers see the "No developers listed yet" message instead. For each checked developer: fill in a card, untick "Placeholder card", save.</p>
         {%- endif -%}
       {%- endif -%}
     </div>
@@ -158,17 +159,17 @@
     { "type": "text", "id": "eyebrow", "label": "Small label above the title", "default": "EXO Studio" },
     { "type": "text", "id": "heading", "label": "Title", "default": "Trusted Developers" },
     { "type": "richtext", "id": "lede", "label": "Intro",
-      "default": "<p>Developers who make PC apps for the ZeroStick EXO. Each one has been audited by us. Visit their website or Discord to learn more and get their apps.</p>" },
+      "default": "<p>Independent developers who make programs for the ZeroStick EXO. We checked who they are before listing them. Get their programs from their own websites and Discords.</p>" },
     { "type": "text", "id": "policy_heading", "label": "Policy box title", "default": "How this list works" },
     { "type": "richtext", "id": "policy_text", "label": "Policy box text",
-      "default": "<p>We don't sell or take a cut; we only list developers we have audited. You decide what you install.</p>" },
+      "default": "<p>This page is a list of links. We do not sell, rate or control what is on it, handle no payments and take no cut. Programs that are not listed work with the EXO just the same, and a listing can never turn a program on or off. You decide what you install.</p>" },
     { "type": "text", "id": "list_heading", "label": "List heading", "default": "Developers" },
     { "type": "richtext", "id": "empty_text", "label": "Shown when no developers are listed yet",
-      "default": "<p>No developers are listed yet. We're auditing the first ones now, so check back soon.</p>" },
+      "default": "<p>No developers are listed yet. The EXO SDK comes out with EXO Studio on January 22, 2027.</p>" },
     { "type": "header", "content": "Apply to be listed" },
-    { "type": "text", "id": "apply_heading", "label": "Apply box title", "default": "Make apps for the EXO?" },
+    { "type": "text", "id": "apply_heading", "label": "Apply box title", "default": "Do you make programs for the EXO?" },
     { "type": "richtext", "id": "apply_text", "label": "Apply box text",
-      "default": "<p>Apply to be listed. Tell us what you make and link your website and Discord. We'll audit your app before we list you. See the <a href=\"/pages/developers\" title=\"Developers\">Developers page</a> to get started with the EXO SDK.</p>" },
+      "default": "<p>Send us your name, your program's name and app id, one line about what it does, and your website and Discord links. Listing is free. New here? Start on the <a href=\"/pages/developers\" title=\"Developers\">developer pages</a>.</p>" },
     { "type": "text", "id": "apply_label", "label": "Apply button text", "default": "Apply to be listed" },
     { "type": "text", "id": "apply_email", "label": "Apply email",
       "info": "The address the Apply button emails (without mailto:). The button stays hidden while this is empty." },
@@ -189,7 +190,7 @@
           "info": "Full link, starting with https://" },
         { "type": "text", "id": "discord_url", "label": "Discord invite link", "default": "#discord-placeholder",
           "info": "Full invite link, for example https://discord.gg/..." },
-        { "type": "text", "id": "audited", "label": "Date audited (optional)", "info": "For example: December 2026" }
+        { "type": "text", "id": "audited", "label": "Date checked (optional)", "info": "For example: December 2026" }
       ]
     }
   ],

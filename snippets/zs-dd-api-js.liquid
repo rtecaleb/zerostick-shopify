@@ -1,42 +1,172 @@
-{% raw %}<div class="wrap wide doc"><aside><details class="sidenav" open><summary>Developer docs</summary><nav aria-label="Developer docs"><ul><li><a href="/pages/developers">Overview</a></li><li><a href="/pages/developers?view=dev-add-exo">Add EXO in 5 minutes</a></li><li><a href="/pages/developers?view=dev-why-exo">Why support the EXO</a></li><li><a href="/pages/developers?view=dev-quickstart">Quick start</a></li><li><a href="/pages/developer-tutorial">Tutorial</a></li><li><a href="/pages/developers?view=dev-porting">Porting your scripts</a></li><li><a href="/pages/developers?view=dev-sign-in">Sign-in &amp; accounts</a></li><li><a href="/pages/developers?view=dev-capture-cv">Capture &amp; CV pipeline</a></li><li><a href="/pages/developers?view=dev-api-python">API: Python</a></li><li><a href="/pages/developers?view=dev-api-c">API: C</a></li><li><a href="/pages/developers?view=dev-api-cpp">API: C++</a></li><li><a href="/pages/developers?view=dev-api-js" aria-current="page">API: JavaScript</a></li><li><a href="/pages/developers?view=dev-api-gpc-gcv">API: GPC &amp; GCV</a></li><li><a href="/pages/developers?view=dev-packaging">Packaging &amp; distribution</a></li><li><a href="/pages/developers?view=dev-testing">Testing &amp; troubleshooting</a></li><li><a href="/pages/developers?view=dev-test-without-exo">Simulator: test without an EXO</a></li><li><a href="/pages/developers?view=dev-downloads">Downloads &amp; versions</a></li><li><a href="/pages/developers?view=dev-support">Support &amp; apply</a></li><li><a href="/pages/trusted-developers">Trusted Developers</a></li></ul></nav></details></aside><main id="top" class="prose"><p class="crumb"><a href="/pages/developers">Developers</a> / Docs</p><h1>API reference: JavaScript / TypeScript</h1><p class="lead"><code>@zerostick/exo</code>: ES modules for Node 22+ (its built-in WebSocket) and for web pages served from this PC. The sign-in module ships TypeScript types (<code>signin.d.ts</code>). Every row below is checked against the package's exports when this site is built.</p>
-<p>Other languages: <a href="/pages/developers?view=dev-api-python">Python</a> | <a href="/pages/developers?view=dev-api-c">C</a> | <a href="/pages/developers?view=dev-api-cpp">C++</a> | <a href="/pages/developers?view=dev-api-gpc-gcv">GPC &amp; GCV</a>. Codes and fixes: <a href="/pages/developers?view=dev-testing#errors">Testing &amp; troubleshooting</a>.</p>
-<div class="callout"><p>Errors reject with <code>ExoError</code> (<code>.code</code>, <code>.message</code>, <code>.data</code>). Sign-in is required: start with <code>requireSignIn</code> from <code>@zerostick/exo/signin</code> (<a href="/pages/developers?view=dev-sign-in">Sign-in</a>).</p></div>
-<h2 id="exo">@zerostick/exo</h2><p>Also exports the 42 standard GPC control numbers (<code>BUTTON_1</code> .. <code>PADDLE_4</code>, <code>CONTROLS</code>).</p>
-<div class="scroll"><table class="tbl api"><thead><tr><th>Export</th><th>What it does</th></tr></thead><tbody><tr><td><code>VERSION</code></td><td>"1.0.0-rc.4"</td></tr><tr><td><code>API_VERSION</code></td><td>The Runtime API integer (1).</td></tr><tr><td><code>DEFAULT_PORT</code></td><td>47821</td></tr><tr><td><code>class ExoError extends Error</code></td><td>Every SDK error: .code (the Runtime's code), .message (show it), .data.</td></tr><tr><td><code>class SubscriptionRequired extends ExoError</code></td><td>Reserved: never raised today, because PC programs are free.</td></tr><tr><td><code>class SignInRequired extends SubscriptionRequired</code></td><td>code sign_in_required: this PC has no EXO sign-in yet (the EXO Runtime refuses start, input and core requests until it has).</td></tr><tr><td><code>class CompileError extends ExoError</code></td><td>code compile_error: the GPC source does not compile; .data has line, col, message.</td></tr><tr><td><code>RUNTIME_MISSING</code></td><td>The text to show when the EXO Runtime is not running.</td></tr><tr><td><code>parseFrame(buf)</code></td><td>Parses a binary frame from the Runtime: {seq, tNs, width, height, channels, pixels}.</td></tr><tr><td><code>class Client</code></td><td>A connection to the Runtime (made by connect()).</td></tr><tr><td><code>ensureReady({ client, appId, appName, port, host, interactive = true, timeoutMs = 900000, showCode, showRenew })</code></td><td>Readiness check: {ready, state, message, actions, renewUrl, userCode, verificationUri}. Signs the player in when this PC has no EXO sign-in yet; requireSignIn also gives you the account id.</td></tr><tr><td><code>feedbackOf(data)</code></td><td>A feedback event's data as the object onFeedback gets.</td></tr><tr><td><code>isPresent({ port, host, timeoutMs = 1500 })</code></td><td>Resolves true when the EXO Runtime runs on this PC AND an EXO is connected. Fast, no sign-in, no session, no side effects: if (await isPresent()) the EXO, else your existing device code.</td></tr><tr><td><code>connect({ appId, appName, appVersion, port = 47821, host = "127.0.0.1", timeoutMs = 5000 })</code></td><td>Connects to the Runtime (Node 22+ or a page on this PC). Rejects with code runtime_not_running.</td></tr></tbody></table></div>
+{% raw %}<div class="wrap wide doc"><aside><details class="sidenav" open><summary>Developer pages</summary><nav aria-label="Developer pages"><ul class="top"><li><b>Start here</b><ul><li><a href="/pages/developers">Overview</a></li><li><a href="/pages/developers?view=dev-quickstart">Your first program</a></li><li><a href="/pages/developer-tutorial">A complete program</a></li><li><a href="/pages/developers?view=dev-test-without-exo">Test without an EXO</a></li><li><a href="/pages/developers?view=dev-sign-in">Player sign-in</a></li></ul></li><li><b>Build</b><ul><li><a href="/pages/developers?view=dev-capture-cv">Scripts and computer vision</a></li><li><a href="/pages/developers?view=dev-add-exo">Add EXO to your program</a></li><li><a href="/pages/developers?view=dev-porting">Porting guide</a></li><li><a href="/pages/developers?view=dev-testing">Errors and reconnecting</a></li><li><a href="/pages/developers?view=dev-packaging">Packaging and publishing</a></li></ul></li><li><b>Reference</b><ul><li><a href="/pages/developers?view=dev-api-python">Python</a></li><li><a href="/pages/developers?view=dev-api-js" aria-current="page">JavaScript</a></li><li><a href="/pages/developers?view=dev-api-c">C</a></li><li><a href="/pages/developers?view=dev-api-cpp">C++</a></li><li><a href="/pages/developers?view=dev-api-csharp">C#</a></li><li><a href="/pages/developers?view=dev-api-gpc-gcv">GPC and GCV</a></li></ul></li><li><b>More</b><ul><li><a href="/pages/developers?view=dev-downloads">Downloads</a></li><li><a href="/pages/developers?view=dev-support">Support</a></li><li><a href="/pages/trusted-developers">Trusted Developers</a></li></ul></li></ul></nav></details></aside><div id="top" class="prose"><p class="crumb"><a href="/pages/developers">Developers</a></p><h1>JavaScript reference</h1><p class="lead">The @zerostick/exo package, for Node 22 or newer, Electron and web pages on the player's own PC. No dependencies.</p><nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#connect">Connect</a></li><li><a href="#client">Client</a></li><li><a href="#signin">Player sign-in</a></li><li><a href="#page">From a web page</a></li><li><a href="#commands">Commands</a></li><li><a href="#errors">Errors</a></li></ul></nav><pre tabindex="0" role="region" aria-label="Code: sh" data-copy>npm install ./zerostick-exo-1.0.0-rc.8.tgz</pre>
+<h2 id="connect">Connect</h2>
+<table class="tbl">
+<thead>
+<tr>
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>connect({ appId, appName, appVersion, port, timeoutMs, WebSocket })</code></td>
+<td>gives a <code>Client</code>. <code>port</code> is found by itself</td>
+</tr>
+<tr>
+<td><code>isPresent()</code></td>
+<td>true when the Runtime runs and has an EXO. Quick, no sign-in</td>
+</tr>
+<tr>
+<td><code>ensureReady({ client, interactive, timeoutMs, showCode })</code></td>
+<td>signs the player in if needed and checks the EXO. Gives <code>{ ready, state, message, actions }</code></td>
+</tr>
+<tr>
+<td><code>findRuntimePort()</code></td>
+<td>the port <code>connect</code> would use</td>
+</tr>
+<tr>
+<td><code>VERSION</code>, <code>API_VERSION</code>, <code>DEFAULT_PORT</code>, <code>RUNTIME_MISSING</code></td>
+<td>the SDK version, the API version, 47821, and a sentence for a player without the Runtime</td>
+</tr>
+</tbody>
+</table>
+<p>In Node, <code>connect</code> finds a Runtime that had to move to another port. A web page cannot read files: it uses <code>DEFAULT_PORT</code> or the <code>port</code> you pass.</p>
 <h2 id="client">Client</h2>
-<div class="scroll"><table class="tbl api"><thead><tr><th>Method</th><th>What it does</th></tr></thead><tbody><tr><td><code>client.on(name, fn)</code></td><td>Adds an event handler.</td></tr><tr><td><code>client.off(name, fn)</code></td><td>Removes it.</td></tr><tr><td><code>client.call(op, args = {})</code></td><td>Any Runtime API operation (a Promise of the result).</td></tr><tr><td><code>client.notify(op, args = {})</code></td><td>Any notification.</td></tr><tr><td><code>client.status()</code></td><td>The status.</td></tr><tr><td><code>async client.start()</code></td><td>Takes the EXO's PC input (one app at a time).</td></tr><tr><td><code>async client.join(token)</code></td><td>A helper joins the owner's session.</td></tr><tr><td><code>async client.stop()</code></td><td>Ends the session; output goes neutral.</td></tr><tr><td><code>client.sendInput(controls)</code></td><td>An array of up to 42 values, or {controlNumber: value}. standard GPC numbering and units.</td></tr><tr><td><code>client.release()</code></td><td>Everything neutral.</td></tr><tr><td><code>client.sendGcv(bytes, valid = true)</code></td><td>One frame of GCV data (cut to 255 bytes); null = nothing this frame.</td></tr><tr><td><code>client.runGpcSlot(slot)</code></td><td>Runs the script in slot 1..8; 0 = stop.</td></tr><tr><td><code>client.stopGpc()</code></td><td>Stops the running script.</td></tr><tr><td><code>async client.compileGpc(source, { dialect = "auto" })</code></td><td>GPC source -&gt; EXO compiled GPC: {compiled (Uint8Array), bytes, report}. Needs no EXO.</td></tr><tr><td><code>client.installGpc({ source, compiled, slot, name, run = true, dialect, timeoutMs = 60000 })</code></td><td>Installs a script (source, or EXO compiled GPC) into slot 1..8 of the active config and runs it. Bytecode compiled for other devices is refused (unsupported_format).</td></tr><tr><td><code>client.subscribeFeedback(on = true)</code></td><td>Starts or stops the feedback stream.</td></tr><tr><td><code>async client.onFeedback(fn)</code></td><td>fn({seq, v, actual[42], val[42], led, ledRgb, ffb, texts, tNs}) for every feedback: the controller's state as the EXO sees it.</td></tr><tr><td><code>async client.nextFeedback(timeoutMs = 1000)</code></td><td>The next feedback, or null after timeoutMs.</td></tr><tr><td><code>async client.openCapture({ device = 0, width = 1920, height = 1080, fps = 60 })</code></td><td>Asks the Runtime to open a capture device (needs a Runtime built with capture).</td></tr><tr><td><code>async client.getFrame()</code></td><td>The newest frame over the socket, or null.</td></tr><tr><td><code>client.accountStatus({ details = false })</code></td><td>Account and ready state (asks no server).</td></tr><tr><td><code>client.signIn({ openBrowser = true })</code></td><td>Starts the browser sign-in; the result carries the code to show.</td></tr><tr><td><code>client.signOut()</code></td><td>Signs the player out on this PC.</td></tr><tr><td><code>client.checkSubscription()</code></td><td>Reserved: re-checks the account (PC programs are free today).</td></tr><tr><td><code>client.ensureReady(opts)</code></td><td>ensureReady with this client.</td></tr><tr><td><code>client.close()</code></td><td>Closes the connection.</td></tr></tbody></table></div>
-<h2 id="signin">@zerostick/exo/signin</h2><p>Types in <code>signin.d.ts</code>.</p>
-<div class="scroll"><table class="tbl api"><thead><tr><th>Export</th><th>What it does</th></tr></thead><tbody><tr><td><code>class SignInCancelled extends ExoError</code></td><td>code: sign_in_cancelled, sign_in_expired, sign_in_failed or sign_in_timeout.</td></tr><tr><td><code>class AccountIdUnavailable extends ExoError</code></td><td>Signed in, but the id could not be read yet (offline before the first read).</td></tr><tr><td><code>SIGN_IN_TIMEOUT_MS</code></td><td>900000 (15 minutes).</td></tr><tr><td><code>class AccountGate</code></td><td>The sign-in requirement for one program (made by createAccountGate).</td></tr><tr><td><code>createAccountGate({ client, appId, appName, appVersion, port, host, ui })</code></td><td>Makes a gate; connects itself when no client is passed.</td></tr><tr><td><code>isSignedIn(opts) / gate.isSignedIn()</code></td><td>true when the player is signed in on this PC (asks no server).</td></tr><tr><td><code>getAccountId(opts) / gate.getAccountId()</code></td><td>Your opaque id for the player ("exo1_" + 32 characters), or null.</td></tr><tr><td><code>client.signOut()</code></td><td>Signs the player out on this PC.</td></tr><tr><td><code>requireSignIn(opts) / gate.requireSignIn({ timeoutMs, ui })</code></td><td>Returns the account id; shows the EXO sign-in first when needed.</td></tr><tr><td><code>domGateUI({ parent })</code></td><td>The standard dark sign-in screens in a web page (own shadow root).</td></tr><tr><td><code>consoleGateUI({ quiet, log })</code></td><td>The same in a terminal.</td></tr><tr><td><code>signOut(opts) / gate.signOut()</code></td><td>Signs the player out of the EXO account on this PC.</td></tr><tr><td><code>gate.close()</code></td><td>Closes the gate's own connection.</td></tr></tbody></table></div>
-<h2 id="renew">Dialog helpers (re-exported by @zerostick/exo)</h2>
-<div class="scroll"><table class="tbl api"><thead><tr><th>Export</th><th>What it does</th></tr></thead><tbody><tr><td><code>renewMessage(evt)</code></td><td>The text to show for an account event.</td></tr><tr><td><code>showSignInCode(flow)</code></td><td>Shows the sign-in code (the default showCode).</td></tr><tr><td><code>showRenewDialog(evt)</code></td><td>The standard dialog for an account event.</td></tr></tbody></table></div>
+<p>Calls give a promise. The three <code>send</code> calls and <code>notify</code> do not wait.</p>
+<table class="tbl">
+<thead>
+<tr>
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>await c.start()</code>, <code>await c.stop()</code></td>
+<td>take the EXO, give it back</td>
+</tr>
+<tr>
+<td><code>c.sendInput({ [BUTTON_16]: 100 })</code></td>
+<td>press these controls. Lasts 100 ms: send again to keep holding. An array of up to 42 works too</td>
+</tr>
+<tr>
+<td><code>await c.release()</code></td>
+<td>let go of everything</td>
+</tr>
+<tr>
+<td><code>c.sendGcv(bytes)</code></td>
+<td>one frame of data for the script, at most 255 bytes. <code>null</code> = nothing this frame</td>
+</tr>
+<tr>
+<td><code>await c.installGpc({ source, slot, name, run, dialect })</code></td>
+<td>compile, save in slot 1 to 8, run</td>
+</tr>
+<tr>
+<td><code>await c.installGpc({ compiled, slot })</code></td>
+<td>the same with an <code>.exogpc</code> file's bytes</td>
+</tr>
+<tr>
+<td><code>await c.compileGpc(source)</code></td>
+<td>gives <code>{ compiled, report, ... }</code></td>
+</tr>
+<tr>
+<td><code>await c.runGpcSlot(n)</code>, <code>await c.stopGpc()</code></td>
+<td>run the script in a slot, stop it</td>
+</tr>
+<tr>
+<td><code>await c.nextFeedback(1000)</code></td>
+<td>the next controller state, or <code>null</code> when nothing came in time</td>
+</tr>
+<tr>
+<td><code>c.onFeedback(fn)</code>, <code>c.subscribeFeedback(on)</code></td>
+<td>call <code>fn(fb)</code> for each one; turn the stream on or off</td>
+</tr>
+<tr>
+<td><code>c.on(name, fn)</code>, <code>c.off(name, fn)</code></td>
+<td>events. <code>&quot;*&quot;</code> is every event</td>
+</tr>
+<tr>
+<td><code>await c.status()</code>, <code>await c.accountStatus()</code></td>
+<td>what the Runtime and the account say</td>
+</tr>
+<tr>
+<td><code>await c.signIn()</code>, <code>await c.signOut()</code></td>
+<td>the player's sign-in on this PC</td>
+</tr>
+<tr>
+<td><code>await c.join(token)</code></td>
+<td>a helper program joins your session</td>
+</tr>
+<tr>
+<td><code>await c.call(op, args)</code>, <code>c.notify(op, args)</code></td>
+<td>any other Runtime operation</td>
+</tr>
+<tr>
+<td><code>c.close()</code></td>
+<td>end the session and the connection</td>
+</tr>
+</tbody>
+</table>
+<p>A feedback has <code>actual</code> and <code>val</code> (42 numbers each), <code>led</code>, <code>ledRgb</code>, <code>ffb</code>, <code>texts</code>, <code>seq</code> and <code>tNs</code>. <code>openCapture</code> and <code>getFrame</code> exist, but the standard Runtime answers <code>capture_unavailable</code>.</p>
+<h2 id="signin">Player sign-in</h2>
+<p>From <code>@zerostick/exo/signin</code>, with types. <a href="/pages/developers?view=dev-sign-in#id">When to use it</a></p>
+<table class="tbl">
+<thead>
+<tr>
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>createAccountGate({ client, appId, appName, ui })</code></td>
+<td>gives a gate</td>
+</tr>
+<tr>
+<td><code>gate.requireSignIn()</code></td>
+<td>signs in if needed, gives your id for the player</td>
+</tr>
+<tr>
+<td><code>gate.isSignedIn()</code>, <code>gate.getAccountId()</code>, <code>gate.signOut()</code>, <code>gate.close()</code></td>
+<td>ask, read, sign out, done</td>
+</tr>
+<tr>
+<td><code>requireSignIn({ appId, appName })</code>, <code>isSignedIn</code>, <code>getAccountId</code>, <code>signOut</code></td>
+<td>the same in one line each</td>
+</tr>
+<tr>
+<td><code>domGateUI()</code>, <code>consoleGateUI()</code></td>
+<td>the ready-made windows for a page, and lines for a terminal</td>
+</tr>
+</tbody>
+</table>
+<p>In a page or an Electron window, the gate draws its own dark window over your page.</p>
+<h2 id="page">From a web page</h2>
+<p>The Runtime takes pages from <code>http://localhost</code> and <code>http://127.0.0.1</code> only. Serve your page from the player's own PC.</p>
+<p class="codename">page.html</p><pre tabindex="0" role="region" aria-label="Code: page.html" data-copy data-file="page.html"><span class="k">&lt;!doctype html&gt;</span>
+&lt;meta charset=<span class="s">"utf-8"</span>&gt;
+&lt;title&gt;Hello EXO&lt;/title&gt;
+&lt;button id=<span class="s">"press"</span>&gt;Press A&lt;/button&gt;
+&lt;p id=<span class="s">"says"</span>&gt;Not connected&lt;/p&gt;
+&lt;script type=<span class="s">"module"</span>&gt;
+  <span class="k">import</span> { connect, ensureReady, BUTTON_16 } <span class="k">from</span> <span class="s">"/node_modules/@zerostick/exo/src/exo.js"</span>;
 
-<h2 id="reconnect">The Runtime restarted, the EXO unplugged: reconnect</h2>
-<p>Two different things. <b>The EXO unplugged</b> (or restarting): your connection and session stay; events <code>link.disconnected</code> then <code>link.connected</code>; calls that need the EXO reject with code <code>link_down</code> meanwhile. Do nothing: the Runtime reconnects by itself. <b>The EXO Runtime exited or restarted</b> (an update, the player quit it): the client's <code>"closed"</code> event fires once, and every pending and later call rejects at once with <code>ExoError</code> code <code>"closed"</code>, <code>nextFeedback()</code> too (since 1.0.0-rc.7; before, later calls waited for their timeout). The client never reconnects by itself: make a new one with <code>connect()</code>, then <code>ensureReady()</code> and <code>start()</code>.</p>
-<pre data-file="reconnect_js.mjs"><span class="k">import</span> { connect, ExoError } <span class="k">from</span> <span class="s">"@zerostick/exo"</span>;
-<span class="k">import</span> { readFileSync } <span class="k">from</span> <span class="s">"node:fs"</span>;
-
-<span class="k">async</span> <span class="k">function</span> runOnce() {
-  <span class="k">const</span> c = <span class="k">await</span> connect({ appId: <span class="s">"com.example.mytool"</span>, appName: <span class="s">"My Tool"</span> });
-  <span class="k">try</span> {
-    <span class="k">if</span> (!(<span class="k">await</span> c.ensureReady()).ready) <span class="k">return</span>;     <span class="c">// signs the player in once per PC</span>
-    <span class="k">await</span> c.start();
-    <span class="k">await</span> c.installGpc({ source: readFileSync(<span class="s">"receiver.gpc"</span>, <span class="s">"utf8"</span>), slot: 1 });
-    for (;;) {
-      c.sendGcv(myCvBytes());
-      <span class="k">await</span> c.nextFeedback(100);                    <span class="c">// rejects with code "closed" when the Runtime goes</span>
+  <span class="k">const</span> says = (text) =&gt; { document.getElementById(<span class="s">"says"</span>).textContent = text; };
+  document.getElementById(<span class="s">"press"</span>).onclick = <span class="k">async</span> () =&gt; {
+    <span class="k">try</span> {
+      <span class="k">const</span> c = <span class="k">await</span> connect({ appId: <span class="s">"com.example.page"</span>, appName: <span class="s">"Hello page"</span> });
+      <span class="k">const</span> ready = <span class="k">await</span> ensureReady({ client: c });
+      <span class="k">if</span> (!ready.ready) { says(ready.message); c.close(); <span class="k">return</span>; }
+      <span class="k">await</span> c.start();
+      <span class="k">const</span> hold = setInterval(() =&gt; c.sendInput({ [BUTTON_16]: 100 }), 20);   <span class="c">// lasts 100 ms: keep sending</span>
+      setTimeout(<span class="k">async</span> () =&gt; { clearInterval(hold); <span class="k">await</span> c.release(); <span class="k">await</span> c.stop(); c.close(); says(<span class="s">"done"</span>); }, 1000);
+    } <span class="k">catch</span> (e) {
+      says(e.message);
     }
-  } <span class="k">finally</span> {
-    c.close();
-  }
-}
-
-for (;;) {
-  <span class="k">try</span> {
-    <span class="k">await</span> runOnce();
-  } <span class="k">catch</span> (e) {
-    <span class="k">if</span> (!(e <span class="k">instanceof</span> ExoError) || (e.code !== <span class="s">"closed"</span> &amp;&amp; e.code !== <span class="s">"runtime_not_running"</span>)) <span class="k">throw</span> e;
-  }
-  <span class="k">await</span> <span class="k">new</span> Promise((r) =&gt; setTimeout(r, 2000));    <span class="c">// then connect again</span>
-}</pre>
-
-<nav class="prevnext" aria-label="Previous and next page"><a class="pn prev" href="/pages/developers?view=dev-api-cpp"><small>Previous</small>API: C++</a><a class="pn next" href="/pages/developers?view=dev-api-gpc-gcv"><small>Next</small>API: GPC &amp; GCV</a></nav></main></div>{% endraw %}
+  };
+&lt;/script&gt;</pre>
+<h2 id="commands">Commands</h2>
+<p><code>npx exo-check .</code> reads your project and prints the lines to add.</p>
+<h2 id="errors">Errors</h2>
+<p><code>ExoError</code> has <code>code</code>, <code>message</code>, <code>data</code> and <code>fix</code>. Below it: <code>SignInRequired</code>, <code>SubscriptionRequired</code>, <code>CompileError</code>, and from the sign-in module <code>SignInCancelled</code> and <code>AccountIdUnavailable</code>. When the Runtime goes away, <code>closed</code> fires once and every call fails with the code <code>closed</code>. <a href="/pages/developers?view=dev-testing">Every code</a></p>
+<nav class="prevnext" aria-label="Previous and next page"><a class="pn prev" href="/pages/developers?view=dev-api-python"><small>Previous</small>Python</a><a class="pn next" href="/pages/developers?view=dev-api-c"><small>Next</small>C</a></nav></div></div>{% endraw %}

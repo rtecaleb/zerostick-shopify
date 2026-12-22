@@ -1,163 +1,162 @@
-{% raw %}<div class="wrap wide doc"><aside><details class="sidenav" open><summary>Developer docs</summary><nav aria-label="Developer docs"><ul><li><a href="/pages/developers">Overview</a></li><li><a href="/pages/developers?view=dev-add-exo">Add EXO in 5 minutes</a></li><li><a href="/pages/developers?view=dev-why-exo">Why support the EXO</a></li><li><a href="/pages/developers?view=dev-quickstart">Quick start</a></li><li><a href="/pages/developer-tutorial">Tutorial</a></li><li><a href="/pages/developers?view=dev-porting">Porting your scripts</a></li><li><a href="/pages/developers?view=dev-sign-in" aria-current="page">Sign-in &amp; accounts</a></li><li><a href="/pages/developers?view=dev-capture-cv">Capture &amp; CV pipeline</a></li><li><a href="/pages/developers?view=dev-api-python">API: Python</a></li><li><a href="/pages/developers?view=dev-api-c">API: C</a></li><li><a href="/pages/developers?view=dev-api-cpp">API: C++</a></li><li><a href="/pages/developers?view=dev-api-js">API: JavaScript</a></li><li><a href="/pages/developers?view=dev-api-gpc-gcv">API: GPC &amp; GCV</a></li><li><a href="/pages/developers?view=dev-packaging">Packaging &amp; distribution</a></li><li><a href="/pages/developers?view=dev-testing">Testing &amp; troubleshooting</a></li><li><a href="/pages/developers?view=dev-test-without-exo">Simulator: test without an EXO</a></li><li><a href="/pages/developers?view=dev-downloads">Downloads &amp; versions</a></li><li><a href="/pages/developers?view=dev-support">Support &amp; apply</a></li><li><a href="/pages/trusted-developers">Trusted Developers</a></li></ul></nav></details></aside><main id="top" class="prose"><p class="crumb"><a href="/pages/developers">Developers</a> / Docs</p><h1>Sign-in and accounts</h1><p class="lead"><b>A PC program that drives the EXO requires the player to be signed in to their ZeroStick EXO account</b>, the same rule as EXO Studio. The sign-in belongs to the EXO Runtime: the player signs in once per PC, in their own browser, and every EXO program on that PC shares it. Your program never sees a password, a token or an email address.</p>
-<p><b>The EXO Runtime enforces it.</b> Until the PC has an EXO sign-in, starting a session, joining one, sending input or CV data, running a GPC slot and core requests answer <code>sign_in_required</code> (<code>SignInRequired</code>, <code>EXO_E_SIGN_IN_REQUIRED</code>), and nothing your program sends reaches the EXO. A program that never asks gets the Runtime's own small Sign in window when it tries to start; asking first, with the one call below, is the better experience.</p>
-<div class="callout ok"><p>Using the EXO itself never needs an account: the controller, the phone app, GPC scripts and the EXO's own computer vision work without one.</p></div>
+{% raw %}<div class="wrap wide doc"><aside><details class="sidenav" open><summary>Developer pages</summary><nav aria-label="Developer pages"><ul class="top"><li><b>Start here</b><ul><li><a href="/pages/developers">Overview</a></li><li><a href="/pages/developers?view=dev-quickstart">Your first program</a></li><li><a href="/pages/developer-tutorial">A complete program</a></li><li><a href="/pages/developers?view=dev-test-without-exo">Test without an EXO</a></li><li><a href="/pages/developers?view=dev-sign-in" aria-current="page">Player sign-in</a></li></ul></li><li><b>Build</b><ul><li><a href="/pages/developers?view=dev-capture-cv">Scripts and computer vision</a></li><li><a href="/pages/developers?view=dev-add-exo">Add EXO to your program</a></li><li><a href="/pages/developers?view=dev-porting">Porting guide</a></li><li><a href="/pages/developers?view=dev-testing">Errors and reconnecting</a></li><li><a href="/pages/developers?view=dev-packaging">Packaging and publishing</a></li></ul></li><li><b>Reference</b><ul><li><a href="/pages/developers?view=dev-api-python">Python</a></li><li><a href="/pages/developers?view=dev-api-js">JavaScript</a></li><li><a href="/pages/developers?view=dev-api-c">C</a></li><li><a href="/pages/developers?view=dev-api-cpp">C++</a></li><li><a href="/pages/developers?view=dev-api-csharp">C#</a></li><li><a href="/pages/developers?view=dev-api-gpc-gcv">GPC and GCV</a></li></ul></li><li><b>More</b><ul><li><a href="/pages/developers?view=dev-downloads">Downloads</a></li><li><a href="/pages/developers?view=dev-support">Support</a></li><li><a href="/pages/trusted-developers">Trusted Developers</a></li></ul></li></ul></nav></details></aside><div id="top" class="prose"><p class="crumb"><a href="/pages/developers">Developers</a></p><h1>Player sign-in</h1><p class="lead">A PC program that drives the EXO needs the player to be signed in to their free ZeroStick account. You write nothing for it. The EXO Runtime shows the sign-in, once on each PC, and the player's EXO checks it.</p><nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#nothing">What you do</a></li><li><a href="#player">What the player sees</a></li><li><a href="#lasts">When it ends</a></li><li><a href="#id">Get an id for the player</a></li><li><a href="#code">Show the code yourself</a></li><li><a href="#errors">When it does not work</a></li><li><a href="#not">What it is not</a></li></ul></nav><figure class="zsdd-dia"><ol class="flow"><li class="you"><b>Your program</b><span>calls ensure_ready and waits</span></li><li><b>EXO Runtime</b><span>opens the browser, once per PC</span></li><li><b>Player</b><span>signs in and approves</span></li><li class="hot"><b>EXO</b><span>takes input from this PC</span></li></ol><figcaption>The Runtime does all of it. Your program waits for one call.</figcaption></figure>
+<h2 id="nothing">What you do</h2>
+<p>Call <code>ensure_ready</code> before you start, as every example here does. If the player is signed in it returns at once. If not, their browser opens the EXO sign-in page and the call waits.</p>
+<p>If your program skips that, the player still gets a small sign-in window from the Runtime when your program starts. Until they sign in, start answers <code>sign_in_required</code> and nothing you send reaches the EXO.</p>
+<div class="callout ok"><p>Your program never sees a password, an email address or a token. Playing with the EXO itself needs no account at all.</p></div>
+<h2 id="player">What the player sees</h2>
+<div class="zsdd-row">
+<figure class="zsdd-fig"><img src="{% endraw %}{{ 'zs-dev-signin-1.webp' | asset_url }}{% raw %}" width="500" height="360" alt="A dark window titled Sign in with your EXO account, with a Not now button and a Sign in button." loading="lazy"><figcaption>1. Your program asks. The player presses Sign in.</figcaption></figure>
+<figure class="zsdd-fig"><img src="{% endraw %}{{ 'zs-dev-signin-2.webp' | asset_url }}{% raw %}" width="500" height="360" alt="A window titled Finish signing in in your browser, showing a short code and a Cancel button." loading="lazy"><figcaption>2. The browser opens. The code is for people who approve on a phone.</figcaption></figure>
+<figure class="zsdd-fig"><img src="{% endraw %}{{ 'zs-dev-signin-3.webp' | asset_url }}{% raw %}" width="500" height="360" alt="A window that says You&#x27;re signed in." loading="lazy"><figcaption>3. Done, for every EXO program on this PC.</figcaption></figure>
+</div>
+<p>These windows are what a web page or an Electron app shows. A Python, Node, C, C++ or C# program gets the same browser page, and can show the code in its own window.</p>
+<h2 id="lasts">When it ends</h2>
+<ul>
+<li><strong>Offline is fine.</strong> After the first sign-in there is no time limit. The Runtime looks at the sign-in saved on the PC and asks no server.</li>
+<li><strong>It ends</strong> when the player signs out, or when the account service says it is no longer valid: signed out elsewhere, or not seen for 180 days. Then they sign in again.</li>
+<li><strong>If it ends while you run</strong>, the EXO lets go of your input and <code>session.ended</code> arrives. Call <code>ensure_ready</code> again.</li>
+</ul>
+<h2 id="id">Get an id for the player</h2>
+<p>Only if you want one, for example to find a customer in your own records.</p>
+<div class="tabs" data-tabs><div class="tablist" role="tablist" aria-label="Language"><button type="button" role="tab" id="tab-signin-python" aria-controls="panel-signin-python" aria-selected="true" tabindex="0">Python</button><button type="button" role="tab" id="tab-signin-javascript" aria-controls="panel-signin-javascript" aria-selected="false" tabindex="-1">JavaScript</button><button type="button" role="tab" id="tab-signin-c" aria-controls="panel-signin-c" aria-selected="false" tabindex="-1">C</button><button type="button" role="tab" id="tab-signin-cpp" aria-controls="panel-signin-cpp" aria-selected="false" tabindex="-1">C++</button><button type="button" role="tab" id="tab-signin-csharp" aria-controls="panel-signin-csharp" aria-selected="false" tabindex="-1">C#</button></div><div class="tabpanel" role="tabpanel" id="panel-signin-python" aria-labelledby="tab-signin-python"><p class="codename">signin.py</p><pre tabindex="0" role="region" aria-label="Code: signin.py" data-copy data-file="signin.py"><span class="k">from</span> exo.signin <span class="k">import</span> AccountGate, SignInCancelled
 
-<h2 id="python">Python and JavaScript: the sign-in gate</h2>
-<p>One call. It returns at once when the player is already signed in; otherwise the Runtime opens the sign-in page in the browser and the call waits (up to 15 minutes), then returns your id for the player.</p>
-<div class="tabs" data-tabs><div class="tablist" role="tablist" aria-label="Language"><button type="button" role="tab" id="tab-gate-python" aria-controls="panel-gate-python" aria-selected="true" tabindex="0">Python</button><button type="button" role="tab" id="tab-gate-javascript" aria-controls="panel-gate-javascript" aria-selected="false" tabindex="-1">JavaScript</button></div><div class="tabpanel" role="tabpanel" id="panel-gate-python" aria-labelledby="tab-gate-python" tabindex="0"><pre data-file="signin_python.py"><span class="k">from</span> exo.signin <span class="k">import</span> AccountGate, SignInCancelled
-
-<span class="k">with</span> AccountGate(app_id=<span class="s">"com.you.product"</span>, app_name=<span class="s">"Product"</span>) <span class="k">as</span> gate:
+<span class="k">with</span> AccountGate(app_id=<span class="s">"</span><span class="s">com.example.tracker</span><span class="s">"</span>, app_name=<span class="s">"</span><span class="s">Tracker</span><span class="s">"</span>) <span class="k">as</span> gate:
     <span class="k">try</span>:
-        account_id = gate.require_sign_in()   <span class="c"># at once if already signed in</span>
+        account_id = gate.require_sign_in()     <span class="c"># at once when already signed in</span>
     <span class="k">except</span> SignInCancelled <span class="k">as</span> e:
-        <span class="k">print</span>(e.message)                      <span class="c"># "Sign-in was not finished."</span>
+        print(e.message)
         <span class="k">raise</span> SystemExit(1)
-    <span class="k">print</span>(<span class="s">"signed in as"</span>, account_id)         <span class="c"># "exo1_" + 32 characters</span></pre></div><div class="tabpanel" role="tabpanel" id="panel-gate-javascript" aria-labelledby="tab-gate-javascript" tabindex="0" hidden><pre data-file="signin_js.mjs"><span class="k">import</span> { createAccountGate, SignInCancelled } <span class="k">from</span> <span class="s">"@zerostick/exo/signin"</span>;
+    print(<span class="s">"</span><span class="s">your id for this player:</span><span class="s">"</span>, account_id)     <span class="c"># exo1_ and 32 characters</span></pre></div><div class="tabpanel" role="tabpanel" id="panel-signin-javascript" aria-labelledby="tab-signin-javascript" hidden><p class="codename">signin.mjs</p><pre tabindex="0" role="region" aria-label="Code: signin.mjs" data-copy data-file="signin.mjs"><span class="k">import</span> { createAccountGate, SignInCancelled } <span class="k">from</span> <span class="s">"@zerostick/exo/signin"</span>;
 
-<span class="k">const</span> gate = <span class="k">await</span> createAccountGate({ appId: <span class="s">"com.you.product"</span>, appName: <span class="s">"Product"</span> });
+<span class="k">const</span> gate = <span class="k">await</span> createAccountGate({ appId: <span class="s">"com.example.tracker"</span>, appName: <span class="s">"Tracker"</span> });
 <span class="k">try</span> {
-  <span class="k">const</span> accountId = <span class="k">await</span> gate.requireSignIn();   <span class="c">// at once if already signed in</span>
-  console.log(<span class="s">"signed in as"</span>, accountId);         <span class="c">// "exo1_" + 32 characters</span>
+  <span class="k">const</span> accountId = <span class="k">await</span> gate.requireSignIn();        <span class="c">// at once when already signed in</span>
+  console.log(<span class="s">"your id for this player:"</span>, accountId);  <span class="c">// exo1_ and 32 characters</span>
 } <span class="k">catch</span> (e) {
-  <span class="k">if</span> (e <span class="k">instanceof</span> SignInCancelled) console.log(e.message);
-  <span class="k">else</span> <span class="k">throw</span> e;
+  <span class="k">if</span> (!(e instanceof SignInCancelled)) <span class="k">throw</span> e;
+  console.log(e.message);
+  process.exitCode = 1;
 } <span class="k">finally</span> {
   gate.close();
-}</pre></div></div>
-<p>One-line forms: Python <code>exo.signin.require_sign_in(app_id, app_name)</code>; JS <code>requireSignIn({ appId, appName })</code>, <code>isSignedIn(...)</code>, <code>getAccountId(...)</code>, <code>signOut(...)</code>. Pass a connected client as <code>client</code> to reuse it. Full list: <a href="/pages/developers?view=dev-api-python#signin">Python</a>, <a href="/pages/developers?view=dev-api-js#signin">JavaScript</a>.</p>
-
-<h2 id="c">C and C++: one call</h2>
-<p><code>exo_require_sign_in</code> (C) and <code>require_sign_in()</code> (C++) return your id for the player at once when the PC is signed in. Otherwise the Runtime opens the sign-in page in the default browser, the code to show arrives as an <code>account</code> event (state <code>waiting</code>), and the call waits (up to 15 minutes, or your own timeout), then returns the id.</p>
-<div class="tabs" data-tabs><div class="tablist" role="tablist" aria-label="Language"><button type="button" role="tab" id="tab-cgate-c" aria-controls="panel-cgate-c" aria-selected="true" tabindex="0">C</button><button type="button" role="tab" id="tab-cgate-cpp" aria-controls="panel-cgate-cpp" aria-selected="false" tabindex="-1">C++</button></div><div class="tabpanel" role="tabpanel" id="panel-cgate-c" aria-labelledby="tab-cgate-c" tabindex="0"><pre data-file="signin_c.c"><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
-<span class="k">#include</span> <span class="s">"exo.h"</span>
+}</pre></div><div class="tabpanel" role="tabpanel" id="panel-signin-c" aria-labelledby="tab-signin-c" hidden><p class="codename">signin.c</p><pre tabindex="0" role="region" aria-label="Code: signin.c" data-copy data-file="signin.c"><span class="k">#</span><span class="k">include</span> <span class="s">&lt;stdio.h&gt;</span>
+<span class="k">#</span><span class="k">include</span> <span class="s">"exo.h"</span>
 
 <span class="k">int</span> main(<span class="k">void</span>)
 {
     exo_client *c;
-    <span class="k">char</span> account_id[EXO_ACCOUNT_ID_SIZE];   <span class="c">/* "exo1_" + 32 characters */</span>
-    <span class="k">int</span> rc;
+    <span class="k">char</span> id[EXO_ACCOUNT_ID_SIZE];               <span class="c">/* exo1_ and 32 characters */</span>
 
-    <span class="k">if</span> (exo_connect(<span class="s">"com.example.trackerpro"</span>, <span class="s">"Tracker Pro"</span>, <span class="s">"1.0"</span>, &amp;c) != EXO_OK) {
-        puts(exo_last_error());             <span class="c">/* no EXO Runtime on this PC */</span>
+    <span class="k">if</span> (exo_connect(<span class="s">"</span><span class="s">com.example.tracker</span><span class="s">"</span>, <span class="s">"</span><span class="s">Tracker</span><span class="s">"</span>, <span class="s">"</span><span class="s">1.0</span><span class="s">"</span>, &amp;c) != EXO_OK) {
+        puts(exo_last_error());
         <span class="k">return</span> 1;
     }
-    <span class="c">/* Signed in: returns at once. Not: the Runtime opens the sign-in page
-     * in the browser; the code to show arrives as an "account" event. */</span>
-    rc = exo_require_sign_in(c, <span class="k">NULL</span>, 0, account_id, <span class="k">sizeof</span> account_id);
-    <span class="k">if</span> (rc != EXO_OK) {
-        <span class="c">/* EXO_E_SIGN_IN_CANCELLED: exo_last_error_code() is
-         * sign_in_cancelled, sign_in_expired or sign_in_timeout */</span>
-        printf(<span class="s">"Tracker Pro needs an EXO account. %s\n"</span>, exo_last_error());
+    <span class="c">/* at once when already signed in; 0 = wait up to 15 minutes */</span>
+    <span class="k">if</span> (exo_require_sign_in(c, NULL, 0, id, <span class="k">sizeof</span> id) != EXO_OK) {
+        puts(exo_last_error());                 <span class="c">/* cancelled, expired, offline ... */</span>
         exo_close(c);
         <span class="k">return</span> 1;
     }
-    printf(<span class="s">"signed in; your id for this player: %s\n"</span>, account_id);
-    <span class="c">/* ... exo_start(c) and your program ... */</span>
+    printf(<span class="s">"</span><span class="s">your id for this player: %s</span><span class="s">\n</span><span class="s">"</span>, id);
     exo_close(c);
     <span class="k">return</span> 0;
-}</pre></div><div class="tabpanel" role="tabpanel" id="panel-cgate-cpp" aria-labelledby="tab-cgate-cpp" tabindex="0" hidden><pre data-file="signin_cpp.cpp"><span class="k">#include</span> <span class="s">&lt;cstdio&gt;</span>
-<span class="k">#include</span> &lt;<span class="k">string</span>&gt;
-<span class="k">#include</span> <span class="s">"exo.hpp"</span>
+}</pre></div><div class="tabpanel" role="tabpanel" id="panel-signin-cpp" aria-labelledby="tab-signin-cpp" hidden><p class="codename">signin.cpp</p><pre tabindex="0" role="region" aria-label="Code: signin.cpp" data-copy data-file="signin.cpp"><span class="k">#</span><span class="k">include</span> <span class="s">&lt;cstdio&gt;</span>
+<span class="k">#</span><span class="k">include</span> <span class="s">&lt;string&gt;</span>
+<span class="k">#</span><span class="k">include</span> <span class="s">"exo.hpp"</span>
 
 <span class="k">int</span> main()
 {
     <span class="k">try</span> {
-        exo::Client c(<span class="s">"com.example.trackerpro"</span>, <span class="s">"Tracker Pro"</span>, <span class="s">"1.0"</span>);
-        <span class="c">// Signed in: returns at once. Not: the Runtime opens the sign-in</span>
-        <span class="c">// page in the browser, waits (up to 15 minutes), returns the id.</span>
-        <span class="k">std</span>::<span class="k">string</span> id = c.require_sign_in();
-        <span class="k">std</span>::printf(<span class="s">"your id for this player: %s\n"</span>, id.c_str());
-        <span class="k">if</span> (c.is_signed_in() &amp;&amp; c.account_id() == id) {
-            <span class="c">// ... c.start() and your program ...</span>
-        }
-    } <span class="k">catch</span> (<span class="k">const</span> exo::SignInCancelled&amp; e) {   <span class="c">// Not now, expired, timeout</span>
-        <span class="k">std</span>::printf(<span class="s">"Tracker Pro needs an EXO account. %s\n"</span>, e.what());
+        exo::Client c(<span class="s">"</span><span class="s">com.example.tracker</span><span class="s">"</span>, <span class="s">"</span><span class="s">Tracker</span><span class="s">"</span>, <span class="s">"</span><span class="s">1.0</span><span class="s">"</span>);
+        std::string id = c.require_sign_in();   <span class="c">// at once when already signed in</span>
+        std::printf(<span class="s">"</span><span class="s">your id for this player: %s</span><span class="s">\n</span><span class="s">"</span>, id.c_str());
+    } <span class="k">catch</span> (<span class="k">const</span> exo::SignInCancelled&amp; e) {   <span class="c">// cancelled, or the time ran out</span>
+        std::puts(e.what());
         <span class="k">return</span> 1;
-    } <span class="k">catch</span> (<span class="k">const</span> exo::ExoError&amp; e) {          <span class="c">// RuntimeNotRunning, SignInFailed...</span>
-        <span class="k">std</span>::printf(<span class="s">"%s\n"</span>, e.what());
+    } <span class="k">catch</span> (<span class="k">const</span> exo::ExoError&amp; e) {
+        std::puts(e.what());
         <span class="k">return</span> 1;
     }
     <span class="k">return</span> 0;
+}</pre></div><div class="tabpanel" role="tabpanel" id="panel-signin-csharp" aria-labelledby="tab-signin-csharp" hidden><p class="codename">signin.cs</p><pre tabindex="0" role="region" aria-label="Code: signin.cs" data-copy data-file="signin.cs"><span class="k">using</span> System;
+<span class="k">using</span> ZeroStick.Exo;
+
+<span class="k">static</span> <span class="k">class</span> Program
+{
+    <span class="k">static</span> <span class="k">int</span> Main()
+    {
+        <span class="k">try</span>
+        {
+            <span class="k">using</span> (<span class="k">var</span> c = <span class="k">new</span> Client(<span class="s">"com.example.tracker"</span>, <span class="s">"Tracker"</span>, <span class="s">"1.0"</span>))
+            {
+                <span class="k">string</span> id = c.RequireSignIn();        <span class="c">// at once when already signed in</span>
+                Console.WriteLine(<span class="s">"your id for this player: "</span> + id);
+            }
+        }
+        <span class="k">catch</span> (SignInCancelledException e)            <span class="c">// cancelled, or the time ran out</span>
+        {
+            Console.WriteLine(e.Message);
+            <span class="k">return</span> 1;
+        }
+        <span class="k">catch</span> (ExoException e)
+        {
+            Console.WriteLine(e.Message);
+            <span class="k">return</span> 1;
+        }
+        <span class="k">return</span> 0;
+    }
 }</pre></div></div>
-<div class="scroll"><table class="tbl">
-<thead><tr><th></th><th>C (<code>exo.h</code>)</th><th>C++ (<code>exo.hpp</code>)</th></tr></thead>
+<pre class="out" tabindex="0" role="region" aria-label="What it prints">your id for this player: exo1_ and 32 letters and digits</pre>
+<ul>
+<li><strong>The same player gets the same id</strong> in your program, on every PC, as long as your app id stays the same.</li>
+<li><strong>Every developer gets a different id</strong> for that player. It cannot be turned back into an account or an email address.</li>
+<li><strong>It is a name tag, not a key.</strong> Your program runs on the player's PC, where anything can be changed. Keep your own licence checks on your side.</li>
+<li>The first read needs the internet. After that it is kept on the PC.</li>
+</ul>
+<h2 id="code">Show the code yourself</h2>
+<p>While the call waits, an <code>account</code> event arrives with <code>state</code> <code>waiting</code>, the <code>user_code</code> and a <code>message</code> you can show. In Python, pass <code>show_code=your_function</code> to <code>ensure_ready</code> or <code>require_sign_in</code>. In JavaScript, pass your own <code>ui</code> to <code>createAccountGate</code>, or import <code>domGateUI</code> to draw the windows above.</p>
+<h2 id="errors">When it does not work</h2>
+<table class="tbl">
+<thead>
+<tr>
+<th>Code</th>
+<th>What happened</th>
+<th>What to do</th>
+</tr>
+</thead>
 <tbody>
-<tr><td>is the player signed in? (asks no server)</td><td><code>exo_is_signed_in(c)</code>: 1, 0, or a negative error</td><td><code>c.is_signed_in()</code></td></tr>
-<tr><td>sign in if needed, then carry on</td><td><code>exo_require_sign_in(c, NULL, timeout_ms, id, sizeof id)</code>; <code>c</code> NULL: pass your app id and it connects itself</td><td><code>c.require_sign_in()</code>, <code>exo::require_sign_in(app_id)</code></td></tr>
-<tr><td>your id for this player</td><td><code>exo_account_id(c, id, sizeof id)</code>; <code>EXO_E_SIGN_IN_REQUIRED</code> when signed out</td><td><code>c.account_id()</code> (<code>std::nullopt</code> when signed out)</td></tr>
-<tr><td>sign out of the EXO account on this PC</td><td><code>exo_sign_out(c)</code></td><td><code>c.sign_out()</code></td></tr>
-</tbody></table></div>
-<p><code>char id[EXO_ACCOUNT_ID_SIZE]</code> always fits an id. Added in SDK 1.0.0rc3 (ABI 1, additive). <code>ensure_ready</code> also signs the player in when needed, in every language, if you do not need the id. Full lists: <a href="/pages/developers?view=dev-api-c">C</a>, <a href="/pages/developers?view=dev-api-cpp">C++</a>.</p>
-
-<h2 id="player">What the player sees</h2>
-<ol>
-  <li><b>Sign in with your EXO account.</b> "<i>Your program</i> needs you to be signed in to your ZeroStick EXO account on this PC." [Not now] [Sign in]</li>
-  <li><b>Finish signing in in your browser.</b> The EXO Runtime opens the sign-in page in the default browser. A code is shown for people approving on a phone, with a Cancel button.</li>
-  <li><b>You're signed in</b> for a moment, then your program carries on. Or <b>You're not signed in yet</b> with [Not now] [Try again].</li>
-</ol>
-<p>In a web page or an Electron window the JS gate draws these screens over your UI (dark, in its own shadow root so your styles and ours never mix). In Node, Python, C and C++ there is no gate screen: the Runtime still opens the browser, and you show the code (C and C++: the <code>account</code> event's <code>user_code</code> and <code>message</code>). Your own screens: pass <code>ui</code> (JS, typed as <code>GateUI</code>) or <code>show_code</code> (Python).</p>
-<div class="grid g2">
-  <figure class="card" style="margin:0"><img src="{% endraw %}{{ 'dev-docs-signin-gate-intro.png' | asset_url }}{% raw %}" alt="The EXO sign-in gate, first screen: Sign in with your EXO account, with Not now and Sign in buttons" style="width:100%;border-radius:10px" loading="lazy"><figcaption class="count">Step 1, the JS gate in a web page</figcaption></figure>
-  <figure class="card" style="margin:0"><img src="{% endraw %}{{ 'dev-docs-signin-gate-waiting.png' | asset_url }}{% raw %}" alt="The EXO sign-in gate, second screen: Finish signing in in your browser, with the code to type and a Cancel button" style="width:100%;border-radius:10px" loading="lazy"><figcaption class="count">Step 2, waiting for the browser (example code)</figcaption></figure>
-</div>
-
-<h2 id="offline">Offline, and how long a sign-in lasts</h2>
-<ul>
-  <li><b>Offline: no time limit.</b> The Runtime checks only the sign-in saved on the PC (sealed by Windows for that user). It never asks a server for this check, so a signed-in PC keeps every EXO program working without the internet, for as long as it stays signed in.</li>
-  <li><b>A sign-in ends</b> only when the player signs out (from any program or EXO Studio), or when the account service, on a request the Runtime makes for something else (for example the first account-id read after a sign-in), answers that the sign-in is no longer valid: it was signed out, or the service has not seen it for 180 days. The player signs in again and everything carries on.</li>
-  <li><b>If it ends while your program runs</b>, your session ends the safe way (neutral input, CV data off, <code>session.ended</code>), and your next start gets <code>sign_in_required</code>.</li>
-  <li><b>What it is not</b>: a licence check on your program or a way for anyone to turn it off. Once the player is signed in, the Runtime refuses no program, whatever its app id. It is a platform rule enforced by the Runtime on the player's PC, not copy protection.</li>
-</ul>
-
-<h2 id="id">The account id</h2>
-<ul>
-  <li>Looks like <code>exo1_</code> followed by 32 lowercase letters and digits.</li>
-  <li><b>Stable for your app id</b>: the same player gets the same id in your program every time, on every PC. <b>Never change your app id</b>; the id is made from it.</li>
-  <li><b>Different for every developer</b>: another program gets a different id for the same player, so two developers cannot match customers by it, and nobody can turn it back into the player's account or email. A web page also gets a different id for each Origin.</li>
-  <li>The way it is made is fixed (<code>exo-sdk/app-account-id/v1</code>): HMAC-SHA256 keyed by the account's server id over the app id and Origin, first 20 bytes, base32. A new form would be added beside it, never swapped in.</li>
-  <li>The first call after a sign-in asks the account service once (needs the internet); after that the id is kept with the sign-in on this PC.</li>
-</ul>
-
-<h2 id="licences">Checking licences on your own server</h2>
-<p>The id is <b>an identifier, not a proof</b>. Your program runs on the player's PC, and anything there can be changed to report a different id. Use it to find the customer in your records, then check something only you issued: a licence key, your own login, a signed token from your server.</p>
-<pre data-file="licence_server.py"><span class="c"># On YOUR server (any language; Python here). The EXO account id is a</span>
-<span class="c"># stable label for the player, not a proof: a program on the player's PC</span>
-<span class="c"># can be changed to report anything. Use it to find the customer, then</span>
-<span class="c"># check the licence key or login that YOU issued.</span>
-<span class="k">import</span> hmac
-
-LICENCES = {
-    <span class="c"># account_id            -&gt; the key you sold, and what it unlocks</span>
-    <span class="s">"exo1_"</span> + <span class="s">"a"</span> * 32: {<span class="s">"key"</span>: <span class="s">"MY-KEY-1234"</span>, <span class="s">"product"</span>: <span class="s">"tracker"</span>},
-}
-
-
-<span class="k">def</span> check_licence(account_id: str, key_from_app: str) -&gt; bool:
-    entry = LICENCES.get(account_id)
-    <span class="k">if</span> entry is <span class="k">None</span>:
-        <span class="k">return</span> <span class="k">False</span>
-    <span class="c"># your own secret decides, compared in constant time</span>
-    <span class="k">return</span> hmac.compare_digest(entry[<span class="s">"key"</span>], key_from_app)</pre>
-<p>Licences and payments are yours: sell however you sell today. We hold no licence state for your program, take no cut and run no store.</p>
-
-<h2 id="errors">Errors</h2>
-<div class="scroll"><table class="tbl">
-<thead><tr><th>Code</th><th>When</th><th>What to do</th></tr></thead>
-<tbody>
-<tr><td><code>runtime_not_running</code></td><td>the EXO Runtime is not installed or not running</td><td>show the message (JS <code>RUNTIME_MISSING</code> says how to fix it)</td></tr>
-<tr><td><code>sign_in_cancelled</code></td><td>the player pressed Not now / Cancel, or refused it in the browser</td><td>your program does not run; say why</td></tr>
-<tr><td><code>sign_in_expired</code></td><td>15 minutes passed</td><td>offer Try again</td></tr>
-<tr><td><code>sign_in_failed</code></td><td>the sign-in service could not be reached</td><td>check the internet; try again</td></tr>
-<tr><td><code>sign_in_timeout</code></td><td>your own timeout passed</td><td></td></tr>
-<tr><td><code>offline</code>, <code>account_id_unavailable</code>, <code>not_configured</code></td><td>signed in, but the id could not be read yet</td><td>try again later; the message says why</td></tr>
-<tr><td><code>sign_in_required</code></td><td>your program started, sent input or made a core request with no EXO sign-in on this PC</td><td>ask for the sign-in (the calls above), then start again</td></tr>
-</tbody></table></div>
-<p>Python raises <code>SignInCancelled</code> / <code>AccountIdUnavailable</code> / <code>SignInRequired</code> (<code>.code</code>, <code>.message</code>); JS rejects with the classes of the same names. C returns <code>EXO_E_SIGN_IN_CANCELLED</code> (<code>exo_last_error_code()</code>: <code>sign_in_cancelled</code>, <code>sign_in_expired</code> or <code>sign_in_timeout</code>), <code>EXO_E_SIGN_IN_FAILED</code>, <code>EXO_E_ACCOUNT_ID_UNAVAILABLE</code> or <code>EXO_E_SIGN_IN_REQUIRED</code>, and <code>exo_last_error()</code> is the text to show. C++ throws <code>exo::SignInCancelled</code>, <code>exo::SignInFailed</code>, <code>exo::AccountIdUnavailable</code>, <code>exo::SignInRequired</code>.</p>
-
-<h2 id="promises">What we do and don't do</h2>
-<ul>
-  <li><b>No kill switch.</b> Nothing in the Runtime or on our servers can disable, revoke, wipe or force-update your program or a player's EXO, and nothing refuses a program by its app id (it is used for statistics only; <code>com.zerostick.*</code> is reserved for EXO's own programs). The only requirement is the player's own sign-in.</li>
-  <li><b>No cut, no store.</b> We take no payment and no percentage of your sales, and do not host your downloads.</li>
-  <li><b>Signing out</b> (<code>signOut</code> / <code>sign_out</code>) signs the player out of every EXO program on the PC, EXO Studio included. Most programs never call it.</li>
-</ul>
-<nav class="prevnext" aria-label="Previous and next page"><a class="pn prev" href="/pages/developers?view=dev-porting"><small>Previous</small>Porting your scripts</a><a class="pn next" href="/pages/developers?view=dev-capture-cv"><small>Next</small>Capture &amp; CV pipeline</a></nav></main></div>{% endraw %}
+<tr>
+<td><code>sign_in_required</code></td>
+<td>Nobody has signed in on this PC</td>
+<td>Call <code>ensure_ready</code>, then start again</td>
+</tr>
+<tr>
+<td><code>sign_in_cancelled</code></td>
+<td>The player pressed Cancel or Not now</td>
+<td>Offer the button again</td>
+</tr>
+<tr>
+<td><code>sign_in_expired</code></td>
+<td>The code ran out after 15 minutes</td>
+<td>Try again for a new code</td>
+</tr>
+<tr>
+<td><code>sign_in_timeout</code></td>
+<td>Your own time limit passed</td>
+<td>Try again, or allow longer</td>
+</tr>
+<tr>
+<td><code>sign_in_failed</code></td>
+<td>The sign-in could not start, usually no internet</td>
+<td>Check the connection, try again</td>
+</tr>
+<tr>
+<td><code>account_id_unavailable</code>, <code>offline</code></td>
+<td>Signed in, but the id could not be read yet</td>
+<td>Try again later; the program can still run</td>
+</tr>
+</tbody>
+</table>
+<h2 id="not">What it is not</h2>
+<p>It is not a licence check on your program, and it cannot turn a program off. Once the player is signed in, the Runtime refuses no program, whatever its name. App ids that start with <code>com.zerostick.</code> are reserved for our own programs. Please pick your own.</p>
+<p><code>sign_out</code> signs the player out of every EXO program on the PC, EXO Studio too. Most programs never need it.</p>
+<nav class="prevnext" aria-label="Previous and next page"><a class="pn prev" href="/pages/developers?view=dev-test-without-exo"><small>Previous</small>Test without an EXO</a><a class="pn next" href="/pages/developers?view=dev-capture-cv"><small>Next</small>Scripts and computer vision</a></nav></div></div>{% endraw %}

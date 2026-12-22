@@ -1,0 +1,12 @@
+{% comment %}Developer pages. BUILT by docs/developer-src/build.py: edit the files there, not this one or snippets/zs-dd-*.
+Pages link to each other with ?view=<template>, so they need no page record of their own.
+Release switch: the theme setting studio_released (theme settings, EXO Studio).{% endcomment %}
+{{ 'zs-dev-docs.css' | asset_url | stylesheet_tag }}
+<div class="zsdd" data-doc="{{ section.settings.doc }}">
+{% unless settings.studio_released %}<p class="zsdd-soonbar"><b>Available with EXO Studio on January 22, 2027.</b> The programs and SDK files named here come out that day. Everything can be read now.</p>{% endunless %}
+{% case section.settings.doc %}
+@@WHENS@@
+{% endcase %}
+<footer class="zsdd-foot"><div class="wrap wide"><p id="zsdd-fn">*Based on our testing. Not affiliated with or endorsed by ConsoleTuner.</p><p>Pictures and output show an example set-up.</p></div></footer>
+</div>
+<script src="{{ 'zs-dev-docs.js' | asset_url }}" defer></script>

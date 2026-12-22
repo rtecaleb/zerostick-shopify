@@ -236,3 +236,59 @@
 }
 .zsdd-strip a{display:inline-block;padding:12px 4px}
 .zsdd-strip{padding-top:4px;padding-bottom:4px}
+
+/* ===== developer section 2026-12-22: grouped menu, drawings, code names, copy button ===== */
+.zsdd .zsdd-soonbar{margin:0;padding:12px 24px;text-align:center;background:#101a30;border-bottom:1px solid #2b3f66;color:#c9d2df;font-size:14.5px}
+.zsdd .zsdd-soonbar b{color:var(--accent)}
+.zsdd .sidenav ul.top{gap:16px}
+.zsdd .sidenav ul.top>li>b{display:block;padding:0 12px 5px;font-size:12px;letter-spacing:.06em;color:#7f8ca1;font-weight:600}
+@media (min-width:761px){.zsdd .sidenav a{min-height:33px;padding-top:5px;padding-bottom:5px}.zsdd .sidenav ul.top{gap:10px}}
+.zsdd h3{font-family:inherit;font-weight:650}
+.zsdd .toc{background:var(--card);border-radius:12px;padding:14px 18px;margin:0 0 26px}
+.zsdd .toc b{font-size:13px;color:var(--muted);font-weight:600}
+.zsdd .prose .toc ul{list-style:none;padding:0;margin:6px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:0 18px}
+.zsdd .prose .toc li{margin:0}
+.zsdd .toc a{display:block;padding:6px 0;text-decoration:none;font-size:15px}
+.zsdd .toc a:hover{text-decoration:underline}
+.zsdd .codename{font:600 13px/1 ui-monospace,"Cascadia Code",Consolas,monospace;color:var(--muted);margin:16px 0 8px}
+.zsdd .tabpanel .codename{margin-top:4px}
+.zsdd .prose .codename+.codebox,.zsdd .prose .codename+pre{margin-top:0}
+.zsdd .codebox{position:relative;margin:12px 0 18px}
+.zsdd .prose .codebox pre{margin:0}
+.zsdd .copy{position:absolute;top:8px;right:8px;appearance:none;border:0;border-radius:8px;padding:0 14px;min-height:34px;cursor:pointer;
+    background:#27313f;color:#e8edf5;font:600 13px/1 -apple-system,"Segoe UI",system-ui,sans-serif;box-shadow:0 0 0 4px #0b0f16}
+.zsdd .copy:hover{background:#34425a}
+.zsdd .copy.ok{background:var(--accent);color:var(--accent-ink)}
+.zsdd pre.out{background:transparent;color:#a9b4c5;box-shadow:inset 0 0 0 1px var(--line);border-left:3px solid var(--line-strong)}
+.zsdd .prose h3{color:var(--text)}
+.zsdd figure{margin:20px 0 26px}
+.zsdd figcaption{color:var(--muted);font-size:14px;margin-top:10px;max-width:70ch}
+.zsdd .zsdd-fig img{border-radius:12px;margin:0;box-shadow:0 0 0 1px var(--line)}
+.zsdd .zsdd-dia{background:var(--card);border-radius:var(--r);padding:20px}
+.zsdd .flowname{color:var(--muted);font-size:14px;font-weight:600;margin:0 0 8px}
+.zsdd .zsdd-dia .flow+.flowname{margin-top:20px}
+.zsdd .zsdd-dia ol.flow{list-style:none;margin:0;padding:0;display:flex;gap:34px}
+.zsdd .zsdd-dia ol.flow li{flex:1 1 0;min-width:0;margin:0;padding:14px;border-radius:12px;background:var(--control);position:relative;max-width:none}
+.zsdd .flow li b{display:block;color:var(--text);font-size:15.5px;line-height:1.3}
+.zsdd .flow li span{display:block;color:#b4bfce;font-size:13.5px;line-height:1.4;margin-top:3px;overflow-wrap:anywhere}
+.zsdd .zsdd-dia ol.flow li.you{box-shadow:inset 0 0 0 2px var(--accent)}
+.zsdd .zsdd-dia ol.flow li.hot{background:var(--accent)}
+.zsdd .flow li.hot b,.zsdd .flow li.hot span{color:var(--accent-ink)}
+.zsdd .zsdd-dia ol.flow li.sim{background:transparent;box-shadow:inset 0 0 0 0;outline:2px dashed var(--accent);outline-offset:-2px}
+.zsdd .flow li+li::before{content:"";position:absolute;left:-27px;top:50%;width:18px;height:2px;margin-top:-1px;background:#8fa0b8}
+.zsdd .flow li+li::after{content:"";position:absolute;left:-17px;top:50%;width:7px;height:7px;margin-top:-4.5px;border-top:2px solid #8fa0b8;border-right:2px solid #8fa0b8;transform:rotate(45deg)}
+@media (max-width:760px){
+  .zsdd .zsdd-dia{padding:16px}
+  .zsdd .zsdd-dia ol.flow{flex-direction:column;gap:30px}
+  .zsdd .flow li+li::before{left:50%;top:-24px;width:2px;height:18px;margin:0 0 0 -1px}
+  .zsdd .flow li+li::after{left:50%;top:-14px;margin:0 0 0 -4.5px;transform:rotate(135deg)}
+  .zsdd .toc a{padding:11px 0}
+  .zsdd .sidenav a{padding:11px 12px}
+  .zsdd .copy{min-height:44px}
+  .zsdd .prose .codebox pre{padding-top:60px}
+}
+.zsdd .prose>ul,.zsdd .prose .tabpanel>ul{list-style:disc}
+.zsdd .prose>ul>li::marker{color:#8fa0b8}
+@media (max-width:760px){.zsdd .hero{padding-bottom:40px}}
+.zsdd .zsdd-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:16px 0}
+.zsdd .zsdd-row figure{margin:0}

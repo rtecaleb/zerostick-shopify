@@ -1,54 +1,259 @@
-{% raw %}<div class="wrap wide doc"><aside><details class="sidenav" open><summary>Developer docs</summary><nav aria-label="Developer docs"><ul><li><a href="/pages/developers">Overview</a></li><li><a href="/pages/developers?view=dev-add-exo">Add EXO in 5 minutes</a></li><li><a href="/pages/developers?view=dev-why-exo">Why support the EXO</a></li><li><a href="/pages/developers?view=dev-quickstart">Quick start</a></li><li><a href="/pages/developer-tutorial">Tutorial</a></li><li><a href="/pages/developers?view=dev-porting">Porting your scripts</a></li><li><a href="/pages/developers?view=dev-sign-in">Sign-in &amp; accounts</a></li><li><a href="/pages/developers?view=dev-capture-cv">Capture &amp; CV pipeline</a></li><li><a href="/pages/developers?view=dev-api-python" aria-current="page">API: Python</a></li><li><a href="/pages/developers?view=dev-api-c">API: C</a></li><li><a href="/pages/developers?view=dev-api-cpp">API: C++</a></li><li><a href="/pages/developers?view=dev-api-js">API: JavaScript</a></li><li><a href="/pages/developers?view=dev-api-gpc-gcv">API: GPC &amp; GCV</a></li><li><a href="/pages/developers?view=dev-packaging">Packaging &amp; distribution</a></li><li><a href="/pages/developers?view=dev-testing">Testing &amp; troubleshooting</a></li><li><a href="/pages/developers?view=dev-test-without-exo">Simulator: test without an EXO</a></li><li><a href="/pages/developers?view=dev-downloads">Downloads &amp; versions</a></li><li><a href="/pages/developers?view=dev-support">Support &amp; apply</a></li><li><a href="/pages/trusted-developers">Trusted Developers</a></li></ul></nav></details></aside><main id="top" class="prose"><p class="crumb"><a href="/pages/developers">Developers</a> / Docs</p><h1>API reference: Python</h1><p class="lead">The <code>exo</code> package: Python 3.8+, standard library only (NumPy optional, for frames). Install the wheel from <a href="/pages/developers?view=dev-downloads">Downloads</a>. Every row below is read from the package's own modules when this site is built, so nothing here is missing from or extra to the code.</p>
-<p>Other languages: <a href="/pages/developers?view=dev-api-c">C</a> | <a href="/pages/developers?view=dev-api-cpp">C++</a> | <a href="/pages/developers?view=dev-api-js">JavaScript</a> | <a href="/pages/developers?view=dev-api-gpc-gcv">GPC &amp; GCV</a>. Error codes and fixes: <a href="/pages/developers?view=dev-testing#errors">Testing &amp; troubleshooting</a>.</p>
-<div class="callout"><p>The 42 control numbers are module constants (<code>exo.BUTTON_1</code> .. <code>exo.PADDLE_4</code>, <code>exo.CONTROLS</code>). Sign-in is required: start with <code>exo.signin.require_sign_in</code> (<a href="/pages/developers?view=dev-sign-in">Sign-in</a>).</p></div>
-<h2 id="client">exo (Client)</h2>
-<div class="scroll"><table class="tbl api"><thead><tr><th>Name</th><th>What it does</th></tr></thead><tbody><tr><td><code>find_runtime()</code></td><td>The port: $EXO_RUNTIME_PORT, else runtime.json, else the default.</td></tr><tr><td><code>class Client</code></td><td>A connection to the EXO Runtime (exo.connect makes one).</td></tr><tr><td><code>&nbsp;&nbsp;Client(app_id: str, app_name: str='', app_version: str='', port: Optional[int]=None, host: str='127.0.0.1', timeout: float=5.0)</code></td><td>Connects; raises RuntimeNotRunning when no Runtime answers.</td></tr><tr><td><code>&nbsp;&nbsp;.simulated()</code></td><td>True when the Runtime is connected to exo-sim, the SIMULATED EXO of the SDK downloads (developer mode), not to an EXO. Every reply and event then also carries "simulated": true.</td></tr><tr><td><code>&nbsp;&nbsp;.on(name: str, fn: Callable)</code></td><td>Events: status, subscription, account, session.ended, frame, error, closed, ...</td></tr><tr><td><code>&nbsp;&nbsp;.off(name: str, fn: Callable)</code></td><td>Removes an event handler.</td></tr><tr><td><code>&nbsp;&nbsp;.call(op: str, **args)</code></td><td>Any Runtime API operation; returns the result.</td></tr><tr><td><code>&nbsp;&nbsp;.call_timeout(op: str, wait_s: float, /, **args)</code></td><td>call() with its own wait (gpc.install reads and writes a whole config: seconds, not milliseconds).</td></tr><tr><td><code>&nbsp;&nbsp;.notify(op: str, **args)</code></td><td>Any notification.</td></tr><tr><td><code>&nbsp;&nbsp;.status()</code></td><td>The status (dict).</td></tr><tr><td><code>&nbsp;&nbsp;.start()</code></td><td>Takes the EXO's PC input (one app at a time).</td></tr><tr><td><code>&nbsp;&nbsp;.join(token: str)</code></td><td>A helper joins the owner's session.</td></tr><tr><td><code>&nbsp;&nbsp;.stop()</code></td><td>Ends the session; output goes neutral.</td></tr><tr><td><code>&nbsp;&nbsp;.send_input(controls)</code></td><td>A dict {control number: value} or a list of up to 42 values.</td></tr><tr><td><code>&nbsp;&nbsp;.release()</code></td><td>Everything neutral.</td></tr><tr><td><code>&nbsp;&nbsp;.send_gcv(data: Optional[bytes], valid: bool=True)</code></td><td>One frame of GCV data (up to 255 bytes), what a GCV worker returns.</td></tr><tr><td><code>&nbsp;&nbsp;.run_gpc_slot(slot: int)</code></td><td>Runs the script in slot 1..8 of the active config; 0 = stop.</td></tr><tr><td><code>&nbsp;&nbsp;.stop_gpc()</code></td><td>Stops the running script.</td></tr><tr><td><code>&nbsp;&nbsp;.compile_gpc(source: str, dialect: str='auto')</code></td><td>GPC source -&gt; EXO compiled GPC (our own format; ship it instead of your source if you prefer). Raises CompileError (line, col in .data). No EXO, session or sign-in needed.</td></tr><tr><td><code>&nbsp;&nbsp;.install_gpc(source: Optional[str]=None, slot: int=1, *, compiled=None, name: Optional[str]=None, run: bool=True, dialect: str='auto', timeout: float=60.0)</code></td><td>Install a GPC script into slot 1..8 of the EXO's active config (what EXO Studio's Send to config does), then run it (run=True). Give the .gpc `source`, or `compiled` (bytes of EXO compiled GPC from compile_gpc / `python -m exo.gpc compile`). Bytecode compiled for other devices is refused (code unsupported_format). Needs a session and the sign-in. Returns {"slot", "name", "config", "config_bytes", "script_bytes", "running", "kept", "storage", "report"?}.</td></tr><tr><td><code>&nbsp;&nbsp;.subscribe_feedback(on: bool=True)</code></td><td>Ask the Runtime for `feedback` events: what the player does (`actual`), what the console gets after the GPC script (`val`), LEDs, rumble and the script's printf texts. One per CV frame the EXO receives (it sends its state back while gcv.data flows).</td></tr><tr><td><code>&nbsp;&nbsp;.on_feedback(fn: Callable[['Feedback'], None])</code></td><td>fn(Feedback) on the reader thread for every feedback event (subscribes on first use). Keep it short.</td></tr><tr><td><code>&nbsp;&nbsp;.feedback(timeout: float=1.0)</code></td><td>The newest feedback newer than the last one returned (blocks up to `timeout`), or None. The read-back thread of a raw-HID program (ReadFile on the controller's report) maps to a loop on this.</td></tr><tr><td><code>&nbsp;&nbsp;.host_gcv(path: str, python: str='')</code></td><td>The Runtime runs a GCV worker file for you.</td></tr><tr><td><code>&nbsp;&nbsp;.account_status(details: bool=False)</code></td><td>Account and ready state (asks no server).</td></tr><tr><td><code>&nbsp;&nbsp;.sign_in(open_browser: bool=True, wait: bool=False, timeout: float=900)</code></td><td>Starts the browser sign-in; returns the code to show (wait=True waits).</td></tr><tr><td><code>&nbsp;&nbsp;.sign_out()</code></td><td>Signs the player out on this PC.</td></tr><tr><td><code>&nbsp;&nbsp;.ensure_ready(**kw)</code></td><td>exo.ensure_ready with this client.</td></tr><tr><td><code>&nbsp;&nbsp;.open_capture(device: int=0, width: int=1920, height: int=1080, fps: int=60)</code></td><td>Asks the Runtime to open a capture device (needs a Runtime built with capture).</td></tr><tr><td><code>&nbsp;&nbsp;.get_frame(timeout: float=1.0)</code></td><td>(frame, meta) for the next frame newer than the last one returned. frame is a NumPy BGR array (bytes without NumPy). None on timeout.</td></tr><tr><td><code>&nbsp;&nbsp;.close()</code></td><td>Closes the connection; the session ends with neutral input.</td></tr><tr><td><code>class Compiled</code></td><td>EXO compiled GPC: `bytecode` (our ZGPC format, never another device's) plus what the compiler said (`report`: dialect, overall, not_portable...).</td></tr><tr><td><code>&nbsp;&nbsp;Compiled(bytecode: bytes, info: Dict)</code></td><td>Made by Client.compile_gpc.</td></tr><tr><td><code>&nbsp;&nbsp;.save(path: str)</code></td><td>Writes the compiled script to a file (ship it instead of the source).</td></tr><tr><td><code>class Feedback</code></td><td>One `feedback` event: the EXO's view of the controller.</td></tr><tr><td><code>&nbsp;&nbsp;.from_event(cls, d: Dict)</code></td><td>Builds one from a feedback event's data.</td></tr><tr><td><code>connect(app_id: str, app_name: str='', app_version: str='', port: Optional[int]=None)</code></td><td>Connects to the Runtime on this PC: returns a Client.</td></tr><tr><td><code>is_present(port: Optional[int]=None, timeout: float=1.5)</code></td><td>True = the EXO Runtime runs on this PC AND an EXO is connected to it.</td></tr></tbody></table></div>
-<h2 id="account">exo.account</h2>
-<div class="scroll"><table class="tbl api"><thead><tr><th>Name</th><th>What it does</th></tr></thead><tbody><tr><td><code>class Readiness</code></td><td>What ensure_ready found. Truthy when the app can start a session.</td></tr><tr><td><code>&nbsp;&nbsp;Readiness(d: Dict[str, Any])</code></td><td>Built by ensure_ready: .ready, .state, .message, .actions, .renew_url, .user_code.</td></tr><tr><td><code>status(client, details: bool=False)</code></td><td>{"account": {signed_in, email (masked)}, "subscription": {...}, "ready": {...}}. Asks no server (details=True is for EXO Studio's account screen).</td></tr><tr><td><code>sign_in(client, open_browser: bool=True, wait: bool=False, timeout: float=SIGN_IN_TIMEOUT_S)</code></td><td>Start the browser sign-in. Returns the code to show ({"state": "waiting", "user_code", "verification_uri", "message"}) or {"state": "signed_in"}. With wait=True, blocks until it finishes and returns the final `account` event.</td></tr><tr><td><code>sign_out(client)</code></td><td>Signs the player out on this PC.</td></tr><tr><td><code>check(client)</code></td><td>Reserved: re-checks the account. PC programs are free today, so there is nothing to subscribe to. Returns the account state.</td></tr><tr><td><code>ensure_ready(client=None, app_id: str='', app_name: str='', interactive: bool=True, timeout: float=SIGN_IN_TIMEOUT_S, show_code: Optional[Callable[[Dict], None]]=None, show_renew: Optional[Callable[[Dict], None]]=None)</code></td><td>Is everything ready for this app to drive the EXO? If the player must sign in and `interactive`, opens the browser sign-in, shows the code (show_code, default a small window), and waits up to `timeout` seconds. If that ever changes, shows the standard dialog (today PC programs are free) (show_renew, default exo.renew.show). Returns a Readiness: truthy when ready; otherwise `.message` is what to show the player.</td></tr></tbody></table></div>
-<h2 id="signin">exo.signin</h2>
-<div class="scroll"><table class="tbl api"><thead><tr><th>Name</th><th>What it does</th></tr></thead><tbody><tr><td><code>class SignInCancelled</code></td><td>The player did not finish signing in. `.code`: sign_in_cancelled (they said "This was not me" or closed it), sign_in_expired (15 minutes passed), sign_in_failed (the service could not be reached), sign_in_timeout (your own timeout). `.message` is the text to show.</td></tr><tr><td><code>class AccountIdUnavailable</code></td><td>Signed in, but the id could not be read (offline before the first read, or an account service from before D1096). `.message` says why.</td></tr><tr><td><code>class AccountGate</code></td><td>The sign-in requirement for one program. Pass a connected exo.Client, or app_id (+ app_name) and the gate connects to the Runtime itself.</td></tr><tr><td><code>&nbsp;&nbsp;AccountGate(client=None, app_id: str='', app_name: str='', show_code: Optional[Callable[[Dict], None]]=None, port: Optional[int]=None)</code></td><td>Pass a connected Client, or app_id (+ app_name) and the gate connects itself.</td></tr><tr><td><code>&nbsp;&nbsp;.is_signed_in()</code></td><td>True when the player is signed in on this PC (asks no server).</td></tr><tr><td><code>&nbsp;&nbsp;.get_account_id()</code></td><td>Your opaque id for the player ("exo1_" + 32 characters), or None.</td></tr><tr><td><code>&nbsp;&nbsp;.require_sign_in(timeout: float=SIGN_IN_TIMEOUT_S, show_code: Optional[Callable[[Dict], None]]=None)</code></td><td>Returns this program's account id once the player is signed in.</td></tr><tr><td><code>&nbsp;&nbsp;.sign_out()</code></td><td>Signs the player out of the EXO account on this PC.</td></tr><tr><td><code>&nbsp;&nbsp;.close()</code></td><td>Closes the gate's own connection.</td></tr><tr><td><code>require_sign_in(app_id: str, app_name: str='', timeout: float=SIGN_IN_TIMEOUT_S, show_code: Optional[Callable[[Dict], None]]=None)</code></td><td>One line for programs that only need the gate: returns the account id.</td></tr></tbody></table></div>
-<h2 id="gcv">exo (run_gcv)</h2>
-<div class="scroll"><table class="tbl api"><thead><tr><th>Name</th><th>What it does</th></tr></thead><tbody><tr><td><code>class RunStats</code></td><td>What run_gcv did: frames, timings.</td></tr><tr><td><code>&nbsp;&nbsp;.summary()</code></td><td>One line of text.</td></tr><tr><td><code>normalize(out: Any, stats: Optional[RunStats]=None)</code></td><td>process()'s return -&gt; (frame or None, gcvdata bytes or None).</td></tr><tr><td><code>no_capture(fps: float=60.0, width: int=1920, height: int=1080, stop: Optional[threading.Event]=None)</code></td><td>frames= for run_gcv when YOUR program already owns the capture card (OpenCV / DirectShow in another thread or process) and the worker gets its result some other way (a queue, a socket, ZMQ...): run_gcv calls process() `fps` times a second with one reused blank frame (a NumPy zeros array when NumPy is there, else an object with .shape), so the worker's gcvdata flows without opening the card twice.</td></tr><tr><td><code>run_gcv(worker_cls: Callable, app_id: str='exo.gcv', client=None, frames: Optional[Iterable]=None, send: Optional[Callable]=None, on_result: Optional[Callable]=None, stop: Optional[threading.Event]=None, max_frames: Optional[int]=None, capture: Optional[dict]=None, start_session: bool=True)</code></td><td>Run worker_cls the way a GCV host runs a GCVWorker.</td></tr></tbody></table></div>
-<h2 id="renew">exo.renew</h2>
-<div class="scroll"><table class="tbl api"><thead><tr><th>Name</th><th>What it does</th></tr></thead><tbody><tr><td><code>message_for(event: Dict)</code></td><td>The text to show for an account event ("" = show nothing).</td></tr><tr><td><code>show(event: Dict, client=None)</code></td><td>Show the dialog for this event (no-op when there is nothing to say).</td></tr><tr><td><code>handler(client=None)</code></td><td>A Client.on("subscription", ...) handler that shows each change once. Pass the client to offer "Sign in" when that is what is needed.</td></tr></tbody></table></div>
-<h2 id="compat">exo (inside a GCV worker)</h2>
-<div class="scroll"><table class="tbl api"><thead><tr><th>Name</th><th>What it does</th></tr></thead><tbody><tr><td><code>frame_time()</code></td><td>When this frame was captured, on time.perf_counter()'s clock.</td></tr><tr><td><code>frame_number()</code></td><td>This frame's number.</td></tr><tr><td><code>link_info()</code></td><td>The link to the EXO, as Studio reports it.</td></tr><tr><td><code>capabilities()</code></td><td>What this host offers.</td></tr><tr><td><code>setting(name: str, default=None)</code></td><td>A value from the script's own settings screen (&lt;cfgdesc&gt; block).</td></tr><tr><td><code>settings()</code></td><td>All of them.</td></tr><tr><td><code>model_path(name: str)</code></td><td>A model file downloaded for the script.</td></tr><tr><td><code>stage(name: str)</code></td><td>Debug: names a stage (Studio's Timing view).</td></tr><tr><td><code>watch(name: str, value)</code></td><td>Debug: a value for Studio's Watch view.</td></tr><tr><td><code>box(x, y, w, h, label='', color=(0, 255, 255))</code></td><td>Debug overlay: a box.</td></tr><tr><td><code>point(x, y, label='', color=(0, 255, 255))</code></td><td>Debug overlay: a point.</td></tr><tr><td><code>line(x0, y0, x1, y1, label='', color=(0, 255, 255))</code></td><td>Debug overlay: a line.</td></tr><tr><td><code>text(x, y, words, color=(255, 255, 255))</code></td><td>Debug overlay: text.</td></tr><tr><td><code>log(words, level: str='info')</code></td><td>Debug: a line in Studio's Output.</td></tr></tbody></table></div>
-<h2 id="t2py">exo.t2py</h2>
-<div class="scroll"><table class="tbl api"><thead><tr><th>Name</th><th>What it does</th></tr></thead><tbody><tr><td><code>fix16_16(val)</code></td><td>One value as t2py encodes it: int(val * 65536), low 32 bits, big-endian. Raises like t2py does for NaN / infinity (sendgvc then returns False).</td></tr><tr><td><code>pack_values(values: Sequence)</code></td><td>The 48 bytes of GCV data for up to 12 values (missing = 0.0). Takes what t2py takes: anything with len() and [i] (a list, tuple, NumPy array, a str even); a generator or a set raises TypeError as in t2py, so code that only works here cannot slip through.</td></tr><tr><td><code>last_error()</code></td><td>Why the last init / connect / sendgvc failed ("" if it did not).</td></tr><tr><td><code>init(app_id: str='', app_name: str='', app_version: str='', interactive: bool=True, timeout: float=900.0)</code></td><td>The EXO auth init. Connects to the EXO Runtime and makes sure the player is signed in to their EXO account (required; the Runtime shows its own sign-in window; your app never sees a password or a ticket). Returns exo.Readiness: truthy when sendgvc can drive the EXO, else .message says why, in words to show the player. Call it once, before connect().</td></tr><tr><td><code>shutdown()</code></td><td>Ends the session and closes the Runtime connection (also at exit).</td></tr><tr><td><code>class Titan2</code></td><td>t2py.Titan2 with the same methods. One EXO session is shared by every connected Titan2 in the process and ends when the last one disconnects.</td></tr><tr><td><code>&nbsp;&nbsp;Titan2(vid_pid=None)</code></td><td>t2py.Titan2(); a vid_pid you pass is kept and ignored.</td></tr><tr><td><code>&nbsp;&nbsp;.connect(vid_pid=None)</code></td><td>True = connected (takes the EXO session).</td></tr><tr><td><code>&nbsp;&nbsp;.disconnect()</code></td><td>Disconnects.</td></tr><tr><td><code>&nbsp;&nbsp;.upload(gpc_file)</code></td><td>As in t2py 0.1.1, does not upload. To put the script on the EXO, use install_gpc: exo.connect(...).install_gpc(source, slot), or exo.hidbridge's install_gpc (it saves the script into a slot and runs it; the same script again writes nothing).</td></tr><tr><td><code>&nbsp;&nbsp;.sendgvc(values, sleep_time=0.02)</code></td><td>Up to 12 values as one GCV frame (16.16 big-endian), then sleeps sleep_time.</td></tr><tr><td><code>&nbsp;&nbsp;.getdisc()</code></td><td>[("exo://runtime", 0, 0)] when the Runtime is running and has the EXO's AUX link, else []. Never opens a session.</td></tr></tbody></table></div>
-<h2 id="errors">exo (errors)</h2>
-<div class="scroll"><table class="tbl api"><thead><tr><th>Name</th><th>What it does</th></tr></thead><tbody><tr><td><code>class ExoError</code></td><td>Every SDK error: .code (the Runtime's code), .message (show it), .data.</td></tr><tr><td><code>class RuntimeNotRunning</code></td><td>No EXO Runtime on this PC.</td></tr><tr><td><code>class SubscriptionRequired</code></td><td>Reserved: never raised today, because PC programs are free. The SDK's renew dialog (exo.renew) shows the standard message; the player's own controller keeps working.</td></tr><tr><td><code>class SignInRequired</code></td><td>The player must sign in to their ZeroStick EXO account once on this PC. A program that drives the EXO needs it: the Runtime answers `sign_in_required` to start / join / send_* / run_gpc_slot until this PC has an EXO sign-in (1.0.0rc3), . `exo.signin.require_sign_in()` or `exo.ensure_ready()` opens the sign-in; `.message` is the text to show.</td></tr><tr><td><code>class CompileError</code></td><td>The GPC source does not compile with EXO's compiler (gpc.compile / gpc.install). `.data` has line, col, message and dialect.</td></tr></tbody></table></div>
-
-<h2 id="reconnect">The Runtime restarted, the EXO unplugged: reconnect</h2>
-<p>Two different things. <b>The EXO unplugged</b> (or restarting): your connection and session stay; events <code>link.disconnected</code> then <code>link.connected</code>; calls that need the EXO raise code <code>link_down</code> meanwhile. Do nothing: the Runtime reconnects by itself and your CV data flows again. <b>The EXO Runtime exited or restarted</b> (an update, the player quit it): every call raises <code>ExoError</code> with code <code>"closed"</code> at once, and so do <code>feedback()</code> and <code>get_frame()</code> (since 1.0.0rc7; they used to return <code>None</code> at once, which spun a reader loop). The client never reconnects by itself: close it, connect again, check the sign-in and <code>start</code>.</p>
-<pre data-file="reconnect_python.py"><span class="k">import</span> time
+{% raw %}<div class="wrap wide doc"><aside><details class="sidenav" open><summary>Developer pages</summary><nav aria-label="Developer pages"><ul class="top"><li><b>Start here</b><ul><li><a href="/pages/developers">Overview</a></li><li><a href="/pages/developers?view=dev-quickstart">Your first program</a></li><li><a href="/pages/developer-tutorial">A complete program</a></li><li><a href="/pages/developers?view=dev-test-without-exo">Test without an EXO</a></li><li><a href="/pages/developers?view=dev-sign-in">Player sign-in</a></li></ul></li><li><b>Build</b><ul><li><a href="/pages/developers?view=dev-capture-cv">Scripts and computer vision</a></li><li><a href="/pages/developers?view=dev-add-exo">Add EXO to your program</a></li><li><a href="/pages/developers?view=dev-porting">Porting guide</a></li><li><a href="/pages/developers?view=dev-testing">Errors and reconnecting</a></li><li><a href="/pages/developers?view=dev-packaging">Packaging and publishing</a></li></ul></li><li><b>Reference</b><ul><li><a href="/pages/developers?view=dev-api-python" aria-current="page">Python</a></li><li><a href="/pages/developers?view=dev-api-js">JavaScript</a></li><li><a href="/pages/developers?view=dev-api-c">C</a></li><li><a href="/pages/developers?view=dev-api-cpp">C++</a></li><li><a href="/pages/developers?view=dev-api-csharp">C#</a></li><li><a href="/pages/developers?view=dev-api-gpc-gcv">GPC and GCV</a></li></ul></li><li><b>More</b><ul><li><a href="/pages/developers?view=dev-downloads">Downloads</a></li><li><a href="/pages/developers?view=dev-support">Support</a></li><li><a href="/pages/trusted-developers">Trusted Developers</a></li></ul></li></ul></nav></details></aside><div id="top" class="prose"><p class="crumb"><a href="/pages/developers">Developers</a></p><h1>Python reference</h1><p class="lead">The exo package. Python 3.8 or newer, nothing else to install.</p><nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#connect">Connect</a></li><li><a href="#client">Client</a></li><li><a href="#gcv">Run a GCV worker</a></li><li><a href="#signin">Player sign-in</a></li><li><a href="#hid">Use it like a HID device</a></li><li><a href="#commands">Commands</a></li><li><a href="#errors">Errors</a></li><li><a href="#threads">Threads and asyncio</a></li></ul></nav><pre tabindex="0" role="region" aria-label="Code: sh" data-copy>pip install exo_sdk-1.0.0rc8-py3-none-any.whl</pre>
+<h2 id="connect">Connect</h2>
+<table class="tbl">
+<thead>
+<tr>
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>exo.connect(app_id, app_name=&quot;&quot;, app_version=&quot;&quot;, port=None, timeout=5.0)</code></td>
+<td>connects to the Runtime and gives a <code>Client</code>. Raises <code>RuntimeNotRunning</code>. <code>timeout</code> is how long each call waits</td>
+</tr>
+<tr>
+<td><code>exo.is_present(timeout=1.5)</code></td>
+<td>true when the Runtime runs and has an EXO. Quick, no sign-in</td>
+</tr>
+<tr>
+<td><code>exo.ensure_ready(client, interactive=True, timeout=900, show_code=None)</code></td>
+<td>signs the player in if needed and checks the EXO. Gives a <code>Readiness</code>: true when ready, with <code>message</code>, <code>state</code> and <code>actions</code></td>
+</tr>
+<tr>
+<td><code>exo.__version__</code></td>
+<td>the SDK version</td>
+</tr>
+</tbody>
+</table>
+<h2 id="client">Client</h2>
+<table class="tbl">
+<thead>
+<tr>
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>c.start()</code>, <code>c.stop()</code></td>
+<td>take the EXO, give it back</td>
+</tr>
+<tr>
+<td><code>c.send_input({control: value})</code></td>
+<td>press these controls. Lasts 100 ms: send again to keep holding. A list of up to 42 values works too. Never waits</td>
+</tr>
+<tr>
+<td><code>c.release()</code></td>
+<td>let go of everything</td>
+</tr>
+<tr>
+<td><code>c.send_gcv(data)</code></td>
+<td>one frame of data for the script, at most 255 bytes. <code>None</code> = nothing this frame. Never waits</td>
+</tr>
+<tr>
+<td><code>c.install_gpc(source, slot, name=None, run=True, dialect=&quot;auto&quot;)</code></td>
+<td>compile, save in slot 1 to 8, run</td>
+</tr>
+<tr>
+<td><code>c.install_gpc(compiled=data, slot=1)</code></td>
+<td>the same with an <code>.exogpc</code> file's bytes</td>
+</tr>
+<tr>
+<td><code>c.compile_gpc(source)</code></td>
+<td>gives a <code>Compiled</code> with <code>bytecode</code> and <code>info</code></td>
+</tr>
+<tr>
+<td><code>c.run_gpc_slot(n)</code>, <code>c.stop_gpc()</code></td>
+<td>run the script in a slot, stop it</td>
+</tr>
+<tr>
+<td><code>c.feedback(timeout=1.0)</code></td>
+<td>the newest controller state, or <code>None</code> when nothing came in time</td>
+</tr>
+<tr>
+<td><code>c.on_feedback(fn)</code>, <code>c.subscribe_feedback(on=True)</code></td>
+<td>call <code>fn(fb)</code> for each one; turn the stream on or off</td>
+</tr>
+<tr>
+<td><code>c.on(name, fn)</code>, <code>c.off(name, fn)</code></td>
+<td>events. <code>&quot;*&quot;</code> is every event</td>
+</tr>
+<tr>
+<td><code>c.status()</code>, <code>c.account_status()</code></td>
+<td>what the Runtime and the account say, as dicts</td>
+</tr>
+<tr>
+<td><code>c.sign_in()</code>, <code>c.sign_out()</code></td>
+<td>the player's sign-in on this PC</td>
+</tr>
+<tr>
+<td><code>c.simulated</code></td>
+<td>true with exo-sim</td>
+</tr>
+<tr>
+<td><code>c.join(token)</code></td>
+<td>a helper program joins your session</td>
+</tr>
+<tr>
+<td><code>c.call(op, **args)</code>, <code>c.notify(op, **args)</code></td>
+<td>any other Runtime operation</td>
+</tr>
+<tr>
+<td><code>c.close()</code></td>
+<td>end the session and the connection</td>
+</tr>
+</tbody>
+</table>
+<p>A <code>Feedback</code> has <code>actual</code> and <code>val</code> (42 numbers each), <code>led</code>, <code>led_rgb</code>, <code>ffb</code>, <code>texts</code> (what the script printed), <code>seq</code>, <code>t_ns</code> and <code>t_recv_ns</code>.</p>
+<p><strong>Events:</strong> <code>status</code>, <code>account</code>, <code>link.connected</code>, <code>link.disconnected</code>, <code>session.ended</code>, <code>seat.requested</code>, <code>feedback</code>, <code>error</code>, <code>closed</code>.</p>
+<p><strong>Asking for the EXO.</strong> When another program has it, <code>c.call(&quot;seat.request&quot;)</code> asks that program politely. It never takes it.</p>
+<h2 id="gcv">Run a GCV worker</h2>
+<table class="tbl">
+<thead>
+<tr>
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>exo.run_gcv(worker, client=c, frames=pictures)</code></td>
+<td>calls the worker for each picture and sends its data. Gives a <code>RunStats</code></td>
+</tr>
+<tr>
+<td><code>exo.run_gcv(worker, app_id=&quot;...&quot;, frames=pictures)</code></td>
+<td>the same, and connects by itself</td>
+</tr>
+<tr>
+<td><code>stop=</code>, <code>max_frames=</code>, <code>on_result=</code></td>
+<td>a <code>threading.Event</code>, a number, and a function that gets each finished frame</td>
+</tr>
+<tr>
+<td><code>exo.no_capture(fps=60, width=1920, height=1080)</code></td>
+<td>blank pictures, for a program that owns the capture card</td>
+</tr>
+<tr>
+<td><code>stats.summary()</code></td>
+<td>counts and times, as a dict</td>
+</tr>
+</tbody>
+</table>
+<p><code>frames</code> is anything that gives <code>(frame, capture time in ns)</code> pairs. <code>c.open_capture()</code> and <code>c.get_frame()</code> exist, but the standard Runtime answers <code>capture_unavailable</code>.</p>
+<p>The worker's EXO extras (<code>exo.watch</code>, <code>exo.stage</code> and others) are on <a href="/pages/developers?view=dev-api-gpc-gcv#worker">GPC and GCV</a>.</p>
+<h2 id="signin">Player sign-in</h2>
+<p>From <code>exo.signin</code>. <a href="/pages/developers?view=dev-sign-in#id">When to use it</a></p>
+<table class="tbl">
+<thead>
+<tr>
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>require_sign_in(app_id, app_name=&quot;&quot;)</code></td>
+<td>one line: signs in if needed, gives your id for the player</td>
+</tr>
+<tr>
+<td><code>AccountGate(client=None, app_id=&quot;&quot;, app_name=&quot;&quot;)</code></td>
+<td>the same as an object, for <code>with</code></td>
+</tr>
+<tr>
+<td><code>gate.require_sign_in()</code>, <code>gate.is_signed_in()</code></td>
+<td>sign in if needed; ask without asking a server</td>
+</tr>
+<tr>
+<td><code>gate.get_account_id()</code>, <code>gate.sign_out()</code>, <code>gate.close()</code></td>
+<td>the id or <code>None</code>; sign out; done</td>
+</tr>
+</tbody>
+</table>
+<h2 id="hid">Use it like a HID device</h2>
+<p>From <code>exo.hidbridge</code>. <a href="/pages/developers?view=dev-porting#python">Porting guide</a></p>
+<table class="tbl">
+<thead>
+<tr>
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>either(&quot;hid&quot;)</code></td>
+<td>this module when an EXO is here, else your own</td>
+</tr>
+<tr>
+<td><code>configure(app_id=, app_name=, payload_offset=, payload_length=)</code></td>
+<td>set once, before you open</td>
+</tr>
+<tr>
+<td><code>open(app_id, app_name)</code></td>
+<td>a <code>Bridge</code>: <code>write</code>, <code>read</code>, <code>read_feedback</code>, <code>install_gpc</code>, <code>close</code></td>
+</tr>
+<tr>
+<td><code>enumerate()</code>, <code>device()</code>, <code>Device</code>, <code>is_exo(d)</code></td>
+<td>the hidapi names, and a check for the EXO</td>
+</tr>
+<tr>
+<td><code>HidDeviceFilter</code>, <code>find_all_hid_devices()</code></td>
+<td>the pywinusb names</td>
+</tr>
+</tbody>
+</table>
+<p><code>exo.t2py</code> has <code>init</code>, <code>Titan2</code>, <code>last_error</code>, <code>pack_values</code> and <code>shutdown</code>. <code>exo.titan_bridge</code> has <code>TitanBridge</code>, <code>ControllerState</code>, <code>tap</code>, <code>either</code> and <code>run_gcv_worker</code>.</p>
+<h2 id="commands">Commands</h2>
+<table class="tbl">
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>exo-check .</code></td>
+<td>reads your project and prints the lines to add</td>
+</tr>
+<tr>
+<td><code>exo-gpc receiver.gpc</code></td>
+<td><a href="/pages/developers?view=dev-packaging#exo-gpc">compiles a script</a></td>
+</tr>
+<tr>
+<td><code>exo-sim --start-runtime</code></td>
+<td><a href="/pages/developers?view=dev-test-without-exo">the simulated EXO</a></td>
+</tr>
+<tr>
+<td><code>python -m exo.shim program.py</code></td>
+<td>runs a hidapi, pywinusb or t2py program unchanged</td>
+</tr>
+<tr>
+<td><code>python -m exo.t2py_check program.py</code></td>
+<td>lists lines that run on one device only</td>
+</tr>
+<tr>
+<td><code>python -m exo.native --cmake-dir</code></td>
+<td>where the C SDK for CMake is</td>
+</tr>
+</tbody>
+</table>
+<h2 id="errors">Errors</h2>
+<p><code>exo.ExoError</code> has <code>code</code>, <code>message</code>, <code>data</code> and <code>fix</code>. Below it: <code>RuntimeNotRunning</code>, <code>SignInRequired</code>, <code>SubscriptionRequired</code>, <code>CompileError</code>, and from <code>exo.signin</code> also <code>SignInCancelled</code> and <code>AccountIdUnavailable</code>. <a href="/pages/developers?view=dev-testing">Every code</a></p>
+<h2 id="threads">Threads and asyncio</h2>
+<ul>
+<li>Use one client from as many threads as you like.</li>
+<li>Your event functions run one after another on the SDK's own thread. A slow one delays the next event, never an answer.</li>
+<li>Calls wait. In asyncio, put them on a thread:</li>
+</ul>
+<p class="codename">async_app.py</p><pre tabindex="0" role="region" aria-label="Code: async_app.py" data-copy data-file="async_app.py"><span class="k">import</span> asyncio
 <span class="k">import</span> exo
 
-APP = <span class="s">"com.example.mytool"</span>
 
+<span class="k">async</span> <span class="k">def</span> main():
+    c = <span class="k">await</span> asyncio.to_thread(exo.connect, <span class="s">"</span><span class="s">com.example.async</span><span class="s">"</span>, app_name=<span class="s">"</span><span class="s">Async tool</span><span class="s">"</span>)
+    ready = <span class="k">await</span> asyncio.to_thread(exo.ensure_ready, c)
+    print(<span class="s">"</span><span class="s">ready</span><span class="s">"</span> <span class="k">if</span> ready <span class="k">else</span> ready.message)
+    c.close()
 
-<span class="k">def</span> run_once():
-    c = exo.connect(APP, app_name=<span class="s">"My Tool"</span>)
-    <span class="k">try</span>:
-        <span class="k">if</span> <span class="k">not</span> c.ensure_ready():                       <span class="c"># signs the player in once per PC</span>
-            <span class="k">return</span>
-        c.start()
-        c.install_gpc(open(<span class="s">"receiver.gpc"</span>).read(), 1)  <span class="c"># the same script: nothing is written</span>
-        <span class="k">while</span> <span class="k">True</span>:
-            c.send_gcv(my_cv_bytes())
-            fb = c.feedback(0.1)                       <span class="c"># ExoError "closed" when the Runtime goes</span>
-    finally:
-        c.close()
-
-
-<span class="k">while</span> <span class="k">True</span>:
-    <span class="k">try</span>:
-        run_once()
-    <span class="k">except</span> exo.RuntimeNotRunning:
-        pass                                           <span class="c"># restarting: try again shortly</span>
-    <span class="k">except</span> exo.ExoError <span class="k">as</span> e:
-        <span class="k">if</span> e.code != <span class="s">"closed"</span>:
-            <span class="k">raise</span>
-    time.sleep(2)                                      <span class="c"># then connect again</span></pre>
-<p><code>exo.hidbridge</code>: <code>read()</code> and <code>read_feedback()</code> raise <code>ConnectionError</code> (an <code>OSError</code>, as hidapi does for a pulled device) and <code>write()</code> returns -1; <code>close()</code> the handle and <code>hidbridge.open(...)</code> again. <code>exo.t2py</code>: <code>sendgvc</code> returns <code>False</code>; <code>disconnect()</code>, then <code>init()</code> and <code>connect()</code> again. Installing the same receiver again writes nothing to the EXO.</p>
-
-<nav class="prevnext" aria-label="Previous and next page"><a class="pn prev" href="/pages/developers?view=dev-capture-cv"><small>Previous</small>Capture &amp; CV pipeline</a><a class="pn next" href="/pages/developers?view=dev-api-c"><small>Next</small>API: C</a></nav></main></div>{% endraw %}
+asyncio.run(main())</pre>
+<nav class="prevnext" aria-label="Previous and next page"><a class="pn prev" href="/pages/developers?view=dev-packaging"><small>Previous</small>Packaging and publishing</a><a class="pn next" href="/pages/developers?view=dev-api-js"><small>Next</small>JavaScript</a></nav></div></div>{% endraw %}

@@ -1,23 +1,262 @@
-{% raw %}<div class="wrap wide doc"><aside><details class="sidenav" open><summary>Developer docs</summary><nav aria-label="Developer docs"><ul><li><a href="/pages/developers">Overview</a></li><li><a href="/pages/developers?view=dev-add-exo">Add EXO in 5 minutes</a></li><li><a href="/pages/developers?view=dev-why-exo">Why support the EXO</a></li><li><a href="/pages/developers?view=dev-quickstart">Quick start</a></li><li><a href="/pages/developer-tutorial">Tutorial</a></li><li><a href="/pages/developers?view=dev-porting">Porting your scripts</a></li><li><a href="/pages/developers?view=dev-sign-in">Sign-in &amp; accounts</a></li><li><a href="/pages/developers?view=dev-capture-cv">Capture &amp; CV pipeline</a></li><li><a href="/pages/developers?view=dev-api-python">API: Python</a></li><li><a href="/pages/developers?view=dev-api-c" aria-current="page">API: C</a></li><li><a href="/pages/developers?view=dev-api-cpp">API: C++</a></li><li><a href="/pages/developers?view=dev-api-js">API: JavaScript</a></li><li><a href="/pages/developers?view=dev-api-gpc-gcv">API: GPC &amp; GCV</a></li><li><a href="/pages/developers?view=dev-packaging">Packaging &amp; distribution</a></li><li><a href="/pages/developers?view=dev-testing">Testing &amp; troubleshooting</a></li><li><a href="/pages/developers?view=dev-test-without-exo">Simulator: test without an EXO</a></li><li><a href="/pages/developers?view=dev-downloads">Downloads &amp; versions</a></li><li><a href="/pages/developers?view=dev-support">Support &amp; apply</a></li><li><a href="/pages/trusted-developers">Trusted Developers</a></li></ul></nav></details></aside><main id="top" class="prose"><p class="crumb"><a href="/pages/developers">Developers</a> / Docs</p><h1>API reference: C</h1><p class="lead"><code>exo.dll</code> with <code>exo.h</code>: C99, <code>__cdecl</code>, ABI 1, x64 and x86. Link <code>exo.lib</code> (MSVC, clang, zig) or <code>-lexo</code> (MinGW) and ship <code>exo.dll</code> next to your program. Every row below is read from the headers when this site is built.</p>
-<p>Other languages: <a href="/pages/developers?view=dev-api-python">Python</a> | <a href="/pages/developers?view=dev-api-cpp">C++</a> | <a href="/pages/developers?view=dev-api-js">JavaScript</a> | <a href="/pages/developers?view=dev-api-gpc-gcv">GPC &amp; GCV</a>.</p>
-<h2 id="rules">Rules for every call</h2>
+{% raw %}<div class="wrap wide doc"><aside><details class="sidenav" open><summary>Developer pages</summary><nav aria-label="Developer pages"><ul class="top"><li><b>Start here</b><ul><li><a href="/pages/developers">Overview</a></li><li><a href="/pages/developers?view=dev-quickstart">Your first program</a></li><li><a href="/pages/developer-tutorial">A complete program</a></li><li><a href="/pages/developers?view=dev-test-without-exo">Test without an EXO</a></li><li><a href="/pages/developers?view=dev-sign-in">Player sign-in</a></li></ul></li><li><b>Build</b><ul><li><a href="/pages/developers?view=dev-capture-cv">Scripts and computer vision</a></li><li><a href="/pages/developers?view=dev-add-exo">Add EXO to your program</a></li><li><a href="/pages/developers?view=dev-porting">Porting guide</a></li><li><a href="/pages/developers?view=dev-testing">Errors and reconnecting</a></li><li><a href="/pages/developers?view=dev-packaging">Packaging and publishing</a></li></ul></li><li><b>Reference</b><ul><li><a href="/pages/developers?view=dev-api-python">Python</a></li><li><a href="/pages/developers?view=dev-api-js">JavaScript</a></li><li><a href="/pages/developers?view=dev-api-c" aria-current="page">C</a></li><li><a href="/pages/developers?view=dev-api-cpp">C++</a></li><li><a href="/pages/developers?view=dev-api-csharp">C#</a></li><li><a href="/pages/developers?view=dev-api-gpc-gcv">GPC and GCV</a></li></ul></li><li><b>More</b><ul><li><a href="/pages/developers?view=dev-downloads">Downloads</a></li><li><a href="/pages/developers?view=dev-support">Support</a></li><li><a href="/pages/trusted-developers">Trusted Developers</a></li></ul></li></ul></nav></details></aside><div id="top" class="prose"><p class="crumb"><a href="/pages/developers">Developers</a></p><h1>C reference</h1><p class="lead">One DLL with a plain C99 header. It works with any compiler, and with any language that can call a DLL.</p><nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#connect">Connect and errors</a></li><li><a href="#ready">Make sure the player is ready</a></li><li><a href="#drive">Drive</a></li><li><a href="#scripts">Scripts</a></li><li><a href="#feedback">Read the controller</a></li><li><a href="#events">Events and everything else</a></li><li><a href="#hid">Use it like a HID device</a></li><li><a href="#threads">Threads and memory</a></li></ul></nav><p>Include <code>exo.h</code>, link <code>lib/x64/exo.lib</code> (or <code>x86</code>), and put the matching <code>exo.dll</code> beside your program.</p>
+<p>Calls give <code>EXO_OK</code> (0) or a negative <code>EXO_E_...</code> number.</p>
+<h2 id="connect">Connect and errors</h2>
+<table class="tbl">
+<thead>
+<tr>
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>exo_connect(app_id, name, version, &amp;c)</code></td>
+<td>connects to the Runtime</td>
+</tr>
+<tr>
+<td><code>exo_connect_ex(&amp;options, &amp;c)</code></td>
+<td>the same with a port and a time limit</td>
+</tr>
+<tr>
+<td><code>exo_close(c)</code></td>
+<td>ends the session and frees the client. Safe while other threads are inside calls</td>
+</tr>
+<tr>
+<td><code>exo_is_present()</code></td>
+<td>1 when the Runtime runs and has an EXO. Quick, no sign-in</td>
+</tr>
+<tr>
+<td><code>exo_is_simulated(c)</code></td>
+<td>1 with exo-sim</td>
+</tr>
+<tr>
+<td><code>exo_last_error()</code>, <code>exo_last_error_code()</code></td>
+<td>the sentence to show, and the code</td>
+</tr>
+<tr>
+<td><code>exo_last_error_fix()</code>, <code>exo_last_error_data()</code></td>
+<td>the fix for you, and more details as JSON</td>
+</tr>
+<tr>
+<td><code>exo_version()</code>, <code>exo_strerror(rc)</code></td>
+<td>the DLL's version, a number in words</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ready">Make sure the player is ready</h2>
+<table class="tbl">
+<thead>
+<tr>
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>exo_ensure_ready(c, NULL, 1, ms, &amp;ready)</code></td>
+<td>signs the player in if needed and checks the EXO. Fills an <code>exo_ready</code></td>
+</tr>
+<tr>
+<td><code>exo_require_sign_in(c, NULL, 0, id, sizeof id)</code></td>
+<td>signs in if needed and gives your id for the player</td>
+</tr>
+<tr>
+<td><code>exo_is_signed_in(c)</code>, <code>exo_account_id(c, id, n)</code></td>
+<td>ask without a server; read the id</td>
+</tr>
+<tr>
+<td><code>exo_sign_in(c, 1, code, n)</code>, <code>exo_sign_out(c)</code></td>
+<td>start the sign-in; sign out</td>
+</tr>
+<tr>
+<td><code>exo_account_status_json(c, buf, n)</code></td>
+<td>the account, as JSON</td>
+</tr>
+<tr>
+<td><code>exo_show_ready_dialog(&amp;ready)</code></td>
+<td>a ready-made message box</td>
+</tr>
+<tr>
+<td><code>exo_open_url(url)</code></td>
+<td>opens a page in the browser</td>
+</tr>
+</tbody>
+</table>
+<p><code>exo_ready</code> has <code>ready</code>, <code>state</code>, <code>message</code>, <code>user_code</code>, <code>verification_uri</code> and <code>actions</code>. An id fits in <code>EXO_ACCOUNT_ID_SIZE</code> bytes.</p>
+<h2 id="drive">Drive</h2>
+<table class="tbl">
+<thead>
+<tr>
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>exo_start(c)</code>, <code>exo_stop(c)</code>, <code>exo_join(c, token)</code></td>
+<td>take the EXO, give it back, join a session</td>
+</tr>
+<tr>
+<td><code>exo_send_controls(c, ids, values, n)</code></td>
+<td>press these controls. Lasts 100 ms: send again to keep holding. Never waits</td>
+</tr>
+<tr>
+<td><code>exo_send_input(c, values, n)</code></td>
+<td>the same for the first n controls</td>
+</tr>
+<tr>
+<td><code>exo_release(c)</code></td>
+<td>let go of everything</td>
+</tr>
+<tr>
+<td><code>exo_send_gcv(c, data, len)</code></td>
+<td>one frame of data for the script, at most <code>EXO_GCV_MAX</code> bytes. <code>NULL</code> = nothing this frame. Never waits</td>
+</tr>
+</tbody>
+</table>
+<h2 id="scripts">Scripts</h2>
+<table class="tbl">
+<thead>
+<tr>
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>exo_install_gpc(c, source, slot)</code></td>
+<td>compile, save in slot 1 to 8, run</td>
+</tr>
+<tr>
+<td><code>exo_install_gpc_ex(c, &amp;options, &amp;json)</code></td>
+<td>the same with a compiled file, a name, or without running it</td>
+</tr>
+<tr>
+<td><code>exo_compile_gpc(c, source, &amp;bytes, &amp;len, &amp;report)</code></td>
+<td>compile only</td>
+</tr>
+<tr>
+<td><code>exo_run_gpc_slot(c, slot)</code></td>
+<td>run the script in a slot. 0 stops it</td>
+</tr>
+</tbody>
+</table>
+<h2 id="feedback">Read the controller</h2>
+<table class="tbl">
+<thead>
+<tr>
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>exo_wait_feedback(c, ms, &amp;fb)</code></td>
+<td>the newest state. <code>EXO_E_TIMEOUT</code> when none came</td>
+</tr>
+<tr>
+<td><code>exo_on_feedback(c, fn, user)</code></td>
+<td>calls <code>fn</code> for each one</td>
+</tr>
+<tr>
+<td><code>exo_subscribe_feedback(c, on)</code></td>
+<td>turns the stream on or off</td>
+</tr>
+</tbody>
+</table>
+<p><code>exo_feedback</code> has <code>actual[42]</code>, <code>val[42]</code>, <code>led[4]</code>, <code>led_rgb[4]</code>, <code>ffb[4]</code>, <code>seq</code> and two times. Set its <code>size</code> first.</p>
+<h2 id="events">Events and everything else</h2>
+<table class="tbl">
+<thead>
+<tr>
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>exo_on_event(c, fn, user)</code></td>
+<td>one function for all events. <code>ev-&gt;name</code>, and <code>ev-&gt;json</code> with the details</td>
+</tr>
+<tr>
+<td><code>exo_status_json(c, buf, n)</code></td>
+<td>the status. Gives the size it needs when <code>buf</code> is too small</td>
+</tr>
+<tr>
+<td><code>exo_call_json(c, op, args, &amp;json)</code>, <code>exo_notify_json(c, op, args)</code></td>
+<td>any other Runtime operation</td>
+</tr>
+<tr>
+<td><code>exo_free(p)</code></td>
+<td>frees text and bytes the DLL gave you. Never use <code>free</code></td>
+</tr>
+<tr>
+<td><code>exo_open_capture</code>, <code>exo_get_frame</code>, <code>exo_close_capture</code></td>
+<td>the standard Runtime answers <code>EXO_E_CAPTURE_UNAVAILABLE</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="hid">Use it like a HID device</h2>
+<p><code>exo_hid.h</code>, in the same DLL. <a href="/pages/developers?view=dev-porting">Porting guide</a></p>
+<table class="tbl">
+<thead>
+<tr>
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>exo_hid_open(app_id, name, &amp;h)</code>, <code>exo_hid_open_ex(&amp;options, &amp;h)</code></td>
+<td>connect, sign in, start</td>
+</tr>
+<tr>
+<td><code>exo_hid_set_payload(h, start, length)</code></td>
+<td>where your data sits in each report</td>
+</tr>
+<tr>
+<td><code>exo_hid_write(h, report, len)</code>, <code>exo_hid_write_none(h)</code></td>
+<td>send your data, or nothing this frame. Never waits</td>
+</tr>
+<tr>
+<td><code>exo_hid_read(h, buf, len, ms)</code></td>
+<td><a href="/pages/developers?view=dev-porting#layout">the 64-byte report</a>. <code>EXO_E_TIMEOUT</code> when none came</td>
+</tr>
+<tr>
+<td><code>exo_hid_read_feedback(h, &amp;fb, ms)</code></td>
+<td>the full record, 384 bytes, exact values</td>
+</tr>
+<tr>
+<td><code>exo_hid_read_event(h)</code></td>
+<td>an event for <code>WaitForMultipleObjects</code>. Do not reset or close it</td>
+</tr>
+<tr>
+<td><code>exo_hid_install_gpc(h, source, slot)</code>, <code>exo_hid_flush(h)</code></td>
+<td>install a script; drop waiting reports</td>
+</tr>
+<tr>
+<td><code>exo_hid_reopen(h)</code></td>
+<td>connect again on the same handle</td>
+</tr>
+<tr>
+<td><code>exo_hid_cancel(h)</code>, <code>exo_hid_close(h)</code></td>
+<td>wake every waiting read; then close</td>
+</tr>
+<tr>
+<td><code>exo_hid_client(h)</code>, <code>exo_hid_on_event(h, fn, user)</code></td>
+<td>the client for all other calls; events</td>
+</tr>
+</tbody>
+</table>
+<p><code>exo_hid_compat.h</code> adds <code>exo_hid_compat_is_exo(h)</code>, <code>exo_hid_compat_handle(h)</code> and <code>exo_hid_compat_present()</code>. <a href="/pages/developers?view=dev-porting#compat">One header</a></p>
+<p>Coming from t2py: <code>exo_t2.h</code> has <code>exo_t2_init</code>, <code>exo_t2_new</code>, <code>exo_t2_connect</code>, <code>exo_t2_sendgvc</code>, <code>exo_t2_disconnect</code>, <code>exo_t2_free</code>, <code>exo_t2_shutdown</code>, <code>exo_t2_is_connected</code>, <code>exo_t2_pack</code> and <code>exo_t2_getdisc</code>.</p>
+<h2 id="threads">Threads and memory</h2>
 <ul>
-  <li>Every call returns <code>EXO_OK</code> (0) or a negative <code>EXO_E_*</code> code (table at the end). <code>exo_last_error()</code> is the message to show; it is per thread and valid until your next <code>exo_*</code> call on that thread.</li>
-  <li><b>Memory.</b> Strings the DLL hands you through a <code>char **</code> are yours: release them with <code>exo_free</code>, never <code>free()</code> (the DLL may use another C runtime). <code>exo_frame.pixels</code> is valid until the next <code>exo_get_frame</code> on that client or <code>exo_close</code>. An <code>exo_event</code>'s strings are valid during the callback only.</li>
-  <li><b>Threads.</b> Every call is thread-safe; one client may be used from many threads at once. Each client has two background threads: a reader, and an event thread that runs your callback one event at a time (you may call any <code>exo_*</code> from it). Do not call <code>exo_close</code> while another thread is inside a call on the same client.</li>
-  <li>Events: <code>status</code>, <code>subscription</code>, <code>account</code> (<code>waiting</code> carries the sign-in code), <code>session.ended</code>, <code>link.connected</code>, <code>link.disconnected</code>, <code>seat.requested</code>, <code>core.reply</code>, <code>error</code>, <code>closed</code>.</li>
-  <li>Values: <code>float</code>, standard GPC numbering and units (<code>EXO_BUTTON_1</code> .. <code>EXO_PADDLE_4</code>, <code>EXO_CONTROLS</code> = 42). <code>EXO_GCV_MAX</code> = 255, <code>EXO_KMG_FRAME</code> = 42.</li>
-  <li>The player's EXO account is required: until the PC has an EXO sign-in, <code>exo_start</code>, <code>exo_join</code>, <code>exo_send_*</code>, <code>exo_run_gpc_slot</code> and <code>exo_core_request</code> answer <code>EXO_E_SIGN_IN_REQUIRED</code>. Call <code>exo_require_sign_in</code> once after connecting (<a href="/pages/developers?view=dev-sign-in#c">Sign-in</a>).</li>
+<li>Every call may come from any thread.</li>
+<li>Your event function runs on the DLL's thread, one event at a time. You may call the SDK from it.</li>
+<li>Error texts belong to the thread that made the call, until its next call.</li>
+<li>Texts in an event and in a frame are borrowed. Copy what you keep.</li>
+<li>Set <code>size = sizeof</code> in every struct that has a <code>size</code> field.</li>
 </ul>
-<h2 id="exoh">exo.h</h2>
-<p class="count">44 functions, read from <code>exo.h</code>.</p>
-<div class="scroll"><table class="tbl api"><thead><tr><th>Function</th><th>Signature</th><th>What it does</th></tr></thead><tbody><tr><td><code>exo_version</code></td><td><code>const char * exo_version(void)</code></td><td>The DLL's version text, e.g. "1.0.0rc4" (static).</td></tr><tr><td><code>exo_strerror</code></td><td><code>const char * exo_strerror(int result)</code></td><td>A short English name for a result code (static).</td></tr><tr><td><code>exo_last_error</code></td><td><code>const char * exo_last_error(void)</code></td><td>The message of the last error on this thread: show it as it is.</td></tr><tr><td><code>exo_last_error_code</code></td><td><code>const char * exo_last_error_code(void)</code></td><td>The Runtime's code for the last error ("aux_busy", "link_down"...), "" when the error was local.</td></tr><tr><td><code>exo_last_error_data</code></td><td><code>const char * exo_last_error_data(void)</code></td><td>The last error's data as JSON ("{}" when none), e.g. {"owner": "My Tool"} for aux_busy.</td></tr><tr><td><code>exo_free</code></td><td><code>void exo_free(void *p)</code></td><td>Releases a string the DLL handed you through a char ** out-parameter. Never use free(). NULL is fine.</td></tr><tr><td><code>exo_connect</code></td><td><code>int exo_connect(const char *app_id, const char *app_name, const char *app_version, exo_client **out)</code></td><td>Connects to the EXO Runtime on this PC (port: $EXO_RUNTIME_PORT, else runtime.json, else 47821). app_id: 1-64 of [A-Za-z0-9._-].</td></tr><tr><td><code>exo_connect_ex</code></td><td><code>int exo_connect_ex(const exo_options *opt, exo_client **out)</code></td><td>The same, with exo_options: host (127.0.0.1, ::1 or localhost only), port, per-call timeout. Set size = sizeof(exo_options).</td></tr><tr><td><code>exo_close</code></td><td><code>void exo_close(exo_client *c)</code></td><td>Closes the connection, stops the client's threads and frees it. Your session ends with neutral input. NULL is fine.</td></tr><tr><td><code>exo_on_event</code></td><td><code>int exo_on_event(exo_client *c, exo_event_fn fn, void *user)</code></td><td>Sets the event callback (one per client; NULL removes it). It runs on the client's own event thread.</td></tr><tr><td><code>exo_start</code></td><td><code>int exo_start(exo_client *c)</code></td><td>Takes the EXO's PC input (one app at a time; aux_busy names the holder).</td></tr><tr><td><code>exo_join</code></td><td><code>int exo_join(exo_client *c, const char *join_token)</code></td><td>A helper of the owning app joins its session with the owner's join token.</td></tr><tr><td><code>exo_stop</code></td><td><code>int exo_stop(exo_client *c)</code></td><td>Ends the session (owner) or leaves it (member). Output goes neutral.</td></tr><tr><td><code>exo_send_input</code></td><td><code>int exo_send_input(exo_client *c, const float *values, size_t count)</code></td><td>Sends values[0..count-1] (count &lt;= 42), standard GPC numbering and units. Fire-and-forget.</td></tr><tr><td><code>exo_send_controls</code></td><td><code>int exo_send_controls(exo_client *c, const int *ids, const float *values, size_t count)</code></td><td>Sends only the controls named: ids[i] gets values[i]. Fire-and-forget.</td></tr><tr><td><code>exo_release</code></td><td><code>int exo_release(exo_client *c)</code></td><td>Everything neutral.</td></tr><tr><td><code>exo_send_gcv</code></td><td><code>int exo_send_gcv(exo_client *c, const uint8_t *data, size_t len)</code></td><td>One frame of GCV data for the GPC script, len &lt;= 255; data NULL = nothing this frame. Fire-and-forget.</td></tr><tr><td><code>exo_send_kmg</code></td><td><code>int exo_send_kmg(exo_client *c, const uint8_t *frame, size_t len)</code></td><td>The PC's keyboard and mouse: one ZSI version-2 frame of exactly 42 bytes. Fire-and-forget.</td></tr><tr><td><code>exo_open_capture</code></td><td><code>int exo_open_capture(exo_client *c, int device, int width, int height, int fps)</code></td><td>Asks the Runtime to open a capture device (OpenCV device index, size, fps). Needs a Runtime built with capture (see Capture &amp; CV).</td></tr><tr><td><code>exo_get_frame</code></td><td><code>int exo_get_frame(exo_client *c, uint32_t timeout_ms, exo_frame *out)</code></td><td>The next frame newer than the last one returned (BGR, borrowed until the next call); EXO_E_TIMEOUT if none came.</td></tr><tr><td><code>exo_close_capture</code></td><td><code>int exo_close_capture(exo_client *c)</code></td><td>Closes the Runtime's capture.</td></tr><tr><td><code>exo_run_gpc_slot</code></td><td><code>int exo_run_gpc_slot(exo_client *c, int slot)</code></td><td>Runs the GPC script installed in slot 1..8 of the active config; 0 = stop. Needs a session.</td></tr><tr><td><code>exo_status_json</code></td><td><code>int exo_status_json(exo_client *c, char *buf, size_t buflen)</code></td><td>Writes the status JSON into buf. Returns EXO_OK, or the bytes needed (&gt; 0) when buf is too small.</td></tr><tr><td><code>exo_is_simulated</code></td><td><code>int exo_is_simulated(exo_client *c)</code></td><td>1 when the EXO Runtime is in developer mode with exo-sim, a simulated EXO (Test without an EXO), 0 on a real EXO.</td></tr><tr><td><code>exo_call_json</code></td><td><code>int exo_call_json(exo_client *c, const char *op, const char *args_json, char **result_json)</code></td><td>Calls any Runtime API operation (e.g. "account.id", "seat.request"); *result_json gets the result (release with exo_free).</td></tr><tr><td><code>exo_notify_json</code></td><td><code>int exo_notify_json(exo_client *c, const char *op, const char *args_json)</code></td><td>Sends any Runtime API notification (no reply).</td></tr><tr><td><code>exo_core_request</code></td><td><code>int exo_core_request(exo_client *c, const char *method, const char *path, const char *body_json, uint32_t timeout_ms, char **reply_json)</code></td><td>A request to the EXO's own API, passed through; waits for the answer {"s":..,"b":..} (release with exo_free).</td></tr><tr><td><code>exo_ensure_ready</code></td><td><code>int exo_ensure_ready(exo_client *c, const char *app_id, int interactive, uint32_t timeout_ms, exo_ready *out)</code></td><td>Is everything ready to drive the EXO? Fills exo_ready (state, message to show, actions). Signs the player in when this PC has no EXO sign-in yet (interactive), then checks the EXO.</td></tr><tr><td><code>exo_account_status_json</code></td><td><code>int exo_account_status_json(exo_client *c, char *buf, size_t buflen)</code></td><td>The account and ready state as JSON (asks no server).</td></tr><tr><td><code>exo_sign_in</code></td><td><code>int exo_sign_in(exo_client *c, int open_browser, char *user_code, size_t len)</code></td><td>Starts the browser sign-in (the Runtime opens it); writes the code to show into user_code ("" when already signed in).</td></tr><tr><td><code>exo_sign_out</code></td><td><code>int exo_sign_out(exo_client *c)</code></td><td>Signs the player out of the EXO account on this PC (every EXO program).</td></tr><tr><td><code>exo_check_subscription</code></td><td><code>int exo_check_subscription(exo_client *c)</code></td><td>Reserved: re-checks the account. PC programs are free today, so there is nothing to subscribe to.</td></tr><tr><td><code>exo_is_signed_in</code></td><td><code>int exo_is_signed_in(exo_client *c)</code></td><td>1 when this PC has an EXO sign-in, 0 when not, negative on an error. Asks no server.</td></tr><tr><td><code>exo_account_id</code></td><td><code>int exo_account_id(exo_client *c, char *buf, size_t buflen)</code></td><td>Your id for the signed-in player ("exo1_" + 32 characters) into buf (EXO_ACCOUNT_ID_SIZE bytes). EXO_E_SIGN_IN_REQUIRED when signed out.</td></tr><tr><td><code>exo_require_sign_in</code></td><td><code>int exo_require_sign_in(exo_client *c, const char *app_id, uint32_t timeout_ms, char *account_id, size_t buflen)</code></td><td>The EXO account is required: signed in, it writes your account id at once; not, the Runtime opens the sign-in page and this waits up to timeout_ms (0 = 15 minutes). EXO_E_SIGN_IN_CANCELLED / EXO_E_SIGN_IN_FAILED say why not.</td></tr><tr><td><code>exo_is_present</code></td><td><code>int exo_is_present(void)</code></td><td>1 = the EXO Runtime runs on this PC AND an EXO is connected. Fast, never asks the player to sign in, starts no session, changes nothing: if (exo_is_present()) the EXO path, else your existing device code.</td></tr><tr><td><code>exo_open_url</code></td><td><code>int exo_open_url(const char *url)</code></td><td>Opens an http(s) URL in the default browser (anything else is refused).</td></tr><tr><td><code>exo_show_ready_dialog</code></td><td><code>int exo_show_ready_dialog(const exo_ready *r)</code></td><td>Optional: the standard Windows message box for a not-ready exo_ready. Blocks until the player answers.</td></tr><tr><td><code>exo_install_gpc</code></td><td><code>int exo_install_gpc(exo_client *c, const char *source, int slot)</code></td><td>Compiles a GPC source (GPC2 dialect is fine) with EXO's own compiler and installs it into slot 1..8 of the active config, then runs it. Other slots are kept. Needs a session. Bytecode compiled for other devices is never accepted.</td></tr><tr><td><code>exo_install_gpc_ex</code></td><td><code>int exo_install_gpc_ex(exo_client *c, const exo_gpc_install *opt, char **result_json)</code></td><td>The same with exo_gpc_install: source OR compiled (EXO compiled GPC from exo_compile_gpc), slot, name, no_run, dialect, timeout. *result_json: slot, config, running, storage (release with exo_free).</td></tr><tr><td><code>exo_compile_gpc</code></td><td><code>int exo_compile_gpc(exo_client *c, const char *source, uint8_t **compiled, size_t *compiled_len, char **report_json)</code></td><td>GPC source -&gt; EXO compiled GPC (our own format; ship it instead of your source). *compiled is yours to exo_free. EXO_E_COMPILE_ERROR with line and column in exo_last_error_data(). Needs no EXO.</td></tr><tr><td><code>exo_on_feedback</code></td><td><code>int exo_on_feedback(exo_client *c, exo_feedback_fn fn, void *user)</code></td><td>Sets the feedback callback (NULL removes it): the controller's state as the EXO sees it (actual[42], val[42], LEDs, rumble), one per CV frame the EXO receives. Subscribes on first use.</td></tr><tr><td><code>exo_wait_feedback</code></td><td><code>int exo_wait_feedback(exo_client *c, uint32_t timeout_ms, exo_feedback *out)</code></td><td>The newest feedback newer than the last one returned; waits up to timeout_ms (EXO_E_TIMEOUT when none came). The ReadFile loop of a raw-HID reader thread becomes a loop on this.</td></tr><tr><td><code>exo_subscribe_feedback</code></td><td><code>int exo_subscribe_feedback(exo_client *c, int on)</code></td><td>on = 0 stops the feedback stream; exo_on_feedback / exo_wait_feedback start it again.</td></tr></tbody></table></div>
-<h2 id="exo_t2h">exo_t2.h (t2py-compatible calls)</h2>
-<p class="count">10 functions, read from <code>exo_t2.h</code>.</p>
-<div class="scroll"><table class="tbl api"><thead><tr><th>Function</th><th>Signature</th><th>What it does</th></tr></thead><tbody><tr><td><code>exo_t2_init</code></td><td><code>int exo_t2_init(const char *app_id, const char *app_name, int interactive, exo_ready *out)</code></td><td>Connects to the Runtime and checks readiness (as exo_ensure_ready). app_id NULL = "t2py.&lt;your exe name&gt;".</td></tr><tr><td><code>exo_t2_shutdown</code></td><td><code>void exo_t2_shutdown(void)</code></td><td>Ends the session (neutral input) and closes the Runtime connection. The process exit does the same.</td></tr><tr><td><code>exo_t2_new</code></td><td><code>exo_t2 * exo_t2_new(void)</code></td><td>A new t2py-style object (NULL only when out of memory).</td></tr><tr><td><code>exo_t2_free</code></td><td><code>void exo_t2_free(exo_t2 *t)</code></td><td>Disconnects and frees it. NULL is fine.</td></tr><tr><td><code>exo_t2_connect</code></td><td><code>int exo_t2_connect(exo_t2 *t)</code></td><td>1 = connected (takes the EXO session; runs exo_t2_init if you did not). 0 = not: exo_last_error() says why.</td></tr><tr><td><code>exo_t2_disconnect</code></td><td><code>void exo_t2_disconnect(exo_t2 *t)</code></td><td>Disconnects; the session ends when the last connected object disconnects.</td></tr><tr><td><code>exo_t2_is_connected</code></td><td><code>int exo_t2_is_connected(const exo_t2 *t)</code></td><td>1 while connected.</td></tr><tr><td><code>exo_t2_sendgvc</code></td><td><code>int exo_t2_sendgvc(exo_t2 *t, const double *values, size_t count, double sleep_time)</code></td><td>Sends up to 12 values as one GCV frame (16.16, big-endian), then pauses sleep_time seconds (t2py's default 0.02). 1 = sent.</td></tr><tr><td><code>exo_t2_pack</code></td><td><code>int exo_t2_pack(const double *values, size_t count, uint8_t *out)</code></td><td>t2py's encoding into 48 bytes. 0 = ok, -1 = a value is NaN or infinite.</td></tr><tr><td><code>exo_t2_getdisc</code></td><td><code>int exo_t2_getdisc(char *path, size_t pathlen)</code></td><td>1 when the Runtime is running and has the EXO (path gets "exo://runtime"); never takes the session.</td></tr></tbody></table></div>
-<h2 id="exo_hidh">exo_hid.h (HID-style adapter)</h2>
-<p class="count">15 functions, read from <code>exo_hid.h</code>.</p>
-<div class="scroll"><table class="tbl api"><thead><tr><th>Function</th><th>Signature</th><th>What it does</th></tr></thead><tbody><tr><td><code>exo_hid_open</code></td><td><code>int exo_hid_open(const char *app_id, const char *app_name, exo_hid **out)</code></td><td>Connects, requires the player's EXO sign-in (the browser once per PC; waits up to 15 minutes) and starts your session. Replaces SetupDi* + CreateFileW.</td></tr><tr><td><code>exo_hid_open_ex</code></td><td><code>int exo_hid_open_ex(const exo_hid_options *opt, exo_hid **out)</code></td><td>The same with a port, timeouts and the payload window (exo_hid_options; set size).</td></tr><tr><td><code>exo_hid_set_payload</code></td><td><code>int exo_hid_set_payload(exo_hid *h, size_t offset, size_t length)</code></td><td>Where your CV bytes sit in each report: [offset, offset + length), length 0 = to the end, at most 255 bytes. Default offset 1 (after the report ID).</td></tr><tr><td><code>exo_hid_write</code></td><td><code>int exo_hid_write(exo_hid *h, const void *report, size_t len)</code></td><td>Sends the payload window of your existing report as one GCV frame. Never blocks. Returns the bytes sent. Replaces WriteFile.</td></tr><tr><td><code>exo_hid_write_none</code></td><td><code>int exo_hid_write_none(exo_hid *h)</code></td><td>"No CV data this frame" (gcv_ready() goes false).</td></tr><tr><td><code>exo_hid_read</code></td><td><code>int exo_hid_read(exo_hid *h, void *buf, size_t len, uint32_t timeout_ms)</code></td><td>The next feedback, oldest first, as the 64-byte EXO feedback report (cut to len); returns the bytes. timeout_ms 0 = do not wait, INFINITE = wait. Replaces ReadFile.</td></tr><tr><td><code>exo_hid_read_feedback</code></td><td><code>int exo_hid_read_feedback(exo_hid *h, exo_hid_feedback *out, uint32_t timeout_ms)</code></td><td>The same next feedback as the full exo_hid_feedback record (384 bytes: actual and val as exact fix32, LEDs, rumble, times, lost).</td></tr><tr><td><code>exo_hid_read_event</code></td><td><code>void * exo_hid_read_event(exo_hid *h)</code></td><td>A Win32 event HANDLE (as void *) signalled while a report waits, and when the connection closed: for WaitForSingleObject / WaitForMultipleObjects. Never reset or close it.</td></tr><tr><td><code>exo_hid_flush</code></td><td><code>int exo_hid_flush(exo_hid *h)</code></td><td>Drops the queued reports (HidD_FlushQueue's job).</td></tr><tr><td><code>exo_hid_install_gpc</code></td><td><code>int exo_hid_install_gpc(exo_hid *h, const char *source, int slot)</code></td><td>Installs your receiver's .gpc source into slot 1..8 and runs it. Bytecode compiled for other devices is not accepted.</td></tr><tr><td><code>exo_hid_on_event</code></td><td><code>int exo_hid_on_event(exo_hid *h, exo_event_fn fn, void *user)</code></td><td>The client's events ("error", "closed"...); use it instead of exo_on_event on exo_hid_client(h).</td></tr><tr><td><code>exo_hid_client</code></td><td><code>exo_client * exo_hid_client(exo_hid *h)</code></td><td>The adapter's exo_client for every other exo.h call. Do not close it; fetch it again after a reopen.</td></tr><tr><td><code>exo_hid_reopen</code></td><td><code>int exo_hid_reopen(exo_hid *h)</code></td><td>The EXO Runtime restarted (calls answer EXO_E_CLOSED): connects again in place, same handle, event and window. EXO_OK at once when the connection is open; EXO_E_RUNTIME_NOT_RUNNING while it is not back.</td></tr><tr><td><code>exo_hid_cancel</code></td><td><code>int exo_hid_cancel(exo_hid *h)</code></td><td>Wakes every blocked read (EXO_E_CLOSED); reads and writes answer EXO_E_CLOSED from now on. For shutting your threads down.</td></tr><tr><td><code>exo_hid_close</code></td><td><code>void exo_hid_close(exo_hid *h)</code></td><td>Cancels, waits for calls still running, neutral input, closes, frees. NULL is fine.</td></tr></tbody></table></div>
-<h2 id="errors">Error codes</h2><p>Every call returns <code>EXO_OK</code> (0) or one of these. After an error, <code>exo_last_error()</code> is the message to show, <code>exo_last_error_code()</code> the Runtime's code and <code>exo_last_error_data()</code> its data as JSON. <code>exo_strerror(rc)</code> names any code.</p>
-<div class="scroll"><table class="tbl api"><thead><tr><th>Result</th><th>Value</th><th>Runtime code</th><th>Note</th></tr></thead><tbody><tr><td><code>EXO_OK</code></td><td>0</td><td></td><td></td></tr><tr><td><code>EXO_E_NOT_IMPLEMENTED</code></td><td>-1</td><td><code>not_implemented</code></td><td></td></tr><tr><td><code>EXO_E_RUNTIME_NOT_RUNNING</code></td><td>-2</td><td><code>runtime_not_running (local)</code></td><td></td></tr><tr><td><code>EXO_E_BAD_REQUEST</code></td><td>-3</td><td><code>bad_request</code></td><td></td></tr><tr><td><code>EXO_E_API_MISMATCH</code></td><td>-4</td><td><code>api_mismatch</code></td><td></td></tr><tr><td><code>EXO_E_AUX_BUSY</code></td><td>-5</td><td><code>aux_busy</code></td><td></td></tr><tr><td><code>EXO_E_NO_SESSION</code></td><td>-6</td><td><code>no_session</code></td><td></td></tr><tr><td><code>EXO_E_LINK_UNAVAILABLE</code></td><td>-7</td><td><code>link_unavailable</code></td><td></td></tr><tr><td><code>EXO_E_SUBSCRIPTION_REQUIRED</code></td><td>-8</td><td><code>subscription_required</code></td><td></td></tr><tr><td><code>EXO_E_CAPTURE_UNAVAILABLE</code></td><td>-9</td><td><code>capture_unavailable</code></td><td></td></tr><tr><td><code>EXO_E_TIMEOUT</code></td><td>-10</td><td><code>timeout (local)</code></td><td></td></tr><tr><td><code>EXO_E_CLOSED</code></td><td>-11</td><td><code>closed (local)</code></td><td></td></tr><tr><td><code>EXO_E_SIGN_IN_REQUIRED</code></td><td>-12</td><td><code>sign_in_required</code></td><td>sign_in_required: this PC has no EXO sign-in yet</td></tr><tr><td><code>EXO_E_NOT_ALLOWED</code></td><td>-13</td><td><code>not_allowed</code></td><td></td></tr><tr><td><code>EXO_E_LINK_DOWN</code></td><td>-14</td><td><code>link_down</code></td><td></td></tr><tr><td><code>EXO_E_LINK_TIMEOUT</code></td><td>-15</td><td><code>link_timeout</code></td><td></td></tr><tr><td><code>EXO_E_CORE_ERROR</code></td><td>-16</td><td><code>core_error</code></td><td></td></tr><tr><td><code>EXO_E_CORE_BUSY</code></td><td>-17</td><td><code>core_busy</code></td><td></td></tr><tr><td><code>EXO_E_BUFFER_TOO_SMALL</code></td><td>-18</td><td></td><td></td></tr><tr><td><code>EXO_E_UNKNOWN_OP</code></td><td>-19</td><td><code>unknown_op</code></td><td>this Runtime does not know the op (older Runtime)</td></tr><tr><td><code>EXO_E_PROTOCOL</code></td><td>-20</td><td></td><td>the Runtime sent something malformed</td></tr><tr><td><code>EXO_E_NOT_LOOPBACK</code></td><td>-21</td><td></td><td>only 127.0.0.1 / ::1 / localhost may be used</td></tr><tr><td><code>EXO_E_OUT_OF_MEMORY</code></td><td>-22</td><td></td><td></td></tr><tr><td><code>EXO_E_SIGN_IN_FAILED</code></td><td>-23</td><td><code>sign_in_failed (local)</code></td><td>the sign-in could not start (no server, offline)</td></tr><tr><td><code>EXO_E_SIGN_IN_CANCELLED</code></td><td>-24</td><td><code>sign_in_cancelled / sign_in_expired / sign_in_timeout (local)</code></td><td>the player did not finish signing in; exo_last_error_code(): sign_in_cancelled, sign_in_expired or sign_in_timeout</td></tr><tr><td><code>EXO_E_ACCOUNT_ID_UNAVAILABLE</code></td><td>-25</td><td><code>offline / account_id_unavailable / not_configured</code></td><td>signed in, but the account id could not be read yet; code: offline, account_id_unavailable or not_configured</td></tr><tr><td><code>EXO_E_COMPILE_ERROR</code></td><td>-26</td><td><code>compile_error</code></td><td>the GPC source does not compile with EXO's compiler; exo_last_error_data(): {"line","col","message","dialect"}</td></tr><tr><td><code>EXO_E_UNSUPPORTED_FORMAT</code></td><td>-27</td><td><code>unsupported_format</code></td><td>compiled input that is not EXO compiled GPC (e.g. bytecode compiled for other devices): install the .gpc source instead</td></tr><tr><td><code>EXO_E_COMPILER_UNAVAILABLE</code></td><td>-28</td><td><code>compiler_unavailable</code></td><td>this EXO Runtime has no GPC compiler (update the Runtime)</td></tr><tr><td><code>EXO_E_INTERNAL</code></td><td>-99</td><td><code>internal</code></td><td></td></tr></tbody></table></div>
-<nav class="prevnext" aria-label="Previous and next page"><a class="pn prev" href="/pages/developers?view=dev-api-python"><small>Previous</small>API: Python</a><a class="pn next" href="/pages/developers?view=dev-api-cpp"><small>Next</small>API: C++</a></nav></main></div>{% endraw %}
+<p><strong>Other languages.</strong> Rust, Go, Delphi or AutoHotkey can load <code>exo.dll</code> with their usual way to call C. The calls are <code>__cdecl</code>, and no struct is passed by value. We have not tested those languages.</p>
+<nav class="prevnext" aria-label="Previous and next page"><a class="pn prev" href="/pages/developers?view=dev-api-js"><small>Previous</small>JavaScript</a><a class="pn next" href="/pages/developers?view=dev-api-cpp"><small>Next</small>C++</a></nav></div></div>{% endraw %}

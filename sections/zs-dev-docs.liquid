@@ -1,115 +1,117 @@
-{% comment %}Developer docs (built from ZS CORE/developer-page by build.py). One section, one snippet per docs page.
-Pages link to each other with ?view=<template>, so they work on any host page (e.g. /pages/developers).{% endcomment %}
+{% comment %}Developer pages. BUILT by docs/developer-src/build.py: edit the files there, not this one or snippets/zs-dd-*.
+Pages link to each other with ?view=<template>, so they need no page record of their own.
+Release switch: the theme setting studio_released (theme settings, EXO Studio).{% endcomment %}
 {{ 'zs-dev-docs.css' | asset_url | stylesheet_tag }}
 <div class="zsdd" data-doc="{{ section.settings.doc }}">
+{% unless settings.studio_released %}<p class="zsdd-soonbar"><b>Available with EXO Studio on January 22, 2027.</b> The programs and SDK files named here come out that day. Everything can be read now.</p>{% endunless %}
 {% case section.settings.doc %}
 {% when 'home' %}{% render 'zs-dd-home' %}
-{% when 'add-exo' %}{% render 'zs-dd-add-exo' %}
-{% when 'why-exo' %}{% render 'zs-dd-why-exo' %}
 {% when 'quickstart' %}{% render 'zs-dd-quickstart' %}
 {% when 'tutorial' %}{% render 'zs-dd-tutorial' %}
-{% when 'porting' %}{% render 'zs-dd-porting' %}
+{% when 'test-without-exo' %}{% render 'zs-dd-test-without-exo' %}
 {% when 'sign-in' %}{% render 'zs-dd-sign-in' %}
 {% when 'capture-cv' %}{% render 'zs-dd-capture-cv' %}
+{% when 'add-exo' %}{% render 'zs-dd-add-exo' %}
+{% when 'porting' %}{% render 'zs-dd-porting' %}
+{% when 'testing' %}{% render 'zs-dd-testing' %}
+{% when 'packaging' %}{% render 'zs-dd-packaging' %}
 {% when 'api-python' %}{% render 'zs-dd-api-python' %}
+{% when 'api-js' %}{% render 'zs-dd-api-js' %}
 {% when 'api-c' %}{% render 'zs-dd-api-c' %}
 {% when 'api-cpp' %}{% render 'zs-dd-api-cpp' %}
-{% when 'api-js' %}{% render 'zs-dd-api-js' %}
+{% when 'api-csharp' %}{% render 'zs-dd-api-csharp' %}
 {% when 'api-gpc-gcv' %}{% render 'zs-dd-api-gpc-gcv' %}
-{% when 'packaging' %}{% render 'zs-dd-packaging' %}
-{% when 'testing' %}{% render 'zs-dd-testing' %}
-{% when 'test-without-exo' %}{% render 'zs-dd-test-without-exo' %}
 {% when 'downloads' %}{% render 'zs-dd-downloads' %}
 {% when 'support' %}{% render 'zs-dd-support' %}
 {% endcase %}
-<footer class="zsdd-foot"><div class="wrap wide"><p id="zsdd-fn">*Based on our testing. Not affiliated with or endorsed by ConsoleTuner.</p><p>Developer downloads are available at launch. PC programs are free today: the EXO needs no subscription.</p></div></footer>
+<footer class="zsdd-foot"><div class="wrap wide"><p id="zsdd-fn">*Based on our testing. Not affiliated with or endorsed by ConsoleTuner.</p><p>Pictures and output show an example set-up.</p></div></footer>
 </div>
 <script src="{{ 'zs-dev-docs.js' | asset_url }}" defer></script>
 {% schema %}
 {
-  "name": "Developer docs",
+  "name": "Developer pages",
   "tag": "section",
   "class": "zsdd-section",
   "settings": [
     {
       "type": "select",
       "id": "doc",
-      "label": "Docs page",
+      "label": "Page",
+      "default": "home",
       "options": [
         {
           "value": "home",
           "label": "Overview"
         },
         {
-          "value": "add-exo",
-          "label": "Add EXO in 5 minutes"
-        },
-        {
-          "value": "why-exo",
-          "label": "Why support the EXO"
-        },
-        {
           "value": "quickstart",
-          "label": "Quick start"
+          "label": "Your first program"
         },
         {
           "value": "tutorial",
-          "label": "Tutorial"
-        },
-        {
-          "value": "porting",
-          "label": "Porting your scripts"
-        },
-        {
-          "value": "sign-in",
-          "label": "Sign-in & accounts"
-        },
-        {
-          "value": "capture-cv",
-          "label": "Capture & CV pipeline"
-        },
-        {
-          "value": "api-python",
-          "label": "API: Python"
-        },
-        {
-          "value": "api-c",
-          "label": "API: C"
-        },
-        {
-          "value": "api-cpp",
-          "label": "API: C++"
-        },
-        {
-          "value": "api-js",
-          "label": "API: JavaScript"
-        },
-        {
-          "value": "api-gpc-gcv",
-          "label": "API: GPC & GCV"
-        },
-        {
-          "value": "packaging",
-          "label": "Packaging & distribution"
-        },
-        {
-          "value": "testing",
-          "label": "Testing & troubleshooting"
+          "label": "A complete program"
         },
         {
           "value": "test-without-exo",
-          "label": "Simulator: test without an EXO"
+          "label": "Test without an EXO"
+        },
+        {
+          "value": "sign-in",
+          "label": "Player sign-in"
+        },
+        {
+          "value": "capture-cv",
+          "label": "Scripts and computer vision"
+        },
+        {
+          "value": "add-exo",
+          "label": "Add EXO to your program"
+        },
+        {
+          "value": "porting",
+          "label": "Porting guide"
+        },
+        {
+          "value": "testing",
+          "label": "Errors and reconnecting"
+        },
+        {
+          "value": "packaging",
+          "label": "Packaging and publishing"
+        },
+        {
+          "value": "api-python",
+          "label": "Python"
+        },
+        {
+          "value": "api-js",
+          "label": "JavaScript"
+        },
+        {
+          "value": "api-c",
+          "label": "C"
+        },
+        {
+          "value": "api-cpp",
+          "label": "C++"
+        },
+        {
+          "value": "api-csharp",
+          "label": "C#"
+        },
+        {
+          "value": "api-gpc-gcv",
+          "label": "GPC and GCV"
         },
         {
           "value": "downloads",
-          "label": "Downloads & versions"
+          "label": "Downloads"
         },
         {
           "value": "support",
-          "label": "Support & apply"
+          "label": "Support"
         }
-      ],
-      "default": "home"
+      ]
     }
   ]
 }

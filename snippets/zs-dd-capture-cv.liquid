@@ -1,169 +1,212 @@
-{% raw %}<div class="wrap wide doc"><aside><details class="sidenav" open><summary>Developer docs</summary><nav aria-label="Developer docs"><ul><li><a href="/pages/developers">Overview</a></li><li><a href="/pages/developers?view=dev-add-exo">Add EXO in 5 minutes</a></li><li><a href="/pages/developers?view=dev-why-exo">Why support the EXO</a></li><li><a href="/pages/developers?view=dev-quickstart">Quick start</a></li><li><a href="/pages/developer-tutorial">Tutorial</a></li><li><a href="/pages/developers?view=dev-porting">Porting your scripts</a></li><li><a href="/pages/developers?view=dev-sign-in">Sign-in &amp; accounts</a></li><li><a href="/pages/developers?view=dev-capture-cv" aria-current="page">Capture &amp; CV pipeline</a></li><li><a href="/pages/developers?view=dev-api-python">API: Python</a></li><li><a href="/pages/developers?view=dev-api-c">API: C</a></li><li><a href="/pages/developers?view=dev-api-cpp">API: C++</a></li><li><a href="/pages/developers?view=dev-api-js">API: JavaScript</a></li><li><a href="/pages/developers?view=dev-api-gpc-gcv">API: GPC &amp; GCV</a></li><li><a href="/pages/developers?view=dev-packaging">Packaging &amp; distribution</a></li><li><a href="/pages/developers?view=dev-testing">Testing &amp; troubleshooting</a></li><li><a href="/pages/developers?view=dev-test-without-exo">Simulator: test without an EXO</a></li><li><a href="/pages/developers?view=dev-downloads">Downloads &amp; versions</a></li><li><a href="/pages/developers?view=dev-support">Support &amp; apply</a></li><li><a href="/pages/trusted-developers">Trusted Developers</a></li></ul></nav></details></aside><main id="top" class="prose"><p class="crumb"><a href="/pages/developers">Developers</a> / Docs</p><h1>Capture and the CV pipeline</h1><p class="lead">The pipeline is the one you already know from GCV: <b>frames in, your vision code, up to 255 bytes a frame out to your GPC script</b>, which reads them with <code>gcv_ready()</code> and <code>gcv_read()</code>. On the EXO the bytes travel through the EXO Runtime to the device; the GPC script on the EXO does not change.</p>
-<pre>capture (your code)  ->  your CV (Python, C or C++)  ->  send_gcv (&lt;= 255 bytes)  ->  EXO Runtime  ->  EXO  ->  your .gpc: gcv_ready() / gcv_read()</pre>
+{% raw %}<div class="wrap wide doc"><aside><details class="sidenav" open><summary>Developer pages</summary><nav aria-label="Developer pages"><ul class="top"><li><b>Start here</b><ul><li><a href="/pages/developers">Overview</a></li><li><a href="/pages/developers?view=dev-quickstart">Your first program</a></li><li><a href="/pages/developer-tutorial">A complete program</a></li><li><a href="/pages/developers?view=dev-test-without-exo">Test without an EXO</a></li><li><a href="/pages/developers?view=dev-sign-in">Player sign-in</a></li></ul></li><li><b>Build</b><ul><li><a href="/pages/developers?view=dev-capture-cv" aria-current="page">Scripts and computer vision</a></li><li><a href="/pages/developers?view=dev-add-exo">Add EXO to your program</a></li><li><a href="/pages/developers?view=dev-porting">Porting guide</a></li><li><a href="/pages/developers?view=dev-testing">Errors and reconnecting</a></li><li><a href="/pages/developers?view=dev-packaging">Packaging and publishing</a></li></ul></li><li><b>Reference</b><ul><li><a href="/pages/developers?view=dev-api-python">Python</a></li><li><a href="/pages/developers?view=dev-api-js">JavaScript</a></li><li><a href="/pages/developers?view=dev-api-c">C</a></li><li><a href="/pages/developers?view=dev-api-cpp">C++</a></li><li><a href="/pages/developers?view=dev-api-csharp">C#</a></li><li><a href="/pages/developers?view=dev-api-gpc-gcv">GPC and GCV</a></li></ul></li><li><b>More</b><ul><li><a href="/pages/developers?view=dev-downloads">Downloads</a></li><li><a href="/pages/developers?view=dev-support">Support</a></li><li><a href="/pages/trusted-developers">Trusted Developers</a></li></ul></li></ul></nav></details></aside><div id="top" class="prose"><p class="crumb"><a href="/pages/developers">Developers</a></p><h1>Scripts and computer vision</h1><p class="lead">A GPC script runs on the EXO and moves the controls. A vision program runs on the PC and looks at the picture. Use a script alone, or both together.</p><nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#gpc">A script on its own</a></li><li><a href="#pair">A pair: vision and script</a></li><li><a href="#rules">Six rules for a pair that runs everywhere</a></li><li><a href="#app">The same pair in your own app</a></li><li><a href="#frames">Pictures</a></li><li><a href="#sending">Sending data</a></li><li><a href="#install">Install the script from your program</a></li><li><a href="#debug">Find out what your script does</a></li><li><a href="#measured">What was measured</a></li></ul></nav><figure class="zsdd-dia"><ol class="flow"><li><b>Picture</b><span>your capture code</span></li><li class="you"><b>Your vision code</b><span>finds the target</span></li><li><b>Up to 255 bytes</b><span>send_gcv, each frame</span></li><li class="hot"><b>Script on the EXO</b><span>gcv_ready, gcv_read</span></li><li><b>Console</b><span>set_val</span></li></ol><figcaption>The vision half sends up to 255 bytes a frame. The script half reads them.</figcaption></figure>
+<h2 id="gpc">A script on its own</h2>
+<p><code>main</code> runs every millisecond, on the EXO, with or without a PC. This one presses Cross / A quickly while the player holds it.</p>
+<pre tabindex="0" role="region" aria-label="Code: gpc" data-copy>main {
+    <span class="k">if</span> (get_actual(BUTTON_16)) {            <span class="c">// the player holds Cross / A</span>
+        combo_run(Rapid);
+    } <span class="k">else</span> {
+        combo_stop(Rapid);
+    }
+}
 
-<h2 id="pipeline">A complete pipeline</h2>
-<p>The same program three ways. Python reuses your unchanged <code>GCVWorker</code>; C and C++ need <b>no Python at all</b> in your program or your installer.</p>
-<div class="tabs" data-tabs><div class="tablist" role="tablist" aria-label="Language"><button type="button" role="tab" id="tab-cv-python" aria-controls="panel-cv-python" aria-selected="true" tabindex="0">Python</button><button type="button" role="tab" id="tab-cv-c" aria-controls="panel-cv-c" aria-selected="false" tabindex="-1">C</button><button type="button" role="tab" id="tab-cv-cpp" aria-controls="panel-cv-cpp" aria-selected="false" tabindex="-1">C++</button></div><div class="tabpanel" role="tabpanel" id="panel-cv-python" aria-labelledby="tab-cv-python" tabindex="0"><pre data-file="cv_python.py"><span class="k">import</span> time
+combo Rapid {
+    set_val(BUTTON_16, 100.0);
+    wait(40);
+    set_val(BUTTON_16, 0.0);
+    wait(40);
+}</pre>
+<ul>
+<li><code>get_actual</code> is what the player does. <code>set_val</code> is what the console gets.</li>
+<li>Each config has eight slots for scripts. Put yours in one from EXO Studio, the EXO app, or <a href="#install">your own program</a>.</li>
+<li>Scripts written for other GPC2 hardware mostly run as they are. Studio's badge tells you, line by line, what would not run on both.</li>
+</ul>
+<p>New to GPC? Studio's tutorials start from nothing: <a href="/pages/exo-studio?view=studio-tutorials">Write your first script</a>. The words of the language are on <a href="/pages/developers?view=dev-api-gpc-gcv">GPC and GCV</a>.</p>
 
-<span class="k">import</span> cv2                      <span class="c"># your own capture, as you use it today</span>
+<h2 id="pair">A pair: vision and script</h2>
+<p>Two files with the same name in one folder. EXO Studio opens the <code>.py</code> and finds the <code>.gpc</code> by itself.</p>
+<div class="tabs" data-tabs><div class="tablist" role="tablist" aria-label="Language"><button type="button" role="tab" id="tab-pair-red_finderpypc" aria-controls="panel-pair-red_finderpypc" aria-selected="true" tabindex="0">red_finder.py (PC)</button><button type="button" role="tab" id="tab-pair-red_findergpcexo" aria-controls="panel-pair-red_findergpcexo" aria-selected="false" tabindex="-1">red_finder.gpc (EXO)</button></div><div class="tabpanel" role="tabpanel" id="panel-pair-red_finderpypc" aria-labelledby="tab-pair-red_finderpypc"><p class="codename">red_finder.py</p><pre tabindex="0" role="region" aria-label="Code: red_finder.py" data-copy data-file="red_finder.py"><span class="k">import</span> cv2
+
+<span class="k">try</span>:
+    <span class="k">import</span> exo                  <span class="c"># EXO Studio's extras: optional</span>
+<span class="k">except</span> ImportError:
+    exo = <span class="k">None</span>                  <span class="c"># other GCV programs: carry on without them</span>
+
+
+<span class="k">def</span> fix32(v):
+    <span class="k">return</span> int(v * 65536).to_bytes(4, <span class="s">"</span><span class="s">big</span><span class="s">"</span>, signed=<span class="k">True</span>)
+
+
+<span class="k">class</span> GCVWorker:
+    <span class="k">def</span> __init__(self, width, height):
+        self.w, self.h = width, height
+
+    <span class="k">def</span> __del__(self):
+        <span class="k">pass</span>
+
+    <span class="k">def</span> process(self, frame):
+        hsv = cv2.cvtColor(frame, cv2.COLOR_BGR2HSV)
+        mask = cv2.inRange(hsv, (0, 150, 150), (8, 255, 255))
+        m = cv2.moments(mask, <span class="k">True</span>)
+        <span class="k">if</span> m[<span class="s">"</span><span class="s">m00</span><span class="s">"</span>] &lt; 50:
+            <span class="k">return</span> frame, <span class="k">None</span>                              <span class="c"># nothing this frame</span>
+        x, y = m[<span class="s">"</span><span class="s">m10</span><span class="s">"</span>] / m[<span class="s">"</span><span class="s">m00</span><span class="s">"</span>], m[<span class="s">"</span><span class="s">m01</span><span class="s">"</span>] / m[<span class="s">"</span><span class="s">m00</span><span class="s">"</span>]
+        <span class="k">if</span> exo:
+            exo.watch(<span class="s">"</span><span class="s">target x</span><span class="s">"</span>, round(x))                 <span class="c"># shown in EXO Studio</span>
+        cv2.circle(frame, (int(x), int(y)), 12, (0, 255, 0), 2)
+        dx = (x - self.w / 2) * 200 / self.w                <span class="c"># -100..100</span>
+        dy = (y - self.h / 2) * 200 / self.h
+        <span class="k">return</span> frame, bytearray(fix32(dx) + fix32(dy) + bytes([1]))</pre>
+</div><div class="tabpanel" role="tabpanel" id="panel-pair-red_findergpcexo" aria-labelledby="tab-pair-red_findergpcexo" hidden><p class="codename">red_finder.gpc</p><pre tabindex="0" role="region" aria-label="Code: red_finder.gpc" data-copy data-file="red_finder.gpc"><span class="c">// The partner of red_finder.py: nine bytes a frame.</span>
+fix32 off_x;
+fix32 off_y;
+uint8 found;
+
+main {
+    <span class="k">if</span> (gcv_ready()) {
+        gcv_read(0, &amp;off_x);            <span class="c">// 4 bytes, because off_x is a fix32</span>
+        gcv_read(4, &amp;off_y);
+        gcv_read(8, &amp;found);            <span class="c">// 1 byte</span>
+    }
+    <span class="k">if</span> (found &amp;&amp; get_actual(BUTTON_8)) {        <span class="c">// while L2 / LT is held</span>
+        set_val(STICK_1_X, clamp(get_actual(STICK_1_X) + off_x * 0.3, -100.0, 100.0));
+        set_val(STICK_1_Y, clamp(get_actual(STICK_1_Y) + off_y * 0.3, -100.0, 100.0));
+    }
+}</pre>
+</div></div>
+<h3>Run it in EXO Studio</h3>
+<ol>
+<li>Open <strong>Vision</strong> and choose a picture: your capture device, a video file or a practice source.</li>
+<li>Open <code>red_finder.py</code>. Studio finds the script beside it.</li>
+<li>Press <strong>Send and run</strong>.</li>
+<li>Turn on <strong>Advanced</strong> and look at <strong>Data and timing</strong>: every byte you send, read the way the script reads it.</li>
+</ol>
+<p>No EXO? In the Device panel choose <strong>Use the simulator</strong>.</p>
+<figure class="zsdd-fig"><img src="{% endraw %}{{ 'zs-studio-vision-adv.webp' | asset_url }}{% raw %}" width="1280" height="720" alt="EXO Studio&#x27;s Vision page before anything runs: the picture in the middle, the script and its partner beside it, and the data sent to the EXO below." loading="lazy"><figcaption>Vision with Advanced on. The script, its partner and the data they share sit beside the picture.</figcaption></figure>
+<h3>Or start from a template</h3>
+<p><strong>File, New from a template</strong> writes a working pair under your own name: find a colour, read a bar, find a picture, or watch a spot.</p>
+<h2 id="rules">Six rules for a pair that runs everywhere</h2>
+<ol>
+<li><strong>Python 3.8.</strong> That is what GCV programs use.</li>
+<li><strong>OpenCV 4.2 and NumPy.</strong> Name anything else at the top of your script.</li>
+<li><strong>The worker's shape.</strong> <code>class GCVWorker</code> with <code>__init__(self, width, height)</code>, <code>__del__(self)</code> and <code>process(self, frame)</code>, which returns the frame and the data.</li>
+<li><strong>Biggest byte first.</strong> <code>value.to_bytes(2, &quot;big&quot;, signed=True)</code>. A <code>fix32</code> is <code>int(value * 65536)</code> in four bytes.</li>
+<li><strong>GPC2 for the script</strong>, with <code>gcv_ready()</code> and <code>gcv_read()</code>.</li>
+<li><strong>EXO extras are optional.</strong> <code>import exo</code> inside <code>try</code>, and <code>if exo:</code> before you use it.</li>
+</ol>
+<p>EXO Studio checks these. The badge under the script's name says it runs on both, or lists the lines to change.</p>
+<h2 id="app">The same pair in your own app</h2>
+<p><code>run_gcv</code> runs the worker unchanged. Your program brings the pictures.</p>
+<p class="codename">run_pair.py</p><pre tabindex="0" role="region" aria-label="Code: run_pair.py" data-copy data-file="run_pair.py"><span class="k">import</span> sys
+<span class="k">import</span> time
+<span class="k">import</span> cv2
 <span class="k">import</span> exo
-<span class="k">from</span> exo <span class="k">import</span> signin
-<span class="k">from</span> my_script <span class="k">import</span> GCVWorker  <span class="c"># the unchanged GCV-style worker</span>
+<span class="k">from</span> red_finder <span class="k">import</span> GCVWorker            <span class="c"># the worker, unchanged</span>
 
-APP_ID = <span class="s">"com.you.product"</span>
+APP_ID = <span class="s">"</span><span class="s">com.example.redfinder</span><span class="s">"</span>
 
 
-<span class="k">def</span> my_frames(device=0):
-    <span class="s">""</span><span class="s">"(frame, capture time in ns) pairs, as run_gcv expects."</span><span class="s">""</span>
-    cam = cv2.VideoCapture(device)
+<span class="k">def</span> camera(source):
+    <span class="s">"""(frame, capture time in ns) pairs: what run_gcv takes."""</span>
+    cam = cv2.VideoCapture(source)
     <span class="k">while</span> <span class="k">True</span>:
         ok, frame = cam.read()
-        <span class="k">if</span> <span class="k">not</span> ok:
+        <span class="k">if</span> not ok:
             <span class="k">return</span>
         <span class="k">yield</span> frame, time.perf_counter_ns()
 
 
-signin.require_sign_in(APP_ID, <span class="s">"Product"</span>)            <span class="c"># required</span>
-r = exo.ensure_ready(app_id=APP_ID, app_name=<span class="s">"Product"</span>)
-<span class="k">if</span> r:
-    stats = exo.run_gcv(GCVWorker, app_id=APP_ID, frames=my_frames())
-    <span class="k">print</span>(stats.summary())
+source = sys.argv[1] <span class="k">if</span> len(sys.argv) &gt; 1 <span class="k">else</span> 0      <span class="c"># a video file, or capture device 0</span>
+c = exo.connect(APP_ID, app_name=<span class="s">"</span><span class="s">Red finder</span><span class="s">"</span>)
+ready = exo.ensure_ready(c)
+<span class="k">if</span> ready:
+    c.start()
+    c.install_gpc(open(<span class="s">"</span><span class="s">red_finder.gpc</span><span class="s">"</span>).read(), 1)
+    stats = exo.run_gcv(GCVWorker, client=c, frames=camera(source))
+    print(stats.summary())
+    c.stop()
 <span class="k">else</span>:
-    <span class="k">print</span>(r.message)</pre></div><div class="tabpanel" role="tabpanel" id="panel-cv-c" aria-labelledby="tab-cv-c" tabindex="0" hidden><pre data-file="cv_c.c"><span class="k">#include</span> <span class="s">&lt;stdint.h&gt;</span>
-<span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
-<span class="k">#include</span> <span class="s">"exo.h"</span>
-
-<span class="c">/* Yours: grab a frame with the capture code you use today, and your own
- * vision code. Return 1 when you found something. */</span>
-<span class="k">int</span> my_grab_frame(<span class="k">uint8_t</span> **bgr, <span class="k">int</span> *w, <span class="k">int</span> *h);
-<span class="k">int</span> my_find_target(<span class="k">const</span> <span class="k">uint8_t</span> *bgr, <span class="k">int</span> w, <span class="k">int</span> h, <span class="k">int</span> *dx, <span class="k">int</span> *dy);
-
-<span class="c">/* gcv_read() reads big-endian: put each value in that order. */</span>
-<span class="k">static</span> <span class="k">void</span> put_i16(<span class="k">uint8_t</span> *p, <span class="k">int</span> v)
-{
-    p[0] = (<span class="k">uint8_t</span>)((v &gt;&gt; 8) &amp; 0xFF);
-    p[1] = (<span class="k">uint8_t</span>)(v &amp; 0xFF);
-}
-
-<span class="k">int</span> main(<span class="k">void</span>)
-{
-    exo_client *c;
-    <span class="k">char</span> account_id[EXO_ACCOUNT_ID_SIZE];
-    exo_ready r = { 0 };
-    r.size = <span class="k">sizeof</span> r;
-
-    <span class="k">if</span> (exo_connect(<span class="s">"com.you.product"</span>, <span class="s">"Product"</span>, <span class="s">"1.0"</span>, &amp;c) != EXO_OK) {
-        puts(exo_last_error());
-        <span class="k">return</span> 1;
-    }
-    <span class="k">if</span> (exo_require_sign_in(c, <span class="k">NULL</span>, 0, account_id, <span class="k">sizeof</span> account_id) != EXO_OK
-        || exo_ensure_ready(c, <span class="k">NULL</span>, 1, 900000, &amp;r) != EXO_OK
-        || exo_start(c) != EXO_OK) {
-        puts(r.message[0] ? r.message : exo_last_error());
-        exo_close(c);
-        <span class="k">return</span> 1;
-    }
-    exo_run_gpc_slot(c, 1);              <span class="c">/* your unchanged .gpc, slot 1 */</span>
-    <span class="k">for</span> (;;) {
-        <span class="k">uint8_t</span> *bgr, data[5];
-        <span class="k">int</span> w, h, dx, dy;
-        <span class="k">if</span> (!my_grab_frame(&amp;bgr, &amp;w, &amp;h)) <span class="k">break</span>;
-        <span class="k">if</span> (my_find_target(bgr, w, h, &amp;dx, &amp;dy)) {
-            data[0] = 1;                 <span class="c">/* gcv_read(0) : found   */</span>
-            put_i16(data + 1, dx);       <span class="c">/* gcv_read(1, &amp;int16)   */</span>
-            put_i16(data + 3, dy);       <span class="c">/* gcv_read(3, &amp;int16)   */</span>
-            exo_send_gcv(c, data, <span class="k">sizeof</span> data);
-        } <span class="k">else</span> {
-            exo_send_gcv(c, <span class="k">NULL</span>, 0);    <span class="c">/* nothing this frame    */</span>
-        }
-    }
-    exo_release(c);
-    exo_stop(c);
-    exo_close(c);
-    <span class="k">return</span> 0;
-}</pre></div><div class="tabpanel" role="tabpanel" id="panel-cv-cpp" aria-labelledby="tab-cv-cpp" tabindex="0" hidden><pre data-file="cv_cpp.cpp"><span class="k">#include</span> <span class="s">&lt;cstdint&gt;</span>
-<span class="k">#include</span> <span class="s">&lt;cstdio&gt;</span>
-<span class="k">#include</span> &lt;<span class="k">optional</span>&gt;
-<span class="k">#include</span> &lt;<span class="k">vector</span>&gt;
-<span class="k">#include</span> <span class="s">"exo.hpp"</span>
-
-<span class="c">// Yours: your capture (what you use today) and your own C++ vision.</span>
-<span class="k">struct</span> MyFrame { <span class="k">std</span>::<span class="k">vector</span>&lt;uint8_t&gt; bgr; <span class="k">int</span> w = 0, h = 0; };
-<span class="k">std</span>::<span class="k">optional</span>&lt;MyFrame&gt; my_grab_frame();
-<span class="c">// up to 255 bytes, big-endian, as your GPC script's gcv_read() expects;</span>
-<span class="c">// std::nullopt = nothing this frame</span>
-<span class="k">std</span>::<span class="k">optional</span>&lt;<span class="k">std</span>::<span class="k">vector</span>&lt;uint8_t&gt;&gt; my_find_target(<span class="k">const</span> MyFrame&amp; f);
-
-<span class="k">int</span> main()
-{
-    <span class="k">try</span> {
-        exo::Client c(<span class="s">"com.you.product"</span>, <span class="s">"Product"</span>, <span class="s">"1.0"</span>);
-        <span class="k">std</span>::<span class="k">string</span> id = c.require_sign_in();     <span class="c">// EXO account: required</span>
-        <span class="k">if</span> (<span class="k">auto</span> r = c.ensure_ready(); !r) {
-            <span class="k">std</span>::printf(<span class="s">"%s\n"</span>, r.message.c_str());
-            <span class="k">return</span> 1;
-        }
-        c.start();
-        c.run_gpc_slot(1);                        <span class="c">// your unchanged .gpc</span>
-        <span class="k">while</span> (<span class="k">auto</span> f = my_grab_frame())
-            c.send_gcv(my_find_target(*f));       <span class="c">// gcv_ready() / gcv_read()</span>
-        c.release();
-        c.stop();
-    } <span class="k">catch</span> (<span class="k">const</span> exo::ExoError&amp; e) {
-        <span class="k">std</span>::printf(<span class="s">"%s\n"</span>, e.what());
-        <span class="k">return</span> 1;
-    }
-    <span class="k">return</span> 0;
-}</pre></div></div>
-<p>The GPC partner the C and C++ samples talk to (it compiles as a GPC2 script and has no portability notes under <code>exo-gpc --check --report</code>, so the same file runs on both devices):</p>
-<pre data-file="partner.gpc"><span class="c">// The GPC partner of the C / C++ example: 5 bytes a frame.</span>
-<span class="c">// Byte 0 = found, bytes 1-2 = dx, bytes 3-4 = dy (big-endian int16).</span>
-<span class="k">int</span> found;
-<span class="k">int16</span> dx, dy;
-
-<span class="k">main</span> {
-    <span class="k">if</span> (gcv_ready()) {
-        found = gcv_read(0);
-        gcv_read(1, &amp;dx);
-        gcv_read(3, &amp;dy);
-    }
-    <span class="k">if</span> (found &amp;&amp; get_actual(BUTTON_8)) {      <span class="c">// L2 / LT held</span>
-        set_val(STICK_1_X, clamp(get_actual(STICK_1_X) + (<span class="k">fix32</span>)dx / 20.0, -100.0, 100.0));
-        set_val(STICK_1_Y, clamp(get_actual(STICK_1_Y) + (<span class="k">fix32</span>)dy / 20.0, -100.0, 100.0));
-    }
-}</pre>
-
-<h2 id="frames">Frames</h2>
-<div class="callout warn"><b class="t">Capture is your program's job today</b><p>The SDK has capture calls (<code>open_capture</code> / <code>get_frame</code>), but they ask the EXO Runtime to open the capture device, and the standard EXO Runtime is built without capture support. On it, <code>open_capture</code> answers <code>capture_unavailable</code>. Grab frames with the capture code you already use (OpenCV, Media Foundation, DirectShow, a capture card's own SDK) and hand them to your CV, as the samples above do. Python's <code>exo.run_gcv</code> takes your frames through <code>frames=</code>.</p></div>
-<p>When a Runtime does have capture, frames come in this format:</p>
-<div class="scroll"><table class="tbl">
-<thead><tr><th>Field</th><th>Meaning</th></tr></thead>
-<tbody>
-<tr><td>pixels</td><td>8-bit <b>BGR</b> rows (the OpenCV order), <code>width</code> x <code>height</code> x <code>channels</code> bytes. C: borrowed until your next <code>exo_get_frame</code> or <code>exo_close</code>. C++: your own copy (<code>std::vector</code>). Python: a NumPy array (bytes without NumPy).</td></tr>
-<tr><td>seq</td><td>the frame's number; <code>get_frame</code> returns the next frame newer than the last one returned (newest wins, nothing queues)</td></tr>
-<tr><td>t_ns / t_capture_ns</td><td>capture time on the QueryPerformanceCounter clock, in ns (Python's <code>perf_counter_ns</code>)</td></tr>
-<tr><td>device, width, height, fps</td><td>what you ask <code>open_capture</code> for (defaults 0, 1920, 1080, 60). The device is an OpenCV device index.</td></tr>
-</tbody></table></div>
-<p>Python and C read frames from shared memory with one copy; JavaScript gets them over the socket (<code>getFrame</code>).</p>
-
-<h2 id="send">Sending data to the GPC script</h2>
+    print(ready.message)
+c.close()</pre>
+<p>It prints what it did:</p>
+<pre class="out" tabindex="0" role="region" aria-label="What it prints">{'frames': 240, 'sent': 240, 'truncated': 0, 'period_ms_median': 16.7, ...}</pre>
+<p>Does your program already own the capture card? Use <code>frames=exo.no_capture(fps=60)</code>. The worker is then called at that pace with a blank frame, and takes its answer from your own code.</p>
+<p>C, C++, C# and JavaScript have no worker. Call your vision code and send the bytes: <a href="/pages/developer-tutorial#languages">the loop in each language</a>.</p>
+<h2 id="frames">Pictures</h2>
+<p>Your program gets its own pictures, with the capture code you use today: OpenCV, Media Foundation, DirectShow or your card's own SDK.</p>
+<div class="callout "><p>The SDK also has <code>open_capture</code> and <code>get_frame</code>, which ask the Runtime to open the card. The standard Runtime is built without capture and answers <code>capture_unavailable</code>, so use your own.</p></div>
+<h2 id="sending">Sending data</h2>
 <ul>
-  <li><b>Up to 255 bytes a frame</b> (<code>EXO_GCV_MAX</code>). Longer data is cut to 255.</li>
-  <li><b>Big-endian</b>, as <code>gcv_read</code> expects: 1, 2 or 4 bytes by the type of the variable you read into; a <code>fix32</code> is 16.16 (<code>int(v * 65536)</code>, 4 bytes).</li>
-  <li><b>Nothing this frame</b>: C <code>exo_send_gcv(c, NULL, 0)</code>, C++ <code>send_gcv(std::nullopt)</code>, Python <code>None</code> from <code>process()</code> or <code>send_gcv(None)</code>, JS <code>sendGcv(null)</code>. <code>gcv_ready()</code> stays false and <code>gcv_read()</code> keeps the last frame, as on other GPC2 hardware.</li>
-  <li><code>gcv_ready()</code> is TRUE only in an iteration where a new frame arrived.</li>
-  <li><code>send_gcv</code> never waits (fire-and-forget). A failure the Runtime finds later (no session, link down) comes back as an <code>error</code> event, at most one a second.</li>
-  <li>The GPC script must be running: install it from your program with <code>install_gpc(source, n)</code> (C <code>exo_install_gpc</code>, JS <code>installGpc</code>), which saves it into slot <i>n</i> and runs it (the same script again writes nothing), or have the player install it once with EXO Studio or the phone app and start it with <code>run_gpc_slot(n)</code>. Rather not ship the source? Compile it at build time with <a href="/pages/developers?view=dev-packaging#exo-gpc"><code>exo-gpc</code></a> and install that output.</li>
-  <li>Or skip the script and send controller values directly: <code>send_input</code> / <code>exo_send_controls</code>, standard GPC numbering and units.</li>
+<li><strong>At most 255 bytes a frame.</strong> Longer data is cut.</li>
+<li><strong>Nothing found?</strong> Send nothing: <code>None</code>, <code>null</code>, or <code>exo_send_gcv(c, NULL, 0)</code>. <code>gcv_ready()</code> stays false and <code>gcv_read()</code> keeps the last frame.</li>
+<li><strong>Stopped sending?</strong> The script still sees the last frame. If it should let go, count the time since <code>gcv_ready()</code> in the script.</li>
+<li><strong>Nothing holds your script back.</strong> What it writes goes out as written. If you want limits, write them.</li>
+<li><strong>No vision needed?</strong> Send controller values with <code>send_input</code>, at least every 100 ms, and skip the script.</li>
 </ul>
-
-<h2 id="measured">What is measured, and what is not</h2>
-<div class="scroll"><table class="tbl">
-<thead><tr><th></th><th>Status</th></tr></thead>
+<h2 id="install">Install the script from your program</h2>
+<p><code>install_gpc(source, 1)</code> compiles it with EXO's own compiler, saves it in slot 1 of the player's active config and runs it. The other slots and the script's saved values stay. Rather not ship the source? <a href="/pages/developers?view=dev-packaging#exo-gpc">Compile it when you build</a>.</p>
+<h2 id="debug">Find out what your script does</h2>
+<p>These calls exist in EXO Studio. Anywhere else, the SDK gives you calls that do nothing.</p>
+<table class="tbl">
+<thead>
+<tr>
+<th>Call</th>
+<th>In Studio</th>
+</tr>
+</thead>
 <tbody>
-<tr><td>EXO Studio route: pixels and <code>gcvdata</code> against a GCV reference host</td><td>measured: 417 / 417 frames identical (19 scripts x 3 frame sets)</td></tr>
-<tr><td>GPC behaviour against real reference hardware</td><td>measured: 174 / 174 reports identical (v4 pending)</td></tr>
-<tr><td>t2py-style <code>sendgvc</code>, PC side (call to the line leaving for the EXO), a desktop PC</td><td>measured: median 0.32 ms at t2py's 20 ms pace, 0.19 ms at a 1 ms pace, 1.1 ms with no sleep (paced to 1 ms)</td></tr>
-<tr><td>End to end: your <code>send_gcv</code> to the console's controller report</td><td><b>not published yet</b>; we will not quote a number until it is measured on hardware</td></tr>
-</tbody></table></div>
-<nav class="prevnext" aria-label="Previous and next page"><a class="pn prev" href="/pages/developers?view=dev-sign-in"><small>Previous</small>Sign-in &amp; accounts</a><a class="pn next" href="/pages/developers?view=dev-api-python"><small>Next</small>API: Python</a></nav></main></div>{% endraw %}
+<tr>
+<td><code>exo.watch(&quot;speed&quot;, v)</code></td>
+<td>shows a value, live</td>
+</tr>
+<tr>
+<td><code>with exo.stage(&quot;find&quot;):</code></td>
+<td>times that part of <code>process()</code></td>
+</tr>
+<tr>
+<td><code>exo.box</code>, <code>exo.point</code>, <code>exo.line</code>, <code>exo.text</code></td>
+<td>draw on the Inspector, never on the frame you return</td>
+</tr>
+<tr>
+<td><code>exo.log(&quot;text&quot;)</code></td>
+<td>a line in Output</td>
+</tr>
+<tr>
+<td><code>exo.setting(&quot;Strength&quot;, 40)</code></td>
+<td>reads the script's own settings screen</td>
+</tr>
+</tbody>
+</table>
+<p>Studio can also record a clip and play it into your script after every edit, one frame at a time. The manual shows how: <a href="/pages/exo-studio?view=studio-manual">EXO Studio manual</a>.</p>
+<h2 id="measured">What was measured</h2>
+<table class="tbl">
+<thead>
+<tr>
+<th>What</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Our self-checking scripts on a real EXO against reference GPC2 hardware</td>
+<td>174 of 174 reports the same (two more were lost on the reference side)</td>
+</tr>
+<tr>
+<td>Pictures and data bytes in Studio against a reference host for GCV scripts</td>
+<td>417 of 417 frames the same</td>
+</tr>
+<tr>
+<td>Published GPC2 functions that compile</td>
+<td>113 of 113</td>
+</tr>
+<tr>
+<td>From your call to the line leaving the PC, at one frame each 20 ms</td>
+<td>about 0.3 ms, middle value, one desktop PC</td>
+</tr>
+<tr>
+<td>From your call to the console</td>
+<td>not published: we will not quote a number until it is measured on hardware</td>
+</tr>
+</tbody>
+</table>
+<p>We measured from outside, with test scripts we wrote. No one else's code was copied or taken apart. Not measured yet: <code>asin</code>, <code>acos</code>, <code>exp</code>, <code>log</code>, and very heavy scripts that need more than a millisecond a pass.</p>
+<nav class="prevnext" aria-label="Previous and next page"><a class="pn prev" href="/pages/developers?view=dev-sign-in"><small>Previous</small>Player sign-in</a><a class="pn next" href="/pages/developers?view=dev-add-exo"><small>Next</small>Add EXO to your program</a></nav></div></div>{% endraw %}
