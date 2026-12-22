@@ -66,31 +66,31 @@
 
     <li class="m3-step" id="start--app">
       <h2>Get the ZeroStick app</h2>
-      <p>Install the free ZeroStick app from the App Store or Google Play. No account needed. Open it.</p>
-      {% render 'zs-man3-shot', id: 'ST-01', ready: ready, screen: 'First launch: Connect to your ZeroStick', show: 'The Connect button, highlighted', kind: 'phone' %}
-    </li>
-
-    <li class="m3-step" id="start--connect">
-      <h2>Tap Connect and pick ZeroStick EXO</h2>
-      <p>Tap <b>Connect</b>. Your phone lists nearby devices: choose <b>ZeroStick EXO</b>. Keep the phone near the EXO. A new phone can pair during the first 2 minutes after the EXO powers on. Not listed? Check Bluetooth is on, stay close, unplug the EXO, plug it back in and try again.</p>
-      {% render 'zs-man3-shot', id: 'ST-02', ready: ready, screen: 'Connecting to your EXO… progress screen', show: 'Progress bar mid-way; no system pairing sheet', kind: 'crop' %}
+      <p>Install the free ZeroStick app from the App Store or Google Play. No account needed. Open it and tap <b>Connect</b> on <b>ZeroStick EXO</b>.</p>
+      {% render 'zs-man3-shot', id: 'ST-01', ready: ready, screen: 'First launch: Select your device', show: 'ZeroStick EXO with its Connect button, highlighted', kind: 'phone' %}
     </li>
 
     <li class="m3-step" id="start--terms">
       <h2>Agree to the terms (first time only)</h2>
-      <p>Tick the box and tap <b>Continue</b>. HOME opens and shows your EXO as connected.</p>
+      <p>Tick the box and tap <b>Continue</b>. A short page says what the EXO is: tap <b>Connect</b> at the bottom.</p>
       {% render 'zs-man3-shot', id: 'ST-03', ready: ready, screen: 'Welcome to ZeroStick EXO: terms ticked', show: 'Tick box and Continue lit; no draft legal dates', kind: 'phone' %}
+    </li>
+
+    <li class="m3-step" id="start--connect">
+      <h2>Let the app find your EXO</h2>
+      <p>Say yes to <b>Bluetooth</b> if your phone asks. If more than one EXO is near, pick the one whose light matches yours. Keep the phone near the EXO. A new phone can pair during the first 2 minutes after the EXO powers on. Not listed? Check Bluetooth is on, stay close, unplug the EXO, plug it back in and try again. When it connects, tap <b>Set up my game</b>.</p>
+      {% render 'zs-man3-shot', id: 'ST-02', ready: ready, screen: 'Connecting to your EXO… progress screen', show: 'Progress bar mid-way; no system pairing sheet', kind: 'crop' %}
     </li>
 
     <li class="m3-step" id="start--game">
       <h2>Make a config: pick your game</h2>
-      <p>Tap <b>⋮</b> at the top right, then <b>Your configs</b>, then <b>New config</b>. Search for your game or pick it from the list.</p>
+      <p>Search for your game or pick it from the list. To make another config later, tap <b>⋮</b> at the top right, then <b>Your configs</b>, then <b>New config</b>.</p>
       {% render 'zs-man3-shot', id: 'ST-04', ready: ready, screen: 'New config, step 1 of 4: pick the game', show: 'Search box and a launch game row (e.g. Call of Duty: Modern Warfare 4) highlighted', kind: 'phone' %}
     </li>
 
     <li class="m3-step" id="start--where">
       <h2>Pick where it plays</h2>
-      <p>Tap <b>PlayStation 5</b>, <b>Xbox</b> or <b>PC</b>. You can change it later in the Device tab.</p>
+      <p>Tap <b>PlayStation 5</b>, <b>Xbox</b> or <b>PC</b>. If the EXO already knows, the app skips this. You can change it later in the Device tab.</p>
       {% render 'zs-man3-shot', id: 'ST-05', ready: ready, screen: 'New config, step 2 of 4: where does it play?', show: 'Only the PS5, Xbox and PC tiles; PS5 auth dongle brand covered', kind: 'crop' %}
     </li>
 

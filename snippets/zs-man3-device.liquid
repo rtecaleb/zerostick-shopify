@@ -15,13 +15,13 @@
     </li>
     <li class="m3-step" id="device--colour">
       <h2>Pick the colour</h2>
-      <p>Tap the arrows beside the colour, and drag <b>Brightness</b>. The EXO logo and your controller's light bar show it.</p>
+      <p>Tap the arrows beside the colour, and set <b>Brightness</b>. The EXO logo and your controller's light bar show it.</p>
       {% render 'zs-man3-shot', id: 'DV-02', ready: ready, screen: 'Device › colour row', show: 'Colour arrows and Brightness slider highlighted', kind: 'strip' %}
     </li>
     <li class="m3-step" id="device--copy">
       <h2>Copy or paste a config</h2>
-      <p><b>Copy</b> copies the whole config as text. <b>Paste</b> makes a new config with "(copy)" added. It never replaces yours, and needs the EXO connected.</p>
-      {% render 'zs-man3-shot', id: 'DV-03', ready: ready, screen: 'Device › after Paste', show: 'The toast saying Scripts were scaled to your in-game settings; the new "(copy)" name', kind: 'crop' %}
+      <p><b>Copy</b> copies the whole config as text. For a code someone sent you, tap <b>Paste</b>, put the code in, then tap <b>Add this config</b>. It becomes a new config and never replaces yours. The EXO must be connected.</p>
+      {% render 'zs-man3-shot', id: 'DV-03', ready: ready, screen: 'Device › Paste a config', show: 'The code, the config it found and Add this config', kind: 'phone' %}
     </li>
     <li class="m3-step" id="device--more">
       <h2>Rename, lights or delete</h2>
@@ -30,13 +30,13 @@
     </li>
     <li class="m3-step" id="device--console">
       <h2>Change the console</h2>
-      <p>Under <b>Connection Method</b>, tap the console row and pick <b>PlayStation 5</b>, <b>Xbox</b> or <b>PC</b>. It saves at once. The console sees the controller unplug and plug back in; the EXO doesn't restart.</p>
-      {% render 'zs-man3-shot', id: 'DV-05', ready: ready, screen: 'Device › Connection Method, just changed', show: 'Console row and the Now playing from … toast; PS5 auth dongle brand covered', kind: 'crop' %}
+      <p>Under <b>Connection method</b>, tap the console row, then use the arrows to pick <b>PlayStation 5</b>, <b>Xbox</b> or <b>PC</b>. It saves at once. The console sees the controller unplug and plug back in; the EXO doesn't restart.</p>
+      {% render 'zs-man3-shot', id: 'DV-05', ready: ready, screen: 'Device › Connection method: PlayStation 5', show: 'The console choice with its arrows; no dongle brand', kind: 'crop' %}
     </li>
     <li class="m3-step" id="device--rate">
-      <h2>Update Rate</h2>
+      <h2>Update rate</h2>
       <p>How often the EXO sends a fresh report to the console: 125, 250, 500 or 1000 Hz. Tap the arrows either side.</p>
-      {% render 'zs-man3-shot', id: 'DV-06', ready: ready, screen: 'Device › Update Rate', show: 'The arrows and the Hz value only (no timing numbers)', kind: 'strip' %}
+      {% render 'zs-man3-shot', id: 'DV-06', ready: ready, screen: 'Device › Update rate', show: 'The arrows and the Hz value only (no timing numbers)', kind: 'strip' %}
     </li>
     <li class="m3-step" id="device--dpi">
       <h2>Mouse DPI</h2>
