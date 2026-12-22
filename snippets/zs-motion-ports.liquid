@@ -16,9 +16,9 @@
   - No JavaScript: you get the photo, both panel maps and the full list.
   - Reduced motion: rows still light up, the model jumps instead of gliding.
 
-  PICTURE SLOTS (swap here when the new renders arrive):
-    the two photos are 3:2 (1600 x 1067). Give replacement files the same
-    shape and change the four names below.
+  PICTURE SLOTS: the two stand-in pictures are the studio renders exo-back and
+    exo-front (site-media, 3:2, assets/zs-media-exo-back/front-800/1600.avif/.webp),
+    drawn by snippets/zs-media-pic.liquid. f_back / f_front below are no longer used.
 
   data-x on each row = how far left or right the port sits on the case, in
   metres, from the final 3D file (same numbers as the hotspot positions).
@@ -32,14 +32,8 @@
 <div class="zm-tour" data-zm-tour data-face="back">
   <div class="zm-tour-stage">
     <div class="x2-stage zm-tour-view" data-x2-model>
-      <img class="x2-stage-poster zm-tour-photo zm-tour-photo--back" src="{{ f_back | append: '-1600.webp' | asset_url }}"
-           srcset="{{ f_back | append: '-800.webp' | asset_url }} 800w, {{ f_back | append: '-1600.webp' | asset_url }} 1600w"
-           sizes="(max-width: 989px) 100vw, 50vw" width="1600" height="1067" loading="lazy" decoding="async"
-           alt="The back of the ZeroStick EXO: CONSOLE, AUX/POWER, AUTH, HDMI IN and HDMI OUT">
-      <img class="x2-stage-poster zm-tour-photo zm-tour-photo--front" src="{{ f_front | append: '-1600.webp' | asset_url }}"
-           srcset="{{ f_front | append: '-800.webp' | asset_url }} 800w, {{ f_front | append: '-1600.webp' | asset_url }} 1600w"
-           sizes="(max-width: 989px) 100vw, 50vw" width="1600" height="1067" loading="lazy" decoding="async"
-           alt="Close-up of the front ports of the ZeroStick EXO">
+      {% render 'zs-media-pic', name: 'exo-back', w: 1600, h: 1067, class: 'x2-stage-poster zm-tour-photo zm-tour-photo--back', sizes: '(max-width: 989px) 100vw, 50vw', alt: 'The back of the ZeroStick EXO: CONSOLE and AUX/POWER USB-C ports, AUTH USB-A port, HDMI IN and HDMI OUT' %}
+      {% render 'zs-media-pic', name: 'exo-front', w: 1600, h: 1067, class: 'x2-stage-poster zm-tour-photo zm-tour-photo--front', sizes: '(max-width: 989px) 100vw, 50vw', alt: 'The front of the ZeroStick EXO: one USB-C port and three USB-A ports' %}
       <model-viewer data-src="{{ f_glb | asset_url }}" data-fallback="{{ f_glb_full | asset_url }}" alt="3D model of the ZeroStick EXO with a marker on every port"
         camera-controls touch-action="pan-y" interaction-prompt="none" disable-pan disable-zoom
         camera-orbit="150deg 66deg auto" field-of-view="15deg" min-field-of-view="8deg" interpolation-decay="90"

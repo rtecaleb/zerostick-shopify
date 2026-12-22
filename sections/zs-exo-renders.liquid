@@ -1,0 +1,28 @@
+{%- comment -%}
+  EXO studio renders strip for the product page. PREVIEW ONLY: used only by
+  templates/product.zs-exo-preorder-renders.json (no product is assigned to that
+  template). The live template product.zs-exo-preorder.json is unchanged.
+  No prices, variants, cart or checkout here: pictures and a caption only.
+  Pictures: snippets/zs-media-pic.liquid, files assets/zs-media-*.avif/.webp.
+{%- endcomment -%}
+{{ 'zs-media.css' | asset_url | stylesheet_tag }}
+<section class="zm-pdp" aria-labelledby="zm-pdp-h-{{ section.id }}">
+  <div class="zm-pdp-wrap">
+    <h2 class="zm-pdp-h" id="zm-pdp-h-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+    <ul class="zm-pdp-grid">
+      <li class="zm-pdp-big"><figure>{% render 'zs-media-pic', name: 'exo-three-quarter', w: 1600, h: 1067, sizes: '(max-width: 749px) 100vw, 60vw', alt: 'The ZeroStick EXO at an angle: black lid with the ZS EXO logo lit blue, white base, front USB ports and side vents' %}</figure></li>
+      <li><figure>{% render 'zs-media-pic', name: 'exo-front', w: 1600, h: 1067, sizes: '(max-width: 749px) 100vw, 30vw', alt: 'The front of the ZeroStick EXO: one USB-C port and three USB-A ports' %}<figcaption>Front: 1 USB-C and 3 USB-A for your controls.</figcaption></figure></li>
+      <li><figure>{% render 'zs-media-pic', name: 'exo-back', w: 1600, h: 1067, sizes: '(max-width: 749px) 100vw, 30vw', alt: 'The back of the ZeroStick EXO: CONSOLE and AUX/POWER USB-C ports, AUTH USB-A port, HDMI IN and HDMI OUT' %}<figcaption>Back: CONSOLE, AUX/POWER, AUTH, HDMI IN, HDMI OUT.</figcaption></figure></li>
+      <li class="zm-pdp-wide"><figure>{% render 'zs-media-pic', name: 'exo-on-desk', w: 1600, h: 900, sizes: '(max-width: 749px) 100vw, 90vw', alt: 'The ZeroStick EXO on a desk mat, with a keyboard, a mouse and a controller plugged into its front ports' %}<figcaption>How it fits in your setup. Ships January 22, 2027.</figcaption></figure></li>
+    </ul>
+    <p class="zm-render-note zm-render-note--c">Product renders. Final product may look slightly different.</p>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "EXO renders (preview)",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "A closer look" }
+  ]
+}
+{% endschema %}

@@ -223,3 +223,29 @@
     update();
   });
 })();
+
+/* ---------- render loop (logo light video, zs-media) ----------
+   Markup: [data-zm-loop] > video (muted loop playsinline, no autoplay, sources in data-src).
+   Files load and play only while the video is on screen; it pauses when it leaves.
+   Reduced motion or no IntersectionObserver: nothing loads, only the poster shows. */
+(function () {
+  var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  var vids = document.querySelectorAll('[data-zm-loop] video');
+  if (!vids.length || !('IntersectionObserver' in window)) return;
+  function stillOnly() { return mq && mq.matches; }
+  function arm(v) {
+    v.querySelectorAll('source[data-src]').forEach(function (s) { s.src = s.getAttribute('data-src'); s.removeAttribute('data-src'); });
+    v.muted = true; v.load();
+  }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      var v = e.target;
+      if (e.isIntersecting && !stillOnly()) {
+        if (v.querySelector('source[data-src]')) arm(v);
+        var p = v.play(); if (p && p.catch) p.catch(function () {});
+      } else if (!v.paused) v.pause();
+    });
+  }, { threshold: 0.25 });
+  vids.forEach(function (v) { io.observe(v); });
+  if (mq && mq.addEventListener) mq.addEventListener('change', function () { if (stillOnly()) vids.forEach(function (v) { v.pause(); }); });
+})();

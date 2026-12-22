@@ -22,6 +22,7 @@
 -%}
 {{ 'zs-home-exo.css' | asset_url | stylesheet_tag }}
 {{ 'zs-refresh.css' | asset_url | stylesheet_tag }}
+{{ 'zs-media.css' | asset_url | stylesheet_tag }}
 {%- comment -%} Motion layer (branch web/motion-1221): the "how it connects" drawing, rise-in, hover and press. See assets/zs-motion.css. {%- endcomment -%}
 {{ 'zs-motion.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'zs-motion.js' | asset_url }}" defer></script>
@@ -29,29 +30,34 @@
 
 <div class="zh">
 
-  {%- comment -%} 1. HERO: the EXO only. Same art and logo light as the live first slide. {%- endcomment -%}
-  <section class="hero-slider zh-hero" aria-label="ZeroStick EXO">
-    <div class="hero-slide hero-slide--exo active">
-      <div class="exo-stage" aria-hidden="true"><span class="exo-glow exo-glow--a"></span><span class="exo-glow exo-glow--b"></span><span class="exo-floor"></span></div>
-      <div class="exo-shot">
-        <picture>
-          <source type="image/webp" sizes="(max-width: 767px) 108vw, 58vw"
-            srcset="{{ 'zs-banner-exo-unlit-640.webp' | asset_url }} 640w, {{ 'zs-banner-exo-unlit-1000.webp' | asset_url }} 1000w, {{ 'zs-banner-exo-unlit-1500.webp' | asset_url }} 1500w">
-          <img src="{{ 'zs-banner-exo-unlit-1000.jpg' | asset_url }}" alt="ZeroStick EXO controller adapter with its logo lit" width="1000" height="515" fetchpriority="high" decoding="async">
-        </picture>
-        <span class="exr" aria-hidden="true"><span class="exr-lt exr-glowl"><span class="exr-flow exr-h0"></span><span class="exr-flow exr-h1"></span><span class="exr-flow exr-h2"></span><span class="exr-flow exr-h3"></span><span class="exr-flow exr-h4"></span><span class="exr-flow exr-h5"></span><span class="exr-flow exr-h6"></span><span class="exr-flow exr-h7"></span></span><span class="exr-lt exr-logo"><span class="exr-flow exr-h0"></span><span class="exr-flow exr-h1"></span><span class="exr-flow exr-h2"></span><span class="exr-flow exr-h3"></span><span class="exr-flow exr-h4"></span><span class="exr-flow exr-h5"></span><span class="exr-flow exr-h6"></span><span class="exr-flow exr-h7"></span></span></span>
+  {%- comment -%} 1. HERO: the EXO only. Studio renders (ZS CORE/swarm-1221/site-media, Blender, rev 3 case CAD).
+       Art direction: phones get the 9:16 render with the words on top; wider screens the 21:9 render with the words
+       on the left. Each <source> carries its own width/height and the CSS gives the box the same shape, so nothing
+       jumps while it loads. Not lazy, fetchpriority high. Styles: assets/zs-media.css. {%- endcomment -%}
+  <section class="zm-hero" aria-label="ZeroStick EXO">
+    <picture class="zm-hero-pic">
+      <source media="(max-width: 767px)" type="image/avif" width="1440" height="2560" sizes="100vw"
+        srcset="{{ 'zs-media-exo-hero-mobile-480.avif' | asset_url }} 480w, {{ 'zs-media-exo-hero-mobile-800.avif' | asset_url }} 800w, {{ 'zs-media-exo-hero-mobile-1200.avif' | asset_url }} 1200w">
+      <source media="(max-width: 767px)" type="image/webp" width="1440" height="2560" sizes="100vw"
+        srcset="{{ 'zs-media-exo-hero-mobile-480.webp' | asset_url }} 480w, {{ 'zs-media-exo-hero-mobile-800.webp' | asset_url }} 800w, {{ 'zs-media-exo-hero-mobile-1200.webp' | asset_url }} 1200w">
+      <source type="image/avif" width="2400" height="1029" sizes="100vw"
+        srcset="{{ 'zs-media-exo-hero-desktop-800.avif' | asset_url }} 800w, {{ 'zs-media-exo-hero-desktop-1600.avif' | asset_url }} 1600w, {{ 'zs-media-exo-hero-desktop-2400.avif' | asset_url }} 2400w">
+      <source type="image/webp" width="2400" height="1029" sizes="100vw"
+        srcset="{{ 'zs-media-exo-hero-desktop-800.webp' | asset_url }} 800w, {{ 'zs-media-exo-hero-desktop-1600.webp' | asset_url }} 1600w, {{ 'zs-media-exo-hero-desktop-2400.webp' | asset_url }} 2400w">
+      <img src="{{ 'zs-media-exo-hero-desktop-1600.webp' | asset_url }}" width="2400" height="1029" fetchpriority="high" decoding="async"
+        alt="The ZeroStick EXO controller adapter on a dark surface, its black lid and ZS EXO logo glowing blue, front USB ports facing you">
+    </picture>
+    <div class="zm-hero-copy"><div class="zm-hero-in">
+      <p class="zm-hero-eyebrow">ZeroStick EXO · Pre-order</p>
+      <h1 class="zm-hero-title">It sees <span>your game.</span></h1>
+      <p class="zm-hero-sub">Built-in AI reads your screen and switches to the right weapon profile the moment you swap guns. Any controller. PS5, Xbox and PC.</p>
+      <div class="zh-ctas">
+        <a href="/products/zerostick-exo" class="zh-btn zh-btn--primary">Pre-order</a>
+        <a href="/pages/zerostick-exo" class="zh-btn">See how it works</a>
       </div>
-      <div class="exo-copy"><div class="exo-copy-in">
-        <p class="exo-eyebrow">ZeroStick EXO · Pre-order</p>
-        <h1 class="exo-title">It sees <span>your game.</span></h1>
-        <p class="exo-sub">Built-in AI reads your screen and switches to the right weapon profile the moment you swap guns. Any controller. PS5, Xbox and PC.</p>
-        <div class="zh-ctas">
-          <a href="/products/zerostick-exo" class="zh-btn zh-btn--primary">Pre-order</a>
-          <a href="/pages/zerostick-exo" class="zh-btn">See how it works</a>
-        </div>
-        <p class="exo-small">Ships January&nbsp;22,&nbsp;2027 · PS5 / PC and Xbox / PC</p>
-      </div></div>
-    </div>
+      <p class="zm-hero-small">Ships January&nbsp;22,&nbsp;2027 · PS5 / PC and Xbox / PC</p>
+      <p class="zm-render-note">Product renders. Final product may look slightly different.</p>
+    </div></div>
   </section>
 
   {%- comment -%} 1b. HOW IT CONNECTS: the home page's one big moment. The drawing completes as you scroll
@@ -91,8 +97,8 @@
     <div class="zh-wrap">
       <p class="zh-eyebrow">Shop</p>
       <h2 class="zh-h2">Pick your upgrade.</h2>
-      {%- comment -%} DSE and Switch 2 card pictures: new renders from ZS CORE/swarm-1221/site-media (manifest.json), copied in as
-           assets/zs-media-NAME-800/1600.webp. To swap a picture, replace those two files (keep the 3:2 shape). {%- endcomment -%}
+      {%- comment -%} DSE, Switch 2 and 8K card pictures: renders from ZS CORE/swarm-1221/site-media (manifest.json), copied in as
+           assets/zs-media-NAME-WIDTH.avif/.webp and drawn by snippets/zs-media-pic.liquid. The 8K card stays the blue board. {%- endcomment -%}
       <ul class="zh-grid">
         <li class="zh-card zh-card--exo" data-zm-reveal style="--i:0">
           <a href="/products/zerostick-exo">
@@ -105,7 +111,7 @@
         </li>
         <li class="zh-card" data-zm-reveal style="--i:1">
           <a href="{{ dsep.url | default: '/collections/all' }}">
-            <span class="zh-card-img"><img src="{{ 'zs-media-dse-modules-800.webp' | asset_url }}" srcset="{{ 'zs-media-dse-modules-800.webp' | asset_url }} 800w, {{ 'zs-media-dse-modules-1600.webp' | asset_url }} 1600w" sizes="(max-width: 599px) 12rem, (max-width: 989px) 46vw, 28rem" alt="ZeroStick Pro replacement stick module for the DualSense Edge, next to its box" width="800" height="533" loading="lazy" decoding="async"></span>
+            <span class="zh-card-img">{% render 'zs-media-pic', name: 'dse-modules', w: 1600, h: 1067, sizes: '(max-width: 599px) 12rem, (max-width: 989px) 46vw, 28rem', alt: 'ZeroStick Pro replacement stick module for the DualSense Edge, next to its box' %}</span>
             <b class="zh-card-t">DSE Modules</b>
             <span class="zh-card-p">Drop-in TMR stick modules for your DualSense Edge. Swap them in minutes. Magnetic sensing, zero drift, calibrated out of the box.</span>
             <span class="zh-btn">View options</span>
@@ -113,7 +119,7 @@
         </li>
         <li class="zh-card" data-zm-reveal style="--i:2">
           <a href="{{ swp.url | default: '/collections/all' }}">
-            <span class="zh-card-img"><img src="{{ 'zs-media-switch2-controllers-800.webp' | asset_url }}" srcset="{{ 'zs-media-switch2-controllers-800.webp' | asset_url }} 800w, {{ 'zs-media-switch2-controllers-1600.webp' | asset_url }} 1600w" sizes="(max-width: 599px) 12rem, (max-width: 989px) 46vw, 28rem" alt="ZeroStick Switch 2 controller pair in grey with blue and coral rails, next to the box" width="800" height="533" loading="lazy" decoding="async"></span>
+            <span class="zh-card-img">{% render 'zs-media-pic', name: 'switch2-controllers', w: 1600, h: 1067, sizes: '(max-width: 599px) 12rem, (max-width: 989px) 46vw, 28rem', alt: 'ZeroStick Switch 2 controller pair in grey with blue and coral rails, next to the box' %}</span>
             <b class="zh-card-t">Nintendo Switch 2</b>
             <span class="zh-card-p">A Joy-Con-style pair for Switch 2 with TMR magnetic sticks and an upgraded D-pad. Backed by our 5 year stick warranty.</span>
             <span class="zh-btn">Shop Nintendo</span>
@@ -121,7 +127,7 @@
         </li>
         <li class="zh-card" data-zm-reveal style="--i:3">
           <a href="/pages/8k-controllers">
-            <span class="zh-card-img zh-card-img--sq"><picture><source type="image/webp" srcset="{{ 'zs-8k-card.webp' | asset_url }}"><img src="{{ 'zs-8k-card.jpg' | asset_url }}" alt="The ZeroStick 8K controller board (render from its design)" width="1200" height="900" loading="lazy"></picture></span>
+            <span class="zh-card-img zm-card-8k">{% render 'zs-media-pic', name: 'zs8k-board', widths: '800,1200', w: 1200, h: 800, sizes: '(max-width: 599px) 12rem, (max-width: 989px) 46vw, 28rem', alt: 'The blue circuit board of the ZeroStick 8K controller, top side, on a dark backdrop' %}</span>
             <span class="zh-badge">Coming soon · PC only</span>
             <b class="zh-card-t">ZeroStick 8K Controller</b>
             <span class="zh-card-p">Native 8,000&nbsp;Hz polling, TMR sticks and remappable back paddles, in a DualSense shell. Built for PC.</span>

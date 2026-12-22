@@ -110,6 +110,7 @@
 {{ 'zs-exo2-landing.css' | asset_url | stylesheet_tag }}
 {{ 'zs-manual3.css' | asset_url | stylesheet_tag }}
 {{ 'zs-refresh.css' | asset_url | stylesheet_tag }}
+{{ 'zs-media.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'zs-exo2.js' | asset_url }}" defer></script>
 <script src="{{ 'zs-exo2-landing.js' | asset_url }}" defer></script>
 {%- comment -%} Motion layer (branch web/motion-1221): port tour, drawings, press states, page transitions. See assets/zs-motion.css. {%- endcomment -%}
@@ -181,6 +182,7 @@
           <h1 class="x2-h1" data-x2l-in style="--d:.08s">Your setup.<br><span class="x2-grad">PS5, Xbox and PC.</span></h1>
           <p class="x2-lede" data-x2l-in style="--d:.16s">Mouse &amp; Keyboard or any controller, on PS5, Xbox and PC. Set up from your phone.</p>
           <p class="x2l-price" data-x2l-in style="--d:.22s"><b>From $149.99</b><i>·</i><span>Pre-order</span><i>·</i><span>Ships January 22, 2027</span></p>
+          <p class="zm-render-note" data-x2l-in style="--d:.24s">Product renders. Final product may look slightly different.</p>
           <div class="x2-btns" data-x2l-in style="--d:.28s">
             <a class="x2-btn x2-btn--primary x2-btn--lg" href="{{ preorder_url }}">Pre-order</a>
             <a class="x2-btn x2-btn--lg" href="#how">How it works</a>
@@ -210,7 +212,9 @@
                 <g class="r2"><circle cx="300" cy="300" r="230" stroke="rgba(94,231,255,.12)"/><circle cx="530" cy="300" r="3" fill="#5ee7ff"/></g>
               </svg>
             </div>
-            {% render 'zs-exo2-visual', view: 'viewer', loading: 'eager' %}
+            {%- comment -%} Main picture: studio render exo-three-quarter (site-media). Was the 3D viewer; the 3D model
+                 still turns in the port tour below. Not lazy: it is the first thing seen. {%- endcomment -%}
+            <div class="zm-exo-main">{% render 'zs-media-pic', name: 'exo-three-quarter', w: 1600, h: 1067, loading: 'eager', sizes: '(max-width: 989px) 100vw, 55vw', alt: 'The ZeroStick EXO at an angle: black lid with the ZS EXO logo lit blue, white base, front USB ports and side vents' %}</div>
           </div>
           <p class="x2l-chip x2l-chip--a" aria-hidden="true"><i></i>PS5 · Xbox · PC</p>
           <p class="x2l-chip x2l-chip--b" aria-hidden="true"><i></i>Set up from your phone</p>
@@ -560,15 +564,30 @@
       <div class="x2-showcase" data-reveal style="margin-top:3.2rem">
         {% render 'zs-exo2-visual', view: 'colours', sizes: '(max-width: 989px) 100vw, 56vw' %}
         <div class="x2-showcase-side">
-          {% render 'zs-exo2-visual', view: 'loop' %}
-          {% render 'zs-exo2-visual', view: 'desk', class: 'x2-photo', sizes: '(max-width: 989px) 100vw, 44vw' %}
+          {%- comment -%} Logo light loop (8 s, no sound). No autoplay attribute and no file until JavaScript sees it on
+               screen (assets/zs-motion.js, "render loop"): plays only while visible, pauses off screen. Reduced motion
+               or no JavaScript: only the poster shows. {%- endcomment -%}
+          <div class="zm-loop" data-zm-loop>
+            <video muted loop playsinline preload="none" width="1280" height="720" disablepictureinpicture
+                   poster="{{ 'zs-media-exo-logo-loop-poster-1280.webp' | asset_url }}"
+                   aria-label="The ZeroStick EXO with its logo light slowly brightening and dimming in blue">
+              <source data-src="{{ 'zs-media-exo-logo-loop.webm' | asset_url }}" type="video/webm">
+              <source data-src="{{ 'zs-media-exo-logo-loop.mp4' | asset_url }}" type="video/mp4">
+            </video>
+          </div>
+          <figure class="zm-fig" aria-labelledby="zm-setup-cap">
+            {% render 'zs-media-pic', name: 'exo-on-desk', w: 1600, h: 900, class: 'x2-photo', sizes: '(max-width: 989px) 100vw, 44vw', alt: 'The ZeroStick EXO on a desk mat, with a keyboard, a mouse and a controller plugged into its front ports' %}
+            <figcaption id="zm-setup-cap"><b>How it fits in your setup.</b> Your keyboard, mouse and controller plug into the front; one cable goes to your console.</figcaption>
+          </figure>
         </div>
       </div>
+      {%- comment -%} Gallery: studio renders from site-media (exo-back-three-quarter, exo-top, exo-logo-macro). {%- endcomment -%}
       <ul class="x2-photos" data-reveal style="margin-top:2.4rem">
-        <li><figure>{% render 'zs-exo2-visual', view: 'back-ports', class: 'x2-photo', sizes: '(max-width: 989px) 100vw, 33vw' %}<figcaption>Back, left to right: CONSOLE, AUX/POWER, AUTH, HDMI IN, HDMI OUT.</figcaption></figure></li>
-        <li><figure>{% render 'zs-exo2-visual', view: 'front-ports', class: 'x2-photo', sizes: '(max-width: 989px) 100vw, 33vw' %}<figcaption>Front: 1 USB-C and 3 USB-A for your controls.</figcaption></figure></li>
-        <li><figure>{% render 'zs-exo2-visual', view: 'underside', class: 'x2-photo', sizes: '(max-width: 989px) 100vw, 33vw' %}<figcaption>Underneath: four rubber feet.</figcaption></figure></li>
+        <li><figure>{% render 'zs-media-pic', name: 'exo-back-three-quarter', w: 1600, h: 1067, class: 'x2-photo', sizes: '(max-width: 989px) 100vw, 33vw', alt: 'The ZeroStick EXO from behind at an angle, showing the labelled back ports and the side vents' %}<figcaption>Back, left to right: CONSOLE, AUX/POWER, AUTH, HDMI IN, HDMI OUT.</figcaption></figure></li>
+        <li><figure>{% render 'zs-media-pic', name: 'exo-top', w: 1600, h: 1067, class: 'x2-photo', sizes: '(max-width: 989px) 100vw, 33vw', alt: 'The top of the ZeroStick EXO: black lid with the ZS EXO logo lit blue' %}<figcaption>On top: the logo lights up in your config's colour.</figcaption></figure></li>
+        <li><figure>{% render 'zs-media-pic', name: 'exo-logo-macro', w: 1600, h: 1067, class: 'x2-photo', sizes: '(max-width: 989px) 100vw, 33vw', alt: 'Close-up of the raised ZS logo on the ZeroStick EXO lid, glowing blue' %}<figcaption>The raised ZS logo, up close.</figcaption></figure></li>
       </ul>
+      <p class="zm-render-note zm-render-note--c">Product renders. Final product may look slightly different.</p>
     </div>
   </section>
 
