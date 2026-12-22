@@ -3,9 +3,12 @@
     "main": {
       "type": "zerostick-exo-v3",
       "settings": {
-        "pictures_ready": "EX-01, EX-02, EX-03, EX-04, EX-05, EX-06, EX-07, EX-08, EX-09"
+        "pictures_ready": "EX-01, EX-02, EX-03, EX-04, EX-05, EX-06, EX-07, EX-08, EX-09",
+        "discord_url": "https://discord.gg/qXTrrMYanb"
       }
     }
   },
-  "order": ["main"]
+  "order": [
+    "main"
+  ]
 }

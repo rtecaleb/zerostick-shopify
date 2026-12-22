@@ -65,6 +65,8 @@
     {% elsif request.page_type == 'page' and page.template_suffix == 'exo-studio' %}
       {%- comment -%} The admin body of the EXO Studio page names other products; never show it {%- endcomment -%}
       <meta name="description" content="EXO Studio is the free ZeroStick PC app for the ZeroStick EXO. Use it to run PC apps made for the EXO, including apps from our Trusted Developers.">
+    {% elsif page.handle == 'privacy-policy' %}
+      <meta name="description" content="What the ZeroStick app and the ZeroStick EXO keep, what goes online, and how to reach us about it.">
     {% elsif page_description %}
       {%- liquid
         assign zs_pd = page_description | downcase

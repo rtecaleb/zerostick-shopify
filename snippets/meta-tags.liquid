@@ -3,6 +3,9 @@
   assign og_url = canonical_url | default: request.origin
   assign og_type = 'website'
   assign og_description = page_description | default: shop.description | default: shop.name
+  if page.handle == 'privacy-policy'
+    assign og_description = 'What the ZeroStick app and the ZeroStick EXO keep, what goes online, and how to reach us about it.'
+  endif
   # Retired EXO manual pages (template page.exo-manual) forward to /pages/exo-manual; don't share their old title/body.
   if request.page_type == 'page' and page.template_suffix == 'exo-manual' and page.handle != 'exo-manual'
     assign og_title = 'ZeroStick EXO manual'

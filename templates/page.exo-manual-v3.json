@@ -3,12 +3,14 @@
     "main": {
       "type": "zs-manual-v3",
       "settings": {
-        "pictures_ready": "",
-        "show_pending": true,
+        "pictures_ready": "none",
+        "show_pending": false,
         "support_email": "caleb@zerostickgaming.com",
         "discord_url": "https://discord.gg/qXTrrMYanb"
       }
     }
   },
-  "order": ["main"]
+  "order": [
+    "main"
+  ]
 }
