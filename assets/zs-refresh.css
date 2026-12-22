@@ -139,3 +139,7 @@
   .zh-rev li{ scroll-snap-align:start; }
   .zh-ctas .zh-btn{ flex:1; }
 }
+
+/* EXO page: dark scroll bar under the app pictures; phones show icons only in the page bar (the words overlapped the round buttons). */
+.zr-rail{ scrollbar-width:thin; scrollbar-color:rgba(255,255,255,.28) transparent; }
+@media (max-width:989px){ .zr .x2-navq span{ position:absolute!important; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; } }
