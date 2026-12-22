@@ -1,0 +1,52 @@
+{%- comment -%} Manual v3, page 8: Scripts (Advanced) (#scripts). 33 ready-made: Movement & access 11, Aim 8, Firing 6, Quality of life 8. {%- endcomment -%}
+<article class="m3-page" id="scripts" data-title="Scripts (Advanced)" data-time="8 min">
+  <header class="m3-head">
+    <p class="m3-crumb">Task · Advanced</p>
+    <h1 class="m3-h1">Scripts</h1>
+    <p class="m3-get">At the end, a button runs a move for you: a ready-made one, or one you built.</p>
+    <p class="m3-meta"><span>8 min</span><span>Advanced</span></p>
+  </header>
+  <nav class="m3-jump" aria-label="Steps on this page" data-m3-jump></nav>
+  <ol class="m3-steps">
+    <li class="m3-step" id="scripts--open">
+      <h2>Open the Advanced Script Maker</h2>
+      <p>On HOME, tap <b>Settings</b> › <b>Advanced</b> › <b>Advanced Script Maker</b>. Your Scripts are listed with on/off switches.</p>
+      {% render 'zs-man3-shot', id: 'SC-01', ready: ready, screen: 'Advanced Script Maker, Scripts tab', show: 'New script, Anti-Recoil Lab, Paste, Record script and the Scripts list', kind: 'phone' %}
+    </li>
+    <li class="m3-step" id="scripts--library">
+      <h2>Pick a ready-made Script</h2>
+      <p>Tap the <b>Ready-made</b> tab: 33 Scripts in Aim, Firing, Quality of life and Movement &amp; access. Tap one.</p>
+      {% render 'zs-man3-shot', id: 'SC-02', ready: ready, screen: 'Ready-made tab', show: 'Featured row and the family chips', kind: 'phone' %}
+    </li>
+    <li class="m3-step" id="scripts--add">
+      <h2>Set it up and add it</h2>
+      <p>Choose the button that starts it, set its few settings, and tap <b>Add to this config</b>.</p>
+      {% render 'zs-man3-shot', id: 'SC-03', ready: ready, screen: 'Set up a ready-made Script', show: 'Start button choice, settings and Add to this config', kind: 'phone' %}
+    </li>
+    <li class="m3-step" id="scripts--build">
+      <h2>Build your own</h2>
+      <p>Tap <b>New script</b> and press the button that starts it. Under <b>Do this</b>, add presses and waits. <b>Feels human</b> adds natural timing. Tap <b>Done</b>.</p>
+      {% render 'zs-man3-shot', id: 'SC-04', ready: ready, screen: 'Script editor', show: 'Name, When, Do this steps, Feels human and Done', kind: 'phone' %}
+    </li>
+    <li class="m3-step" id="scripts--record">
+      <h2>Or record it</h2>
+      <p>Tap <b>Record script</b>, pick a start and stop button, play the move once, then pick the button that replays it.</p>
+      {% render 'zs-man3-shot', id: 'SC-05', ready: ready, screen: 'Record script', show: 'Start and stop button choice and the recording state', kind: 'crop' %}
+    </li>
+    <li class="m3-step" id="scripts--share">
+      <h2>Share a Script</h2>
+      <p>In the editor, tap <b>Copy</b> to get a share code. To use one, tap <b>Paste a code someone sent me</b>. It's scaled to your game settings.</p>
+      {% render 'zs-man3-shot', id: 'SC-06', ready: ready, screen: 'Paste a Script code', show: 'The paste box and the scaled-to-your-settings note', kind: 'crop' %}
+    </li>
+    <li class="m3-step" id="scripts--tournament">
+      <h2>All off in one tap</h2>
+      <p><b>⋮</b> › <b>Global Settings</b> › <b>General</b> › <b>Tournament Mode</b> turns every Script off. Remaps, sticks and aim stay.</p>
+      {% render 'zs-man3-shot', id: 'SC-07', ready: ready, screen: 'Global Settings › General › Tournament Mode', show: 'Tournament Mode switch on', kind: 'strip' %}
+    </li>
+  </ol>
+  <aside class="m3-check" id="scripts--check">
+    <h2>Check it worked</h2>
+    <ul><li><b>Game:</b> pressing the start button runs the move.</li><li><b>App:</b> the Script's switch is on.</li></ul>
+    <p>Nothing happens? <a href="#fix--scripts">A Script won't fire</a></p>
+  </aside>
+</article>

@@ -1,0 +1,181 @@
+{%- comment -%}
+  Manual v3, page 12: Fix a problem (#fix). Symptom first, in the reader's words.
+  Each symptom: Likely cause, Fix (numbered), Fixed when, Still stuck.
+  Group ids (fix--wont-connect, fix--aim, fix--devices, fix--scripts-gun, fix--else) and
+  symptom ids are linked from the "Check it worked" boxes on the other pages.
+{%- endcomment -%}
+<article class="m3-page" id="fix" data-title="Fix a problem" data-time="2 min">
+  <header class="m3-head">
+    <p class="m3-crumb">Help</p>
+    <h1 class="m3-h1">Fix a problem</h1>
+    <p class="m3-get">Find what's happening, then follow the fix. Quickest fix first.</p>
+  </header>
+
+  <nav class="m3-symptoms" aria-label="Problems">
+    <div id="fix--wont-connect"><h2>It won't connect</h2>
+      <a href="#fix--app">The app can't find my EXO</a>
+      <a href="#fix--ps5">Nothing happens on my PS5</a>
+      <a href="#fix--xbox">Nothing happens on my Xbox</a>
+      <a href="#fix--pc">Windows doesn't see a controller</a>
+      <a href="#fix--wrong-mode">HOME shows the wrong mode</a>
+      <a href="#fix--tv">No picture on my TV</a></div>
+    <div><h2>Aim, devices and Scripts</h2>
+      <a href="#fix--aim">My aim feels wrong</a>
+      <a href="#fix--devices">A device isn't detected</a>
+      <a href="#fix--chat">I can't type in chat</a>
+      <a href="#fix--scripts">A Script won't fire</a>
+      <a href="#fix--gun">No gun detected</a></div>
+    <div><h2>Something else</h2>
+      <a href="#fix--restarted">"Your EXO restarted unexpectedly"</a>
+      <a href="#fix--contact">Contact ZeroStick</a></div>
+  </nav>
+
+  <section class="m3-fix" id="fix--app">
+    <h2>The app can't find my EXO</h2>
+    <dl>
+      <dt>Likely cause</dt><dd>The EXO has no power, Bluetooth is off, or the phone didn't pick ZeroStick EXO.</dd>
+      <dt>Fix</dt><dd><ol>
+        <li>Check the EXO logo is lit. If not, check the CONSOLE cable goes to a console or PC that's on.</li>
+        <li>Turn on Bluetooth, and allow the ZeroStick app to use it in your phone's settings.</li>
+        <li>Bring the phone close. Tap <b>Connect</b> and choose <b>ZeroStick EXO</b>.</li></ol></dd>
+      <dt>Fixed when</dt><dd>HOME says <b>Connected</b>.</dd>
+    </dl>
+    {% render 'zs-man3-shot', id: 'FX-01', ready: ready, screen: 'Your EXO was not found nearby', show: 'Try again and Use a different EXO', kind: 'crop' %}
+  </section>
+
+  <section class="m3-fix" id="fix--ps5">
+    <h2>Nothing happens on my PS5</h2>
+    <dl>
+      <dt>Likely cause</dt><dd>The PS5 auth dongle isn't in AUTH, the config is set to another console, or a cable is loose.</dd>
+      <dt>Fix</dt><dd><ol>
+        <li>Check the included PS5 auth dongle is in <b>AUTH</b> on the back, not a front port.</li>
+        <li>Check HOME says <b>PS5 Mode</b>. If not, see <a href="#fix--wrong-mode">the wrong mode</a>.</li>
+        <li>Unplug the CONSOLE cable, wait 5 seconds, plug it back in.</li></ol></dd>
+      <dt>Fixed when</dt><dd>Your controls move around the PS5 menus.</dd>
+    </dl>
+  </section>
+
+  <section class="m3-fix" id="fix--xbox">
+    <h2>Nothing happens on my Xbox</h2>
+    <dl>
+      <dt>Likely cause</dt><dd>No genuine Xbox controller in AUTH, the config is set to another console, or a cable is loose.</dd>
+      <dt>Fix</dt><dd><ol>
+        <li>Check a licensed, genuine Xbox controller is in <b>AUTH</b> with its USB cable.</li>
+        <li>Check HOME says <b>Xbox Mode</b>. If not, see <a href="#fix--wrong-mode">the wrong mode</a>.</li>
+        <li>Unplug the CONSOLE cable, wait 5 seconds, plug it back in.</li></ol></dd>
+      <dt>Fixed when</dt><dd>Your controls move around the Xbox menus.</dd>
+    </dl>
+  </section>
+
+  <section class="m3-fix" id="fix--pc">
+    <h2>Windows doesn't see a controller</h2>
+    <dl>
+      <dt>Likely cause</dt><dd>The PC cable is in AUX/POWER instead of CONSOLE, or the config is set to a console.</dd>
+      <dt>Fix</dt><dd><ol>
+        <li>Move the PC cable into <b>CONSOLE</b>. Leave AUTH empty.</li>
+        <li>Check HOME says <b>PC Mode</b>.</li>
+        <li>Try another USB port on the PC, and set your game to use a controller.</li></ol></dd>
+      <dt>Fixed when</dt><dd>Your game reacts to the EXO like a controller.</dd>
+    </dl>
+  </section>
+
+  <section class="m3-fix" id="fix--wrong-mode">
+    <h2>HOME shows the wrong mode</h2>
+    <dl>
+      <dt>Likely cause</dt><dd>The playing config's Connection Method is set to another console.</dd>
+      <dt>Fix</dt><dd><ol>
+        <li>On HOME, tap <b>Settings</b> › <b>Device</b>.</li>
+        <li>Under <b>Connection Method</b>, pick your console. It saves at once.</li></ol></dd>
+      <dt>Fixed when</dt><dd>HOME shows PS5 Mode, Xbox Mode or PC Mode to match.</dd>
+    </dl>
+    {% render 'zs-man3-shot', id: 'FX-02', ready: ready, screen: 'HOME, EXO card', show: 'Connected and the mode line (PS5 Mode)', kind: 'strip' %}
+  </section>
+
+  <section class="m3-fix" id="fix--tv">
+    <h2>No picture on my TV</h2>
+    <dl>
+      <dt>Likely cause</dt><dd>The HDMI cables are swapped or loose.</dd>
+      <dt>Fix</dt><dd><ol>
+        <li>Console into <b>HDMI IN</b>, TV into <b>HDMI OUT</b>.</li>
+        <li>Push both in firmly, and check the TV input.</li></ol></dd>
+      <dt>Fixed when</dt><dd>Your console's picture shows on the TV.</dd>
+    </dl>
+  </section>
+
+  <section class="m3-fix" id="fix--aim">
+    <h2>My aim feels wrong</h2>
+    <dl>
+      <dt>Likely cause</dt><dd>Your in-game settings don't match the EXO, or speed and smoothing need a tweak.</dd>
+      <dt>Fix</dt><dd><ol>
+        <li>Set your in-game settings to match (<a href="#mk--game-settings">how</a>).</li>
+        <li>Check your mouse DPI is right (<a href="#device--dpi">how</a>).</li>
+        <li>Floaty? Lower smoothing. Too fast or slow? Change Speed (<a href="#mk--speed">how</a>).</li>
+        <li>Check Sync to game matches your game's frame rate (<a href="#translation--sync">how</a>).</li></ol></dd>
+      <dt>Fixed when</dt><dd>Turning matches your hand, and small moves still count.</dd>
+    </dl>
+  </section>
+
+  <section class="m3-fix" id="fix--devices">
+    <h2>A device isn't detected</h2>
+    <dl>
+      <dt>Likely cause</dt><dd>A loose cable, a Bluetooth-only controller, or not enough power for several devices.</dd>
+      <dt>Fix</dt><dd><ol>
+        <li>Use a USB cable or the device's wireless dongle in a front port.</li>
+        <li>Try another front port.</li>
+        <li>With several powered devices, add power on <b>AUX/POWER</b>.</li></ol></dd>
+      <dt>Fixed when</dt><dd>The device shows at the top of HOME.</dd>
+    </dl>
+  </section>
+
+  <section class="m3-fix" id="fix--chat">
+    <h2>I can't type in chat</h2>
+    <dl>
+      <dt>Likely cause</dt><dd>Pass-through is off, or the shortcut was changed.</dd>
+      <dt>Fix</dt><dd><ol>
+        <li>Press <b>1 + 5</b> on your keyboard. HOME shows "Passthrough mode active".</li>
+        <li>Check the shortcut in <b>Global Settings</b> › <b>General</b> › <b>Pass-through</b>.</li></ol></dd>
+      <dt>Fixed when</dt><dd>Your typing shows in the console's chat. Press the shortcut again to come back.</dd>
+    </dl>
+  </section>
+
+  <section class="m3-fix" id="fix--scripts">
+    <h2>A Script won't fire</h2>
+    <dl>
+      <dt>Likely cause</dt><dd>The Script is switched off, Tournament Mode is on, or it belongs to a gun that isn't out.</dd>
+      <dt>Fix</dt><dd><ol>
+        <li>Check its switch in the Advanced Script Maker.</li>
+        <li>Check <b>Tournament Mode</b> is off.</li>
+        <li>For an AI Script, check that gun shows in <b>Active weapon</b> on HOME.</li></ol></dd>
+      <dt>Fixed when</dt><dd>Pressing its start button runs the move.</dd>
+    </dl>
+  </section>
+
+  <section class="m3-fix" id="fix--gun">
+    <h2>No gun detected</h2>
+    <dl>
+      <dt>Likely cause</dt><dd>HDMI isn't running through the EXO, the gun reader frame isn't set, or the game isn't supported yet.</dd>
+      <dt>Fix</dt><dd><ol>
+        <li>Check HDMI IN and HDMI OUT.</li>
+        <li>Set the <a href="#ai-scripts--frame">gun reader frame</a> again with a gun out.</li>
+        <li>Check your game on <a href="/pages/supported-games">Supported games</a>.</li></ol></dd>
+      <dt>Fixed when</dt><dd><b>Gun out now</b> shows your gun.</dd>
+    </dl>
+  </section>
+
+  <section class="m3-fix" id="fix--restarted">
+    <h2>"Your EXO restarted unexpectedly"</h2>
+    <dl>
+      <dt>Likely cause</dt><dd>A power dip.</dd>
+      <dt>Fix</dt><dd><ol>
+        <li>Add power on <b>AUX/POWER</b> from any USB charger.</li>
+        <li>Tap <b>Send report</b> to copy a report, and email it to us. Then tap <b>Dismiss</b>.</li></ol></dd>
+      <dt>Fixed when</dt><dd>The message doesn't come back while you play.</dd>
+    </dl>
+    {% render 'zs-man3-shot', id: 'FX-03', ready: ready, screen: 'HOME after an unexpected restart', show: 'Send report and Dismiss', kind: 'strip' %}
+  </section>
+
+  <section class="m3-fix" id="fix--contact">
+    <h2>Contact ZeroStick</h2>
+    <p>Email <a href="mailto:{{ support_email }}">{{ support_email }}</a>. Tell us your console, what HOME shows, and paste <a href="#settings--diagnostics">Copy diagnostics</a>.</p>
+  </section>
+</article>

@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "home": {
+      "type": "zerostick-home-v2",
+      "settings": {}
+    }
+  },
+  "order": ["home"]
+}

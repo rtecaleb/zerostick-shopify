@@ -1,0 +1,46 @@
+{%- comment -%}
+  Manual v3, page 10: Accessibility setup (#access).
+  PENDING: the app's accessibility setup changed on 2026-12-21. Labels follow the earlier
+  Access tab and must be checked against the new app before launch.
+{%- endcomment -%}
+<article class="m3-page" id="access" data-title="Accessibility setup" data-time="4 min">
+  <header class="m3-head">
+    <p class="m3-crumb">Task</p>
+    <h1 class="m3-h1">Accessibility setup</h1>
+    <p class="m3-get">At the end, the app is easy for you to see and use, and your controls fit how you play.</p>
+    <p class="m3-meta"><span>4 min</span></p>
+  </header>
+  {%- if pending -%}<aside class="m3-pending"><b>Waiting for new app pictures.</b> The app's accessibility setup changed on 21 December 2026. Check every label on this page against the new app before launch.</aside>{%- endif -%}
+  <nav class="m3-jump" aria-label="Steps on this page" data-m3-jump></nav>
+  <ol class="m3-steps">
+    <li class="m3-step" id="access--open">
+      <h2>Open Access</h2>
+      <p>On HOME, tap <b>⋮</b>, then <b>Global Settings</b>, then the <b>Access</b> tab.</p>
+      {% render 'zs-man3-shot', id: 'AC-01', ready: ready, pending: true, screen: 'Global Settings, Access tab (new setup)', show: 'The tab bar with Access picked; no Developer tab', kind: 'crop' %}
+    </li>
+    <li class="m3-step" id="access--onetap">
+      <h2>One tap for easier screens</h2>
+      <p>Tap the one-tap option at the top to make everything bigger and clearer at once.</p>
+      {% render 'zs-man3-shot', id: 'AC-02', ready: ready, pending: true, screen: 'Access: the new one-tap setup', show: 'The one-tap control, before and after if the UI shows it', kind: 'phone' %}
+    </li>
+    <li class="m3-step" id="access--see">
+      <h2>Text size and contrast</h2>
+      <p>Pick a bigger <b>Text size</b>, and switch on <b>High contrast</b> or <b>Reduce motion</b> if they help.</p>
+      {% render 'zs-man3-shot', id: 'AC-03', ready: ready, pending: true, screen: 'Access: text and contrast settings', show: 'Text size, High contrast, Reduce motion', kind: 'crop' %}
+    </li>
+    <li class="m3-step" id="access--touch">
+      <h2>Bigger touch targets</h2>
+      <p>Switch on <b>Bigger touch targets</b>. Set <b>Hold-repeat speed</b> for how fast a held − or + keeps stepping.</p>
+      {% render 'zs-man3-shot', id: 'AC-04', ready: ready, pending: true, screen: 'Access: touch settings', show: 'Bigger touch targets and Hold-repeat speed', kind: 'crop' %}
+    </li>
+    <li class="m3-step" id="access--controls">
+      <h2>Controls that fit you</h2>
+      <p>Remap any button in <b>Mappings</b>. Ready-made Scripts such as <b>Hold any button for me</b> or <b>Auto sprint</b> take work off your hands.</p>
+      {% render 'zs-man3-shot', id: 'AC-05', ready: ready, pending: true, screen: 'Ready-made tab, Movement & access family', show: 'Hold any button for me, Aim without holding it, Auto sprint', kind: 'phone' %}
+    </li>
+  </ol>
+  <aside class="m3-check" id="access--check">
+    <h2>Check it worked</h2>
+    <ul><li><b>App:</b> text and buttons look bigger and clearer.</li><li><b>Game:</b> the remap or Script does what you set.</li></ul>
+  </aside>
+</article>

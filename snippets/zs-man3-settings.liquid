@@ -1,0 +1,45 @@
+{%- comment -%}
+  Manual v3, page 11: Settings (#settings). Pass-through wording: APP-FACTS 1 (1 + 5 only,
+  "for menus, chat and typing", "to the console").
+{%- endcomment -%}
+<article class="m3-page" id="settings" data-title="Settings" data-time="5 min">
+  <header class="m3-head">
+    <p class="m3-crumb">Task</p>
+    <h1 class="m3-h1">Settings</h1>
+    <p class="m3-get">At the end, you know the settings that cover the whole EXO, not just one config.</p>
+    <p class="m3-meta"><span>5 min</span></p>
+  </header>
+  <nav class="m3-jump" aria-label="Steps on this page" data-m3-jump></nav>
+  <ol class="m3-steps">
+    <li class="m3-step" id="settings--open">
+      <h2>Open Global Settings</h2>
+      <p>On HOME, tap <b>⋮</b> at the top right, then <b>Global Settings</b>. It has three tabs: <b>General</b>, <b>Performance</b> and <b>Access</b>.</p>
+      {% render 'zs-man3-shot', id: 'SE-01', ready: ready, screen: 'HOME › ⋮ More sheet', show: 'Your devices, Your configs, Global Settings', kind: 'crop' %}
+    </li>
+    <li class="m3-step" id="settings--passthrough">
+      <h2>Pass-through: menus, chat and typing</h2>
+      <p>Press <b>1 + 5</b> on your keyboard to pause your config and send your keyboard and mouse straight to the console, for menus, chat and typing. Press it again, or tap <b>Turn off Passthrough</b> on HOME. You can change the shortcut.</p>
+      {% render 'zs-man3-shot', id: 'SE-02', ready: ready, screen: 'Global Settings › General › Pass-through (EXO connected)', show: 'Only the console row with 1 + 5, Edit shortcut and Turn on', kind: 'crop' %}
+    </li>
+    <li class="m3-step" id="settings--tournament">
+      <h2>Tournament Mode</h2>
+      <p>Turns Scripts, AI Scripts, recoil help and turbo off in one tap. Remaps, sticks and aim stay.</p>
+      {% render 'zs-man3-shot', id: 'SE-03', ready: ready, screen: 'General › Tournament Mode on, and HOME chip', show: 'The switch on; HOME showing the Tournament chip', kind: 'crop' %}
+    </li>
+    <li class="m3-step" id="settings--change-config">
+      <h2>Change config from your controller</h2>
+      <p>Switch on <b>Controller shortcut</b> (off by default). Hold your controller's home button and press Share / View (or L3) for the next config.</p>
+      {% render 'zs-man3-shot', id: 'SE-04', ready: ready, screen: 'General › Change config from your controller', show: 'Controller shortcut on, shortcut choice; EXO connected', kind: 'crop' %}
+    </li>
+    <li class="m3-step" id="settings--diagnostics">
+      <h2>Copy diagnostics for support</h2>
+      <p>Under <b>Support</b>, tap <b>Copy diagnostics</b> and paste it into your email or Discord message to us.</p>
+      {% render 'zs-man3-shot', id: 'SE-05', ready: ready, screen: 'General › Support', show: 'Copy diagnostics button (crop above any version or chip text)', kind: 'strip' %}
+    </li>
+  </ol>
+  <aside class="m3-check" id="settings--check">
+    <h2>Check it worked</h2>
+    <ul><li><b>Console:</b> after 1 + 5 you can type in chat; press it again and your config is back.</li></ul>
+    <p>Can't type? <a href="#fix--chat">I can't type in chat</a></p>
+  </aside>
+</article>

@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "main": {
+      "type": "zs-manual-v3",
+      "settings": {
+        "pictures_ready": "",
+        "show_pending": true,
+        "support_email": "caleb@zerostickgaming.com",
+        "discord_url": "https://discord.gg/qXTrrMYanb"
+      }
+    }
+  },
+  "order": ["main"]
+}

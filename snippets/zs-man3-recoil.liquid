@@ -1,0 +1,52 @@
+{%- comment -%} Manual v3, page 7: Anti-Recoil Lab (#recoil). Facts: APP-FACTS 5 + Round 2 corrections. {%- endcomment -%}
+<article class="m3-page" id="recoil" data-title="Anti-Recoil Lab" data-time="8 min">
+  <header class="m3-head">
+    <p class="m3-crumb">Task</p>
+    <h1 class="m3-h1">Anti-Recoil Lab</h1>
+    <p class="m3-get">At the end, a Script pulls against your gun's recoil so it stays on target.</p>
+    <p class="m3-meta"><span>8 min</span><span>Mouse</span><span>Controller</span></p>
+  </header>
+  <nav class="m3-jump" aria-label="Steps on this page" data-m3-jump></nav>
+  <ol class="m3-steps">
+    <li class="m3-step" id="recoil--open">
+      <h2>Open the Lab</h2>
+      <p>For one gun: <b>Settings</b> › <b>AI Scripts</b> › pick the gun › <b>Anti-Recoil Lab</b>. For every gun: <b>Settings</b> › <b>Advanced</b> › <b>Advanced Script Maker</b> › <b>Anti-Recoil Lab</b>.</p>
+      {% render 'zs-man3-shot', id: 'RL-01', ready: ready, screen: 'Weapon page with Anti-Recoil Lab', show: 'The Anti-Recoil Lab row highlighted', kind: 'crop' %}
+    </li>
+    <li class="m3-step" id="recoil--choose">
+      <h2>Choose how to make it</h2>
+      <p><b>Pull down</b> needs no setup. <b>Automatic</b> builds the recoil curve for you. <b>Manual</b> has you trace each shot.</p>
+      {% render 'zs-man3-shot', id: 'RL-02', ready: ready, screen: 'Lab first page', show: 'Automatic, Manual and Pull down cards with their texts', kind: 'phone' %}
+    </li>
+    <li class="m3-step" id="recoil--pull">
+      <h2>Pull down: tune while you shoot</h2>
+      <p>Hold Fire at any surface where you see your shots. Tap <b>+</b> if shots climb, <b>−</b> if they dip, until the gun stays still. On a controller, the D-pad nudges it.</p>
+      {% render 'zs-man3-shot', id: 'RL-03', ready: ready, screen: 'Pull down live-tune screen', show: 'Pull down, Pull sideways, Start delay, Strength over the magazine', kind: 'phone' %}
+    </li>
+    <li class="m3-step" id="recoil--accept">
+      <h2>Pull down: save it</h2>
+      <p>Switch on <b>Only while aiming down sights</b> if you want, then tap <b>Accept</b>.</p>
+      {% render 'zs-man3-shot', id: 'RL-04', ready: ready, screen: 'Pull down, bottom of the page', show: 'Only while aiming down sights switch and Accept', kind: 'strip' %}
+    </li>
+    <li class="m3-step" id="recoil--auto">
+      <h2>Automatic (Warzone and MW4)</h2>
+      <p>Needs HDMI through the EXO. Tap <b>Automatic</b> and fire one magazine at a wall while aiming. In MW4, use the Firing Range and keep moving targets out of view. Other games: use Pull down or Manual.</p>
+      {% render 'zs-man3-shot', id: 'RL-05', ready: ready, screen: 'Automatic: check the traced shots', show: 'The traced line with its ticks, on a real capture', kind: 'phone' %}
+    </li>
+    <li class="m3-step" id="recoil--manual">
+      <h2>Manual: trace each shot</h2>
+      <p>Set the gun's fire rate, fire at a wall, then put your reticle on each shot mark and press Fire. Preview, fine-tune, save.</p>
+      {% render 'zs-man3-shot', id: 'RL-06', ready: ready, screen: 'Manual: tracing shot marks', show: 'The trace progress and the current shot number', kind: 'phone' %}
+    </li>
+    <li class="m3-step" id="recoil--random">
+      <h2>Games with random recoil</h2>
+      <p>Where recoil is random there's no pattern to trace, so the Lab offers <b>Standard pull-down</b>. Tune it like Pull down.</p>
+      {% render 'zs-man3-shot', id: 'RL-07', ready: ready, screen: 'Lab on a Black Ops II config', show: 'Standard pull-down as the only choice', kind: 'crop' %}
+    </li>
+  </ol>
+  <aside class="m3-check" id="recoil--check">
+    <h2>Check it worked</h2>
+    <ul><li><b>Game:</b> a full spray at a wall stays in a tight group.</li></ul>
+    <p>Script not running? <a href="#fix--scripts">A Script won't fire</a></p>
+  </aside>
+</article>

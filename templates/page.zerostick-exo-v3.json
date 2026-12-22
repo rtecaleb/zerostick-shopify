@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "main": {
+      "type": "zerostick-exo-v3",
+      "settings": {}
+    }
+  },
+  "order": ["main"]
+}

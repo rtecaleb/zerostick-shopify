@@ -1,0 +1,37 @@
+{%- comment -%} Manual v3, page 9: Translation (#translation). {%- endcomment -%}
+<article class="m3-page" id="translation" data-title="Translation" data-time="4 min">
+  <header class="m3-head">
+    <p class="m3-crumb">Task</p>
+    <h1 class="m3-h1">Translation</h1>
+    <p class="m3-get">At the end, your keys and mouse turn into smooth stick movement that matches your game.</p>
+    <p class="m3-meta"><span>4 min</span><span>Mouse &amp; Keyboard</span></p>
+  </header>
+  <nav class="m3-jump" aria-label="Steps on this page" data-m3-jump></nav>
+  <ol class="m3-steps">
+    <li class="m3-step" id="translation--open">
+      <h2>Open Translation</h2>
+      <p>On HOME, tap <b>Settings</b>, then <b>Advanced</b> at the bottom, then <b>Translation</b>.</p>
+      {% render 'zs-man3-shot', id: 'TR-01', ready: ready, screen: 'Settings › Advanced', show: 'Translation row highlighted', kind: 'crop' %}
+    </li>
+    <li class="m3-step" id="translation--sticks">
+      <h2>Stick simulation</h2>
+      <p><b>Left stick movement</b> smooths how your keys push the stick. <b>Right stick look</b> smooths your mouse on the stick. 0 % means off.</p>
+      {% render 'zs-man3-shot', id: 'TR-02', ready: ready, screen: 'Translation page', show: 'Left stick movement and Right stick look sliders', kind: 'crop' %}
+    </li>
+    <li class="m3-step" id="translation--keys">
+      <h2>Keyboard movement</h2>
+      <p>Tap <b>Keyboard movement</b> and switch on <b>Smooth keyboard movement</b>. Set <b>Walk speed</b>, <b>Time to full run</b> and <b>Time to stop</b>. Tap <b>Save</b>.</p>
+      {% render 'zs-man3-shot', id: 'TR-03', ready: ready, screen: 'Translation › Keyboard movement', show: 'The switch and the three timing rows', kind: 'phone' %}
+    </li>
+    <li class="m3-step" id="translation--sync">
+      <h2>Sync to game</h2>
+      <p>Open <b>Advanced</b> on the Translation page and pick your game's frame rate: <b>60</b>, <b>120</b>, <b>Custom</b> or <b>Off</b>.</p>
+      {% render 'zs-man3-shot', id: 'TR-04', ready: ready, screen: 'Translation › Advanced › Sync to game', show: '60, 120, Custom and Off, with the current pick', kind: 'crop' %}
+    </li>
+  </ol>
+  <aside class="m3-check" id="translation--check">
+    <h2>Check it worked</h2>
+    <ul><li><b>Game:</b> walking with keys starts and stops smoothly.</li><li><b>Game:</b> slow mouse tracking looks steady.</li></ul>
+    <p>Feels floaty? <a href="#fix--aim">My aim feels wrong</a></p>
+  </aside>
+</article>
