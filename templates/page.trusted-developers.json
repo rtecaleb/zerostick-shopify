@@ -40,7 +40,10 @@
         "dev-placeholder-3"
       ],
       "settings": {
-        "apply_email": "caleb@zerostickgaming.com"
+        "apply_email": "caleb@zerostickgaming.com",
+        "heading": "Independent developers",
+        "lede": "<p>Independent developers who make programs for the ZeroStick EXO. We do not check, test or control their programs. Get their programs from their own websites and Discords.</p>",
+        "apply_text": "<p>Send us the name you want shown, your program's name and app id, one line about what it does, and your website and Discord links. Listing is free. New here? Start on the <a href=\"/pages/developers\" title=\"Developers\">developer pages</a>.</p>"
       }
     }
   },
