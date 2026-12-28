@@ -132,8 +132,8 @@
         "qa-17": {
           "type": "qa",
           "settings": {
-            "question": "What are Trusted Developers?",
-            "answer": "<p>Developers who make PC apps for the EXO and whom we have audited. We list their websites and Discords on our <a href=\"/pages/trusted-developers\" title=\"Trusted Developers\">Trusted Developers page</a>. We don't sell or take a cut, and you decide what you install.</p>"
+            "question": "What are independent developers?",
+            "answer": "<p>Independent developers who make PC apps for the EXO. We do not check, test or control their programs. We list their websites and Discords on our <a href=\"/pages/trusted-developers\" title=\"Independent developers\">Independent developers page</a>. We don't sell or take a cut, and you decide what you install.</p>"
           }
         },
         "qa-18": {
