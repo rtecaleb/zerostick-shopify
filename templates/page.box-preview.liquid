@@ -1,0 +1,184 @@
+{% layout none %}{% raw %}<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZS EXO box in 3D</title>
+<meta name="claude:search" content="A 3D view of the ZS EXO product box that fills the screen. Drag to spin, pinch to zoom. A Print file button switches to the flat print sheet with cut and fold lines. One Menu button opens the controls: close, lift or open the lid, see the front, back, inside or the 08_922 stamp, and try the violet words in any other accent color. Dark box on a slate background. Also a packaging mockup or 3D product viewer.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&family=Inter:wght@500;600&display=swap">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;display:flex;flex-direction:column;background:#4a5667;color:#f5f8ff;font:600 16px/1.4 Inter,system-ui,sans-serif;overflow:hidden}
+#stage{flex:1;position:relative;min-height:0;background:radial-gradient(circle at 50% 42%,#8b98aa,#4a5667 78%)}
+canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;touch-action:none;outline:none}
+h1{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+#msg{position:absolute;z-index:1;inset:0;display:grid;place-content:center;text-align:center;padding:24px;pointer-events:none}
+#msg:empty{display:none}
+nav{background:#04060b;padding:2px 12px max(10px,env(safe-area-inset-bottom));display:grid;gap:8px;justify-items:center}
+nav[hidden]{display:none}
+#bar{position:absolute;left:0;right:0;bottom:max(12px,env(safe-area-inset-bottom));display:flex;justify-content:center;pointer-events:none}
+#bar button{pointer-events:auto;min-width:112px;border-radius:22px;background:#04060b}
+#bar{gap:10px}
+#key{position:absolute;z-index:1;left:50%;top:10px;transform:translateX(-50%);margin:0;padding:6px 14px;border-radius:16px;background:#04060b;font-size:14px;white-space:nowrap;pointer-events:none}
+@media(min-width:700px){body:not(.on) #bar{left:auto;right:16px}#key{left:16px;transform:none}}
+#key[hidden]{display:none}
+#key i{display:inline-block;width:18px;height:3px;margin:0 6px 4px 0;background:#ff3b30}
+#key i+i{margin-left:12px;background:#ffd60a}
+.flat #lid,.flat #view{display:none}
+#hname{display:none;white-space:nowrap;color:#b9c4d4;font-size:14px}
+.on #bar{position:static;align-items:center;gap:14px;padding:8px 12px 6px;background:#04060b}
+.on #hname{display:inline}
+nav>div{display:grid;gap:8px;width:100%;max-width:680px}
+#lid{grid-template-columns:repeat(3,minmax(0,1fr))}
+#view{grid-template-columns:repeat(4,minmax(0,1fr))}
+button{min-height:44px;padding:6px 8px;border:1px solid #3b4a60;border-radius:12px;background:#121924;color:inherit;font:inherit;font-size:15px;cursor:pointer;touch-action:manipulation}
+#hue{grid-template-columns:repeat(8,minmax(0,1fr));gap:0}
+#hue button{border:0;background:none;padding:0;display:grid;place-items:center}
+#hue i{width:30px;height:30px;border-radius:50%;background:var(--c)}
+#b-violet{position:relative}
+#b-violet::before{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:conic-gradient(#ff5449,#ffc02e,#5fdc7c,#3fd9ff,#6f9bff,#e94dff,#ff5449);filter:blur(5px)}
+#b-violet i{position:relative;box-shadow:0 0 0 2px #04060b}
+#any{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px}
+#slide{appearance:none;-webkit-appearance:none;width:100%;height:44px;margin:0;background:linear-gradient(90deg,#ff5252,#ffff52,#52ff52,#52ffff,#5252ff,#ff52ff,#ff5252) center/100% 14px no-repeat;border-radius:7px;cursor:pointer}
+#slide::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#f5f8ff;border:3px solid #04060b}
+#slide::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#f5f8ff;border:3px solid #04060b}
+#mine{position:relative;display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 12px;border:1px solid #3b4a60;border-radius:12px;background:#121924;font-size:15px;cursor:pointer}
+#mine i{width:22px;height:22px;border-radius:50%;background:var(--c,#b08cff)}
+#pick{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+#mine:focus-within,#slide:focus-visible{outline:3px solid #f5f8ff;outline-offset:2px}
+button:focus-visible{outline:3px solid #f5f8ff;outline-offset:2px}
+</style>
+</head>
+<body class="on">
+<h1>ZS EXO box</h1>
+<main id="stage"><p id="key" hidden><i></i>Red: cut <i></i>Yellow: fold</p><div id="msg" role="status">Loading the box…</div></main>
+<div id="bar"><button type="button" id="menu" aria-expanded="true" aria-controls="panel">Hide menu</button><button type="button" id="flat">Print file</button><span id="hname"></span></div>
+<nav id="panel" aria-label="Box views and colors">
+<div id="lid" role="group" aria-label="Lid"></div>
+<div id="view" role="group" aria-label="Look at"></div>
+<div id="hue" role="group" aria-label="Accent color"></div>
+<div id="any"><input id="slide" type="range" min="0" max="359" value="259" aria-label="Slide to any color"><label id="mine"><input id="pick" type="color" value="#b08cff"><i></i>Pick any color</label></div>
+</nav>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),msg=$('msg'),D=Math.PI/180;
+// All sizes in millimetres. The box lies flat, front wall towards +Z, lid hinge at the back.
+const LIDS=[['closed','Closed',0],['lifting','Lifting the lid',35],['open','Open',100]];
+// at: point looked at. az: 0 = from the front, 90 = from the right. el: height angle. w,h: area that must fit.
+const VIEWS=[
+ ['front','Front',{lid:0,at:[0,13,0],az:0,el:58,w:180,h:135}],
+ ['back','Back',{lid:0,at:[0,10,0],az:180,el:-86,w:176,h:150}],
+ ['inside','Inside',{lid:100,at:[0,52,-20],az:0,el:42,w:185,h:215}],
+ ['code','08_922',{lid:100,at:[76,13,-47],az:-90,el:32,w:26,h:22}]
+];
+// Accent colors to try. The box is printed with the first one; the others are drawn over it on screen only.
+const HUES=[['violet','Violet','#b08cff'],['blue0','Original light blue','#8fc6ff'],['logo','Logo blue','#288cdf'],['cool','Cool blue','#6f9bff'],['cyan','Cyan','#3fd9ff'],['teal','Teal','#2fd6c8'],['green','Green','#5fdc7c'],['lime','Lime','#b8f23c'],
+ ['yellow','Yellow','#ffe54d'],['gold','Gold','#ffc02e'],['orange','Orange','#ff9130'],['coral','Coral','#ff7a59'],['red','Red','#ff4a40'],['pink','Pink','#ff6fb5'],['magenta','Magenta','#e94dff'],['purple','Purple','#a64dff']];
+const accent={value:new THREE.Vector3(176/255,140/255,1)};
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
+// Violet is the only print color with more red than green and more blue than red, so that is how it is found.
+const tint=m=>{if(!m.map)return;m.onBeforeCompile=s=>{s.uniforms.accent=accent;s.fragmentShader='uniform vec3 accent;\n'+s.fragmentShader.replace('#include <map_fragment>',`
+  vec4 tx=texture2D(map,vUv);
+  float a=clamp((tx.r-tx.g)*7.0833,0.,1.)*smoothstep(0.,.06,tx.b-tx.r);
+  tx.rgb=clamp(tx.rgb+a*(accent-vec3(.6902,.549,1.)),0.,1.);
+  diffuseColor*=mapTexelToLinear(tx);`)}};
+function paint(name,hex,first){accent.value.set(...rgb(hex));const h=HUES.find(h=>h[2]===hex);mark(HUES,h?h[0]:'');$('hname').textContent=(h?h[1]:name)+' '+hex;$('pick').value=hex;$('mine').style.setProperty('--c',hex);dirty=true;
+  if(!first){try{localStorage.setItem('zs-accent',hex)}catch(e){}if(lidNode&&lidTo!==0&&!S.on)look(VIEWS.find(v=>v[0]==='front'))}}
+const hsl=h=>{const f=n=>{const k=(n+h/30)%12,v=.66-.34*Math.max(-1,Math.min(k-3,9-k,1));return Math.round(v*255).toString(16).padStart(2,'0')};return '#'+f(0)+f(8)+f(4)};
+const LIFT=['','',{lid:35,at:[0,42,5],az:0,el:36,w:212,h:185}];
+const row=(id,list,fn)=>{$(id).innerHTML=list.map(b=>`<button type="button" id="b-${b[0]}" aria-pressed="false">${b[1]}</button>`).join('');list.forEach(b=>$('b-'+b[0]).onclick=()=>fn(b))};
+const mark=(list,on)=>list.forEach(b=>$('b-'+b[0]).setAttribute('aria-pressed',b[0]===on));
+let cur=null,lidNow=0,lidTo=0,go=null,lidNode=null,dirty=true,cam,ctl,ren,scene;
+const still=matchMedia('(prefers-reduced-motion: reduce)');
+const setLid=a=>{lidTo=a;mark(LIDS,(LIDS.find(l=>l[2]===a)||[])[0]);dirty=true};
+function look(v,jump){
+  cur=v;
+  const o=v[2],t=Math.tan(cam.fov*D/2),d=Math.max(o.h/2/t,o.w/2/(t*cam.aspect))*1.08;
+  const s=new THREE.Spherical().setFromVector3(cam.position.clone().sub(ctl.target));
+  let th=o.az*D,dt=((th-s.theta+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;
+  go={k:0,a:ctl.target.clone(),b:new THREE.Vector3(...o.at),s,e:new THREE.Spherical(d,(90-o.el)*D,s.theta+dt)};
+  if(jump||still.matches)go.k=1;
+  setLid(o.lid);if(jump)lidNow=lidTo;mark(VIEWS,v[0]);dirty=true;
+}
+$('menu').onclick=()=>{const on=document.body.classList.toggle('on');$('panel').hidden=!on;$('menu').setAttribute('aria-expanded',on);$('menu').textContent=on?'Hide menu':'Menu'};
+row('lid',LIDS,l=>{if(!lidNode)return;if(cur)look(l[2]===0?VIEWS[0]:l[2]===35?LIFT:VIEWS.find(v=>v[0]==='inside'));else setLid(l[2])});
+row('view',VIEWS,v=>lidNode&&look(v));
+$('hue').innerHTML=HUES.map(h=>`<button type="button" id="b-${h[0]}" aria-pressed="false" aria-label="${h[1]}" title="${h[1]}"><i style="--c:${h[2]}"></i></button>`).join('');
+HUES.forEach(h=>$('b-'+h[0]).onclick=()=>paint(h[1],h[2]));
+$('slide').oninput=e=>paint('Your color',hsl(+e.target.value));
+$('pick').oninput=e=>paint('Your color',e.target.value.toLowerCase());
+const size=()=>{const r=$('stage').getBoundingClientRect();if(!r.width||!r.height)return;const f=a=>Math.max(1,1.35/a),k=f(r.width/r.height)/f(cam.aspect);if(!cur&&lidNode&&ctl)cam.position.sub(ctl.target).multiplyScalar(k).add(ctl.target);ren.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;cam.updateProjectionMatrix();dirty=true;if(cur&&lidNode)look(cur,true);if(S.cam){S.cam.aspect=cam.aspect;S.cam.updateProjectionMatrix();if(S.on&&!S.moved)fitSheet()}};
+// The print file: the flat sheet with its lines, on its own board, moved with one finger and zoomed with two.
+const S={w:297.42,h:383.9,on:false};
+function fitSheet(){const t=Math.tan(S.cam.fov*D/2);S.cam.position.set(0,0,Math.max(S.h/2/t*(innerWidth<700&&!document.body.classList.contains('on')?1.3:1.05),S.w/2/(t*S.cam.aspect)*1.04));S.moved=false;S.ctl.target.set(0,0,0);dirty=true}
+async function openSheet(){
+  if(!S.scene){
+    msg.textContent='Loading the print file…';
+    const r=await fetch('{% endraw %}{{ 'zs-box-preview-sheet.jpg' | asset_url }}{% raw %}');if(!r.ok)throw Error('file '+r.status);
+    const u=URL.createObjectURL(await r.blob()),im=new Image();im.src=u;await im.decode();
+    const map=new THREE.Texture(im);map.encoding=THREE.sRGBEncoding;map.anisotropy=ren.capabilities.getMaxAnisotropy();map.needsUpdate=true;
+    const mat=new THREE.MeshBasicMaterial({map});tint(mat);
+    S.h=S.w*im.naturalHeight/im.naturalWidth;S.scene=new THREE.Scene();S.scene.add(new THREE.Mesh(new THREE.PlaneGeometry(S.w,S.h),mat));
+    S.cam=new THREE.PerspectiveCamera(35,cam.aspect,1,4000);
+    S.ctl=new THREE.OrbitControls(S.cam,ren.domElement);Object.assign(S.ctl,{enableRotate:false,screenSpacePanning:true,minDistance:25,maxDistance:1500,enabled:false});
+    S.ctl.mouseButtons.LEFT=THREE.MOUSE.PAN;S.ctl.touches={ONE:THREE.TOUCH.PAN,TWO:THREE.TOUCH.DOLLY_PAN};S.ctl.addEventListener('change',()=>dirty=true);S.ctl.addEventListener('start',()=>S.moved=true);
+    msg.textContent='';
+  }
+  fitSheet();
+}
+$('flat').onclick=async()=>{
+  if(!lidNode||S.busy)return;S.busy=true;
+  try{if(!S.on)await openSheet();S.on=!S.on;ctl.enabled=!S.on;S.ctl.enabled=S.on;document.body.classList.toggle('flat',S.on);$('key').hidden=!S.on;$('flat').textContent=S.on?'3D box':'Print file';size();if(S.on)fitSheet()}
+  catch(e){console.error(e);msg.textContent='';$('flat').textContent='Try again'}
+  S.busy=false;dirty=true;
+};
+const byHash=()=>VIEWS.find(v=>v[0]===location.hash.slice(1));
+let last=0;
+function tick(now){
+  requestAnimationFrame(tick);const dt=Math.min(.05,(now-last)/1000);last=now;
+  if(go){
+    go.k=Math.min(1,go.k+dt/1.1);const e=go.k*go.k*(3-2*go.k),m=(a,b)=>a+(b-a)*e;
+    ctl.target.lerpVectors(go.a,go.b,e);
+    cam.position.setFromSpherical(new THREE.Spherical(m(go.s.radius,go.e.radius),m(go.s.phi,go.e.phi),m(go.s.theta,go.e.theta))).add(ctl.target);
+    if(go.k===1)go=null;dirty=true;
+  }
+  if(lidNow!==lidTo){const s=still.matches?999:(lidNow<22?240:110)*dt;lidNow=Math.abs(lidTo-lidNow)<=s?lidTo:lidNow+Math.sign(lidTo-lidNow)*s;dirty=true}
+  (S.on?S.ctl:ctl).update();
+  if(dirty){lidNode.rotation.x=LIDSIGN*lidNow*D;ren.render(S.on?S.scene:scene,S.on?S.cam:cam);dirty=false}
+}
+const LIDSIGN=-1,BYTES=/*BYTES*/5129262;
+async function load(){
+  const r=await fetch('{% endraw %}{{ 'zs-box-preview.json' | asset_url }}{% raw %}');if(!r.ok)throw Error('file '+r.status);
+  const parts=[],rd=r.body.getReader();let n=0;
+  for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;msg.textContent=`Loading the box… ${(n/1e6).toFixed(1)} of ${(BYTES/1e6).toFixed(1)} MB`}
+  const text=await new Blob(parts).text();
+  self.createImageBitmap=undefined; // makes the loader read the pictures as plain images; its other way is blocked on the shared page
+  const g=await new Promise((ok,no)=>new THREE.GLTFLoader().parse(text,'',ok,no));
+  ren=new THREE.WebGLRenderer({antialias:true,alpha:true});ren.setPixelRatio(Math.min(devicePixelRatio||1,2.5));ren.outputEncoding=THREE.sRGBEncoding;
+  ren.domElement.setAttribute('role','img');ren.domElement.setAttribute('aria-label','3D model of the ZS EXO box');
+  $('stage').append(ren.domElement);
+  scene=new THREE.Scene();cam=new THREE.PerspectiveCamera(35,1,2,4000);cam.position.set(0,250,400);
+  scene.add(new THREE.HemisphereLight(0xffffff,0xb9c2cf,.8));
+  const sun=new THREE.DirectionalLight(0xffffff,.26);sun.position.set(-200,500,350);scene.add(sun);
+  g.scene.scale.setScalar(1000);scene.add(g.scene);
+  const an=ren.capabilities.getMaxAnisotropy();
+  g.scene.traverse(o=>{if(o.isMesh)[].concat(o.material).forEach(m=>{if(m.map)m.map.anisotropy=an;tint(m)})});
+  lidNode=g.scene.getObjectByName('LID');if(!lidNode)throw Error('lid missing');
+  ctl=new THREE.OrbitControls(cam,ren.domElement);ctl.enableDamping=!still.matches;ctl.dampingFactor=.09;ctl.minDistance=18;ctl.maxDistance=1100;
+  ctl.addEventListener('change',()=>dirty=true);ctl.addEventListener('start',()=>{go=null;cur=null;mark(VIEWS,'')});
+  size();const ro=new ResizeObserver(size);ro.observe($('stage'));
+  {let k;try{k=localStorage.getItem('zs-accent')}catch(e){}paint('Your color',/^#[0-9a-f]{6}$/.test(k)?k:HUES[0][2],true)}
+  msg.textContent='';look(byHash()||VIEWS.find(v=>v[0]==='front'),true);addEventListener('hashchange',()=>{const v=byHash();if(v)look(v)});requestAnimationFrame(tick);
+}
+load().catch(e=>{console.error(e);msg.textContent='The 3D box could not load here. Close the page and open the link again.'});
+}
+</script>
+</body>
+</html>
+{% endraw %}
