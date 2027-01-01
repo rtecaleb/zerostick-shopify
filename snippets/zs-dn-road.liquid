@@ -70,7 +70,8 @@
 <li>End exo-sim while your program runs. It must not crash or spin.</li>
 <li>Start it twice. The second one must say who has the EXO.</li>
 <li>Close it in the middle of a button press. exo-sim must show the button let go.</li>
-<li>Kill it in Task Manager in the middle of a press. With <code>send_input</code> the button lets go too. With a script it does only if the script <a href="/pages/developers?view=devnext-titan-two#end">counts the time</a>.</li>
+<li>Kill it in Task Manager in the middle of a press. With <code>send_input</code> the button lets go too. With a script it does if EXO Connect is new enough, or if the script <a href="/pages/developers?view=devnext-titan-two#end">counts the time</a>.</li>
+<li>Does your script count the time? exo-sim does not show that, because EXO Connect lets go first. Use <a href="/pages/developers?view=devnext-test-without-exo#trace"><code>exo-sim trace</code></a> with a vision file that just stops.</li>
 </ol>
 <p><a href="/pages/developers?view=devnext-testing">Errors and reconnecting</a></p>
 <h2 id="real">7. Try it on a real EXO</h2>

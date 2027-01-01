@@ -12,7 +12,7 @@ DO THIS, IN THIS ORDER
 4. Change only what opens, writes to, reads from and closes the device. Keep its capture code, its vision code, its packing code, its threads, its windows and its .gpc script as they are. One exception: a script that writes set_val only inside "if (gcv_ready())" must write it in every pass of main. Keep the way to the device it drives today, unless the developer says otherwise.
 5. Choose an app id such as com.theirname.theirapp and tell the developer to keep it for ever.
 6. Before the first start, call ensure_ready (or what the page for the language says in its place; with exo_hid_compat.h it is exo_hid_compat_handle) and show its message when the player is not ready.
-7. At the end, send one last frame of numbers that means "off", then close. The script keeps the last numbers it got, also when the program is killed: tell the developer, and offer the script with the time count from "When your program ends".
+7. At the end, send one last frame of numbers that means "off", then close. The script keeps the last numbers it got. When the program is killed, only a new enough EXO Connect sets them to 0, and the player may have an older one: tell the developer, and offer the script with the time count from "When your program ends". Check that 0 means "off" in the script.
    Decide who puts the script on the EXO: the program with install_gpc(source, 0), or the player once. Say which.
 8. Build it. Run it against the simulated EXO:
      exo-sim --start-runtime --script THEIR_SCRIPT.gpc

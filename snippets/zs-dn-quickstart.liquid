@@ -213,7 +213,7 @@ hello.exe</pre>
 <li><strong>Your app id.</strong> Pick <code>com.yourname.yourapp</code> and never change it. The player's id in your program is made from it.</li>
 <li><strong>Input lasts 100 milliseconds.</strong> To hold a button, send it again about every 20. If your program freezes, the EXO lets go by itself.</li>
 <li><strong>The player comes first.</strong> Your input is added to theirs. It cannot let go of a button they hold, and a stick they are moving stays theirs.</li>
-<li><strong>Ending is safe with <code>send_input</code>.</strong> Stop, close or crash: the EXO lets go of everything you pressed. A script is different: it keeps the last numbers you sent it. <a href="/pages/developers?view=devnext-titan-two#end">What to do</a></li>
+<li><strong>Ending is safe with <code>send_input</code>.</strong> Stop, close or crash: the EXO lets go of everything you pressed. A script is different: only a new enough EXO Connect sets its numbers to zero. With an older one it keeps the last ones. <a href="/pages/developers?view=devnext-titan-two#end">What to do</a></li>
 </ul>
 <p>Next: <a href="/pages/developers?view=devnext-tutorial">a complete program</a> with vision data and a script.</p>
 <nav class="prevnext" aria-label="Previous and next page"><a class="pn prev" href="/pages/developers?view=devnext-titan-two"><small>Previous</small>Move your GPC program</a><a class="pn next" href="/pages/developers?view=devnext-tutorial"><small>Next</small>A complete program</a></nav></div></div>{% endraw %}

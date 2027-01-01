@@ -139,7 +139,7 @@ c.close()</pre>
 <ul>
 <li><strong>At most 255 bytes a frame.</strong> Longer data is cut.</li>
 <li><strong>Nothing found?</strong> Send nothing: <code>None</code>, <code>null</code>, or <code>exo_send_gcv(c, NULL, 0)</code>. <code>gcv_ready()</code> stays false and <code>gcv_read()</code> keeps the last frame.</li>
-<li><strong>Stopped sending?</strong> The script still sees the last frame. If it should let go, count the time since <code>gcv_ready()</code> in the script.</li>
+<li><strong>Stopped sending?</strong> The script still sees the last frame, for as long as your program runs. If it should let go, count the time since <code>gcv_ready()</code> in the script. <a href="/pages/developers?view=devnext-titan-two#end">What happens when your program ends</a></li>
 <li><strong>Nothing holds your script back.</strong> What it writes goes out as written. If you want limits, write them.</li>
 <li><strong>No vision needed?</strong> Send controller values with <code>send_input</code>, at least every 100 ms, and skip the script.</li>
 </ul>

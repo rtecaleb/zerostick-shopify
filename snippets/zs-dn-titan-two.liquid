@@ -71,7 +71,36 @@ main {
 <p><strong><code>set_val</code> lasts for one pass of <code>main</code>, one millisecond.</strong> Write it in every pass, as above, and not only inside <code>if (gcv_ready())</code>. There it makes presses of one millisecond: a console can miss them, and exo-sim mostly shows <code>nothing pressed</code>. A script written that way needs this one change. The checker does not find it.</p>
 <p><strong>Who puts the script on the EXO?</strong> Your program, with <code>install_gpc</code>, or the player, once, in EXO Studio or the EXO app. Tell the player which.</p>
 <h2 id="end">When your program ends</h2>
-<p>The script keeps the last numbers it got. So send one last frame that means &quot;off&quot; before you close. When your program is killed it cannot do that, and a stick stays where it was until new numbers come. A script that counts the time lets go by itself:</p>
+<p>The script keeps the last numbers it got, also while your program is silent. That is on purpose: a program may send only when something changes. So send one last frame that means &quot;off&quot; before you close.</p>
+<p>When your program is killed it cannot do that. A new enough EXO Connect, and an EXO with new enough firmware, do it instead:</p>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>What ends</th>
+<th>Who gives the script one frame of zeros</th>
+<th>Needs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>your program: closed, crashed or killed</td>
+<td>EXO Connect</td>
+<td>a new enough EXO Connect</td>
+</tr>
+<tr>
+<td>the PC goes to sleep</td>
+<td>EXO Connect, just before</td>
+<td>a new enough EXO Connect</td>
+</tr>
+<tr>
+<td>EXO Connect itself, or the whole PC</td>
+<td>the EXO</td>
+<td>a new enough EXO Connect, and new enough firmware on the EXO</td>
+</tr>
+</tbody>
+</table></div>
+<p>Every number in that frame is 0, so let 0 mean &quot;off&quot; in your script.</p>
+<p><strong>Do not count on it alone.</strong> With an older EXO Connect or older firmware the script keeps the last numbers, and a stick stays where it was until new ones come. The same goes for a program that reaches the EXO without EXO Connect. And a program that hangs is still there: nobody lets go for it. A script that counts the time lets go in all these cases:</p>
 <p class="codename">titan_timeout.gpc</p><pre tabindex="0" role="region" aria-label="Code: titan_timeout.gpc" data-copy data-file="titan_timeout.gpc"><span class="c">// the same script, and it lets go 300 ms after the last numbers</span>
 fix32 on, move_x, press;
 <span class="k">int</span> quiet = 300;                    <span class="c">// ms since the last numbers</span>
@@ -90,7 +119,7 @@ main {
         <span class="k">if</span> (press &gt; 0.5) set_val(BUTTON_16, 100.0);
     }
 }</pre>
-<p>You need this only if your script has no such count yet.</p>
+<p>You need this only if your script has no such count yet. Does your program send only when something changes? Then send the same numbers again before the time is up, or the script lets go too early.</p>
 <h2 id="t2py">Python with t2py</h2>
 <p class="codename">titan_t2py.py</p><pre tabindex="0" role="region" aria-label="Code: titan_t2py.py" data-copy data-file="titan_t2py.py"><span class="k">import</span> math
 <span class="k">import</span> time
@@ -504,7 +533,7 @@ c.close()</pre>
 <ul>
 <li><strong>One program at a time.</strong> A second one is told who has the EXO.</li>
 <li><strong>At most one frame each millisecond.</strong> Faster loops are slowed to that.</li>
-<li><strong>The last numbers stay.</strong> When your program stops sending, <code>gcv_read</code> keeps its last values, so a script can go on pressing. Send a last frame that says &quot;off&quot;, or count the time since <code>gcv_ready()</code> in the script.</li>
+<li><strong>The last numbers stay.</strong> While your program sends nothing, <code>gcv_read</code> keeps its last values, so a script can go on pressing. Send a last frame that says &quot;off&quot;, and count the time since <code>gcv_ready()</code> in the script. <a href="#end">What happens when your program ends</a></li>
 <li><strong>The player may have to sign in</strong>, once on each PC. The SDK asks.</li>
 </ul>
 <p>Next: <a href="/pages/developers?view=devnext-packaging">pack it for your players</a>.</p>
