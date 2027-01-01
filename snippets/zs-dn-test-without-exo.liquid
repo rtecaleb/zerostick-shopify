@@ -1,0 +1,137 @@
+{% raw %}<div class="wrap wide doc"><aside><details class="sidenav" open><summary>Developer pages</summary><nav aria-label="Developer pages"><ul class="top"><li><b>Start here</b><ul><li><a href="/pages/developers?view=devnext-home">Overview</a></li><li><a href="/pages/developers?view=devnext-road">The whole way</a></li><li><a href="/pages/developers?view=devnext-titan-two">Move your GPC program</a></li><li><a href="/pages/developers?view=devnext-quickstart">Your first program</a></li><li><a href="/pages/developers?view=devnext-tutorial">A complete program</a></li><li><a href="/pages/developers?view=devnext-test-without-exo" aria-current="page">Test without an EXO</a></li><li><a href="/pages/developers?view=devnext-ai">Let your AI do it</a></li></ul></li><li><b>Build</b><ul><li><a href="/pages/developers?view=devnext-sign-in">Player sign-in</a></li><li><a href="/pages/developers?view=devnext-capture-cv">Scripts and computer vision</a></li><li><a href="/pages/developers?view=devnext-add-exo">Add EXO to your program</a></li><li><a href="/pages/developers?view=devnext-porting">Porting in detail</a></li><li><a href="/pages/developers?view=devnext-testing">Errors and reconnecting</a></li><li><a href="/pages/developers?view=devnext-packaging">Packaging and publishing</a></li></ul></li><li><b>Reference</b><ul><li><a href="/pages/developers?view=devnext-limits">Limits and timing</a></li><li><a href="/pages/developers?view=devnext-api-python">Python</a></li><li><a href="/pages/developers?view=devnext-api-js">JavaScript</a></li><li><a href="/pages/developers?view=devnext-api-c">C</a></li><li><a href="/pages/developers?view=devnext-api-cpp">C++</a></li><li><a href="/pages/developers?view=devnext-api-csharp">C#</a></li><li><a href="/pages/developers?view=devnext-api-gpc-gcv">GPC and GCV</a></li><li><a href="/pages/developers?view=devnext-calls">Every call</a></li><li><a href="/pages/developers?view=devnext-messages">The messages</a></li></ul></li><li><b>More</b><ul><li><a href="/pages/developers?view=devnext-downloads">Downloads</a></li><li><a href="/pages/developers?view=devnext-support">Support</a></li><li><a href="/pages/trusted-developers">Independent developers</a></li></ul></li></ul></nav></details></aside><div id="top" class="prose"><p class="crumb"><a href="/pages/developers?view=devnext-home">Developers</a></p><h1>Test without an EXO</h1><p class="lead">exo-sim is a simulated EXO for developers. Your program and EXO Connect are the real ones. Only the box is pretend.</p><nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#setup">Set up once</a></li><li><a href="#run">Run your program</a></li><li><a href="#player">Pretend to be the player</a></li><li><a href="#trace">Run a script with no program at all</a></li><li><a href="#limits">What it cannot show you</a></li><li><a href="#options">Options</a></li><li><a href="#help">If something is wrong</a></li></ul></nav><figure class="zsdd-dia"><div class="flowname">While you build</div><ol class="flow"><li class="you"><b>Your program</b><span>unchanged</span></li><li><b>EXO Connect</b><span>developer mode</span></li><li class="sim"><b>exo-sim</b><span>shows what the console would get</span></li></ol><div class="flowname">For players</div><ol class="flow"><li class="you"><b>Your program</b><span>the same file</span></li><li><b>EXO Connect</b><span>as installed</span></li><li class="hot"><b>EXO</b><span>drives the console</span></li></ol><figcaption>The same program, the same EXO Connect. In developer mode EXO Connect talks to exo-sim and to nothing else.</figcaption></figure>
+<p>exo-sim runs your script on the EXO's own script engine, takes your vision data and answers like an EXO does. It is a developer tool: players never see it, and it is in no player download.</p>
+<h2 id="setup">Set up once</h2>
+<ol>
+<li>Install EXO Connect.</li>
+<li>Unzip <code>exo-sim-1.0.0rc11.zip</code> anywhere. It needs nothing else. (The Python package brings the same <code>exo-sim</code> command.)</li>
+</ol>
+<p>Both are on <a href="/pages/developers?view=devnext-downloads">Downloads</a>.</p>
+<h2 id="run">Run your program</h2>
+<p>Use Command Prompt: open Start, type <code>cmd</code>, press Enter.</p>
+<ol>
+<li><strong>Start exo-sim</strong> in its folder. This example has a pretend player who holds L2 / LT. The last part switches EXO Connect to the simulated EXO.</li>
+</ol>
+<pre tabindex="0" role="region" aria-label="Code: sh" data-copy>exo-sim.exe --input examples\player_lt_held.csv --start-runtime</pre>
+<p>Wait for the line <code>Started EXO Connect</code>. It takes up to ten seconds.</p>
+<ol start="2">
+<li><strong>Run your program</strong> in another window, as usual. Nothing in it changes.</li>
+</ol>
+<p>About twice a second, exo-sim prints what the console would get. <code>(player 0)</code> behind a control says what the player's own controller does with it at that moment:</p>
+<pre class="out" tabindex="0" role="region" aria-label="What it prints">[SIM    12.0s] slot 1 'Tracker' running | CV 60/s | feedback 76/s | console gets: BUTTON_8 100, STICK_1_X 14 (player 0)</pre>
+<p>Add <code>--window</code> for a small window instead.</p>
+<ol start="3">
+<li><strong>When you are done</strong>, press Ctrl+C in exo-sim. EXO Connect goes back to real EXOs by itself.</li>
+</ol>
+<h2 id="player">Pretend to be the player</h2>
+<p><strong>From a file.</strong> A row holds until the next one. Times are in milliseconds. <code>--loop</code> repeats it.</p>
+<pre tabindex="0" role="region" aria-label="Code: text" data-copy>t_ms,BUTTON_8,STICK_1_X,STICK_1_Y
+0,0,0,0
+1000,100,0,0
+4000,100,20,0
+6000,0,0,0</pre>
+<p><strong>From a real controller</strong> plugged into your PC (one that Windows sees as an Xbox controller): add <code>--xinput</code>.</p>
+<h2 id="trace">Run a script with no program at all</h2>
+<p><code>exo-sim trace</code> runs a script from two files, one for the player and one for the vision data, as fast as your PC can. It needs no EXO Connect and no sign-in.</p>
+<pre tabindex="0" role="region" aria-label="Code: sh" data-copy>exo-sim.exe trace examples\receiver.gpc --ms 2500 --input examples\player_lt_held.csv --gcv examples\cv_frames.csv</pre>
+<pre class="out" tabindex="0" role="region" aria-label="What it prints">     0  -
+  1000  BUTTON_8 100
+  1200  BUTTON_8 100, STICK_1_X 30
+  1500  BUTTON_8 100, STICK_1_X 50, STICK_1_Y -20
+  2100  BUTTON_8 100</pre>
+<p>Each line of the vision file is a time and bytes in hex: <code>1200,0101012c0000</code>. Add <code>--out result.csv</code> to save the changes, which makes a good automatic test for a script.</p>
+<h2 id="limits">What it cannot show you</h2>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>Works</th>
+<th>Needs a real EXO</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sessions, installing scripts</td>
+<td>Driving a console: nothing leaves your PC</td>
+</tr>
+<tr>
+<td>Vision data in, controller feedback out</td>
+<td>The console's picture</td>
+</tr>
+<tr>
+<td>The script engine, <code>printf</code>, lights and rumble values</td>
+<td>Real timing. The pace here comes from Windows</td>
+</tr>
+<tr>
+<td>Controller input from your program</td>
+<td>Keyboard and mouse frames, motion, the touchpad, the player's own EXO settings</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Test on a real EXO before you ship.</strong> Timing measured against exo-sim is not the EXO's.</p>
+<p>Every reply says <code>&quot;simulated&quot;: true</code>, and Python and C++ have <code>client.simulated</code>. Do not ship code that acts differently when it is true: you would be testing something players never run.</p>
+<h2 id="options">Options</h2>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>Option</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--script FILE</code>, <code>--slot N</code></td>
+<td>run this script from the start, without your program</td>
+</tr>
+<tr>
+<td><code>--input FILE.csv</code>, <code>--loop</code></td>
+<td>the player, from a file</td>
+</tr>
+<tr>
+<td><code>--xinput [N]</code></td>
+<td>the player, from a controller on this PC</td>
+</tr>
+<tr>
+<td><code>--every 500</code></td>
+<td>milliseconds between lines; 0 = none</td>
+</tr>
+<tr>
+<td><code>--window</code></td>
+<td>a small window instead of lines</td>
+</tr>
+<tr>
+<td><code>--seconds S</code></td>
+<td>stop after S seconds</td>
+</tr>
+<tr>
+<td><code>--start-runtime</code></td>
+<td>use the installed EXO Connect with the simulated EXO, and put it back at the end</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="help">If something is wrong</h2>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>You see</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>link_unavailable</code> when your program starts</td>
+<td>exo-sim is not running, or it was started without <code>--start-runtime</code>.</td>
+</tr>
+<tr>
+<td>An EXO Connect is running for a real EXO</td>
+<td>Add <code>--start-runtime</code>. It switches over, and back at the end.</td>
+</tr>
+<tr>
+<td>The script runs but nothing changes</td>
+<td>The example acts only while L2 / LT is held. Use <code>--input</code>.</td>
+</tr>
+<tr>
+<td>The EXO would refuse this script</td>
+<td>The message says why. <a href="/pages/developers?view=devnext-packaging#exo-gpc">Check it with exo-gpc</a>.</td>
+</tr>
+</tbody>
+</table></div>
+<nav class="prevnext" aria-label="Previous and next page"><a class="pn prev" href="/pages/developers?view=devnext-tutorial"><small>Previous</small>A complete program</a><a class="pn next" href="/pages/developers?view=devnext-ai"><small>Next</small>Let your AI do it</a></nav></div></div>{% endraw %}

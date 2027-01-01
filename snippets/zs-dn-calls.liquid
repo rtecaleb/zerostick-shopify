@@ -1,0 +1,2163 @@
+{% raw %}<div class="wrap wide doc"><aside><details class="sidenav" open><summary>Developer pages</summary><nav aria-label="Developer pages"><ul class="top"><li><b>Start here</b><ul><li><a href="/pages/developers?view=devnext-home">Overview</a></li><li><a href="/pages/developers?view=devnext-road">The whole way</a></li><li><a href="/pages/developers?view=devnext-titan-two">Move your GPC program</a></li><li><a href="/pages/developers?view=devnext-quickstart">Your first program</a></li><li><a href="/pages/developers?view=devnext-tutorial">A complete program</a></li><li><a href="/pages/developers?view=devnext-test-without-exo">Test without an EXO</a></li><li><a href="/pages/developers?view=devnext-ai">Let your AI do it</a></li></ul></li><li><b>Build</b><ul><li><a href="/pages/developers?view=devnext-sign-in">Player sign-in</a></li><li><a href="/pages/developers?view=devnext-capture-cv">Scripts and computer vision</a></li><li><a href="/pages/developers?view=devnext-add-exo">Add EXO to your program</a></li><li><a href="/pages/developers?view=devnext-porting">Porting in detail</a></li><li><a href="/pages/developers?view=devnext-testing">Errors and reconnecting</a></li><li><a href="/pages/developers?view=devnext-packaging">Packaging and publishing</a></li></ul></li><li><b>Reference</b><ul><li><a href="/pages/developers?view=devnext-limits">Limits and timing</a></li><li><a href="/pages/developers?view=devnext-api-python">Python</a></li><li><a href="/pages/developers?view=devnext-api-js">JavaScript</a></li><li><a href="/pages/developers?view=devnext-api-c">C</a></li><li><a href="/pages/developers?view=devnext-api-cpp">C++</a></li><li><a href="/pages/developers?view=devnext-api-csharp">C#</a></li><li><a href="/pages/developers?view=devnext-api-gpc-gcv">GPC and GCV</a></li><li><a href="/pages/developers?view=devnext-calls" aria-current="page">Every call</a></li><li><a href="/pages/developers?view=devnext-messages">The messages</a></li></ul></li><li><b>More</b><ul><li><a href="/pages/developers?view=devnext-downloads">Downloads</a></li><li><a href="/pages/developers?view=devnext-support">Support</a></li><li><a href="/pages/trusted-developers">Independent developers</a></li></ul></li></ul></nav></details></aside><div id="top" class="prose"><p class="crumb"><a href="/pages/developers?view=devnext-home">Developers</a></p><h1>Every call</h1><p class="lead">The public calls of the SDK in all five languages, exactly as they are in the code. This page is made from the SDK itself.</p><p>Looking for the ones you need on the first day? They are on the pages for <a href="/pages/developers?view=devnext-api-python">Python</a>, <a href="/pages/developers?view=devnext-api-js">JavaScript</a>, <a href="/pages/developers?view=devnext-api-c">C</a>, <a href="/pages/developers?view=devnext-api-cpp">C++</a> and <a href="/pages/developers?view=devnext-api-csharp">C#</a>. In your own language missing? <a href="/pages/developers?view=devnext-messages">The messages behind the SDKs</a>.</p>
+<div class="callout warn"><p><strong>If a call is not on this page, it does not exist.</strong> Some tools guess names that sound right.</p></div>
+<h2 id="numbers">Control numbers</h2>
+<pre tabindex="0" role="region" aria-label="Code: text" data-copy> 0 BUTTON_1    14 BUTTON_15   28 POINT_2_Y
+ 1 BUTTON_2    15 BUTTON_16   29 ACCEL_1_X
+ 2 BUTTON_3    16 BUTTON_17   30 ACCEL_1_Y
+ 3 BUTTON_4    17 BUTTON_18   31 ACCEL_1_Z
+ 4 BUTTON_5    18 BUTTON_19   32 ACCEL_2_X
+ 5 BUTTON_6    19 BUTTON_20   33 ACCEL_2_Y
+ 6 BUTTON_7    20 BUTTON_21   34 ACCEL_2_Z
+ 7 BUTTON_8    21 STICK_1_X   35 GYRO_1_X
+ 8 BUTTON_9    22 STICK_1_Y   36 GYRO_1_Y
+ 9 BUTTON_10   23 STICK_2_X   37 GYRO_1_Z
+10 BUTTON_11   24 STICK_2_Y   38 PADDLE_1
+11 BUTTON_12   25 POINT_1_X   39 PADDLE_2
+12 BUTTON_13   26 POINT_1_Y   40 PADDLE_3
+13 BUTTON_14   27 POINT_2_X   41 PADDLE_4</pre>
+<p>What each one is on a controller: <a href="/pages/developers?view=devnext-api-gpc-gcv#controls">the 42 controls</a>.</p>
+<h2 id="calls">The calls</h2>
+<div class="tabs" data-tabs><div class="tablist" role="tablist" aria-label="Language"><button type="button" role="tab" id="tab-calls-python" aria-controls="panel-calls-python" aria-selected="true" tabindex="0">Python</button><button type="button" role="tab" id="tab-calls-javascript" aria-controls="panel-calls-javascript" aria-selected="false" tabindex="-1">JavaScript</button><button type="button" role="tab" id="tab-calls-c" aria-controls="panel-calls-c" aria-selected="false" tabindex="-1">C</button><button type="button" role="tab" id="tab-calls-cpp" aria-controls="panel-calls-cpp" aria-selected="false" tabindex="-1">C++</button><button type="button" role="tab" id="tab-calls-csharp" aria-controls="panel-calls-csharp" aria-selected="false" tabindex="-1">C#</button></div><div class="tabpanel" role="tabpanel" id="panel-calls-python" aria-labelledby="tab-calls-python"><h3>The module <code>exo</code></h3>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>exo.box(x, y, w, h, label='', color=(0, 255, 255)) -&gt; None</code></td>
+<td>Draws a box on EXO Studio's picture. Here it does nothing.</td>
+</tr>
+<tr>
+<td><code>exo.capabilities() -&gt; Dict[str, Any]</code></td>
+<td>What this host can do: {&quot;host&quot;: &quot;exo-sdk&quot;, &quot;version&quot;, &quot;gcvMax&quot;, ...}.</td>
+</tr>
+<tr>
+<td><code>exo.connect(app_id: str, app_name: str = '', app_version: str = '', port: Optional[int] = None, timeout: Optional[float] = 5.0, auto_install: Optional[bool] = None) -&gt; Client</code></td>
+<td>connects to EXO Connect and gives a <code>Client</code>. Raises <code>RuntimeNotRunning</code>. <code>timeout</code> is how long each call waits</td>
+</tr>
+<tr>
+<td><code>exo.ensure_ready(client=None, app_id: str = '', app_name: str = '', interactive: bool = True, timeout: float = 900, show_code: Optional[Callable[[Dict], None]] = None, show_renew: Optional[Callable[[Dict], None]] = None) -&gt; Readiness</code></td>
+<td>signs the player in if needed and checks the EXO. Gives a <code>Readiness</code>: true when ready, with <code>message</code>, <code>state</code> and <code>actions</code></td>
+</tr>
+<tr>
+<td><code>exo.find_runtime() -&gt; int</code></td>
+<td>The port: $EXO_RUNTIME_PORT, else runtime.json, else the default.</td>
+</tr>
+<tr>
+<td><code>exo.frame_number() -&gt; int</code></td>
+<td>The number of the picture process() is looking at.</td>
+</tr>
+<tr>
+<td><code>exo.frame_time() -&gt; Optional[float]</code></td>
+<td>When this frame was captured, on time.perf_counter()'s clock.</td>
+</tr>
+<tr>
+<td><code>exo.is_present(timeout: float = 1.5, port=None) -&gt; bool</code></td>
+<td>true when EXO Connect runs and has an EXO. Quick, no sign-in</td>
+</tr>
+<tr>
+<td><code>exo.line(x0, y0, x1, y1, label='', color=(0, 255, 255)) -&gt; None</code></td>
+<td>Draws a line on EXO Studio's picture. Here it does nothing.</td>
+</tr>
+<tr>
+<td><code>exo.link_info() -&gt; Dict[str, Any]</code></td>
+<td>{&quot;connected&quot;, &quot;rttMs&quot;, &quot;simulated&quot;}: is an EXO connected, and is it a simulated one.</td>
+</tr>
+<tr>
+<td><code>exo.log(words, level: str = 'info') -&gt; None</code></td>
+<td>A line in EXO Studio's script log. Here it is printed.</td>
+</tr>
+<tr>
+<td><code>exo.model_path(name: str) -&gt; Optional[str]</code></td>
+<td>Where a model file is on this PC (%LOCALAPPDATA%\ZeroStick\models), or None.</td>
+</tr>
+<tr>
+<td><code>exo.no_capture(fps: float = 60.0, width: int = 1920, height: int = 1080, stop: Optional[threading.Event] = None) -&gt; Iterable</code></td>
+<td>blank pictures, for a program that owns the capture card</td>
+</tr>
+<tr>
+<td><code>exo.normalize(out: Any, stats: Optional[RunStats] = None) -&gt; Tuple[Any, Optional[bytes]]</code></td>
+<td>process()'s return -&gt; (frame or None, gcvdata bytes or None).</td>
+</tr>
+<tr>
+<td><code>exo.point(x, y, label='', color=(0, 255, 255)) -&gt; None</code></td>
+<td>Draws a point on EXO Studio's picture. Here it does nothing.</td>
+</tr>
+<tr>
+<td><code>exo.run_gcv(worker_cls: Callable, app_id: str = 'exo.gcv', client=None, frames: Optional[Iterable] = None, send: Optional[Callable] = None, on_result: Optional[Callable] = None, stop: Optional[threading.Event] = None, max_frames: Optional[int] = None, capture: Optional[dict] = None, start_session: bool = True) -&gt; RunStats</code></td>
+<td>calls the worker for each picture and sends its data. Gives a <code>RunStats</code></td>
+</tr>
+<tr>
+<td><code>exo.set_auto_install(on: bool) -&gt; None</code></td>
+<td>off: the SDK never starts EXO Connect and never offers to install it</td>
+</tr>
+<tr>
+<td><code>exo.setting(name: str, default=None)</code></td>
+<td>A value the player set for this script in EXO Studio, else <code>default</code>.</td>
+</tr>
+<tr>
+<td><code>exo.settings() -&gt; Dict[str, Any]</code></td>
+<td>Every value the player set for this script in EXO Studio.</td>
+</tr>
+<tr>
+<td><code>exo.stage(name: str) -&gt; _Stage</code></td>
+<td><code>with exo.stage(&quot;find&quot;):</code> times a part of process() in EXO Studio. Here it does nothing.</td>
+</tr>
+<tr>
+<td><code>exo.text(x, y, words, color=(255, 255, 255)) -&gt; None</code></td>
+<td>Writes on EXO Studio's picture. Here it does nothing.</td>
+</tr>
+<tr>
+<td><code>exo.watch(name: str, value) -&gt; None</code></td>
+<td>Shows a value while the script runs in EXO Studio. Here it does nothing.</td>
+</tr>
+</tbody>
+</table></div>
+<h3><code>exo.Client</code>, what <code>exo.connect</code> gives</h3>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>account_status(details: bool = False) -&gt; Dict</code></td>
+<td>what EXO Connect and the account say, as dicts</td>
+</tr>
+<tr>
+<td><code>call(op: str, **args) -&gt; Any</code></td>
+<td>any other operation</td>
+</tr>
+<tr>
+<td><code>call_timeout(op: str, wait_s: Optional[float], /, **args) -&gt; Any</code></td>
+<td>call() with its own wait (gpc.install reads and writes a whole config: seconds, not milliseconds).</td>
+</tr>
+<tr>
+<td><code>close() -&gt; None</code></td>
+<td>end the session and the connection</td>
+</tr>
+<tr>
+<td><code>compile_gpc(source: str, dialect: str = 'auto') -&gt; Compiled</code></td>
+<td>gives a <code>Compiled</code> with <code>bytecode</code> and <code>info</code></td>
+</tr>
+<tr>
+<td><code>core_request(method: str, path: str, body: Any = None, timeout: float = 5.0) -&gt; Dict</code></td>
+<td>Ask the EXO itself and wait for its answer {&quot;s&quot;: 200, &quot;b&quot;: {...}} (&quot;s&quot; is an HTTP-style status: read it, it is not raised here).</td>
+</tr>
+<tr>
+<td><code>ensure_ready(**kw)</code></td>
+<td>signs the player in if needed and checks the EXO. Gives a <code>Readiness</code>: true when ready, with <code>message</code>, <code>state</code> and <code>actions</code></td>
+</tr>
+<tr>
+<td><code>feedback(timeout: float = 1.0) -&gt; &quot;Optional['Feedback']&quot;</code></td>
+<td>the newest controller state, or <code>None</code> when nothing came in time</td>
+</tr>
+<tr>
+<td><code>get_frame(timeout: float = 1.0)</code></td>
+<td>(frame, meta) for the next frame newer than the last one returned. frame is a NumPy BGR array (bytes without NumPy).</td>
+</tr>
+<tr>
+<td><code>host_gcv(path: str, python: str = '') -&gt; str</code></td>
+<td>EXO Connect runs a GCV worker file inside your session</td>
+</tr>
+<tr>
+<td><code>install_gpc(source: Optional[str] = None, slot: int = 1, *, compiled=None, name: Optional[str] = None, run: bool = True, dialect: str = 'auto', timeout: float = 60.0) -&gt; Dict</code></td>
+<td>compile, save in slot 1 to 8, run</td>
+</tr>
+<tr>
+<td><code>join(token: str) -&gt; Dict</code></td>
+<td>a helper program joins your session, with its <code>join_token</code></td>
+</tr>
+<tr>
+<td><code>notify(op: str, **args) -&gt; None</code></td>
+<td>any other operation</td>
+</tr>
+<tr>
+<td><code>off(name: str, fn: Callable) -&gt; None</code></td>
+<td>stop calling it</td>
+</tr>
+<tr>
+<td><code>on(name: str, fn: Callable) -&gt; None</code></td>
+<td>call <code>fn</code> for an event. <code>&quot;*&quot;</code> is every event</td>
+</tr>
+<tr>
+<td><code>on_feedback(fn: &quot;Callable[['Feedback'], None]&quot;) -&gt; None</code></td>
+<td>call <code>fn</code> for each controller state</td>
+</tr>
+<tr>
+<td><code>open_capture(device: int = 0, width: int = 1920, height: int = 1080, fps: int = 60) -&gt; Dict</code></td>
+<td>answers <code>capture_unavailable</code>: EXO Connect opens no capture card. Use your own pictures</td>
+</tr>
+<tr>
+<td><code>release() -&gt; None</code></td>
+<td>let go of everything</td>
+</tr>
+<tr>
+<td><code>run_gpc_slot(slot: int) -&gt; Any</code></td>
+<td>run the script in slot 1 to 8. 0 stops it</td>
+</tr>
+<tr>
+<td><code>send_gcv(data: Optional[bytes], valid: bool = True) -&gt; None</code></td>
+<td>one frame of data for the script, at most 255 bytes. <code>None</code> = nothing this frame. Never waits</td>
+</tr>
+<tr>
+<td><code>send_input(controls) -&gt; None</code></td>
+<td>press these controls. Lasts 100 ms: send again to keep holding. A list of up to 42 values works too. Never waits</td>
+</tr>
+<tr>
+<td><code>send_kmg(frame: bytes) -&gt; None</code></td>
+<td>The PC's keyboard and mouse: one 42-byte frame.</td>
+</tr>
+<tr>
+<td><code>sign_in(open_browser: bool = True, wait: bool = False, timeout: float = 900) -&gt; Dict</code></td>
+<td>start the player's sign-in on this PC</td>
+</tr>
+<tr>
+<td><code>sign_out() -&gt; Dict</code></td>
+<td>sign the player out on this PC</td>
+</tr>
+<tr>
+<td><code>simulated</code></td>
+<td>true with exo-sim</td>
+</tr>
+<tr>
+<td><code>start() -&gt; Dict</code></td>
+<td>take the EXO for your program</td>
+</tr>
+<tr>
+<td><code>status() -&gt; Dict</code></td>
+<td>what EXO Connect and the account say, as dicts</td>
+</tr>
+<tr>
+<td><code>stop() -&gt; None</code></td>
+<td>give the EXO back. Everything you press is let go</td>
+</tr>
+<tr>
+<td><code>stop_gpc() -&gt; Any</code></td>
+<td>stop the script</td>
+</tr>
+<tr>
+<td><code>subscribe_feedback(on: bool = True) -&gt; Dict</code></td>
+<td>turn the stream of controller states on or off</td>
+</tr>
+</tbody>
+</table></div>
+<h3><code>exo.signin.AccountGate</code></h3>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>close() -&gt; None</code></td>
+<td>end the session and the connection</td>
+</tr>
+<tr>
+<td><code>get_account_id() -&gt; Optional[str]</code></td>
+<td>your id for the player, or nothing when it is not known</td>
+</tr>
+<tr>
+<td><code>is_required() -&gt; bool</code></td>
+<td>Does a player need an EXO account to use PC programs now? (ZeroStick decides; it can change.)</td>
+</tr>
+<tr>
+<td><code>is_signed_in() -&gt; bool</code></td>
+<td>has the player signed in? Asks no server</td>
+</tr>
+<tr>
+<td><code>require_sign_in(timeout: float = 900, show_code: Optional[Callable[[Dict], None]] = None) -&gt; str</code></td>
+<td>one line: signs in if needed, gives your id for the player</td>
+</tr>
+<tr>
+<td><code>sign_out() -&gt; None</code></td>
+<td>sign the player out on this PC</td>
+</tr>
+</tbody>
+</table></div>
+<h3><code>exo.hidbridge.Bridge</code>, what <code>exo.hidbridge.open</code> gives</h3>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>client</code></td>
+<td>The exo.Client underneath, for anything else (send_input, ...).</td>
+</tr>
+<tr>
+<td><code>close() -&gt; None</code></td>
+<td>end the session and the connection</td>
+</tr>
+<tr>
+<td><code>install_gpc(source: Optional[str] = None, slot: int = 1, **kw) -&gt; Dict</code></td>
+<td>compile, save in slot 1 to 8, run</td>
+</tr>
+<tr>
+<td><code>open() -&gt; Bridge</code></td>
+<td>a <code>Bridge</code>: <code>write</code>, <code>read</code>, <code>read_feedback</code>, <code>install_gpc</code>, <code>close</code></td>
+</tr>
+<tr>
+<td><code>payload(report) -&gt; bytes</code></td>
+<td>The CV bytes this bridge takes out of <code>report</code> (for checking).</td>
+</tr>
+<tr>
+<td><code>read(max_length: int = 64, timeout_ms: int = 0) -&gt; List[int]</code></td>
+<td>hidapi's read: the EXO feedback report as a list of ints (cut to max_length), or [] when none came. timeout_ms 0 waits (non-blocking mode: does not), like hidapi.</td>
+</tr>
+<tr>
+<td><code>read_feedback(timeout: Optional[float] = 1.0)</code></td>
+<td>The newest exo.Feedback (actual[42], val[42], led, led_rgb, ffb, texts), or None after <code>timeout</code> s (None = wait).</td>
+</tr>
+<tr>
+<td><code>send_gcv(data: Optional[bytes]) -&gt; None</code></td>
+<td>one frame of data for the script, at most 255 bytes. <code>None</code> = nothing this frame. Never waits</td>
+</tr>
+<tr>
+<td><code>write(report) -&gt; int</code></td>
+<td>Your report, as you built it for your device (bytes, bytearray or a list of ints). Sends its CV bytes as one GCV frame; returns len(report) like hidapi, or -1 on failure (see .last_error).</td>
+</tr>
+</tbody>
+</table></div>
+<h3><code>exo.t2py.Titan2</code></h3>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>connect(vid_pid=None) -&gt; bool</code></td>
+<td>find the EXO, sign in when that is needed, start. False when it did not work</td>
+</tr>
+<tr>
+<td><code>disconnect() -&gt; None</code></td>
+<td>give the EXO back</td>
+</tr>
+<tr>
+<td><code>getdisc() -&gt; List[Tuple[str, int, int]]</code></td>
+<td>[(&quot;exo://runtime&quot;, 0, 0)] when EXO Connect is running and has the EXO's AUX link, else []. Never opens a session.</td>
+</tr>
+<tr>
+<td><code>sendgvc(values, sleep_time=0.02) -&gt; bool</code></td>
+<td>up to 12 numbers for the script, as fix32, then a pause of <code>sleep_time</code> seconds</td>
+</tr>
+<tr>
+<td><code>upload(gpc_file) -&gt; bool</code></td>
+<td>As in t2py 0.1.1, does not upload (True when connected and the file reads). To put the script on the EXO, use install_gpc: exo.connect(...) .install_gpc(source, slot) or exo.hidbridge's install_gpc.</td>
+</tr>
+</tbody>
+</table></div>
+<h3><code>exo.titan_bridge.TitanBridge</code></h3>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>close() -&gt; None</code></td>
+<td>end the session and the connection</td>
+</tr>
+<tr>
+<td><code>disarm() -&gt; None</code></td>
+<td>Tell the receiver to let go (all neutral).</td>
+</tr>
+<tr>
+<td><code>install_gpc(source: Optional[str] = None, slot: int = 1, **kw)</code></td>
+<td>compile, save in slot 1 to 8, run</td>
+</tr>
+<tr>
+<td><code>open() -&gt; None</code></td>
+<td>a <code>Bridge</code>: <code>write</code>, <code>read</code>, <code>read_feedback</code>, <code>install_gpc</code>, <code>close</code></td>
+</tr>
+<tr>
+<td><code>report(cmd: int, lx: int, ly: int, rx: int, ry: int, btn_lo: int, btn_hi: int, lt: int, rt: int) -&gt; bytes</code></td>
+<td>The 65-byte report (report ID first), laid out as in the module doc.</td>
+</tr>
+<tr>
+<td><code>send(lx: float = 0, ly: float = 0, rx: float = 0, ry: float = 0, lt: float = 0, rt: float = 0, buttons: Iterable[str] = ()) -&gt; None</code></td>
+<td>Set the whole pad: sticks -100..100, triggers 0..100, buttons by name (any case). Out-of-range values are clamped; an unknown button name is a ValueError.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>The module <code>exo.hidbridge</code></h3>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>open(app_id: str = '', app_name: str = '', payload_offset: Optional[int] = None, payload_length: Optional[int] = None, interactive: bool = True) -&gt; Bridge</code></td>
+<td>a <code>Bridge</code>: <code>write</code>, <code>read</code>, <code>read_feedback</code>, <code>install_gpc</code>, <code>close</code></td>
+</tr>
+<tr>
+<td><code>configure(app_id: Optional[str] = None, app_name: Optional[str] = None, payload_offset: Optional[int] = None, payload_length: Optional[int] = None) -&gt; None</code></td>
+<td>your app id, and where your numbers are in a report. Call it once, before you open</td>
+</tr>
+<tr>
+<td><code>either(fallback=None, *, port: Optional[int] = None)</code></td>
+<td>this module when an EXO is here, else your own</td>
+</tr>
+<tr>
+<td><code>is_present(port: Optional[int] = None) -&gt; bool</code></td>
+<td>true when EXO Connect runs and has an EXO. Quick, no sign-in</td>
+</tr>
+<tr>
+<td><code>is_exo(d) -&gt; bool</code></td>
+<td>is this entry of <code>enumerate</code> the EXO?</td>
+</tr>
+<tr>
+<td><code>feedback_report(fb) -&gt; bytes</code></td>
+<td>The 64-byte EXO feedback report for an exo.Feedback (layout above).</td>
+</tr>
+<tr>
+<td><code>enumerate(vendor_id: int = 0, product_id: int = 0) -&gt; List[Dict[str, Any]]</code></td>
+<td>hidapi's list, with the EXO in it</td>
+</tr>
+<tr>
+<td><code>device() -&gt; None</code></td>
+<td>hidapi's device</td>
+</tr>
+<tr>
+<td><code>Device(vid: int = 0, pid: int = 0, serial=None, path=None) -&gt; None</code></td>
+<td>hidapi's device</td>
+</tr>
+<tr>
+<td><code>HIDException</code></td>
+<td>pyhidapi's exception name; cython-hidapi raises OSError / IOError.</td>
+</tr>
+<tr>
+<td><code>HidDeviceFilter(**kwargs) -&gt; None</code></td>
+<td>the pywinusb names</td>
+</tr>
+<tr>
+<td><code>find_all_hid_devices() -&gt; List[HidDevice]</code></td>
+<td>the pywinusb names</td>
+</tr>
+<tr>
+<td><code>HidDevice(vendor_id: int = 0, product_id: int = 0) -&gt; None</code></td>
+<td>pywinusb's HidDevice, on the EXO. Input reports go to the handler set with set_raw_data_handler (the EXO feedback report, as a list).</td>
+</tr>
+<tr>
+<td><code>HidReport(dev: HidDevice, report_id: int = 0) -&gt; None</code></td>
+<td>An output report: set_raw_data(list) then send(), as in pywinusb.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>The module <code>exo.t2py</code></h3>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>init(app_id: str = '', app_name: str = '', app_version: str = '', interactive: bool = True, timeout: float = 900.0)</code></td>
+<td>your app id and name, and the sign-in when one is needed. Optional: <code>connect</code> does it with a general name</td>
+</tr>
+<tr>
+<td><code>shutdown() -&gt; None</code></td>
+<td>Ends the session and closes EXO Connect connection (also at exit).</td>
+</tr>
+<tr>
+<td><code>client()</code></td>
+<td>The exo.Client under the connected Titan2, for what t2py has no call for: client().install_gpc(source, 1), .feedback(0.1), .send_input({...}).</td>
+</tr>
+<tr>
+<td><code>pack_values(values: Sequence) -&gt; bytes</code></td>
+<td>The 48 bytes of GCV data for up to 12 values (missing = 0.0).</td>
+</tr>
+<tr>
+<td><code>fix16_16(val) -&gt; bytes</code></td>
+<td>One value as t2py encodes it: int(val * 65536), low 32 bits, big-endian. Raises like t2py does for NaN / infinity (sendgvc then returns False).</td>
+</tr>
+<tr>
+<td><code>last_error() -&gt; str</code></td>
+<td>the sentence to show</td>
+</tr>
+</tbody>
+</table></div>
+<h3>The module <code>exo.titan_bridge</code></h3>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ControllerState(lx: float = 0.0, ly: float = 0.0, rx: float = 0.0, ry: float = 0.0, lt: float = 0.0, rt: float = 0.0, buttons: FrozenSet[str] = &lt;factory&gt;) -&gt; None</code></td>
+<td>A full pad state, for programs that keep one around. TitanBridge.send takes the same fields as keywords: bridge.send(**vars(state)).</td>
+</tr>
+<tr>
+<td><code>tap(bridge: TitanBridge, button: str, duration_s: float = 0.15) -&gt; None</code></td>
+<td>Hold one button for duration_s seconds, then send an all-neutral pad.</td>
+</tr>
+<tr>
+<td><code>either(fallback=None, *, port: Optional[int] = None)</code></td>
+<td>this module when an EXO is here, else your own</td>
+</tr>
+<tr>
+<td><code>run_gcv_worker(worker_cls, app_id: str = '', *, own_capture: bool = True, fps: float = 60.0, **kw)</code></td>
+<td>Run a GCVWorker (process(frame) -&gt; (frame, gcvdata)). own_capture=True (default): your program keeps the capture card and the worker gets its answer some other way (a queue, a socket, ZMQ); process() is called <code>fps</code> times a second with a blank frame.</td>
+</tr>
+<tr>
+<td><code>BridgeError</code></td>
+<td>open() failed. A RuntimeError (what bridge programs catch) and a ConnectionError; the message says why, in words for the player.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>The module <code>exo.signin</code></h3>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>require_sign_in(app_id: str, app_name: str = '', timeout: float = 900, show_code: Optional[Callable[[Dict], None]] = None) -&gt; str</code></td>
+<td>one line: signs in if needed, gives your id for the player</td>
+</tr>
+</tbody>
+</table></div>
+</div><div class="tabpanel" role="tabpanel" id="panel-calls-javascript" aria-labelledby="tab-calls-javascript" hidden><h3><code>@zerostick/exo</code></h3>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fixFor(code: string, message?: string): string</code></td>
+<td>the fix for an error code</td>
+</tr>
+<tr>
+<td><code>setAutoInstall(on: boolean): void</code></td>
+<td>off: the SDK never starts EXO Connect and never offers to install it</td>
+</tr>
+<tr>
+<td><code>connect(opts: ConnectOptions): Promise&lt;Client&gt;</code></td>
+<td>gives a <code>Client</code>. <code>port</code> is found by itself</td>
+</tr>
+<tr>
+<td><code>ensureReady(opts?: EnsureReadyOptions): Promise&lt;Readiness&gt;</code></td>
+<td>signs the player in if needed and checks the EXO. Gives <code>{ ready, state, message, actions }</code></td>
+</tr>
+<tr>
+<td><code>isPresent(opts?: { port?: number; host?: string; timeoutMs?: number }): Promise&lt;boolean&gt;</code></td>
+<td>true when EXO Connect runs and has an EXO. Quick, no sign-in</td>
+</tr>
+<tr>
+<td><code>findRuntimePort(): Promise&lt;number&gt;</code></td>
+<td>the port <code>connect</code> would use</td>
+</tr>
+<tr>
+<td><code>showSignInCode(flow: SignInFlow): void</code></td>
+<td>draws the sign-in code over your page</td>
+</tr>
+<tr>
+<td><code>showRenewDialog(event: Record&lt;string, any&gt;): void</code></td>
+<td>draws the message of a <code>subscription</code> event</td>
+</tr>
+<tr>
+<td><code>renewMessage(event: Record&lt;string, any&gt;): string</code></td>
+<td>the text of a <code>subscription</code> event</td>
+</tr>
+<tr>
+<td><code>feedbackOf(data: Record&lt;string, any&gt;): Feedback</code></td>
+<td>a <code>feedback</code> event's data as a Feedback</td>
+</tr>
+<tr>
+<td><code>parseFrame(buffer: ArrayBuffer): Frame | null</code></td>
+<td>one binary picture message as a Frame</td>
+</tr>
+</tbody>
+</table></div>
+<h3><code>Client</code> in <code>@zerostick/exo</code></h3>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>on&lt;K extends keyof EventMap&gt;(name: K, fn: (data: EventMap[K]) =&gt; void): void</code></td>
+<td>call <code>fn</code> for an event. <code>&quot;*&quot;</code> is every event</td>
+</tr>
+<tr>
+<td><code>on(name: &quot;*&quot;, fn: (name: string, data: any) =&gt; void): void</code></td>
+<td>call <code>fn</code> for an event. <code>&quot;*&quot;</code> is every event</td>
+</tr>
+<tr>
+<td><code>on(name: string, fn: (data: any) =&gt; void): void</code></td>
+<td>call <code>fn</code> for an event. <code>&quot;*&quot;</code> is every event</td>
+</tr>
+<tr>
+<td><code>off(name: string, fn: (...args: any[]) =&gt; void): void</code></td>
+<td>stop calling it</td>
+</tr>
+<tr>
+<td><code>ensureReady(opts?: Omit&lt;EnsureReadyOptions, &quot;client&quot; | &quot;appId&quot; | &quot;appName&quot; | &quot;port&quot; | &quot;host&quot;&gt;): Promise&lt;Readiness&gt;</code></td>
+<td>signs the player in if needed and checks the EXO. Gives <code>{ ready, state, message, actions }</code></td>
+</tr>
+<tr>
+<td><code>start(): Promise&lt;Session&gt;</code></td>
+<td>take the EXO for your program</td>
+</tr>
+<tr>
+<td><code>join(token: string): Promise&lt;{ session_id: string }&gt;</code></td>
+<td>a helper program joins your session, with its <code>join_token</code></td>
+</tr>
+<tr>
+<td><code>stop(): Promise&lt;void&gt;</code></td>
+<td>give the EXO back. Everything you press is let go</td>
+</tr>
+<tr>
+<td><code>sendInput(controls: Controls | number[]): void</code></td>
+<td>press these controls. Lasts 100 ms: send again to keep holding. An array of up to 42 works too</td>
+</tr>
+<tr>
+<td><code>release(): Promise&lt;unknown&gt;</code></td>
+<td>let go of everything</td>
+</tr>
+<tr>
+<td><code>sendGcv(bytes: Uint8Array | number[] | null, valid?: boolean): void</code></td>
+<td>one frame of data for the script, at most 255 bytes. <code>null</code> = nothing this frame</td>
+</tr>
+<tr>
+<td><code>sendKmg(frame: Uint8Array | number[]): void</code></td>
+<td>The PC's keyboard and mouse: one 42-byte frame.</td>
+</tr>
+<tr>
+<td><code>installGpc(opts: { source?: string; compiled?: Uint8Array | number[]; slot: number; name?: string; run?: boolean</code></td>
+<td>compile, save in slot 1 to 8, run</td>
+</tr>
+<tr>
+<td><code>compileGpc(source: string, opts?: { dialect?: &quot;auto&quot; | &quot;t2&quot; | &quot;gpc32&quot; | &quot;gpc1&quot; }): Promise&lt;CompiledScript&gt;</code></td>
+<td>gives <code>{ compiled, report, ... }</code></td>
+</tr>
+<tr>
+<td><code>runGpcSlot(slot: number): Promise&lt;unknown&gt;</code></td>
+<td>run the script in slot 1 to 8. 0 stops it</td>
+</tr>
+<tr>
+<td><code>stopGpc(): Promise&lt;unknown&gt;</code></td>
+<td>stop the script</td>
+</tr>
+<tr>
+<td><code>nextFeedback(timeoutMs?: number | null): Promise&lt;Feedback | null&gt;</code></td>
+<td>the next controller state, or <code>null</code> when nothing came in time</td>
+</tr>
+<tr>
+<td><code>onFeedback(fn: (fb: Feedback) =&gt; void): Promise&lt;void&gt;</code></td>
+<td>call <code>fn</code> for each controller state</td>
+</tr>
+<tr>
+<td><code>subscribeFeedback(on?: boolean): Promise&lt;unknown&gt;</code></td>
+<td>turn the stream of controller states on or off</td>
+</tr>
+<tr>
+<td><code>openCapture(opts?: { device?: number; width?: number; height?: number; fps?: number }): Promise&lt;Record&lt;string, any&gt;&gt;</code></td>
+<td>answers <code>capture_unavailable</code>: EXO Connect opens no capture card. Use your own pictures</td>
+</tr>
+<tr>
+<td><code>getFrame(): Promise&lt;Frame | null&gt;</code></td>
+<td>the newest picture of <code>open_capture</code></td>
+</tr>
+<tr>
+<td><code>accountStatus(opts?: { details?: boolean }): Promise&lt;Record&lt;string, any&gt;&gt;</code></td>
+<td>what EXO Connect and the account say</td>
+</tr>
+<tr>
+<td><code>signIn(opts?: { openBrowser?: boolean }): Promise&lt;SignInFlow&gt;</code></td>
+<td>start the player's sign-in on this PC</td>
+</tr>
+<tr>
+<td><code>signOut(): Promise&lt;unknown&gt;</code></td>
+<td>sign the player out on this PC</td>
+</tr>
+<tr>
+<td><code>checkSubscription(): Promise&lt;Record&lt;string, any&gt;&gt;</code></td>
+<td>look at the account again now</td>
+</tr>
+<tr>
+<td><code>status(): Promise&lt;Record&lt;string, any&gt;&gt;</code></td>
+<td>what EXO Connect and the account say</td>
+</tr>
+<tr>
+<td><code>call(op: string, args?: Record&lt;string, unknown&gt;, timeoutMs?: number | null): Promise&lt;any&gt;</code></td>
+<td>any other operation</td>
+</tr>
+<tr>
+<td><code>notify(op: string, args?: Record&lt;string, unknown&gt;): void</code></td>
+<td>any other operation</td>
+</tr>
+<tr>
+<td><code>coreRequest(method: &quot;GET&quot; | &quot;POST&quot;, path: string, body?: unknown, opts?: { timeoutMs?: number | null }): Promise&lt;{ s: number; b: any }&gt;</code></td>
+<td>Ask the EXO itself: read its state, or choose the script. <code>s</code> is an HTTP-style status.</td>
+</tr>
+<tr>
+<td><code>close(): void</code></td>
+<td>end the session and the connection</td>
+</tr>
+</tbody>
+</table></div>
+<h3><code>@zerostick/exo/signin</code></h3>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>createAccountGate(opts: GateOptions): Promise&lt;AccountGate&gt;</code></td>
+<td>gives a gate</td>
+</tr>
+<tr>
+<td><code>isSignedIn(opts: GateOptions): Promise&lt;boolean&gt;</code></td>
+<td>has the player signed in? Asks no server</td>
+</tr>
+<tr>
+<td><code>getAccountId(opts: GateOptions): Promise&lt;string | null&gt;</code></td>
+<td>your id for the player, or nothing when it is not known</td>
+</tr>
+<tr>
+<td><code>signOut(opts: GateOptions): Promise&lt;void&gt;</code></td>
+<td>sign the player out on this PC</td>
+</tr>
+<tr>
+<td><code>requireSignIn(opts: GateOptions &amp; { timeoutMs?: number }): Promise&lt;string&gt;</code></td>
+<td>signs in if needed, gives your id for the player</td>
+</tr>
+<tr>
+<td><code>domGateUI(opts?: { parent?: HTMLElement }): GateUI</code></td>
+<td>the ready-made sign-in window for a page</td>
+</tr>
+<tr>
+<td><code>consoleGateUI(opts?: { quiet?: boolean; log?: (s: string) =&gt; void }): GateUI</code></td>
+<td>the sign-in as lines in a terminal</td>
+</tr>
+</tbody>
+</table></div>
+<h3><code>AccountGate</code> in <code>@zerostick/exo/signin</code></h3>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>isSignedIn(): Promise&lt;boolean&gt;</code></td>
+<td>has the player signed in? Asks no server</td>
+</tr>
+<tr>
+<td><code>isRequired(): Promise&lt;boolean&gt;</code></td>
+<td>does a player need an EXO account to use PC programs now? ZeroStick decides; it can change.</td>
+</tr>
+<tr>
+<td><code>requireSignIn(opts?: { timeoutMs?: number; ui?: UIChoice }): Promise&lt;string&gt;</code></td>
+<td>signs in if needed, gives your id for the player</td>
+</tr>
+<tr>
+<td><code>getAccountId(): Promise&lt;string | null&gt;</code></td>
+<td>your id for the player, or nothing when it is not known</td>
+</tr>
+<tr>
+<td><code>signOut(): Promise&lt;void&gt;</code></td>
+<td>sign the player out on this PC</td>
+</tr>
+<tr>
+<td><code>close(): void</code></td>
+<td>end the session and the connection</td>
+</tr>
+</tbody>
+</table></div>
+</div><div class="tabpanel" role="tabpanel" id="panel-calls-c" aria-labelledby="tab-calls-c" hidden><h3><code>exo.h</code></h3>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>const char *exo_version(void)</code></td>
+<td>the DLL's version, a number in words</td>
+</tr>
+<tr>
+<td><code>const char *exo_strerror(int result)</code></td>
+<td>a result number in words</td>
+</tr>
+<tr>
+<td><code>const char *exo_last_error(void)</code></td>
+<td>the sentence to show</td>
+</tr>
+<tr>
+<td><code>const char *exo_last_error_code(void)</code></td>
+<td>the error's code, for your program</td>
+</tr>
+<tr>
+<td><code>const char *exo_last_error_data(void)</code></td>
+<td>more details, as JSON</td>
+</tr>
+<tr>
+<td><code>const char *exo_last_error_fix(void)</code></td>
+<td>what you do about it</td>
+</tr>
+<tr>
+<td><code>void exo_free(void *p)</code></td>
+<td>frees text and bytes the DLL gave you. Never use <code>free</code></td>
+</tr>
+<tr>
+<td><code>int exo_connect(const char *app_id, const char *app_name, const char *app_version, exo_client **out)</code></td>
+<td>connects to EXO Connect</td>
+</tr>
+<tr>
+<td><code>int exo_connect_ex(const exo_options *opt, exo_client **out)</code></td>
+<td>the same with a port and a time limit</td>
+</tr>
+<tr>
+<td><code>void exo_set_auto_install(int on)</code></td>
+<td>off: the SDK never starts EXO Connect and never offers to install it</td>
+</tr>
+<tr>
+<td><code>void exo_close(exo_client *c)</code></td>
+<td>ends the session and frees the client. Safe while other threads are inside calls</td>
+</tr>
+<tr>
+<td><code>int exo_on_event(exo_client *c, exo_event_fn fn, void *user)</code></td>
+<td>one function for all events. <code>ev-&gt;name</code>, and <code>ev-&gt;json</code> with the details</td>
+</tr>
+<tr>
+<td><code>int exo_start(exo_client *c)</code></td>
+<td>take the EXO for your program</td>
+</tr>
+<tr>
+<td><code>int exo_join(exo_client *c, const char *join_token)</code></td>
+<td>a helper program joins your session, with its <code>join_token</code></td>
+</tr>
+<tr>
+<td><code>int exo_stop(exo_client *c)</code></td>
+<td>give the EXO back. Everything you press is let go</td>
+</tr>
+<tr>
+<td><code>int exo_send_input(exo_client *c, const float *values, size_t count)</code></td>
+<td>the same for the first n controls</td>
+</tr>
+<tr>
+<td><code>int exo_send_controls(exo_client *c, const int *ids, const float *values, size_t count)</code></td>
+<td>press these controls. Lasts 100 ms: send again to keep holding. Never waits</td>
+</tr>
+<tr>
+<td><code>int exo_release(exo_client *c)</code></td>
+<td>let go of everything</td>
+</tr>
+<tr>
+<td><code>int exo_send_gcv(exo_client *c, const uint8_t *data, size_t len)</code></td>
+<td>one frame of data for the script, at most <code>EXO_GCV_MAX</code> bytes. <code>NULL</code> = nothing this frame. Never waits</td>
+</tr>
+<tr>
+<td><code>int exo_send_kmg(exo_client *c, const uint8_t *frame, size_t len)</code></td>
+<td>the PC's keyboard and mouse: one ZSI version-2 frame, exactly EXO_KMG_FRAME bytes</td>
+</tr>
+<tr>
+<td><code>int exo_open_capture(exo_client *c, int device, int width, int height, int fps)</code></td>
+<td>answers <code>capture_unavailable</code>: EXO Connect opens no capture card. Use your own pictures</td>
+</tr>
+<tr>
+<td><code>int exo_get_frame(exo_client *c, uint32_t timeout_ms, exo_frame *out)</code></td>
+<td>EXO Connect answers <code>EXO_E_CAPTURE_UNAVAILABLE</code></td>
+</tr>
+<tr>
+<td><code>int exo_close_capture(exo_client *c)</code></td>
+<td>EXO Connect answers <code>EXO_E_CAPTURE_UNAVAILABLE</code></td>
+</tr>
+<tr>
+<td><code>int exo_run_gpc_slot(exo_client *c, int slot)</code></td>
+<td>run the script in slot 1 to 8. 0 stops it</td>
+</tr>
+<tr>
+<td><code>int exo_status_json(exo_client *c, char *buf, size_t buflen)</code></td>
+<td>the status. Gives the size it needs when <code>buf</code> is too small</td>
+</tr>
+<tr>
+<td><code>int exo_is_simulated(exo_client *c)</code></td>
+<td>1 with exo-sim</td>
+</tr>
+<tr>
+<td><code>int exo_call_json(exo_client *c, const char *op, const char *args_json, char **result_json)</code></td>
+<td>any other operation</td>
+</tr>
+<tr>
+<td><code>int exo_notify_json(exo_client *c, const char *op, const char *args_json)</code></td>
+<td>any other operation</td>
+</tr>
+<tr>
+<td><code>int exo_core_request(exo_client *c, const char *method, const char *path, const char *body_json, uint32_t timeout_ms, char **reply_json)</code></td>
+<td>Ask the EXO itself and wait for its answer.</td>
+</tr>
+<tr>
+<td><code>int exo_ensure_ready(exo_client *c, const char *app_id, int interactive, uint32_t timeout_ms, exo_ready *out)</code></td>
+<td>signs the player in if needed and checks the EXO. Fills an <code>exo_ready</code></td>
+</tr>
+<tr>
+<td><code>int exo_account_status_json(exo_client *c, char *buf, size_t buflen)</code></td>
+<td>the account, as JSON</td>
+</tr>
+<tr>
+<td><code>int exo_sign_in(exo_client *c, int open_browser, char *user_code, size_t len)</code></td>
+<td>start the player's sign-in on this PC</td>
+</tr>
+<tr>
+<td><code>int exo_sign_out(exo_client *c)</code></td>
+<td>sign the player out on this PC</td>
+</tr>
+<tr>
+<td><code>int exo_check_subscription(exo_client *c)</code></td>
+<td>Look at the account again now. EXO_OK when PC-app input is allowed now, else EXO_E_SUBSCRIPTION_REQUIRED / EXO_E_SIGN_IN_REQUIRED.</td>
+</tr>
+<tr>
+<td><code>int exo_is_signed_in(exo_client *c)</code></td>
+<td>has the player signed in? Asks no server</td>
+</tr>
+<tr>
+<td><code>int exo_account_id(exo_client *c, char *buf, size_t buflen)</code></td>
+<td>your id for the player, or nothing when it is not known</td>
+</tr>
+<tr>
+<td><code>int exo_require_sign_in(exo_client *c, const char *app_id, uint32_t timeout_ms, char *account_id, size_t buflen)</code></td>
+<td>signs in if needed and gives your id for the player</td>
+</tr>
+<tr>
+<td><code>int exo_is_present(void)</code></td>
+<td>true when EXO Connect runs and has an EXO. Quick, no sign-in</td>
+</tr>
+<tr>
+<td><code>int exo_open_url(const char *url)</code></td>
+<td>opens a page in the browser</td>
+</tr>
+<tr>
+<td><code>int exo_show_ready_dialog(const exo_ready *r)</code></td>
+<td>a ready-made message box</td>
+</tr>
+<tr>
+<td><code>int exo_install_gpc(exo_client *c, const char *source, int slot)</code></td>
+<td>compile, save in slot 1 to 8, run</td>
+</tr>
+<tr>
+<td><code>int exo_install_gpc_ex(exo_client *c, const exo_gpc_install *opt, char **result_json)</code></td>
+<td>the same with a compiled file, a name, or without running it</td>
+</tr>
+<tr>
+<td><code>int exo_compile_gpc(exo_client *c, const char *source, uint8_t **compiled, size_t *compiled_len, char **report_json)</code></td>
+<td>compile only</td>
+</tr>
+<tr>
+<td><code>int exo_on_feedback(exo_client *c, exo_feedback_fn fn, void *user)</code></td>
+<td>call <code>fn</code> for each controller state</td>
+</tr>
+<tr>
+<td><code>int exo_wait_feedback(exo_client *c, uint32_t timeout_ms, exo_feedback *out)</code></td>
+<td>the newest state. <code>EXO_E_TIMEOUT</code> when none came</td>
+</tr>
+<tr>
+<td><code>int exo_subscribe_feedback(exo_client *c, int on)</code></td>
+<td>turn the stream of controller states on or off</td>
+</tr>
+</tbody>
+</table></div>
+<h3><code>exo_hid.h</code></h3>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>int exo_hid_open(const char *app_id, const char *app_name, exo_hid **out)</code></td>
+<td>connect, sign in, start</td>
+</tr>
+<tr>
+<td><code>int exo_hid_open_ex(const exo_hid_options *opt, exo_hid **out)</code></td>
+<td>connect, sign in, start</td>
+</tr>
+<tr>
+<td><code>int exo_hid_set_payload(exo_hid *h, size_t offset, size_t length)</code></td>
+<td>where your data sits in each report</td>
+</tr>
+<tr>
+<td><code>int exo_hid_write(exo_hid *h, const void *report, size_t len)</code></td>
+<td>your whole report. Your numbers go to the script. Never waits</td>
+</tr>
+<tr>
+<td><code>int exo_hid_write_none(exo_hid *h)</code></td>
+<td>nothing this frame</td>
+</tr>
+<tr>
+<td><code>int exo_hid_read(exo_hid *h, void *buf, size_t len, uint32_t timeout_ms)</code></td>
+<td>the 64-byte report. <code>EXO_E_TIMEOUT</code> when none came</td>
+</tr>
+<tr>
+<td><code>int exo_hid_read_feedback(exo_hid *h, exo_hid_feedback *out, uint32_t timeout_ms)</code></td>
+<td>the full record, 384 bytes, exact values</td>
+</tr>
+<tr>
+<td><code>void *exo_hid_read_event(exo_hid *h)</code></td>
+<td>an event for <code>WaitForMultipleObjects</code>. Do not reset or close it</td>
+</tr>
+<tr>
+<td><code>int exo_hid_flush(exo_hid *h)</code></td>
+<td>drop waiting reports</td>
+</tr>
+<tr>
+<td><code>int exo_hid_install_gpc(exo_hid *h, const char *source, int slot)</code></td>
+<td>compile, save in slot 1 to 8, run</td>
+</tr>
+<tr>
+<td><code>int exo_hid_on_event(exo_hid *h, exo_event_fn fn, void *user)</code></td>
+<td>events</td>
+</tr>
+<tr>
+<td><code>exo_client *exo_hid_client(exo_hid *h)</code></td>
+<td>the client, for all other calls</td>
+</tr>
+<tr>
+<td><code>int exo_hid_reopen(exo_hid *h)</code></td>
+<td>connect again on the same handle</td>
+</tr>
+<tr>
+<td><code>int exo_hid_cancel(exo_hid *h)</code></td>
+<td>wake every waiting read</td>
+</tr>
+<tr>
+<td><code>void exo_hid_close(exo_hid *h)</code></td>
+<td>give the EXO back and close</td>
+</tr>
+</tbody>
+</table></div>
+<h3><code>exo_hid_compat.h</code></h3>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>int exo_hid_compat_is_exo(HANDLE h)</code></td>
+<td>1 = h is the EXO interface's handle (opened through this header), 0 = not.</td>
+</tr>
+<tr>
+<td><code>exo_hid *exo_hid_compat_handle(HANDLE h)</code></td>
+<td>the exo_hid behind an EXO handle (NULL for any other), for every exo_hid.h call</td>
+</tr>
+<tr>
+<td><code>int exo_hid_compat_present(void)</code></td>
+<td>1 = EXO Connect runs on this PC and has an EXO connected (exo.h exo_is_present)</td>
+</tr>
+</tbody>
+</table></div>
+<h3><code>exo_t2.h</code></h3>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>int exo_t2_init(const char *app_id, const char *app_name, int interactive, exo_ready *out)</code></td>
+<td>your app id and name, and the sign-in when one is needed. Optional: <code>exo_t2_connect</code> does it with a general name</td>
+</tr>
+<tr>
+<td><code>void exo_t2_shutdown(void)</code></td>
+<td>Ends the session (neutral input) and closes EXO Connect connection. Every exo_t2 is disconnected.</td>
+</tr>
+<tr>
+<td><code>exo_t2 *exo_t2_new(void)</code></td>
+<td>NULL only when out of memory</td>
+</tr>
+<tr>
+<td><code>void exo_t2_free(exo_t2 *t)</code></td>
+<td>disconnects first; NULL is fine</td>
+</tr>
+<tr>
+<td><code>int exo_t2_connect(exo_t2 *t)</code></td>
+<td>1: connected (the EXO session is taken; runs exo_t2_init first if your program did not). 0: not (exo_last_error: Runtime not running, EXO in use by another app, no EXO, sign-in needed, ...).</td>
+</tr>
+<tr>
+<td><code>void exo_t2_disconnect(exo_t2 *t)</code></td>
+<td>The session ends when the last connected exo_t2 disconnects.</td>
+</tr>
+<tr>
+<td><code>int exo_t2_is_connected(const exo_t2 *t)</code></td>
+<td>1 while connected</td>
+</tr>
+<tr>
+<td><code>int exo_t2_sendgvc(exo_t2 *t, const double *values, size_t count, double sleep_time)</code></td>
+<td>Sends values[0..count) as one GCV frame, then pauses sleep_time seconds (t2py's default is 0.02; 0 = no pause). 1 = sent, 0 = not connected, a value is NaN or infinite, or EXO Connect connection is gone.</td>
+</tr>
+<tr>
+<td><code>int exo_t2_pack(const double *values, size_t count, uint8_t *out)</code></td>
+<td>t2py's encoding: out = 48 bytes. 0 = ok, -1 = a value is NaN/infinite (out is then incomplete). values may be NULL when count is 0.</td>
+</tr>
+<tr>
+<td><code>int exo_t2_getdisc(char *path, size_t pathlen)</code></td>
+<td>1 when EXO Connect is running and has the EXO's AUX link (path gets EXO_T2_PATH, cut to fit), else 0.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Results</h3>
+<p>0 is good, below 0 is an error. <code>exo_last_error_code()</code> has the code as a word.</p>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>Result</th>
+<th>Number</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EXO_OK</code></td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>EXO_E_NOT_IMPLEMENTED</code></td>
+<td>-1</td>
+</tr>
+<tr>
+<td><code>EXO_E_RUNTIME_NOT_RUNNING</code></td>
+<td>-2</td>
+</tr>
+<tr>
+<td><code>EXO_E_BAD_REQUEST</code></td>
+<td>-3</td>
+</tr>
+<tr>
+<td><code>EXO_E_API_MISMATCH</code></td>
+<td>-4</td>
+</tr>
+<tr>
+<td><code>EXO_E_AUX_BUSY</code></td>
+<td>-5</td>
+</tr>
+<tr>
+<td><code>EXO_E_NO_SESSION</code></td>
+<td>-6</td>
+</tr>
+<tr>
+<td><code>EXO_E_LINK_UNAVAILABLE</code></td>
+<td>-7</td>
+</tr>
+<tr>
+<td><code>EXO_E_SUBSCRIPTION_REQUIRED</code></td>
+<td>-8</td>
+</tr>
+<tr>
+<td><code>EXO_E_CAPTURE_UNAVAILABLE</code></td>
+<td>-9</td>
+</tr>
+<tr>
+<td><code>EXO_E_TIMEOUT</code></td>
+<td>-10</td>
+</tr>
+<tr>
+<td><code>EXO_E_CLOSED</code></td>
+<td>-11</td>
+</tr>
+<tr>
+<td><code>EXO_E_SIGN_IN_REQUIRED</code></td>
+<td>-12</td>
+</tr>
+<tr>
+<td><code>EXO_E_NOT_ALLOWED</code></td>
+<td>-13</td>
+</tr>
+<tr>
+<td><code>EXO_E_LINK_DOWN</code></td>
+<td>-14</td>
+</tr>
+<tr>
+<td><code>EXO_E_LINK_TIMEOUT</code></td>
+<td>-15</td>
+</tr>
+<tr>
+<td><code>EXO_E_CORE_ERROR</code></td>
+<td>-16</td>
+</tr>
+<tr>
+<td><code>EXO_E_CORE_BUSY</code></td>
+<td>-17</td>
+</tr>
+<tr>
+<td><code>EXO_E_BUFFER_TOO_SMALL</code></td>
+<td>-18</td>
+</tr>
+<tr>
+<td><code>EXO_E_UNKNOWN_OP</code></td>
+<td>-19</td>
+</tr>
+<tr>
+<td><code>EXO_E_PROTOCOL</code></td>
+<td>-20</td>
+</tr>
+<tr>
+<td><code>EXO_E_NOT_LOOPBACK</code></td>
+<td>-21</td>
+</tr>
+<tr>
+<td><code>EXO_E_OUT_OF_MEMORY</code></td>
+<td>-22</td>
+</tr>
+<tr>
+<td><code>EXO_E_SIGN_IN_FAILED</code></td>
+<td>-23</td>
+</tr>
+<tr>
+<td><code>EXO_E_SIGN_IN_CANCELLED</code></td>
+<td>-24</td>
+</tr>
+<tr>
+<td><code>EXO_E_ACCOUNT_ID_UNAVAILABLE</code></td>
+<td>-25</td>
+</tr>
+<tr>
+<td><code>EXO_E_COMPILE_ERROR</code></td>
+<td>-26</td>
+</tr>
+<tr>
+<td><code>EXO_E_UNSUPPORTED_FORMAT</code></td>
+<td>-27</td>
+</tr>
+<tr>
+<td><code>EXO_E_COMPILER_UNAVAILABLE</code></td>
+<td>-28</td>
+</tr>
+<tr>
+<td><code>EXO_E_INTERNAL</code></td>
+<td>-99</td>
+</tr>
+</tbody>
+</table></div>
+</div><div class="tabpanel" role="tabpanel" id="panel-calls-cpp" aria-labelledby="tab-calls-cpp" hidden><h3><code>exo::Client</code></h3>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Client(const std::string&amp; app_id, const std::string&amp; app_name = &quot;&quot;, const std::string&amp; app_version = &quot;&quot;)</code></td>
+<td>Throws RuntimeNotRunning when no Runtime answers.</td>
+</tr>
+<tr>
+<td><code>Client(const Options&amp; o)</code></td>
+<td>connects, with options</td>
+</tr>
+<tr>
+<td><code>exo_client* handle() const</code></td>
+<td>the <code>exo_client*</code>, for any C call</td>
+</tr>
+<tr>
+<td><code>int on(const std::string&amp; name, Handler fn)</code></td>
+<td>call <code>fn</code> for an event. <code>&quot;*&quot;</code> is every event</td>
+</tr>
+<tr>
+<td><code>void off(int id)</code></td>
+<td>stop calling it</td>
+</tr>
+<tr>
+<td><code>std::string status()</code></td>
+<td>JSON text</td>
+</tr>
+<tr>
+<td><code>bool simulated() const</code></td>
+<td>true with exo-sim</td>
+</tr>
+<tr>
+<td><code>std::string start()</code></td>
+<td>take the EXO for your program</td>
+</tr>
+<tr>
+<td><code>void join(const std::string&amp; token)</code></td>
+<td>a helper program joins your session, with its <code>join_token</code></td>
+</tr>
+<tr>
+<td><code>void stop()</code></td>
+<td>give the EXO back. Everything you press is let go</td>
+</tr>
+<tr>
+<td><code>void send_input(const float* values, size_t count)</code></td>
+<td>press these controls. Lasts 100 ms: send again to keep holding. A <code>std::map</code>, <code>std::array</code> or <code>std::vector</code> works too. Never waits</td>
+</tr>
+<tr>
+<td><code>void send_input(const std::array&lt;float, EXO_CONTROLS&gt;&amp; v)</code></td>
+<td>press these controls. Lasts 100 ms: send again to keep holding. A <code>std::map</code>, <code>std::array</code> or <code>std::vector</code> works too. Never waits</td>
+</tr>
+<tr>
+<td><code>void send_input(const std::vector&lt;float&gt;&amp; v)</code></td>
+<td>press these controls. Lasts 100 ms: send again to keep holding. A <code>std::map</code>, <code>std::array</code> or <code>std::vector</code> works too. Never waits</td>
+</tr>
+<tr>
+<td><code>void send_input(std::initializer_list&lt;std::pair&lt;int, float&gt;&gt; controls)</code></td>
+<td>press these controls. Lasts 100 ms: send again to keep holding. A <code>std::map</code>, <code>std::array</code> or <code>std::vector</code> works too. Never waits</td>
+</tr>
+<tr>
+<td><code>void send_input(const std::vector&lt;std::pair&lt;int, float&gt;&gt;&amp; controls)</code></td>
+<td>press these controls. Lasts 100 ms: send again to keep holding. A <code>std::map</code>, <code>std::array</code> or <code>std::vector</code> works too. Never waits</td>
+</tr>
+<tr>
+<td><code>void send_input(const std::map&lt;int, float&gt;&amp; controls)</code></td>
+<td>press these controls. Lasts 100 ms: send again to keep holding. A <code>std::map</code>, <code>std::array</code> or <code>std::vector</code> works too. Never waits</td>
+</tr>
+<tr>
+<td><code>void release()</code></td>
+<td>let go of everything</td>
+</tr>
+<tr>
+<td><code>void send_gcv(const std::optional&lt;std::vector&lt;uint8_t&gt;&gt;&amp; data)</code></td>
+<td>a <code>std::vector&lt;uint8_t&gt;</code> of at most 255 bytes. <code>std::nullopt</code> = nothing this frame. Never waits</td>
+</tr>
+<tr>
+<td><code>void send_gcv(std::initializer_list&lt;uint8_t&gt; data)</code></td>
+<td>a <code>std::vector&lt;uint8_t&gt;</code> of at most 255 bytes. <code>std::nullopt</code> = nothing this frame. Never waits</td>
+</tr>
+<tr>
+<td><code>void send_kmg(const std::array&lt;uint8_t, EXO_KMG_FRAME&gt;&amp; frame)</code></td>
+<td>the PC's keyboard and mouse: one 42-byte frame. <a href="/pages/developers?view=devnext-messages">Its bytes</a></td>
+</tr>
+<tr>
+<td><code>void run_gpc_slot(int slot)</code></td>
+<td>run the script in slot 1 to 8. 0 stops it</td>
+</tr>
+<tr>
+<td><code>void stop_gpc()</code></td>
+<td>stop the script</td>
+</tr>
+<tr>
+<td><code>std::string call(const std::string&amp; op, const std::string&amp; args_json = &quot;{}&quot;)</code></td>
+<td>any other operation</td>
+</tr>
+<tr>
+<td><code>void notify(const std::string&amp; op, const std::string&amp; args_json = &quot;{}&quot;)</code></td>
+<td>any other operation</td>
+</tr>
+<tr>
+<td><code>std::string core_request(const std::string&amp; method, const std::string&amp; path, const std::string&amp; body_json = &quot;&quot;, uint32_t timeout_ms = 5000)</code></td>
+<td>a Core API request, passed through: the Core's answer {&quot;s&quot;:..,&quot;b&quot;:..} as JSON</td>
+</tr>
+<tr>
+<td><code>void open_capture(int device = 0, int width = 1920, int height = 1080, int fps = 60)</code></td>
+<td>answers <code>capture_unavailable</code>: EXO Connect opens no capture card. Use your own pictures</td>
+</tr>
+<tr>
+<td><code>std::optional&lt;Frame&gt; get_frame(uint32_t timeout_ms = 1000)</code></td>
+<td>the newest picture of <code>open_capture</code></td>
+</tr>
+<tr>
+<td><code>void close_capture()</code></td>
+<td>closes what <code>open_capture</code> opened</td>
+</tr>
+<tr>
+<td><code>std::vector&lt;uint8_t&gt; compile_gpc(const std::string&amp; source, std::string* report_json = nullptr)</code></td>
+<td>compile only</td>
+</tr>
+<tr>
+<td><code>std::string install_gpc(const std::string&amp; source, int slot, const InstallOptions&amp; o = {})</code></td>
+<td>compile, save in slot 1 to 8, run</td>
+</tr>
+<tr>
+<td><code>std::string install_gpc_compiled(const std::vector&lt;uint8_t&gt;&amp; compiled, int slot, const InstallOptions&amp; o = {})</code></td>
+<td>the same with a compiled file</td>
+</tr>
+<tr>
+<td><code>void on_feedback(FeedbackHandler fn)</code></td>
+<td>call <code>fn</code> for each controller state</td>
+</tr>
+<tr>
+<td><code>std::optional&lt;Feedback&gt; wait_feedback(uint32_t timeout_ms = 1000)</code></td>
+<td>the newest controller state, empty when none came in time</td>
+</tr>
+<tr>
+<td><code>void subscribe_feedback(bool on = true)</code></td>
+<td>turn the stream of controller states on or off</td>
+</tr>
+<tr>
+<td><code>Readiness ensure_ready(bool interactive = true, uint32_t timeout_ms = 900000)</code></td>
+<td>signs the player in if needed and checks the EXO. Gives a <code>Readiness</code>: true when ready, with <code>message</code> and <code>state</code></td>
+</tr>
+<tr>
+<td><code>std::string account_status()</code></td>
+<td>JSON text</td>
+</tr>
+<tr>
+<td><code>std::string sign_in(bool open_browser = true)</code></td>
+<td>start the player's sign-in on this PC</td>
+</tr>
+<tr>
+<td><code>void sign_out()</code></td>
+<td>sign the player out on this PC</td>
+</tr>
+<tr>
+<td><code>void check_subscription()</code></td>
+<td>look at the account again now</td>
+</tr>
+<tr>
+<td><code>bool is_signed_in()</code></td>
+<td>has the player signed in? Asks no server</td>
+</tr>
+<tr>
+<td><code>std::optional&lt;std::string&gt; account_id()</code></td>
+<td>your id for the player, or nothing when it is not known</td>
+</tr>
+<tr>
+<td><code>std::string require_sign_in(uint32_t timeout_ms = 900000)</code></td>
+<td>signs in if needed, gives your id for the player</td>
+</tr>
+</tbody>
+</table></div>
+<h3><code>exo::HidPort</code></h3>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>HidPort(const std::string&amp; app_id, const std::string&amp; app_name = &quot;&quot;)</code></td>
+<td>connect, sign in, start</td>
+</tr>
+<tr>
+<td><code>HidPort(const Options&amp; o)</code></td>
+<td>connect, sign in, start</td>
+</tr>
+<tr>
+<td><code>exo_hid* handle() const</code></td>
+<td>the <code>exo_client*</code>, for any C call</td>
+</tr>
+<tr>
+<td><code>exo_client* client() const</code></td>
+<td>the C handles; events</td>
+</tr>
+<tr>
+<td><code>void set_payload(size_t offset, size_t length = 0)</code></td>
+<td>where your data sits in each report</td>
+</tr>
+<tr>
+<td><code>int write(const void* report, size_t len)</code></td>
+<td>send your data, or nothing this frame</td>
+</tr>
+<tr>
+<td><code>template &lt;size_t N&gt; int write(const uint8_t (&amp;report)[N])</code></td>
+<td>send your data, or nothing this frame</td>
+</tr>
+<tr>
+<td><code>void write_none()</code></td>
+<td>nothing this frame</td>
+</tr>
+<tr>
+<td><code>std::optional&lt;HidFeedback&gt; read(uint32_t timeout_ms)</code></td>
+<td>the full record, empty when none came. <code>exo::hid_value(x)</code> turns a value into a <code>float</code></td>
+</tr>
+<tr>
+<td><code>int read_into(void* buf, size_t len, uint32_t timeout_ms)</code></td>
+<td>the 64-byte report into your buffer</td>
+</tr>
+<tr>
+<td><code>void* read_event()</code></td>
+<td>the event for <code>WaitForMultipleObjects</code></td>
+</tr>
+<tr>
+<td><code>void flush()</code></td>
+<td>drop waiting reports</td>
+</tr>
+<tr>
+<td><code>void install_gpc(const std::string&amp; source, int slot)</code></td>
+<td>compile, save in slot 1 to 8, run</td>
+</tr>
+<tr>
+<td><code>void cancel()</code></td>
+<td>wake every waiting read</td>
+</tr>
+<tr>
+<td><code>void reopen()</code></td>
+<td>connect again in place</td>
+</tr>
+<tr>
+<td><code>void on_event(Handler fn)</code></td>
+<td>the C handles; events</td>
+</tr>
+</tbody>
+</table></div>
+<h3><code>exo::ExoError</code></h3>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ExoError(int result, std::string code, const std::string&amp; message, std::string data_json)</code></td>
+<td>every error of the SDK</td>
+</tr>
+<tr>
+<td><code>int result() const</code></td>
+<td>EXO_E_*</td>
+</tr>
+<tr>
+<td><code>const std::string&amp; code() const</code></td>
+<td>EXO Connect's code (&quot;aux_busy&quot;)</td>
+</tr>
+<tr>
+<td><code>const std::string&amp; data_json() const</code></td>
+<td>the error's data as JSON</td>
+</tr>
+<tr>
+<td><code>const std::string&amp; fix() const</code></td>
+<td>for you, the developer: what fixes it</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Functions in <code>exo::</code></h3>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>std::string version()</code></td>
+<td>the SDK version</td>
+</tr>
+<tr>
+<td><code>Readiness ensure_ready(const std::string&amp; app_id, bool interactive = true, uint32_t timeout_ms = 900000)</code></td>
+<td>signs the player in if needed and checks the EXO. Gives a <code>Readiness</code>: true when ready, with <code>message</code> and <code>state</code></td>
+</tr>
+<tr>
+<td><code>std::string require_sign_in(const std::string&amp; app_id, uint32_t timeout_ms = 900000)</code></td>
+<td>signs in if needed, gives your id for the player</td>
+</tr>
+<tr>
+<td><code>void open_url(const std::string&amp; url)</code></td>
+<td>opens an http(s) URL (e.g. Readiness::renew_url) in the default browser</td>
+</tr>
+<tr>
+<td><code>constexpr int HID_FEEDBACK_SIZE = EXO_HID_FEEDBACK_SIZE; // sizeof(HidFeedback)</code></td>
+<td>sizeof(HidFeedback)</td>
+</tr>
+<tr>
+<td><code>float hid_value(int32_t raw)</code></td>
+<td>a fix32 as a float</td>
+</tr>
+</tbody>
+</table></div>
+<h3><code>exo::t2py::Titan2</code></h3>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Titan2()</code></td>
+<td>a device that is not connected yet</td>
+</tr>
+<tr>
+<td><code>Titan2(std::pair&lt;int, int&gt; vid_pid)</code></td>
+<td>a device that is not connected yet</td>
+</tr>
+<tr>
+<td><code>bool connect()</code></td>
+<td>find the EXO, sign in when that is needed, start. False when it did not work</td>
+</tr>
+<tr>
+<td><code>bool connect(std::pair&lt;int, int&gt; vid_pid)</code></td>
+<td>find the EXO, sign in when that is needed, start. False when it did not work</td>
+</tr>
+<tr>
+<td><code>void disconnect()</code></td>
+<td>give the EXO back</td>
+</tr>
+<tr>
+<td><code>bool connected() const</code></td>
+<td>true while connected</td>
+</tr>
+<tr>
+<td><code>bool upload(const std::string&amp; gpc_file)</code></td>
+<td>t2py 0.1.1 does not upload either: true when connected and the file reads.</td>
+</tr>
+<tr>
+<td><code>bool sendgvc(const std::vector&lt;double&gt;&amp; values, double sleep_time = 0.02)</code></td>
+<td>up to 12 numbers for the script, as fix32, then a pause of <code>sleep_time</code> seconds</td>
+</tr>
+<tr>
+<td><code>bool sendgvc(std::initializer_list&lt;double&gt; values, double sleep_time = 0.02)</code></td>
+<td>up to 12 numbers for the script, as fix32, then a pause of <code>sleep_time</code> seconds</td>
+</tr>
+<tr>
+<td><code>static std::vector&lt;std::tuple&lt;std::string, int, int&gt;&gt; getdisc()</code></td>
+<td>{(&quot;exo://runtime&quot;, 0, 0)} when EXO Connect has the EXO, else empty.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Functions in <code>exo::t2py::</code></h3>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Readiness init(const std::string&amp; app_id = &quot;&quot;, const std::string&amp; app_name = &quot;&quot;, bool interactive = true)</code></td>
+<td>your app id and name, and the sign-in when one is needed. Optional: <code>connect</code> does it with a general name</td>
+</tr>
+<tr>
+<td><code>void shutdown()</code></td>
+<td>ends the shared connection</td>
+</tr>
+<tr>
+<td><code>std::string last_error()</code></td>
+<td>the sentence to show</td>
+</tr>
+<tr>
+<td><code>bool pack_values(const std::vector&lt;double&gt;&amp; values, std::array&lt;uint8_t, EXO_T2_GCV_BYTES&gt;&amp; out)</code></td>
+<td>t2py's encoding of up to 12 values (48 bytes); false on NaN / infinity.</td>
+</tr>
+</tbody>
+</table></div>
+</div><div class="tabpanel" role="tabpanel" id="panel-calls-csharp" aria-labelledby="tab-calls-csharp" hidden><h3><code>ExoException</code></h3>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>int Result</code></td>
+<td>EXO_E_* (negative)</td>
+</tr>
+<tr>
+<td><code>string Code</code></td>
+<td>EXO Connect's code (&quot;aux_busy&quot;), &quot;&quot; if local</td>
+</tr>
+<tr>
+<td><code>string DataJson</code></td>
+<td>the error's data as JSON</td>
+</tr>
+<tr>
+<td><code>string Fix</code></td>
+<td>For you, the developer: what fixes it. Message is for the person at the screen.</td>
+</tr>
+</tbody>
+</table></div>
+<h3><code>ExoEvent</code></h3>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>string Name</code></td>
+<td>&quot;status&quot;, &quot;subscription&quot;, &quot;account&quot;, &quot;link.disconnected&quot;, &quot;closed&quot;, ...</td>
+</tr>
+<tr>
+<td><code>string Json</code></td>
+<td>the event's data as JSON</td>
+</tr>
+</tbody>
+</table></div>
+<h3><code>Readiness</code></h3>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bool Ready</code></td>
+<td>true: go on</td>
+</tr>
+<tr>
+<td><code>int Result</code></td>
+<td>the C result number</td>
+</tr>
+<tr>
+<td><code>string State</code></td>
+<td>ready | runtime_not_running | no_core | sign_in_required | signing_in |</td>
+</tr>
+<tr>
+<td><code>string Message</code></td>
+<td>a sentence for the player</td>
+</tr>
+<tr>
+<td><code>string UserCode</code></td>
+<td>the code the player may type</td>
+</tr>
+<tr>
+<td><code>string VerificationUri</code></td>
+<td>where the player signs in</td>
+</tr>
+<tr>
+<td><code>string RenewUrl</code></td>
+<td>the account page</td>
+</tr>
+<tr>
+<td><code>string[] Actions</code></td>
+<td>sign_in, subscribe, check, update</td>
+</tr>
+</tbody>
+</table></div>
+<h3><code>Feedback</code></h3>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>int Seq</code></td>
+<td>the EXO's line counter 0..255</td>
+</tr>
+<tr>
+<td><code>int Version</code></td>
+<td>2 = values exact (fix32)</td>
+</tr>
+<tr>
+<td><code>float[] Actual</code></td>
+<td>what the player does [42]</td>
+</tr>
+<tr>
+<td><code>float[] Val</code></td>
+<td>what the console gets, after the GPC script [42]</td>
+</tr>
+<tr>
+<td><code>byte[] Led</code></td>
+<td>LED_1..LED_4, 0..100</td>
+</tr>
+<tr>
+<td><code>byte[] LedRgb</code></td>
+<td>the lightbar R, G, B, owner</td>
+</tr>
+<tr>
+<td><code>byte[] Ffb</code></td>
+<td>rumble motors, 0..100</td>
+</tr>
+<tr>
+<td><code>long TimeRuntimeNs</code></td>
+<td>when EXO Connect got it, in ns</td>
+</tr>
+<tr>
+<td><code>long TimeReceivedNs</code></td>
+<td>when your program got it, in ns</td>
+</tr>
+<tr>
+<td><code>ulong Count</code></td>
+<td>how many came so far</td>
+</tr>
+</tbody>
+</table></div>
+<h3><code>Frame</code></h3>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ulong Seq</code></td>
+<td>its number</td>
+</tr>
+<tr>
+<td><code>long TimeNs</code></td>
+<td>QueryPerformanceCounter clock, ns</td>
+</tr>
+<tr>
+<td><code>int Width</code></td>
+<td>pixels</td>
+</tr>
+<tr>
+<td><code>int Height</code></td>
+<td>pixels</td>
+</tr>
+<tr>
+<td><code>int Channels</code></td>
+<td>3: blue, green, red</td>
+</tr>
+<tr>
+<td><code>byte[] Pixels</code></td>
+<td>BGR rows, your own copy</td>
+</tr>
+</tbody>
+</table></div>
+<h3><code>Client</code></h3>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>event EventHandler&lt;ExoEvent&gt; EventReceived;</code></td>
+<td>events, with <code>Name</code> and <code>Json</code></td>
+</tr>
+<tr>
+<td><code>Client(string appId, string appName = null, string appVersion = null, int port = 0, uint timeoutMs = 0)</code></td>
+<td>connects. Use it in a <code>using</code></td>
+</tr>
+<tr>
+<td><code>void Dispose()</code></td>
+<td>end the session and the connection</td>
+</tr>
+<tr>
+<td><code>string Call(string op, string argsJson = null)</code></td>
+<td>any other operation</td>
+</tr>
+<tr>
+<td><code>void Notify(string op, string argsJson = null)</code></td>
+<td>any other operation</td>
+</tr>
+<tr>
+<td><code>string Status()</code></td>
+<td>JSON text</td>
+</tr>
+<tr>
+<td><code>string Start()</code></td>
+<td>take the EXO for your program</td>
+</tr>
+<tr>
+<td><code>void Join(string token)</code></td>
+<td>a helper program joins your session, with its <code>join_token</code></td>
+</tr>
+<tr>
+<td><code>void Stop()</code></td>
+<td>give the EXO back. Everything you press is let go</td>
+</tr>
+<tr>
+<td><code>void SendInput(float[] values)</code></td>
+<td>press these controls. Lasts 100 ms: send again to keep holding. Never waits</td>
+</tr>
+<tr>
+<td><code>void SendInput(IDictionary&lt;int, float&gt; controls)</code></td>
+<td>press these controls. Lasts 100 ms: send again to keep holding. Never waits</td>
+</tr>
+<tr>
+<td><code>void Release()</code></td>
+<td>let go of everything</td>
+</tr>
+<tr>
+<td><code>void SendGcv(byte[] data)</code></td>
+<td>one frame of data for the script, at most 255 bytes. <code>null</code> = nothing this frame. Never waits</td>
+</tr>
+<tr>
+<td><code>void SendKmg(byte[] frame)</code></td>
+<td>the PC's keyboard and mouse: one 42-byte frame. <a href="/pages/developers?view=devnext-messages">Its bytes</a></td>
+</tr>
+<tr>
+<td><code>void RunGpcSlot(int slot)</code></td>
+<td>run the script in slot 1 to 8. 0 stops it</td>
+</tr>
+<tr>
+<td><code>string CoreRequest(string method, string path, string bodyJson = null, uint timeoutMs = 5000)</code></td>
+<td>Ask the EXO itself: GET /status, /gpc/status, /gpc/vars, /gpc/combos, /gpc/screen, /gpc/values; with a session POST /gpc/slot and /gpc/reset.</td>
+</tr>
+<tr>
+<td><code>Task&lt;string&gt; CoreRequestAsync(string method, string path, string bodyJson = null, uint timeoutMs = 5000)</code></td>
+<td>ask the EXO itself and wait for its answer</td>
+</tr>
+<tr>
+<td><code>Task&lt;ExoEvent&gt; WaitForEventAsync(string name, Func&lt;ExoEvent, bool&gt; match = null, int timeoutMs = 5000)</code></td>
+<td>events, with <code>Name</code> and <code>Json</code></td>
+</tr>
+<tr>
+<td><code>void OpenCapture(int device = 0, int width = 1920, int height = 1080, int fps = 60)</code></td>
+<td>answers <code>capture_unavailable</code>: EXO Connect opens no capture card. Use your own pictures</td>
+</tr>
+<tr>
+<td><code>Frame GetFrame(uint timeoutMs = 1000)</code></td>
+<td>The next frame newer than the last one returned; null on timeout.</td>
+</tr>
+<tr>
+<td><code>void CloseCapture()</code></td>
+<td>closes what <code>open_capture</code> opened</td>
+</tr>
+<tr>
+<td><code>Readiness EnsureReady(bool interactive = true, uint timeoutMs = 900000)</code></td>
+<td>signs the player in if needed and checks the EXO. Gives a <code>Readiness</code> with <code>Ready</code>, <code>Message</code> and <code>State</code></td>
+</tr>
+<tr>
+<td><code>Task&lt;Readiness&gt; EnsureReadyAsync(bool interactive = true, uint timeoutMs = 900000)</code></td>
+<td>signs the player in if needed and checks the EXO. Gives a <code>Readiness</code> with <code>Ready</code>, <code>Message</code> and <code>State</code></td>
+</tr>
+<tr>
+<td><code>string AccountStatus()</code></td>
+<td>JSON text</td>
+</tr>
+<tr>
+<td><code>string SignIn(bool openBrowser = true)</code></td>
+<td>start the player's sign-in on this PC</td>
+</tr>
+<tr>
+<td><code>void SignOut()</code></td>
+<td>sign the player out on this PC</td>
+</tr>
+<tr>
+<td><code>void CheckSubscription()</code></td>
+<td>Looks at the account again now.</td>
+</tr>
+<tr>
+<td><code>bool IsSignedIn()</code></td>
+<td>has the player signed in? Asks no server</td>
+</tr>
+<tr>
+<td><code>string AccountId()</code></td>
+<td>your id for the player, or nothing when it is not known</td>
+</tr>
+<tr>
+<td><code>string RequireSignIn(uint timeoutMs = 900000)</code></td>
+<td>signs in if needed, gives your id for the player</td>
+</tr>
+<tr>
+<td><code>byte[] CompileGpc(string source, out string reportJson)</code></td>
+<td>compile only</td>
+</tr>
+<tr>
+<td><code>byte[] CompileGpc(string source)</code></td>
+<td>compile only</td>
+</tr>
+<tr>
+<td><code>string InstallGpc(string source, int slot, string name = null, bool noRun = false, string dialect = null, uint timeoutMs = 0)</code></td>
+<td>compile, save in slot 1 to 8, run</td>
+</tr>
+<tr>
+<td><code>string InstallGpcCompiled(byte[] compiled, int slot, string name = null, bool noRun = false, uint timeoutMs = 0)</code></td>
+<td>the same with a compiled file</td>
+</tr>
+<tr>
+<td><code>Feedback WaitFeedback(uint timeoutMs = 1000)</code></td>
+<td>the newest controller state, or <code>null</code> when none came</td>
+</tr>
+<tr>
+<td><code>void SubscribeFeedback(bool on)</code></td>
+<td>turn the stream of controller states on or off</td>
+</tr>
+</tbody>
+</table></div>
+<h3><code>HidAdapter</code></h3>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>HidAdapter(string appId, string appName = null, string appVersion = null, int port = 0, uint timeoutMs = 0, uint signInTimeoutMs = 0, int payloadOffset = 0, int payloadLength = 0)</code></td>
+<td>connect, sign in, start. Use it in a <code>using</code></td>
+</tr>
+<tr>
+<td><code>void SetPayload(int offset, int length)</code></td>
+<td>where your data sits in each report</td>
+</tr>
+<tr>
+<td><code>int Write(byte[] report)</code></td>
+<td>send your data, or nothing this frame</td>
+</tr>
+<tr>
+<td><code>void WriteNone()</code></td>
+<td>nothing this frame</td>
+</tr>
+<tr>
+<td><code>int Read(byte[] buf, uint timeoutMs)</code></td>
+<td>the 64-byte report</td>
+</tr>
+<tr>
+<td><code>byte[] ReadFeedback(uint timeoutMs)</code></td>
+<td>the 384-byte record; the wait handle</td>
+</tr>
+<tr>
+<td><code>void Flush()</code></td>
+<td>drop waiting reports</td>
+</tr>
+<tr>
+<td><code>void InstallGpc(string source, int slot)</code></td>
+<td>compile, save in slot 1 to 8, run</td>
+</tr>
+<tr>
+<td><code>void Reopen()</code></td>
+<td>connect again in place</td>
+</tr>
+<tr>
+<td><code>void Cancel()</code></td>
+<td>wake every waiting read</td>
+</tr>
+<tr>
+<td><code>void Dispose()</code></td>
+<td>end the session and the connection</td>
+</tr>
+</tbody>
+</table></div>
+<h3><code>Exo</code></h3>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bool IsPresent()</code></td>
+<td>true when EXO Connect runs and has an EXO. Quick, no sign-in</td>
+</tr>
+<tr>
+<td><code>Readiness EnsureReady(string appId, bool interactive = true, uint timeoutMs = 900000)</code></td>
+<td>signs the player in if needed and checks the EXO. Gives a <code>Readiness</code> with <code>Ready</code>, <code>Message</code> and <code>State</code></td>
+</tr>
+<tr>
+<td><code>string RequireSignIn(string appId, uint timeoutMs = 900000)</code></td>
+<td>signs in if needed, gives your id for the player</td>
+</tr>
+<tr>
+<td><code>void OpenUrl(string url)</code></td>
+<td>Opens an http(s) URL (e.g. Readiness.RenewUrl) in the default browser.</td>
+</tr>
+</tbody>
+</table></div>
+<h3><code>T2</code></h3>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Readiness Init(string appId = null, string appName = null, bool interactive = true)</code></td>
+<td>your app id and name, and the sign-in when one is needed. Optional: <code>connect</code> does it with a general name</td>
+</tr>
+<tr>
+<td><code>void Shutdown()</code></td>
+<td>Ends the session (neutral input) and closes EXO Connect connection.</td>
+</tr>
+<tr>
+<td><code>string LastError()</code></td>
+<td>the sentence to show</td>
+</tr>
+<tr>
+<td><code>byte[] PackValues(double[] values)</code></td>
+<td>t2py's encoding of up to 12 values (48 bytes); null on NaN / infinity.</td>
+</tr>
+</tbody>
+</table></div>
+<h3><code>Titan2</code></h3>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Titan2()</code></td>
+<td>a device that is not connected yet</td>
+</tr>
+<tr>
+<td><code>Titan2(int vid, int pid)</code></td>
+<td>a device that is not connected yet</td>
+</tr>
+<tr>
+<td><code>bool Connect()</code></td>
+<td>find the EXO, sign in when that is needed, start. False when it did not work</td>
+</tr>
+<tr>
+<td><code>bool Connect(int vid, int pid)</code></td>
+<td>find the EXO, sign in when that is needed, start. False when it did not work</td>
+</tr>
+<tr>
+<td><code>void Disconnect()</code></td>
+<td>give the EXO back</td>
+</tr>
+<tr>
+<td><code>bool Upload(string gpcFile)</code></td>
+<td>t2py 0.1.1 does not upload either: true when connected and the file reads.</td>
+</tr>
+<tr>
+<td><code>bool SendGvc(double[] values, double sleepTime = 0.02)</code></td>
+<td>up to 12 numbers for the script, as fix32, then a pause of <code>sleep_time</code> seconds</td>
+</tr>
+<tr>
+<td><code>List&lt;Tuple&lt;string, int, int&gt;&gt; GetDisc()</code></td>
+<td>(&quot;exo://runtime&quot;, 0, 0) when EXO Connect has the EXO, else empty.</td>
+</tr>
+<tr>
+<td><code>void Dispose()</code></td>
+<td>end the session and the connection</td>
+</tr>
+</tbody>
+</table></div>
+</div></div>
+<nav class="prevnext" aria-label="Previous and next page"><a class="pn prev" href="/pages/developers?view=devnext-api-gpc-gcv"><small>Previous</small>GPC and GCV</a><a class="pn next" href="/pages/developers?view=devnext-messages"><small>Next</small>The messages</a></nav></div></div>{% endraw %}

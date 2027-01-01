@@ -1,0 +1,178 @@
+{% raw %}<div class="wrap wide doc"><aside><details class="sidenav" open><summary>Developer pages</summary><nav aria-label="Developer pages"><ul class="top"><li><b>Start here</b><ul><li><a href="/pages/developers?view=devnext-home">Overview</a></li><li><a href="/pages/developers?view=devnext-road">The whole way</a></li><li><a href="/pages/developers?view=devnext-titan-two">Move your GPC program</a></li><li><a href="/pages/developers?view=devnext-quickstart">Your first program</a></li><li><a href="/pages/developers?view=devnext-tutorial">A complete program</a></li><li><a href="/pages/developers?view=devnext-test-without-exo">Test without an EXO</a></li><li><a href="/pages/developers?view=devnext-ai">Let your AI do it</a></li></ul></li><li><b>Build</b><ul><li><a href="/pages/developers?view=devnext-sign-in">Player sign-in</a></li><li><a href="/pages/developers?view=devnext-capture-cv">Scripts and computer vision</a></li><li><a href="/pages/developers?view=devnext-add-exo">Add EXO to your program</a></li><li><a href="/pages/developers?view=devnext-porting">Porting in detail</a></li><li><a href="/pages/developers?view=devnext-testing">Errors and reconnecting</a></li><li><a href="/pages/developers?view=devnext-packaging" aria-current="page">Packaging and publishing</a></li></ul></li><li><b>Reference</b><ul><li><a href="/pages/developers?view=devnext-limits">Limits and timing</a></li><li><a href="/pages/developers?view=devnext-api-python">Python</a></li><li><a href="/pages/developers?view=devnext-api-js">JavaScript</a></li><li><a href="/pages/developers?view=devnext-api-c">C</a></li><li><a href="/pages/developers?view=devnext-api-cpp">C++</a></li><li><a href="/pages/developers?view=devnext-api-csharp">C#</a></li><li><a href="/pages/developers?view=devnext-api-gpc-gcv">GPC and GCV</a></li><li><a href="/pages/developers?view=devnext-calls">Every call</a></li><li><a href="/pages/developers?view=devnext-messages">The messages</a></li></ul></li><li><b>More</b><ul><li><a href="/pages/developers?view=devnext-downloads">Downloads</a></li><li><a href="/pages/developers?view=devnext-support">Support</a></li><li><a href="/pages/trusted-developers">Independent developers</a></li></ul></li></ul></nav></details></aside><div id="top" class="prose"><p class="crumb"><a href="/pages/developers?view=devnext-home">Developers</a></p><h1>Packaging and publishing</h1><p class="lead">Your program is yours. Ship it from your own site, a store or your Discord, free or paid. You need no key, review or permission from us.</p><nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#ship">What goes in your download</a></li><li><a href="#runtime">What players install</a></li><li><a href="#exo-gpc">Ship a script without its source</a></li><li><a href="#app-id">Your app id</a></li><li><a href="#versions">Versions</a></li><li><a href="#checklist">Before you publish</a></li></ul></nav><h2 id="ship">What goes in your download</h2>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>Your program is in</th>
+<th>Put this in your download</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Python</td>
+<td>the <code>exo</code> package. PyInstaller, Nuitka and Cython builds are fine</td>
+</tr>
+<tr>
+<td>JavaScript</td>
+<td><code>@zerostick/exo</code>, for Node 22 or newer and Electron</td>
+</tr>
+<tr>
+<td>C or C++</td>
+<td><code>exo.dll</code> beside your program</td>
+</tr>
+<tr>
+<td>C#</td>
+<td><code>ZeroStick.Exo.dll</code> and <code>exo.dll</code> beside your program</td>
+</tr>
+<tr>
+<td>Any, with a script</td>
+<td>your <code>.gpc</code>, or the compiled <code>.exogpc</code></td>
+</tr>
+<tr>
+<td>Any</td>
+<td><code>exo-connect-setup.zip</code>, so the SDK can install EXO Connect with one click</td>
+</tr>
+<tr>
+<td>Any</td>
+<td>the licence texts that came with the SDK</td>
+</tr>
+</tbody>
+</table></div>
+<p>Take the <code>exo.dll</code> that matches your program: <code>x64</code> or <code>x86</code>. The licence is in every download, with a page that says in plain words what it means.</p>
+<h2 id="runtime">What players install</h2>
+<p><strong>EXO Connect</strong>, once. It needs no administrator rights and starts with Windows. EXO Studio brings the same one, and every EXO program on a PC shares it.</p>
+<p>Put <code>exo-connect-setup.zip</code> beside your program, as it is. When a player has no EXO Connect, the SDK asks them and installs it with one click. Without the file it says what is missing, in a sentence you can show.</p>
+<div class="callout "><p>Windows may say &quot;unknown publisher&quot; the first time a new program runs. Tell your players where your download comes from. Do not tell them to turn protection off.</p></div>
+<h2 id="exo-gpc">Ship a script without its source</h2>
+<p><code>exo-gpc</code> is EXO's script compiler as a program of its own. It needs no EXO, no EXO Connect and no sign-in, so it runs on a build machine. It comes with the Python package, and in <code>bin</code> of the C zip for Windows and Linux.</p>
+<pre tabindex="0" role="region" aria-label="Code: sh" data-copy>exo-gpc receiver.gpc
+exo-gpc receiver.gpc --check --report
+exo-gpc receiver.gpc --json</pre>
+<p>The first line writes <code>receiver.exogpc</code>. The second writes nothing and tells you what runs, what differs, and what other GPC2 hardware would refuse. The third is for build scripts.</p>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>Option</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-o FILE</code></td>
+<td>where to write</td>
+</tr>
+<tr>
+<td><code>--dialect auto</code>, <code>t2</code>, <code>gpc1</code> or <code>gpc32</code></td>
+<td>which GPC. <code>auto</code> works it out</td>
+</tr>
+<tr>
+<td><code>-I DIR</code></td>
+<td>another folder for <code>#include</code> files</td>
+</tr>
+<tr>
+<td><code>--macro-dir DIR</code></td>
+<td>another folder for EXO Studio macros</td>
+</tr>
+<tr>
+<td><code>--check</code></td>
+<td>write no file</td>
+</tr>
+<tr>
+<td><code>--report</code>, <code>--json</code>, <code>-q</code></td>
+<td>say more, say it as JSON, say nothing</td>
+</tr>
+</tbody>
+</table></div>
+<p>It ends with 0 when it worked, 1 for an error in the script (with file, line and column), and 2 for a wrong option or a missing file.</p>
+<p>Then install the compiled file from your program:</p>
+<div class="tabs" data-tabs><div class="tablist" role="tablist" aria-label="Language"><button type="button" role="tab" id="tab-ship-python" aria-controls="panel-ship-python" aria-selected="true" tabindex="0">Python</button><button type="button" role="tab" id="tab-ship-javascript" aria-controls="panel-ship-javascript" aria-selected="false" tabindex="-1">JavaScript</button><button type="button" role="tab" id="tab-ship-c" aria-controls="panel-ship-c" aria-selected="false" tabindex="-1">C</button><button type="button" role="tab" id="tab-ship-csharp" aria-controls="panel-ship-csharp" aria-selected="false" tabindex="-1">C#</button></div><div class="tabpanel" role="tabpanel" id="panel-ship-python" aria-labelledby="tab-ship-python"><p class="codename">ship.py</p><pre tabindex="0" role="region" aria-label="Code: ship.py" data-copy data-file="ship.py"><span class="k">import</span> exo
+
+c = exo.connect(<span class="s">"</span><span class="s">com.example.tracker</span><span class="s">"</span>, app_name=<span class="s">"</span><span class="s">Tracker</span><span class="s">"</span>)
+<span class="k">if</span> exo.ensure_ready(c):
+    c.start()
+    c.install_gpc(compiled=open(<span class="s">"</span><span class="s">receiver.exogpc</span><span class="s">"</span>, <span class="s">"</span><span class="s">rb</span><span class="s">"</span>).read(), slot=1)
+    c.stop()
+c.close()</pre></div><div class="tabpanel" role="tabpanel" id="panel-ship-javascript" aria-labelledby="tab-ship-javascript" hidden><p class="codename">ship.mjs</p><pre tabindex="0" role="region" aria-label="Code: ship.mjs" data-copy data-file="ship.mjs"><span class="k">import</span> { readFileSync } <span class="k">from</span> <span class="s">"node:fs"</span>;
+<span class="k">import</span> { connect, ensureReady } <span class="k">from</span> <span class="s">"@zerostick/exo"</span>;
+
+<span class="k">const</span> c = <span class="k">await</span> connect({ appId: <span class="s">"com.example.tracker"</span>, appName: <span class="s">"Tracker"</span> });
+<span class="k">if</span> ((<span class="k">await</span> ensureReady({ client: c })).ready) {
+  <span class="k">await</span> c.start();
+  <span class="k">await</span> c.installGpc({ compiled: readFileSync(<span class="s">"receiver.exogpc"</span>), slot: 1 });
+  <span class="k">await</span> c.stop();
+}
+c.close();</pre></div><div class="tabpanel" role="tabpanel" id="panel-ship-c" aria-labelledby="tab-ship-c" hidden><p class="codename">ship.c</p><pre tabindex="0" role="region" aria-label="Code: ship.c" data-copy data-file="ship.c"><span class="k">#</span><span class="k">include</span> <span class="s">&lt;stdio.h&gt;</span>
+<span class="k">#</span><span class="k">include</span> <span class="s">"exo.h"</span>
+
+<span class="k">int</span> main(<span class="k">void</span>)
+{
+    <span class="k">static</span> <span class="k">unsigned</span> <span class="k">char</span> bytes[262144];
+    exo_gpc_install job = { 0 };
+    exo_ready ready = { 0 };
+    exo_client *c;
+    <span class="k">FILE</span> *f = fopen(<span class="s">"</span><span class="s">receiver.exogpc</span><span class="s">"</span>, <span class="s">"</span><span class="s">rb</span><span class="s">"</span>);
+
+    <span class="k">if</span> (!f) { puts(<span class="s">"</span><span class="s">receiver.exogpc is not here</span><span class="s">"</span>); <span class="k">return</span> 1; }
+    ready.size = <span class="k">sizeof</span> ready;
+    job.size = <span class="k">sizeof</span> job;
+    job.compiled = bytes;
+    job.compiled_len = fread(bytes, 1, <span class="k">sizeof</span> bytes, f);
+    job.slot = 1;
+    fclose(f);
+
+    <span class="k">if</span> (exo_connect(<span class="s">"</span><span class="s">com.example.tracker</span><span class="s">"</span>, <span class="s">"</span><span class="s">Tracker</span><span class="s">"</span>, <span class="s">"</span><span class="s">1.0</span><span class="s">"</span>, &amp;c) != EXO_OK) {
+        puts(exo_last_error());
+        <span class="k">return</span> 1;
+    }
+    <span class="k">if</span> (exo_ensure_ready(c, NULL, 1, 900000, &amp;ready) != EXO_OK || exo_start(c) != EXO_OK
+        || exo_install_gpc_ex(c, &amp;job, NULL) != EXO_OK)
+        puts(exo_last_error());
+    <span class="k">else</span>
+        puts(<span class="s">"</span><span class="s">installed</span><span class="s">"</span>);
+    exo_close(c);
+    <span class="k">return</span> 0;
+}</pre></div><div class="tabpanel" role="tabpanel" id="panel-ship-csharp" aria-labelledby="tab-ship-csharp" hidden><p class="codename">ship.cs</p><pre tabindex="0" role="region" aria-label="Code: ship.cs" data-copy data-file="ship.cs"><span class="k">using</span> System;
+<span class="k">using</span> System.IO;
+<span class="k">using</span> ZeroStick.Exo;
+
+<span class="k">static</span> <span class="k">class</span> Program
+{
+    <span class="k">static</span> <span class="k">void</span> Main()
+    {
+        <span class="k">using</span> (<span class="k">var</span> c = <span class="k">new</span> Client(<span class="s">"com.example.tracker"</span>, <span class="s">"Tracker"</span>, <span class="s">"1.0"</span>))
+        {
+            <span class="k">if</span> (!c.EnsureReady().Ready) <span class="k">return</span>;
+            c.Start();
+            c.InstallGpcCompiled(File.ReadAllBytes(<span class="s">"receiver.exogpc"</span>), 1);
+            c.Stop();
+            Console.WriteLine(<span class="s">"installed"</span>);
+        }
+    }
+}</pre></div></div>
+<p>An EXO with older firmware refuses a file it cannot run, and says so. Updating the EXO fixes it.</p>
+<p>In a CMake build:</p>
+<pre tabindex="0" role="region" aria-label="Code: cmake" data-copy>add_custom_command(<span class="s">OUTPUT</span> <span class="s">receiver.exogpc</span>
+  <span class="s">COMMAND</span> ${EXO_SDK}<span class="s">/bin/windows-x64/exo-gpc.exe</span>
+          ${CMAKE_CURRENT_SOURCE_DIR}<span class="s">/receiver.gpc</span>
+          <span class="s">-o</span> ${CMAKE_CURRENT_BINARY_DIR}<span class="s">/receiver.exogpc</span> <span class="s">-q</span>
+  <span class="s">DEPENDS</span> <span class="s">receiver.gpc</span>)</pre>
+<h2 id="app-id">Your app id</h2>
+<p>Use <code>com.yourname.yourapp</code>: 1 to 64 letters, digits, <code>.</code>, <code>_</code> or <code>-</code>. Keep it for ever, because each player's id in your program is made from it. It never decides whether your program works.</p>
+<h2 id="versions">Versions</h2>
+<ul>
+<li>The API is version 1 and frozen. We add, we do not remove.</li>
+<li>Every SDK 1.x works with every EXO Connect 1.x. A call EXO Connect does not know answers <code>unknown_op</code>.</li>
+<li>Ignore events and fields you do not know.</li>
+<li>C structs with a <code>size</code> field only grow at the end. Set <code>size</code> before every call.</li>
+</ul>
+<h2 id="checklist">Before you publish</h2>
+<ul>
+<li>You call <code>ensure_ready</code> before the first start, and show its message.</li>
+<li>You show who has the EXO when you get <code>aux_busy</code>.</li>
+<li>You call <code>stop</code>, or close the client, when your program stops driving.</li>
+<li>You connect again after <code>closed</code>, and never spin on it. <a href="/pages/developers?view=devnext-testing#reconnect">How</a></li>
+<li>It runs on a PC that has none of your tools, and no EXO Connect.</li>
+<li>You tried it on a real EXO, not only on exo-sim.</li>
+<li><code>exo-gpc --check --report</code> has no errors for your script.</li>
+</ul>
+<p>Would you like players to find you? <a href="/pages/developers?view=devnext-support#apply">Ask to be listed</a></p>
+<nav class="prevnext" aria-label="Previous and next page"><a class="pn prev" href="/pages/developers?view=devnext-testing"><small>Previous</small>Errors and reconnecting</a><a class="pn next" href="/pages/developers?view=devnext-limits"><small>Next</small>Limits and timing</a></nav></div></div>{% endraw %}

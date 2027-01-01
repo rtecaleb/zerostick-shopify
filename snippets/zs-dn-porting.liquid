@@ -1,0 +1,318 @@
+{% raw %}<div class="wrap wide doc"><aside><details class="sidenav" open><summary>Developer pages</summary><nav aria-label="Developer pages"><ul class="top"><li><b>Start here</b><ul><li><a href="/pages/developers?view=devnext-home">Overview</a></li><li><a href="/pages/developers?view=devnext-road">The whole way</a></li><li><a href="/pages/developers?view=devnext-titan-two">Move your GPC program</a></li><li><a href="/pages/developers?view=devnext-quickstart">Your first program</a></li><li><a href="/pages/developers?view=devnext-tutorial">A complete program</a></li><li><a href="/pages/developers?view=devnext-test-without-exo">Test without an EXO</a></li><li><a href="/pages/developers?view=devnext-ai">Let your AI do it</a></li></ul></li><li><b>Build</b><ul><li><a href="/pages/developers?view=devnext-sign-in">Player sign-in</a></li><li><a href="/pages/developers?view=devnext-capture-cv">Scripts and computer vision</a></li><li><a href="/pages/developers?view=devnext-add-exo">Add EXO to your program</a></li><li><a href="/pages/developers?view=devnext-porting" aria-current="page">Porting in detail</a></li><li><a href="/pages/developers?view=devnext-testing">Errors and reconnecting</a></li><li><a href="/pages/developers?view=devnext-packaging">Packaging and publishing</a></li></ul></li><li><b>Reference</b><ul><li><a href="/pages/developers?view=devnext-limits">Limits and timing</a></li><li><a href="/pages/developers?view=devnext-api-python">Python</a></li><li><a href="/pages/developers?view=devnext-api-js">JavaScript</a></li><li><a href="/pages/developers?view=devnext-api-c">C</a></li><li><a href="/pages/developers?view=devnext-api-cpp">C++</a></li><li><a href="/pages/developers?view=devnext-api-csharp">C#</a></li><li><a href="/pages/developers?view=devnext-api-gpc-gcv">GPC and GCV</a></li><li><a href="/pages/developers?view=devnext-calls">Every call</a></li><li><a href="/pages/developers?view=devnext-messages">The messages</a></li></ul></li><li><b>More</b><ul><li><a href="/pages/developers?view=devnext-downloads">Downloads</a></li><li><a href="/pages/developers?view=devnext-support">Support</a></li><li><a href="/pages/trusted-developers">Independent developers</a></li></ul></li></ul></nav></details></aside><div id="top" class="prose"><p class="crumb"><a href="/pages/developers?view=devnext-home">Developers</a></p><h1>Porting in detail</h1><p class="lead">Keep your capture, your vision, your packing code, your threads and your script. Change how the program finds and opens the device.</p><nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#which">Which way fits you</a></li><li><a href="#payload">Your bytes stay where they are</a></li><li><a href="#read-back">The controller read back has our layout</a></li><li><a href="#compat">C and C++: one header</a></li><li><a href="#hidport">C and C++: your own connection</a></li><li><a href="#python">Python: hidapi and pywinusb</a></li><li><a href="#t2py">t2py</a></li><li><a href="#bridge">A Python bridge class</a></li><li><a href="#differences">What is different on the EXO</a></li><li><a href="#both">Keep one program for both</a></li></ul></nav><h2 id="which">Which way fits you</h2>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>Your program today</th>
+<th>On the EXO</th>
+<th>What changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A GPC script</td>
+<td>the same file</td>
+<td>nothing, for most scripts</td>
+</tr>
+<tr>
+<td>A GCV worker (<code>GCVWorker</code>)</td>
+<td>EXO Studio, or <a href="/pages/developers?view=devnext-capture-cv#app"><code>run_gcv</code></a> in your own app</td>
+<td>nothing in the worker</td>
+</tr>
+<tr>
+<td>A C# program that calls <code>CreateFile</code> and <code>WriteFile</code></td>
+<td><a href="/pages/developers?view=devnext-titan-two#csharp"><code>HidAdapter</code></a></td>
+<td>the inside of your device class</td>
+</tr>
+<tr>
+<td>A Windows HID program in C or C++</td>
+<td><a href="#compat"><code>exo_hid_compat.h</code></a></td>
+<td>one include, one check</td>
+</tr>
+<tr>
+<td>The same, and you want cleaner code</td>
+<td><a href="#hidport"><code>exo_hid.h</code> or <code>exo::HidPort</code></a></td>
+<td>open, read and close lines</td>
+</tr>
+<tr>
+<td>Python with hidapi or pywinusb</td>
+<td><a href="#python"><code>exo.hidbridge</code></a></td>
+<td>the import</td>
+</tr>
+<tr>
+<td>A Python program that uses t2py</td>
+<td><a href="#t2py"><code>exo.t2py</code></a></td>
+<td>the import</td>
+</tr>
+<tr>
+<td>Your own Python bridge class</td>
+<td><a href="#bridge"><code>exo.titan_bridge</code></a></td>
+<td>the import</td>
+</tr>
+</tbody>
+</table></div>
+<p>Start with <a href="/pages/developers?view=devnext-titan-two">Move your GPC program</a> or <a href="/pages/developers?view=devnext-add-exo">Add EXO to a program you have</a>. This page has the details.</p>
+<h2 id="payload">Your bytes stay where they are</h2>
+<p>The SDK takes your data out of your own report by position. By default that is byte 1 to the end, because byte 0 is the report number. Those bytes arrive at <code>gcv_read(0)</code> and on, exactly as you wrote them, 255 at most.</p>
+<div class="callout warn"><p><strong>Does your program build the same 65-byte report as the <code>t2py</code> package?</strong> It starts <code>0, 0x60, 0, 48, 0</code>, and your numbers come after that: set offset 5 and length 48. Without it the script takes the head of the report for its first number. No error comes: nothing moves, or a stick goes to its end. The SDK prints one line that says what to set.</p></div>
+<p>If your data starts somewhere else, say where: <code>payload_offset</code> and <code>payload_length</code> in Python, <code>exo_hid_set_payload</code> in C, <code>set_payload</code> in C++, or the environment variables below for the header.</p>
+<h2 id="read-back">The controller read back has our layout</h2>
+<p>Every HID-style read gives this 64-byte report. Through <code>ReadFile</code> in C and C++ one byte 0, the report number, stands in front of it, as with any HID device: 65 bytes. Change the positions in your reader.</p>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>Byte</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>always 1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>a counter, 0 to 255</td>
+</tr>
+<tr>
+<td>2 to 43</td>
+<td>what the player does, controls 0 to 41. Buttons 0..100, sticks -100..100 as a signed byte</td>
+</tr>
+<tr>
+<td>44 to 47</td>
+<td>lights 1 to 4</td>
+</tr>
+<tr>
+<td>48 to 51</td>
+<td>rumble motors 1 to 4</td>
+</tr>
+<tr>
+<td>52 to 63</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>One report comes back for the vision data you send, at most one every 7 ms. None come while you send nothing.</p>
+<h2 id="compat">C and C++: one header</h2>
+<p><code>exo_hid_compat.h</code> works inside your program only. Your search for HID devices finds one more: the EXO. Opening, writing, reading (waiting or overlapped), cancelling and closing it work as with any device. Everything else goes straight to Windows, so your current device still works. The whole program is on <a href="/pages/developers?view=devnext-add-exo#lines">Add EXO</a>.</p>
+<p>Settings, if you need them, in the environment:</p>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EXO_HID_PAYLOAD_OFFSET</code></td>
+<td>where your data starts in each report (1)</td>
+</tr>
+<tr>
+<td><code>EXO_HID_PAYLOAD_LENGTH</code></td>
+<td>how many bytes (the rest)</td>
+</tr>
+<tr>
+<td><code>EXO_HID_PAYLOAD_SELECT</code></td>
+<td>send only reports with this byte, for example <code>1:1</code>. Others are accepted and dropped</td>
+</tr>
+<tr>
+<td><code>EXO_HID_COMPAT_APP_ID</code></td>
+<td>your app id</td>
+</tr>
+</tbody>
+</table></div>
+<p>In a program you give to others, put them in the code, above the <code>#include</code>:</p>
+<pre tabindex="0" role="region" aria-label="Code: cpp" data-copy><span class="k">#</span><span class="k">define EXO_HID_COMPAT_PAYLOAD_OFFSET 5</span>
+<span class="k">#</span><span class="k">define EXO_HID_COMPAT_PAYLOAD_LENGTH 48</span>
+<span class="k">#</span><span class="k">define EXO_HID_COMPAT_APP_ID "com.yourname.yourapp"</span>
+<span class="k">#</span><span class="k">include</span> <span class="s">"exo_hid_compat.h"</span></pre>
+<p>Good to know:</p>
+<ul>
+<li><strong>The IDs differ.</strong> The EXO's device entry has vendor and product 0. Your filter needs <code>|| exo_hid_compat_is_exo(h)</code>.</li>
+<li><strong>No HID usages.</strong> Find your bytes by position. The value and usage calls answer &quot;none&quot;.</li>
+<li><strong>No feature reports.</strong> They fail with <code>ERROR_INVALID_FUNCTION</code>.</li>
+<li><strong>Only files that include it.</strong> A call from another DLL sees real devices only.</li>
+<li><strong>The first read or write</strong> can wait for the player's sign-in. <code>CancelIo</code> and <code>CloseHandle</code> end that wait.</li>
+<li><strong>Compiled scripts are not taken.</strong> If your program uploads one, drop those reports with <code>EXO_HID_PAYLOAD_SELECT</code> and install your <code>.gpc</code> instead.</li>
+</ul>
+<h2 id="hidport">C and C++: your own connection</h2>
+<p>The same shape, with calls made for it. <code>HidPort</code> signs the player in, starts the session, and puts everything back at the end.</p>
+<p class="codename">port_hidport.cpp</p><pre tabindex="0" role="region" aria-label="Code: port_hidport.cpp" data-copy data-file="port_hidport.cpp"><span class="k">#</span><span class="k">include</span> <span class="s">&lt;windows.h&gt;</span>
+<span class="k">#</span><span class="k">include</span> <span class="s">&lt;atomic&gt;</span>
+<span class="k">#</span><span class="k">include</span> <span class="s">&lt;cstdio&gt;</span>
+<span class="k">#</span><span class="k">include</span> <span class="s">&lt;fstream&gt;</span>
+<span class="k">#</span><span class="k">include</span> <span class="s">&lt;iterator&gt;</span>
+<span class="k">#</span><span class="k">include</span> <span class="s">&lt;string&gt;</span>
+<span class="k">#</span><span class="k">include</span> <span class="s">&lt;thread&gt;</span>
+<span class="k">#</span><span class="k">include</span> <span class="s">"exo.hpp"</span>
+
+<span class="k">static</span> std::string read_file(<span class="k">const</span> <span class="k">char</span>* path)
+{
+    std::ifstream f(path);
+    <span class="k">return</span> {std::istreambuf_iterator&lt;<span class="k">char</span>&gt;(f), {}};
+}
+
+<span class="k">int</span> main()
+{
+    <span class="k">try</span> {
+        exo::HidPort dev(<span class="s">"</span><span class="s">com.example.cvapp</span><span class="s">"</span>, <span class="s">"</span><span class="s">My CV App</span><span class="s">"</span>);   <span class="c">// sign-in and session included</span>
+        dev.install_gpc(read_file(<span class="s">"</span><span class="s">receiver.gpc</span><span class="s">"</span>), 1);
+        std::atomic&lt;<span class="k">bool</span>&gt; run{true};
+
+        std::<span class="k">thread</span> writer([&amp;] {                              <span class="c">// your writer thread</span>
+            <span class="k">try</span> {
+                <span class="k">for</span> (<span class="k">int</span> i = 0; run; i++) {
+                    <span class="k">uint8_t</span> report[65] = {0, 1, 0, <span class="k">uint8_t</span>(i % 100)};   <span class="c">// byte 0 = report number</span>
+                    dev.write(report);                        <span class="c">// sends bytes 1..64, never waits</span>
+                    Sleep(16);
+                }
+            } <span class="k">catch</span> (<span class="k">const</span> exo::ExoError&amp;) {                  <span class="c">// EXO Connect went away</span>
+                run = false;
+            }
+        });
+        <span class="k">try</span> {
+            <span class="k">for</span> (<span class="k">int</span> i = 0; run &amp;&amp; i &lt; 120; i++)              <span class="c">// your reader</span>
+                <span class="k">if</span> (<span class="k">auto</span> fb = dev.read(100); fb &amp;&amp; i % 30 == 29)
+                    std::printf(<span class="s">"</span><span class="s">console gets %.1f</span><span class="s">\n</span><span class="s">"</span>, exo::hid_value(fb-&gt;val[exo::STICK_1_X]));
+        } <span class="k">catch</span> (<span class="k">const</span> exo::ExoError&amp; e) {
+            std::puts(e.what());
+        }
+        run = false;
+        writer.join();
+    } <span class="k">catch</span> (<span class="k">const</span> exo::ExoError&amp; e) {
+        std::puts(e.what());
+        <span class="k">return</span> 1;
+    }
+    <span class="k">return</span> 0;
+}</pre>
+<p>In C the calls are <code>exo_hid_open</code>, <code>exo_hid_write</code>, <code>exo_hid_read</code>, <code>exo_hid_read_event</code> for your <code>WaitForMultipleObjects</code>, <code>exo_hid_cancel</code> and <code>exo_hid_close</code>. <a href="/pages/developers?view=devnext-api-c#hid">All of them</a></p>
+<h2 id="python">Python: hidapi and pywinusb</h2>
+<p><code>exo.hidbridge</code> has the names you use: <code>enumerate</code>, <code>device</code>, <code>open_path</code>, <code>write</code>, <code>read</code>, <code>close</code> for hidapi, and <code>HidDeviceFilter</code>, <code>find_output_reports</code>, <code>set_raw_data</code> and <code>send</code> for pywinusb. <a href="/pages/developers?view=devnext-add-exo#lines">A whole program</a>.</p>
+<ul>
+<li>Filter by ID? Add <code>exo.hidbridge.is_exo(d)</code>.</li>
+<li><code>read</code> raises an <code>OSError</code> when EXO Connect goes away, as hidapi does for an unplugged device. Close and open again.</li>
+<li>To install a script or get the full numbers, use <code>exo.hidbridge.open(app_id, name)</code>. It has <code>install_gpc</code> and <code>read_feedback</code> too.</li>
+</ul>
+<h2 id="t2py">t2py</h2>
+<p>Your script reads up to twelve <code>fix32</code> values: the first at <code>gcv_read(0)</code>, the next at 4, and so on.</p>
+<div class="tabs" data-tabs><div class="tablist" role="tablist" aria-label="Language"><button type="button" role="tab" id="tab-t2-gpc" aria-controls="panel-t2-gpc" aria-selected="true" tabindex="0">GPC</button><button type="button" role="tab" id="tab-t2-python" aria-controls="panel-t2-python" aria-selected="false" tabindex="-1">Python</button><button type="button" role="tab" id="tab-t2-c" aria-controls="panel-t2-c" aria-selected="false" tabindex="-1">C</button><button type="button" role="tab" id="tab-t2-cpp" aria-controls="panel-t2-cpp" aria-selected="false" tabindex="-1">C++</button><button type="button" role="tab" id="tab-t2-csharp" aria-controls="panel-t2-csharp" aria-selected="false" tabindex="-1">C#</button></div><div class="tabpanel" role="tabpanel" id="panel-t2-gpc" aria-labelledby="tab-t2-gpc"><p class="codename">port_t2.gpc</p><pre tabindex="0" role="region" aria-label="Code: port_t2.gpc" data-copy data-file="port_t2.gpc"><span class="c">// Twelve fix32 values a frame: value 0 at byte 0, value 1 at byte 4, and so on.</span>
+fix32 flag;
+fix32 dx;
+
+main {
+    <span class="k">if</span> (gcv_ready()) {
+        gcv_read(0, &amp;flag);
+        gcv_read(4, &amp;dx);
+    }
+    <span class="k">if</span> (flag == 1.0) {
+        set_val(STICK_1_X, clamp(get_actual(STICK_1_X) + dx, -100.0, 100.0));
+    }
+}</pre></div><div class="tabpanel" role="tabpanel" id="panel-t2-python" aria-labelledby="tab-t2-python" hidden><p class="codename">port_t2.py</p><pre tabindex="0" role="region" aria-label="Code: port_t2.py" data-copy data-file="port_t2.py"><span class="k">from</span> exo <span class="k">import</span> t2py                          <span class="c"># was: import t2py</span>
+
+t2py.init(<span class="s">"</span><span class="s">com.example.mytool</span><span class="s">"</span>)               <span class="c"># new: the sign-in, once per PC</span>
+
+t2 = t2py.Titan2()
+<span class="k">if</span> t2.connect():
+    <span class="k">for</span> i in range(100):
+        t2.sendgvc([1, i % 50])               <span class="c"># unchanged: up to 12 numbers</span>
+    t2.disconnect()
+<span class="k">else</span>:
+    print(t2py.last_error())</pre></div><div class="tabpanel" role="tabpanel" id="panel-t2-c" aria-labelledby="tab-t2-c" hidden><p class="codename">port_t2.c</p><pre tabindex="0" role="region" aria-label="Code: port_t2.c" data-copy data-file="port_t2.c"><span class="k">#</span><span class="k">include</span> <span class="s">&lt;stdio.h&gt;</span>
+<span class="k">#</span><span class="k">include</span> <span class="s">"exo_t2.h"</span>
+
+<span class="k">int</span> main(<span class="k">void</span>)
+{
+    exo_ready ready = { 0 };
+    exo_t2 *t2;
+    <span class="k">int</span> i;
+
+    ready.size = <span class="k">sizeof</span> ready;
+    <span class="k">if</span> (exo_t2_init(<span class="s">"</span><span class="s">com.example.mytool</span><span class="s">"</span>, <span class="s">"</span><span class="s">My Tool</span><span class="s">"</span>, 1, &amp;ready) != EXO_OK) {
+        puts(ready.message);
+        <span class="k">return</span> 1;
+    }
+    t2 = exo_t2_new();
+    <span class="k">if</span> (exo_t2_connect(t2)) {
+        <span class="k">for</span> (i = 0; i &lt; 100; i++) {
+            <span class="k">double</span> values[2] = { 1, i % 50 };
+            exo_t2_sendgvc(t2, values, 2, 0.02);
+        }
+        exo_t2_disconnect(t2);
+    }
+    exo_t2_free(t2);
+    exo_t2_shutdown();
+    <span class="k">return</span> 0;
+}</pre></div><div class="tabpanel" role="tabpanel" id="panel-t2-cpp" aria-labelledby="tab-t2-cpp" hidden><p class="codename">port_t2.cpp</p><pre tabindex="0" role="region" aria-label="Code: port_t2.cpp" data-copy data-file="port_t2.cpp"><span class="k">#</span><span class="k">include</span> <span class="s">"exo_t2.hpp"</span>
+
+<span class="k">int</span> main()
+{
+    exo::t2py::init(<span class="s">"</span><span class="s">com.example.mytool</span><span class="s">"</span>);
+    exo::t2py::Titan2 t2;
+    <span class="k">if</span> (t2.connect())
+        <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; 100; i++)
+            t2.sendgvc({1, <span class="k">double</span>(i % 50)});
+    <span class="k">return</span> 0;
+}</pre></div><div class="tabpanel" role="tabpanel" id="panel-t2-csharp" aria-labelledby="tab-t2-csharp" hidden><p class="codename">port_t2.cs</p><pre tabindex="0" role="region" aria-label="Code: port_t2.cs" data-copy data-file="port_t2.cs"><span class="k">using</span> ZeroStick.Exo.T2py;
+
+<span class="k">static</span> <span class="k">class</span> Program
+{
+    <span class="k">static</span> <span class="k">void</span> Main()
+    {
+        T2.Init(<span class="s">"com.example.mytool"</span>);
+        <span class="k">using</span> (<span class="k">var</span> t2 = <span class="k">new</span> Titan2())
+            <span class="k">if</span> (t2.Connect())
+                <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; 100; i++)
+                    t2.SendGvc(<span class="k">new</span> <span class="k">double</span>[] { 1, i % 50 });
+    }
+}</pre></div></div>
+<ul>
+<li><code>init</code> is optional. It puts your own name and app id in place of a general one.</li>
+<li>The bytes and the 20 ms pause are the same. The EXO adds one limit: at most one frame each millisecond.</li>
+<li><code>upload</code> does not upload, as in t2py 0.1.1. Use <code>install_gpc</code>, Studio or the app.</li>
+<li>Want one file for both? <code>python -m exo.t2py_check your_program.py</code> lists the lines that run on only one.</li>
+</ul>
+<h2 id="bridge">A Python bridge class</h2>
+<p>For programs with a <code>TitanBridge</code> class and a <code>tap</code> function that send stick and button values.</p>
+<div class="tabs" data-tabs><div class="tablist" role="tablist" aria-label="Language"><button type="button" role="tab" id="tab-bridge-python" aria-controls="panel-bridge-python" aria-selected="true" tabindex="0">Python</button><button type="button" role="tab" id="tab-bridge-gpc" aria-controls="panel-bridge-gpc" aria-selected="false" tabindex="-1">GPC</button></div><div class="tabpanel" role="tabpanel" id="panel-bridge-python" aria-labelledby="tab-bridge-python"><p class="codename">port_bridge.py</p><pre tabindex="0" role="region" aria-label="Code: port_bridge.py" data-copy data-file="port_bridge.py"><span class="k">from</span> exo.titan_bridge <span class="k">import</span> TitanBridge, tap      <span class="c"># was: your own bridge module</span>
+
+<span class="k">with</span> TitanBridge(app_id=<span class="s">"</span><span class="s">com.example.mytool</span><span class="s">"</span>) <span class="k">as</span> t:
+    t.install_gpc(open(<span class="s">"</span><span class="s">bridge.gpc</span><span class="s">"</span>).read(), 1)    <span class="c"># your receiver, once</span>
+    t.send(lx=30)
+    tap(t, <span class="s">"</span><span class="s">A</span><span class="s">"</span>, 0.12)</pre></div><div class="tabpanel" role="tabpanel" id="panel-bridge-gpc" aria-labelledby="tab-bridge-gpc" hidden><p class="codename">bridge.gpc</p><pre tabindex="0" role="region" aria-label="Code: bridge.gpc" data-copy data-file="bridge.gpc"><span class="c">// A receiver for the bridge's report: byte 0 = 0xAA, byte 1 = command,</span>
+<span class="c">// bytes 2-5 = left X, left Y, right X, right Y (int8), byte 6 = buttons.</span>
+uint8 command, buttons;
+int8 lx;
+
+main {
+    <span class="k">if</span> (gcv_ready() &amp;&amp; gcv_read(0) == 0xAA) {
+        gcv_read(1, &amp;command);
+        gcv_read(2, &amp;lx);
+        gcv_read(6, &amp;buttons);
+    }
+    <span class="k">if</span> (command == 1) {
+        set_val(STICK_2_X, clamp(get_actual(STICK_2_X) + (fix32)lx, -100.0, 100.0));
+        <span class="k">if</span> (buttons &amp; 1) set_val(BUTTON_16, 100.0);     <span class="c">// A</span>
+    }
+}</pre></div></div>
+<p>Your receiver reads the same bytes as before: 0xAA, the command, four signed stick bytes, two button bytes and two trigger bytes. No receiver? <code>TitanBridge(mode=&quot;input&quot;)</code> sends the values as controller input.</p>
+<h2 id="differences">What is different on the EXO</h2>
+<ul>
+<li><strong>One program at a time.</strong> A second one gets <code>aux_busy</code> with the first one's name.</li>
+<li><strong><code>send_input</code> lasts 100 ms.</strong> Send again to keep holding. Vision data for a script has no such limit.</li>
+<li><strong><code>send_input</code> adds to the player.</strong> It never lets go of what they hold, and a stick they move is theirs. What a GPC script writes is not limited.</li>
+<li><strong>The player may have to sign in</strong>, once on each PC. <a href="/pages/developers?view=devnext-sign-in">Player sign-in</a></li>
+<li><strong>Eight slots in every config</strong>, and as many configs as fit in 6 MB.</li>
+<li><strong>More room for scripts.</strong> A running script gets 24 KB for variables, stacks and screen.</li>
+<li><strong>Seven functions compile and do nothing</strong>, because the EXO has no such part: <a href="/pages/developers?view=devnext-api-gpc-gcv#nothing">the list</a>.</li>
+<li><strong><code>macro_rec</code> does nothing.</strong> Record macros in EXO Studio.</li>
+</ul>
+<h2 id="both">Keep one program for both</h2>
+<p>Ask once at the start, then use the code you have.</p>
+<pre tabindex="0" role="region" aria-label="Code: python" data-copy><span class="k">import</span> exo
+
+<span class="k">if</span> exo.is_present():
+    run_with_exo()
+<span class="k">else</span>:
+    run_with_my_device()</pre>
+<p>The same question is <code>isPresent()</code> in JavaScript and <code>exo_is_present()</code> in C and C++.</p>
+<nav class="prevnext" aria-label="Previous and next page"><a class="pn prev" href="/pages/developers?view=devnext-add-exo"><small>Previous</small>Add EXO to your program</a><a class="pn next" href="/pages/developers?view=devnext-testing"><small>Next</small>Errors and reconnecting</a></nav></div></div>{% endraw %}

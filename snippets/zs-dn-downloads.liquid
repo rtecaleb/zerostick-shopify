@@ -1,0 +1,67 @@
+{% raw %}<div class="wrap wide doc"><aside><details class="sidenav" open><summary>Developer pages</summary><nav aria-label="Developer pages"><ul class="top"><li><b>Start here</b><ul><li><a href="/pages/developers?view=devnext-home">Overview</a></li><li><a href="/pages/developers?view=devnext-road">The whole way</a></li><li><a href="/pages/developers?view=devnext-titan-two">Move your GPC program</a></li><li><a href="/pages/developers?view=devnext-quickstart">Your first program</a></li><li><a href="/pages/developers?view=devnext-tutorial">A complete program</a></li><li><a href="/pages/developers?view=devnext-test-without-exo">Test without an EXO</a></li><li><a href="/pages/developers?view=devnext-ai">Let your AI do it</a></li></ul></li><li><b>Build</b><ul><li><a href="/pages/developers?view=devnext-sign-in">Player sign-in</a></li><li><a href="/pages/developers?view=devnext-capture-cv">Scripts and computer vision</a></li><li><a href="/pages/developers?view=devnext-add-exo">Add EXO to your program</a></li><li><a href="/pages/developers?view=devnext-porting">Porting in detail</a></li><li><a href="/pages/developers?view=devnext-testing">Errors and reconnecting</a></li><li><a href="/pages/developers?view=devnext-packaging">Packaging and publishing</a></li></ul></li><li><b>Reference</b><ul><li><a href="/pages/developers?view=devnext-limits">Limits and timing</a></li><li><a href="/pages/developers?view=devnext-api-python">Python</a></li><li><a href="/pages/developers?view=devnext-api-js">JavaScript</a></li><li><a href="/pages/developers?view=devnext-api-c">C</a></li><li><a href="/pages/developers?view=devnext-api-cpp">C++</a></li><li><a href="/pages/developers?view=devnext-api-csharp">C#</a></li><li><a href="/pages/developers?view=devnext-api-gpc-gcv">GPC and GCV</a></li><li><a href="/pages/developers?view=devnext-calls">Every call</a></li><li><a href="/pages/developers?view=devnext-messages">The messages</a></li></ul></li><li><b>More</b><ul><li><a href="/pages/developers?view=devnext-downloads" aria-current="page">Downloads</a></li><li><a href="/pages/developers?view=devnext-support">Support</a></li><li><a href="/pages/trusted-developers">Independent developers</a></li></ul></li></ul></nav></details></aside><div id="top" class="prose"><p class="crumb"><a href="/pages/developers?view=devnext-home">Developers</a></p><h1>Downloads</h1><p class="lead">One SDK file for your language, a simulated EXO for you, and EXO Connect for your players.</p><nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#players">For players, and for you</a></li><li><a href="#sdk">The SDK</a></li><li><a href="#guide">The guide as one file</a></li><li><a href="#licence">Licence</a></li><li><a href="#versions">Versions</a></li></ul></nav>{% endraw %}{% if settings.studio_released %}<p>Everything here comes with EXO Studio. Get it from the <a href="/pages/exo-studio">EXO Studio page</a>.</p>{% else %}<p><strong>Available with EXO Studio on January 22, 2027.</strong> There is nothing to download yet. The names below are the ones the guides use.</p>{% endif %}{% raw %}
+<h2 id="players">For players, and for you</h2>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>File</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EXO Studio</td>
+<td>Write, build, test and run scripts and vision programs. It brings EXO Connect</td>
+</tr>
+<tr>
+<td><code>exo-connect-setup.zip</code></td>
+<td>EXO Connect alone. Unzip, then open <code>Install.cmd</code>. No administrator rights needed. Ship it beside your program</td>
+</tr>
+</tbody>
+</table></div>
+<div class="callout "><p>Windows may say &quot;unknown publisher&quot; for a new program. Check that you got it from zerostickgaming.com. If you are not sure, do not run it, and ask us.</p></div>
+<h2 id="sdk">The SDK</h2>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>File</th>
+<th>For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>exo_sdk-1.0.0rc11-py3-none-any.whl</code></td>
+<td>Python 3.8 or newer. Brings <code>exo-check</code>, <code>exo-gpc</code> and <code>exo-sim</code></td>
+</tr>
+<tr>
+<td><code>zerostick-exo-1.0.0-rc.11.tgz</code></td>
+<td>JavaScript, Node 22 or newer</td>
+</tr>
+<tr>
+<td><code>exo-sdk-c-1.0.0rc11.zip</code></td>
+<td>C and C++, x64 and x86, with <code>exo-gpc</code></td>
+</tr>
+<tr>
+<td><code>exo-sdk-dotnet-1.0.0rc11.zip</code></td>
+<td>C#, .NET Framework 4.6.1 or newer, .NET Core 2 or newer</td>
+</tr>
+<tr>
+<td><code>exo-sdk-dropin-1.0.0rc11.zip</code></td>
+<td>Everything in one folder, with starter projects</td>
+</tr>
+<tr>
+<td><code>exo-gpc-1.0.0rc11.zip</code></td>
+<td>The script checker and compiler alone. Python, C and C++ have it in their files already</td>
+</tr>
+<tr>
+<td><code>exo-sim-1.0.0rc11.zip</code></td>
+<td><a href="/pages/developers?view=devnext-test-without-exo">The simulated EXO</a>. For developers only</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="guide">The guide as one file</h2>
+<p class="cta"><a class="btn primary" href="{% endraw %}{{ 'zs-dn-EXO-Developer-Guide.pdf' | asset_url }}{% raw %}" download>The developer guide (PDF)</a></p>
+<h2 id="licence">Licence</h2>
+<p>The licence is in every download, with a page that says in plain words what it means.</p>
+<h2 id="versions">Versions</h2>
+<p>This is <strong>1.0.0rc11</strong>, a release candidate. The API is frozen. JavaScript writes the same version as <code>1.0.0-rc.11</code>. <a href="/pages/developers?view=devnext-packaging#versions">What we keep the same</a></p>
+<nav class="prevnext" aria-label="Previous and next page"><a class="pn prev" href="/pages/developers?view=devnext-messages"><small>Previous</small>The messages</a><a class="pn next" href="/pages/developers?view=devnext-support"><small>Next</small>Support</a></nav></div></div>{% endraw %}

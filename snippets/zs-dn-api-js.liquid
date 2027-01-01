@@ -1,0 +1,172 @@
+{% raw %}<div class="wrap wide doc"><aside><details class="sidenav" open><summary>Developer pages</summary><nav aria-label="Developer pages"><ul class="top"><li><b>Start here</b><ul><li><a href="/pages/developers?view=devnext-home">Overview</a></li><li><a href="/pages/developers?view=devnext-road">The whole way</a></li><li><a href="/pages/developers?view=devnext-titan-two">Move your GPC program</a></li><li><a href="/pages/developers?view=devnext-quickstart">Your first program</a></li><li><a href="/pages/developers?view=devnext-tutorial">A complete program</a></li><li><a href="/pages/developers?view=devnext-test-without-exo">Test without an EXO</a></li><li><a href="/pages/developers?view=devnext-ai">Let your AI do it</a></li></ul></li><li><b>Build</b><ul><li><a href="/pages/developers?view=devnext-sign-in">Player sign-in</a></li><li><a href="/pages/developers?view=devnext-capture-cv">Scripts and computer vision</a></li><li><a href="/pages/developers?view=devnext-add-exo">Add EXO to your program</a></li><li><a href="/pages/developers?view=devnext-porting">Porting in detail</a></li><li><a href="/pages/developers?view=devnext-testing">Errors and reconnecting</a></li><li><a href="/pages/developers?view=devnext-packaging">Packaging and publishing</a></li></ul></li><li><b>Reference</b><ul><li><a href="/pages/developers?view=devnext-limits">Limits and timing</a></li><li><a href="/pages/developers?view=devnext-api-python">Python</a></li><li><a href="/pages/developers?view=devnext-api-js" aria-current="page">JavaScript</a></li><li><a href="/pages/developers?view=devnext-api-c">C</a></li><li><a href="/pages/developers?view=devnext-api-cpp">C++</a></li><li><a href="/pages/developers?view=devnext-api-csharp">C#</a></li><li><a href="/pages/developers?view=devnext-api-gpc-gcv">GPC and GCV</a></li><li><a href="/pages/developers?view=devnext-calls">Every call</a></li><li><a href="/pages/developers?view=devnext-messages">The messages</a></li></ul></li><li><b>More</b><ul><li><a href="/pages/developers?view=devnext-downloads">Downloads</a></li><li><a href="/pages/developers?view=devnext-support">Support</a></li><li><a href="/pages/trusted-developers">Independent developers</a></li></ul></li></ul></nav></details></aside><div id="top" class="prose"><p class="crumb"><a href="/pages/developers?view=devnext-home">Developers</a></p><h1>JavaScript reference</h1><p class="lead">The @zerostick/exo package, for Node 22 or newer, Electron and web pages on the player's own PC. No dependencies.</p><nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#connect">Connect</a></li><li><a href="#client">Client</a></li><li><a href="#signin">Player sign-in</a></li><li><a href="#page">From a web page</a></li><li><a href="#commands">Commands</a></li><li><a href="#errors">Errors</a></li></ul></nav><pre tabindex="0" role="region" aria-label="Code: sh" data-copy>npm install ./zerostick-exo-1.0.0-rc.11.tgz</pre>
+<h2 id="connect">Connect</h2>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>connect({ appId, appName, appVersion, port, timeoutMs, WebSocket })</code></td>
+<td>gives a <code>Client</code>. <code>port</code> is found by itself</td>
+</tr>
+<tr>
+<td><code>isPresent()</code></td>
+<td>true when EXO Connect runs and has an EXO. Quick, no sign-in</td>
+</tr>
+<tr>
+<td><code>ensureReady({ client, interactive, timeoutMs, showCode })</code></td>
+<td>signs the player in if needed and checks the EXO. Gives <code>{ ready, state, message, actions }</code></td>
+</tr>
+<tr>
+<td><code>findRuntimePort()</code></td>
+<td>the port <code>connect</code> would use</td>
+</tr>
+<tr>
+<td><code>VERSION</code>, <code>API_VERSION</code>, <code>DEFAULT_PORT</code>, <code>RUNTIME_MISSING</code></td>
+<td>the SDK version, the API version, 47821, and a sentence for a player without EXO Connect</td>
+</tr>
+</tbody>
+</table></div>
+<p>In Node, <code>connect</code> finds EXO Connect when it had to move to another port. A web page cannot read files: it uses <code>DEFAULT_PORT</code> or the <code>port</code> you pass.</p>
+<h2 id="client">Client</h2>
+<p>Calls give a promise. The three <code>send</code> calls and <code>notify</code> do not wait.</p>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>await c.start()</code>, <code>await c.stop()</code></td>
+<td>take the EXO, give it back</td>
+</tr>
+<tr>
+<td><code>c.sendInput({ [BUTTON_16]: 100 })</code></td>
+<td>press these controls. Lasts 100 ms: send again to keep holding. An array of up to 42 works too</td>
+</tr>
+<tr>
+<td><code>await c.release()</code></td>
+<td>let go of everything</td>
+</tr>
+<tr>
+<td><code>c.sendGcv(bytes)</code></td>
+<td>one frame of data for the script, at most 255 bytes. <code>null</code> = nothing this frame</td>
+</tr>
+<tr>
+<td><code>await c.installGpc({ source, slot, name, run, dialect })</code></td>
+<td>compile, save in slot 1 to 8, run</td>
+</tr>
+<tr>
+<td><code>await c.installGpc({ compiled, slot })</code></td>
+<td>the same with an <code>.exogpc</code> file's bytes</td>
+</tr>
+<tr>
+<td><code>await c.compileGpc(source)</code></td>
+<td>gives <code>{ compiled, report, ... }</code></td>
+</tr>
+<tr>
+<td><code>await c.runGpcSlot(n)</code>, <code>await c.stopGpc()</code></td>
+<td>run the script in a slot, stop it</td>
+</tr>
+<tr>
+<td><code>await c.nextFeedback(1000)</code></td>
+<td>the next controller state, or <code>null</code> when nothing came in time</td>
+</tr>
+<tr>
+<td><code>c.onFeedback(fn)</code>, <code>c.subscribeFeedback(on)</code></td>
+<td>call <code>fn(fb)</code> for each one; turn the stream on or off</td>
+</tr>
+<tr>
+<td><code>c.on(name, fn)</code>, <code>c.off(name, fn)</code></td>
+<td>events. <code>&quot;*&quot;</code> is every event</td>
+</tr>
+<tr>
+<td><code>await c.status()</code>, <code>await c.accountStatus()</code></td>
+<td>what EXO Connect and the account say</td>
+</tr>
+<tr>
+<td><code>await c.signIn()</code>, <code>await c.signOut()</code></td>
+<td>the player's sign-in on this PC</td>
+</tr>
+<tr>
+<td><code>await c.join(token)</code></td>
+<td>a helper program joins your session</td>
+</tr>
+<tr>
+<td><code>await c.call(op, args)</code>, <code>c.notify(op, args)</code></td>
+<td>any other <a href="/pages/developers?view=devnext-messages">operation</a></td>
+</tr>
+<tr>
+<td><code>c.close()</code></td>
+<td>end the session and the connection</td>
+</tr>
+</tbody>
+</table></div>
+<p>A feedback has <code>actual</code> and <code>val</code> (42 numbers each), <code>led</code>, <code>ledRgb</code>, <code>ffb</code>, <code>texts</code>, <code>seq</code> and <code>tNs</code>. <code>openCapture</code> and <code>getFrame</code> exist, but EXO Connect answers <code>capture_unavailable</code>.</p>
+<h2 id="signin">Player sign-in</h2>
+<p>From <code>@zerostick/exo/signin</code>, with types. <a href="/pages/developers?view=devnext-sign-in#id">When to use it</a></p>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>createAccountGate({ client, appId, appName, ui })</code></td>
+<td>gives a gate</td>
+</tr>
+<tr>
+<td><code>gate.requireSignIn()</code></td>
+<td>signs in if needed, gives your id for the player</td>
+</tr>
+<tr>
+<td><code>gate.isSignedIn()</code>, <code>gate.getAccountId()</code>, <code>gate.signOut()</code>, <code>gate.close()</code></td>
+<td>ask, read, sign out, done</td>
+</tr>
+<tr>
+<td><code>requireSignIn({ appId, appName })</code>, <code>isSignedIn</code>, <code>getAccountId</code>, <code>signOut</code></td>
+<td>the same in one line each</td>
+</tr>
+<tr>
+<td><code>domGateUI()</code>, <code>consoleGateUI()</code></td>
+<td>the ready-made windows for a page, and lines for a terminal</td>
+</tr>
+</tbody>
+</table></div>
+<p>In a page or an Electron window, the gate draws its own dark window over your page.</p>
+<h2 id="page">From a web page</h2>
+<p>EXO Connect takes pages from <code>http://localhost</code> and <code>http://127.0.0.1</code> only. Serve your page from the player's own PC.</p>
+<p class="codename">page.html</p><pre tabindex="0" role="region" aria-label="Code: page.html" data-copy data-file="page.html"><span class="k">&lt;!doctype html&gt;</span>
+&lt;meta charset=<span class="s">"utf-8"</span>&gt;
+&lt;title&gt;Hello EXO&lt;/title&gt;
+&lt;button id=<span class="s">"press"</span>&gt;Press A&lt;/button&gt;
+&lt;p id=<span class="s">"says"</span>&gt;Not connected&lt;/p&gt;
+&lt;script type=<span class="s">"module"</span>&gt;
+  <span class="k">import</span> { connect, ensureReady, BUTTON_16 } <span class="k">from</span> <span class="s">"/node_modules/@zerostick/exo/src/exo.js"</span>;
+
+  <span class="k">const</span> says = (text) =&gt; { document.getElementById(<span class="s">"says"</span>).textContent = text; };
+  document.getElementById(<span class="s">"press"</span>).onclick = <span class="k">async</span> () =&gt; {
+    <span class="k">try</span> {
+      <span class="k">const</span> c = <span class="k">await</span> connect({ appId: <span class="s">"com.example.page"</span>, appName: <span class="s">"Hello page"</span> });
+      <span class="k">const</span> ready = <span class="k">await</span> ensureReady({ client: c });
+      <span class="k">if</span> (!ready.ready) { says(ready.message); c.close(); <span class="k">return</span>; }
+      <span class="k">await</span> c.start();
+      <span class="k">const</span> hold = setInterval(() =&gt; c.sendInput({ [BUTTON_16]: 100 }), 20);   <span class="c">// lasts 100 ms: keep sending</span>
+      setTimeout(<span class="k">async</span> () =&gt; { clearInterval(hold); <span class="k">await</span> c.release(); <span class="k">await</span> c.stop(); c.close(); says(<span class="s">"done"</span>); }, 1000);
+    } <span class="k">catch</span> (e) {
+      says(e.message);
+    }
+  };
+&lt;/script&gt;</pre>
+<h2 id="commands">Commands</h2>
+<p><code>npx exo-check .</code> reads your project and prints the lines to add.</p>
+<h2 id="errors">Errors</h2>
+<p><code>ExoError</code> has <code>code</code>, <code>message</code>, <code>data</code> and <code>fix</code>. Below it: <code>SignInRequired</code>, <code>SubscriptionRequired</code>, <code>CompileError</code>, and from the sign-in module <code>SignInCancelled</code> and <code>AccountIdUnavailable</code>. When EXO Connect goes away, <code>closed</code> fires once and every call fails with the code <code>closed</code>. <a href="/pages/developers?view=devnext-testing">Every code</a></p>
+<nav class="prevnext" aria-label="Previous and next page"><a class="pn prev" href="/pages/developers?view=devnext-api-python"><small>Previous</small>Python</a><a class="pn next" href="/pages/developers?view=devnext-api-c"><small>Next</small>C</a></nav></div></div>{% endraw %}

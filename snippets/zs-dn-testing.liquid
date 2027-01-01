@@ -1,0 +1,330 @@
+{% raw %}<div class="wrap wide doc"><aside><details class="sidenav" open><summary>Developer pages</summary><nav aria-label="Developer pages"><ul class="top"><li><b>Start here</b><ul><li><a href="/pages/developers?view=devnext-home">Overview</a></li><li><a href="/pages/developers?view=devnext-road">The whole way</a></li><li><a href="/pages/developers?view=devnext-titan-two">Move your GPC program</a></li><li><a href="/pages/developers?view=devnext-quickstart">Your first program</a></li><li><a href="/pages/developers?view=devnext-tutorial">A complete program</a></li><li><a href="/pages/developers?view=devnext-test-without-exo">Test without an EXO</a></li><li><a href="/pages/developers?view=devnext-ai">Let your AI do it</a></li></ul></li><li><b>Build</b><ul><li><a href="/pages/developers?view=devnext-sign-in">Player sign-in</a></li><li><a href="/pages/developers?view=devnext-capture-cv">Scripts and computer vision</a></li><li><a href="/pages/developers?view=devnext-add-exo">Add EXO to your program</a></li><li><a href="/pages/developers?view=devnext-porting">Porting in detail</a></li><li><a href="/pages/developers?view=devnext-testing" aria-current="page">Errors and reconnecting</a></li><li><a href="/pages/developers?view=devnext-packaging">Packaging and publishing</a></li></ul></li><li><b>Reference</b><ul><li><a href="/pages/developers?view=devnext-limits">Limits and timing</a></li><li><a href="/pages/developers?view=devnext-api-python">Python</a></li><li><a href="/pages/developers?view=devnext-api-js">JavaScript</a></li><li><a href="/pages/developers?view=devnext-api-c">C</a></li><li><a href="/pages/developers?view=devnext-api-cpp">C++</a></li><li><a href="/pages/developers?view=devnext-api-csharp">C#</a></li><li><a href="/pages/developers?view=devnext-api-gpc-gcv">GPC and GCV</a></li><li><a href="/pages/developers?view=devnext-calls">Every call</a></li><li><a href="/pages/developers?view=devnext-messages">The messages</a></li></ul></li><li><b>More</b><ul><li><a href="/pages/developers?view=devnext-downloads">Downloads</a></li><li><a href="/pages/developers?view=devnext-support">Support</a></li><li><a href="/pages/trusted-developers">Independent developers</a></li></ul></li></ul></nav></details></aside><div id="top" class="prose"><p class="crumb"><a href="/pages/developers?view=devnext-home">Developers</a></p><h1>Errors and reconnecting</h1><p class="lead">Every error has a code for your program, a sentence for the player and a fix for you.</p><nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#read">Read an error</a></li><li><a href="#reconnect">EXO Connect went away: connect again</a></li><li><a href="#player">Errors a player can fix</a></li><li><a href="#developer">Errors in the program</a></li><li><a href="#nothing">It runs, and nothing happens</a></li><li><a href="#test">Test it well</a></li></ul></nav><h2 id="read">Read an error</h2>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>Language</th>
+<th>The code</th>
+<th>For the player</th>
+<th>The fix, for you</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Python</td>
+<td><code>e.code</code></td>
+<td><code>e.message</code></td>
+<td><code>e.fix</code></td>
+</tr>
+<tr>
+<td>JavaScript</td>
+<td><code>e.code</code></td>
+<td><code>e.text</code></td>
+<td><code>e.fix</code></td>
+</tr>
+<tr>
+<td>C</td>
+<td><code>exo_last_error_code()</code></td>
+<td><code>exo_last_error()</code></td>
+<td><code>exo_last_error_fix()</code></td>
+</tr>
+<tr>
+<td>C++</td>
+<td><code>e.code()</code></td>
+<td><code>e.what()</code></td>
+<td><code>e.fix()</code></td>
+</tr>
+<tr>
+<td>C#</td>
+<td><code>e.Code</code></td>
+<td><code>e.Message</code></td>
+<td><code>e.Fix</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>In C, C++ and C# the sentence for a mistake of your own, such as sending before the start, has the fix behind it: &quot;What to do: ...&quot;. Sentences for the player have none.</p>
+<p>Sending never waits, so a problem found later arrives as an <code>error</code> event, at most one a second.</p>
+<h2 id="reconnect">EXO Connect went away: connect again</h2>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>What happened</th>
+<th>What you see</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The EXO was unplugged</td>
+<td><code>link.disconnected</code>, and later <code>link.connected</code>. Calls answer <code>link_down</code> meanwhile</td>
+<td>Nothing. Your session is kept</td>
+</tr>
+<tr>
+<td>EXO Connect closed or restarted</td>
+<td>every call answers <code>closed</code></td>
+<td>Close your client, connect, <code>ensure_ready</code>, start</td>
+</tr>
+</tbody>
+</table></div>
+<p>Try about once a second, and never loop on <code>closed</code> without a pause. In a read loop, only a timeout means &quot;go on&quot;.</p>
+<p>Python does this in <a href="/pages/developers?view=devnext-tutorial#main">the complete program</a>. In C++, catch errors <strong>inside each thread</strong>: one that leaves a <code>std::thread</code> ends your whole program.</p>
+<p class="codename">reconnect.cpp</p><pre tabindex="0" role="region" aria-label="Code: reconnect.cpp" data-copy data-file="reconnect.cpp"><span class="k">#</span><span class="k">include</span> <span class="s">&lt;atomic&gt;</span>
+<span class="k">#</span><span class="k">include</span> <span class="s">&lt;chrono&gt;</span>
+<span class="k">#</span><span class="k">include</span> <span class="s">&lt;cstdio&gt;</span>
+<span class="k">#</span><span class="k">include</span> <span class="s">&lt;thread&gt;</span>
+<span class="k">#</span><span class="k">include</span> <span class="s">"exo.hpp"</span>
+
+<span class="k">static</span> std::atomic&lt;<span class="k">bool</span>&gt; run{true};
+
+<span class="k">static</span> <span class="k">void</span> one_session()
+{
+    exo::Client c(<span class="s">"</span><span class="s">com.example.cvloop</span><span class="s">"</span>, <span class="s">"</span><span class="s">CV loop</span><span class="s">"</span>, <span class="s">"</span><span class="s">1.0</span><span class="s">"</span>);
+    <span class="k">if</span> (<span class="k">auto</span> ready = c.ensure_ready(); !ready) { std::puts(ready.message.c_str()); <span class="k">return</span>; }
+    c.start();                                   <span class="c">// your script is still in its slot</span>
+    <span class="k">while</span> (run) {
+        c.send_gcv(std::vector&lt;<span class="k">uint8_t</span>&gt;{0, 0, 0, 0, 0});
+        c.wait_feedback(16);                     <span class="c">// throws exo::Closed when EXO Connect goes</span>
+    }
+    c.stop();
+}
+
+<span class="k">int</span> main()
+{
+    std::<span class="k">thread</span> worker([] {
+        <span class="k">while</span> (run) {
+            <span class="k">try</span> { one_session(); }
+            <span class="k">catch</span> (<span class="k">const</span> exo::RuntimeNotRunning&amp;) { std::puts(<span class="s">"</span><span class="s">waiting for EXO Connect</span><span class="s">"</span>); }
+            <span class="k">catch</span> (<span class="k">const</span> exo::Closed&amp;) { std::puts(<span class="s">"</span><span class="s">EXO Connect went away</span><span class="s">"</span>); }
+            <span class="k">catch</span> (<span class="k">const</span> exo::ExoError&amp; e) { std::puts(e.what()); run = false; }
+            std::this_thread::sleep_for(std::chrono::seconds(1));
+        }
+    });
+    std::this_thread::sleep_for(std::chrono::seconds(20));      <span class="c">// your program's own work</span>
+    run = false;
+    worker.join();
+    <span class="k">return</span> 0;
+}</pre>
+<p>With the HID-style calls it is one call on the same handle: <code>exo_hid_reopen(h)</code>, or <code>port.reopen()</code> in C++.</p>
+<h2 id="player">Errors a player can fix</h2>
+<p>Show the message as it is.</p>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>Code</th>
+<th>What happened</th>
+<th>What helps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>runtime_not_running</code></td>
+<td>EXO Connect is not installed or not running</td>
+<td>The SDK offers to install it when <code>exo-connect-setup.zip</code> is beside your program. Else start it from the Start menu</td>
+</tr>
+<tr>
+<td><code>link_unavailable</code>, <code>no_core</code></td>
+<td>No EXO is connected</td>
+<td>Plug it in. EXO Connect does the rest</td>
+</tr>
+<tr>
+<td><code>link_down</code></td>
+<td>The connection to the EXO was lost</td>
+<td>Wait: it comes back by itself</td>
+</tr>
+<tr>
+<td><code>link_timeout</code></td>
+<td>The EXO did not answer in time</td>
+<td>Try again. If it stays, unplug the EXO and plug it in</td>
+</tr>
+<tr>
+<td><code>aux_busy</code></td>
+<td>Another program has the EXO</td>
+<td>Press Stop there or close it</td>
+</tr>
+<tr>
+<td><code>sign_in_required</code></td>
+<td>Nobody signed in on this PC yet</td>
+<td>Call <code>ensure_ready</code></td>
+</tr>
+<tr>
+<td><code>signing_in</code></td>
+<td>The player is signing in now</td>
+<td>Wait for the call, do not poll</td>
+</tr>
+<tr>
+<td><code>sign_in_cancelled</code>, <code>sign_in_expired</code>, <code>sign_in_timeout</code>, <code>sign_in_failed</code></td>
+<td>The sign-in did not finish</td>
+<td>Offer it again. <a href="/pages/developers?view=devnext-sign-in#errors">More</a></td>
+</tr>
+<tr>
+<td><code>update_required</code></td>
+<td>The EXO's firmware is too old for PC programs</td>
+<td>Update it in EXO Studio or the EXO app</td>
+</tr>
+<tr>
+<td><code>offline</code></td>
+<td>This PC must be online once</td>
+<td>Connect to the internet and try again</td>
+</tr>
+<tr>
+<td><code>device_limit</code></td>
+<td>The account is in use on too many EXOs</td>
+<td>The message says when it frees up</td>
+</tr>
+<tr>
+<td><code>subscription_required</code></td>
+<td>The account service did not accept this account</td>
+<td>Show the message</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="developer">Errors in the program</h2>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>Code</th>
+<th>What happened</th>
+<th>The fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>closed</code></td>
+<td>The connection to EXO Connect ended</td>
+<td>Connect again, above</td>
+</tr>
+<tr>
+<td><code>timeout</code></td>
+<td>No answer from EXO Connect in time</td>
+<td>Check that it still runs, try again</td>
+</tr>
+<tr>
+<td><code>no_session</code></td>
+<td>You sent something before start or after stop</td>
+<td>Call <code>start</code> first</td>
+</tr>
+<tr>
+<td><code>bad_request</code></td>
+<td>A value is wrong; the message names it</td>
+<td>Check slots (1 to 8, or 0 for your own), controls (0 to 41), and <code>size</code> in C structs</td>
+</tr>
+<tr>
+<td><code>compile_error</code></td>
+<td>The script does not compile</td>
+<td>The data has the line and column</td>
+</tr>
+<tr>
+<td><code>unsupported_format</code></td>
+<td>A script compiled for another device</td>
+<td>Install the <code>.gpc</code> source, or a file from <code>exo-gpc</code></td>
+</tr>
+<tr>
+<td><code>compiler_unavailable</code></td>
+<td>this EXO Connect has no script compiler</td>
+<td>Update EXO Connect</td>
+</tr>
+<tr>
+<td><code>core_error</code></td>
+<td>The EXO refused the request</td>
+<td>The message says why</td>
+</tr>
+<tr>
+<td><code>core_busy</code></td>
+<td>Too many requests are waiting</td>
+<td>Wait for each answer</td>
+</tr>
+<tr>
+<td><code>capture_unavailable</code></td>
+<td>EXO Connect could not open a capture card</td>
+<td><a href="/pages/developers?view=devnext-capture-cv#frames">Bring your own pictures</a></td>
+</tr>
+<tr>
+<td><code>account_id_unavailable</code></td>
+<td>Signed in, but the id is not there yet</td>
+<td>Wait for <code>require_sign_in</code> to return</td>
+</tr>
+<tr>
+<td><code>unknown_op</code>, <code>not_implemented</code></td>
+<td>EXO Connect is older than your SDK</td>
+<td>Ask the player to update it</td>
+</tr>
+<tr>
+<td><code>api_mismatch</code>, <code>protocol</code></td>
+<td>The SDK and EXO Connect do not match</td>
+<td>Update both</td>
+</tr>
+<tr>
+<td><code>not_loopback</code></td>
+<td>You tried to reach another PC</td>
+<td>Leave the host alone. EXO Connect takes programs on the same PC only</td>
+</tr>
+<tr>
+<td><code>not_allowed</code></td>
+<td>The player pressed &quot;Not now&quot;, or a web page asked for something only a program may do</td>
+<td>Ask again when the player wants it, or call it from your program</td>
+</tr>
+<tr>
+<td><code>no_websocket</code></td>
+<td>This JavaScript is too old</td>
+<td>Node 22 or newer, or pass <code>WebSocket</code> to <code>connect</code></td>
+</tr>
+<tr>
+<td><code>buffer_too_small</code>, <code>out_of_memory</code></td>
+<td>A buffer or the PC ran out of room</td>
+<td>The message names the size</td>
+</tr>
+<tr>
+<td><code>internal</code>, <code>hello_first</code></td>
+<td>A fault that is not yours, or a hand-written client</td>
+<td>Try once more, then <a href="/pages/developers?view=devnext-support">tell us</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="nothing">It runs, and nothing happens</h2>
+<p>No error, and the console gets nothing. Look at these, in this order:</p>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>Check</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Does your data arrive?</td>
+<td>exo-sim prints <code>CV 0/s</code> when it does not</td>
+</tr>
+<tr>
+<td>Are your numbers where the script reads them?</td>
+<td>In a 65-byte report built like the <code>t2py</code> package's they start at byte 5 and are 48 bytes long. <a href="/pages/developers?view=devnext-titan-two#trap">Set both</a>. The SDK prints one line about it, and <code>exo-check</code> finds it in your source</td>
+</tr>
+<tr>
+<td>Is <code>set_val</code> written in every pass of <code>main</code>?</td>
+<td>It lasts one millisecond. Inside <code>if (gcv_ready())</code> alone it lasts one millisecond, and exo-sim mostly shows nothing</td>
+</tr>
+<tr>
+<td>Does a script run?</td>
+<td>exo-sim prints <code>no script running</code> when none does. Use <code>install_gpc</code>, or <code>--script</code></td>
+</tr>
+<tr>
+<td>Does the script wait for the player?</td>
+<td>Many act only while a button is held. <code>exo-sim --input</code> holds it</td>
+</tr>
+<tr>
+<td>Are the bytes in the right order?</td>
+<td>The biggest byte first. A <code>fix32</code> is the number times 65536</td>
+</tr>
+<tr>
+<td>Do you call <code>send_input</code> once?</td>
+<td>It lasts 100 ms. Send again about every 20 ms</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>A button stays held after your program ended?</strong> The script still has your last numbers. Send a last frame that says &quot;off&quot;. For a program that was killed, <a href="/pages/developers?view=devnext-titan-two#end">count the time in the script</a>.</p>
+<h2 id="test">Test it well</h2>
+<ol>
+<li>Run it against <a href="/pages/developers?view=devnext-test-without-exo">exo-sim</a>.</li>
+<li>Test your script alone with <a href="/pages/developers?view=devnext-test-without-exo#trace"><code>exo-sim trace</code></a>.</li>
+<li>Close EXO Connect while your program runs. It should wait and carry on.</li>
+<li>Play with it on a real EXO and a real console.</li>
+</ol>
+<nav class="prevnext" aria-label="Previous and next page"><a class="pn prev" href="/pages/developers?view=devnext-porting"><small>Previous</small>Porting in detail</a><a class="pn next" href="/pages/developers?view=devnext-packaging"><small>Next</small>Packaging and publishing</a></nav></div></div>{% endraw %}

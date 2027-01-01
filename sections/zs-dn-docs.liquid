@@ -1,0 +1,149 @@
+{% comment %}HIDDEN PREVIEW of the next developer pages (?view=devnext-*). Templates use layout zs-devnext (noindex).
+Copied from the devkit build; snippets are zs-dn-*.
+Pages link to each other with ?view=<template>, so they need no page record of their own.
+Release switch: the theme setting studio_released (theme settings, EXO Studio).{% endcomment %}
+{{ 'zs-dn-docs.css' | asset_url | stylesheet_tag }}
+<div class="zsdd" data-doc="{{ section.settings.doc }}">
+{% unless settings.studio_released %}<p class="zsdd-soonbar"><b>Available with EXO Studio on January 22, 2027.</b> The programs and SDK files named here come out that day. Everything can be read now.</p>{% endunless %}
+{% case section.settings.doc %}
+{% when 'home' %}{% render 'zs-dn-home' %}
+{% when 'road' %}{% render 'zs-dn-road' %}
+{% when 'titan-two' %}{% render 'zs-dn-titan-two' %}
+{% when 'quickstart' %}{% render 'zs-dn-quickstart' %}
+{% when 'tutorial' %}{% render 'zs-dn-tutorial' %}
+{% when 'test-without-exo' %}{% render 'zs-dn-test-without-exo' %}
+{% when 'ai' %}{% render 'zs-dn-ai' %}
+{% when 'sign-in' %}{% render 'zs-dn-sign-in' %}
+{% when 'capture-cv' %}{% render 'zs-dn-capture-cv' %}
+{% when 'add-exo' %}{% render 'zs-dn-add-exo' %}
+{% when 'porting' %}{% render 'zs-dn-porting' %}
+{% when 'testing' %}{% render 'zs-dn-testing' %}
+{% when 'packaging' %}{% render 'zs-dn-packaging' %}
+{% when 'limits' %}{% render 'zs-dn-limits' %}
+{% when 'api-python' %}{% render 'zs-dn-api-python' %}
+{% when 'api-js' %}{% render 'zs-dn-api-js' %}
+{% when 'api-c' %}{% render 'zs-dn-api-c' %}
+{% when 'api-cpp' %}{% render 'zs-dn-api-cpp' %}
+{% when 'api-csharp' %}{% render 'zs-dn-api-csharp' %}
+{% when 'api-gpc-gcv' %}{% render 'zs-dn-api-gpc-gcv' %}
+{% when 'calls' %}{% render 'zs-dn-calls' %}
+{% when 'messages' %}{% render 'zs-dn-messages' %}
+{% when 'downloads' %}{% render 'zs-dn-downloads' %}
+{% when 'support' %}{% render 'zs-dn-support' %}
+{% endcase %}
+<footer class="zsdd-foot"><div class="wrap wide"><p id="zsdd-fn">*Based on our testing. Not affiliated with or endorsed by ConsoleTuner.</p><p>Pictures and output show an example set-up.</p></div></footer>
+</div>
+<script src="{{ 'zs-dn-docs.js' | asset_url }}" defer></script>
+{% schema %}
+{
+  "name": "Developer pages (preview)",
+  "tag": "section",
+  "class": "zsdd-section",
+  "settings": [
+    {
+      "type": "select",
+      "id": "doc",
+      "label": "Page",
+      "default": "home",
+      "options": [
+        {
+          "value": "home",
+          "label": "Overview"
+        },
+        {
+          "value": "road",
+          "label": "The whole way"
+        },
+        {
+          "value": "titan-two",
+          "label": "Move your GPC program"
+        },
+        {
+          "value": "quickstart",
+          "label": "Your first program"
+        },
+        {
+          "value": "tutorial",
+          "label": "A complete program"
+        },
+        {
+          "value": "test-without-exo",
+          "label": "Test without an EXO"
+        },
+        {
+          "value": "ai",
+          "label": "Let your AI do it"
+        },
+        {
+          "value": "sign-in",
+          "label": "Player sign-in"
+        },
+        {
+          "value": "capture-cv",
+          "label": "Scripts and computer vision"
+        },
+        {
+          "value": "add-exo",
+          "label": "Add EXO to your program"
+        },
+        {
+          "value": "porting",
+          "label": "Porting in detail"
+        },
+        {
+          "value": "testing",
+          "label": "Errors and reconnecting"
+        },
+        {
+          "value": "packaging",
+          "label": "Packaging and publishing"
+        },
+        {
+          "value": "limits",
+          "label": "Limits and timing"
+        },
+        {
+          "value": "api-python",
+          "label": "Python"
+        },
+        {
+          "value": "api-js",
+          "label": "JavaScript"
+        },
+        {
+          "value": "api-c",
+          "label": "C"
+        },
+        {
+          "value": "api-cpp",
+          "label": "C++"
+        },
+        {
+          "value": "api-csharp",
+          "label": "C#"
+        },
+        {
+          "value": "api-gpc-gcv",
+          "label": "GPC and GCV"
+        },
+        {
+          "value": "calls",
+          "label": "Every call"
+        },
+        {
+          "value": "messages",
+          "label": "The messages"
+        },
+        {
+          "value": "downloads",
+          "label": "Downloads"
+        },
+        {
+          "value": "support",
+          "label": "Support"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

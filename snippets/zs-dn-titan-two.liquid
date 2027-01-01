@@ -1,0 +1,511 @@
+{% raw %}<div class="wrap wide doc"><aside><details class="sidenav" open><summary>Developer pages</summary><nav aria-label="Developer pages"><ul class="top"><li><b>Start here</b><ul><li><a href="/pages/developers?view=devnext-home">Overview</a></li><li><a href="/pages/developers?view=devnext-road">The whole way</a></li><li><a href="/pages/developers?view=devnext-titan-two" aria-current="page">Move your GPC program</a></li><li><a href="/pages/developers?view=devnext-quickstart">Your first program</a></li><li><a href="/pages/developers?view=devnext-tutorial">A complete program</a></li><li><a href="/pages/developers?view=devnext-test-without-exo">Test without an EXO</a></li><li><a href="/pages/developers?view=devnext-ai">Let your AI do it</a></li></ul></li><li><b>Build</b><ul><li><a href="/pages/developers?view=devnext-sign-in">Player sign-in</a></li><li><a href="/pages/developers?view=devnext-capture-cv">Scripts and computer vision</a></li><li><a href="/pages/developers?view=devnext-add-exo">Add EXO to your program</a></li><li><a href="/pages/developers?view=devnext-porting">Porting in detail</a></li><li><a href="/pages/developers?view=devnext-testing">Errors and reconnecting</a></li><li><a href="/pages/developers?view=devnext-packaging">Packaging and publishing</a></li></ul></li><li><b>Reference</b><ul><li><a href="/pages/developers?view=devnext-limits">Limits and timing</a></li><li><a href="/pages/developers?view=devnext-api-python">Python</a></li><li><a href="/pages/developers?view=devnext-api-js">JavaScript</a></li><li><a href="/pages/developers?view=devnext-api-c">C</a></li><li><a href="/pages/developers?view=devnext-api-cpp">C++</a></li><li><a href="/pages/developers?view=devnext-api-csharp">C#</a></li><li><a href="/pages/developers?view=devnext-api-gpc-gcv">GPC and GCV</a></li><li><a href="/pages/developers?view=devnext-calls">Every call</a></li><li><a href="/pages/developers?view=devnext-messages">The messages</a></li></ul></li><li><b>More</b><ul><li><a href="/pages/developers?view=devnext-downloads">Downloads</a></li><li><a href="/pages/developers?view=devnext-support">Support</a></li><li><a href="/pages/trusted-developers">Independent developers</a></li></ul></li></ul></nav></details></aside><div id="top" class="prose"><p class="crumb"><a href="/pages/developers?view=devnext-home">Developers</a></p><h1>Move your GPC program</h1><p class="lead">Your GPC script nearly always stays the same file. In your PC program only the part that opens the device changes, and for some programs not even that.</p><nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#what">What do you have to change?</a></li><li><a href="#script">The script both sides share</a></li><li><a href="#end">When your program ends</a></li><li><a href="#t2py">Python with t2py</a></li><li><a href="#python-hid">Python with hidapi or pywinusb</a></li><li><a href="#cpp">C and C++</a></li><li><a href="#hidapi">C and C++ with HIDAPI</a></li><li><a href="#csharp">C#</a></li><li><a href="#gcv">A Computer Vision script</a></li><li><a href="#test">See it work</a></li><li><a href="#both">One program for both devices</a></li><li><a href="#cannot">What cannot work</a></li><li><a href="#different">What behaves differently</a></li></ul></nav><p>We tried every row below with small programs, run with the finished SDK against the simulated EXO.</p>
+<h2 id="what">What do you have to change?</h2>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>Your program today</th>
+<th>What changes</th>
+<th>Your script</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Python with the <code>t2py</code> package</td>
+<td>nothing (start it with our helper), or one import line</td>
+<td>the same file</td>
+</tr>
+<tr>
+<td>Python with <code>hidapi</code> or <code>pywinusb</code></td>
+<td>nothing (the helper and two settings), or the line that opens the device</td>
+<td>the same file</td>
+</tr>
+<tr>
+<td>C or C++ with <code>CreateFile</code> and <code>WriteFile</code></td>
+<td>six lines, and a new build</td>
+<td>the same file</td>
+</tr>
+<tr>
+<td>C# that calls <code>CreateFile</code> and <code>WriteFile</code></td>
+<td>the inside of your small device class, and a new build</td>
+<td>the same file</td>
+</tr>
+<tr>
+<td>C or C++ with the HIDAPI library</td>
+<td>five calls get new names, and a new build</td>
+<td>the same file</td>
+</tr>
+<tr>
+<td>A Computer Vision script (<code>GCVWorker</code>)</td>
+<td>nothing</td>
+<td>the same file</td>
+</tr>
+<tr>
+<td>A GPC script alone</td>
+<td>nothing, for most scripts</td>
+<td>the same file</td>
+</tr>
+</tbody>
+</table></div>
+<p>These stay as they are: your capture, your vision code, your packing code, your threads, your windows.</p>
+<p><a id="trap"></a></p>
+<div class="callout warn"><p><strong>Read this first if your program builds its own report.</strong> The usual 65-byte report, the one the <code>t2py</code> package writes, has five bytes in front of your numbers. Tell the SDK where your numbers are: <strong>offset 5, length 48</strong>. Forget it and no error comes: nothing moves, or a stick goes to its end, because the script takes the five bytes for your first number. The SDK prints one line that says so when it sees such a report, and <code>exo-check</code> looks for it in your source.</p></div>
+<h2 id="script">The script both sides share</h2>
+<p>Every example on this page talks to this script. It is written the usual GPC2 way, and it runs on the EXO unchanged.</p>
+<p class="codename">titan_receiver.gpc</p><pre tabindex="0" role="region" aria-label="Code: titan_receiver.gpc" data-copy data-file="titan_receiver.gpc"><span class="c">// value 1 = on, value 2 = how far to move, value 3 = press</span>
+fix32 on, move_x, press;
+
+main {
+    <span class="k">if</span> (gcv_ready()) {
+        gcv_read(0, &amp;on);
+        gcv_read(4, &amp;move_x);
+        gcv_read(8, &amp;press);
+    }
+    <span class="k">if</span> (on == 1.0) {
+        set_val(STICK_1_X, clamp(get_actual(STICK_1_X) + move_x, -100.0, 100.0));
+        <span class="k">if</span> (press &gt; 0.5) set_val(BUTTON_16, 100.0);
+    }
+}</pre>
+<p>Check your own script before anything else:</p>
+<pre tabindex="0" role="region" aria-label="Code: sh" data-copy>exo-gpc titan_receiver.gpc --check --report</pre>
+<p>It names every part that runs, differs or has no meaning on the EXO. The EXO takes the <code>.gpc</code> source. It cannot run a script compiled for another device.</p>
+<p><strong><code>set_val</code> lasts for one pass of <code>main</code>, one millisecond.</strong> Write it in every pass, as above, and not only inside <code>if (gcv_ready())</code>. There it makes presses of one millisecond: a console can miss them, and exo-sim mostly shows <code>nothing pressed</code>. A script written that way needs this one change. The checker does not find it.</p>
+<p><strong>Who puts the script on the EXO?</strong> Your program, with <code>install_gpc</code>, or the player, once, in EXO Studio or the EXO app. Tell the player which.</p>
+<h2 id="end">When your program ends</h2>
+<p>The script keeps the last numbers it got. So send one last frame that means &quot;off&quot; before you close. When your program is killed it cannot do that, and a stick stays where it was until new numbers come. A script that counts the time lets go by itself:</p>
+<p class="codename">titan_timeout.gpc</p><pre tabindex="0" role="region" aria-label="Code: titan_timeout.gpc" data-copy data-file="titan_timeout.gpc"><span class="c">// the same script, and it lets go 300 ms after the last numbers</span>
+fix32 on, move_x, press;
+<span class="k">int</span> quiet = 300;                    <span class="c">// ms since the last numbers</span>
+
+main {
+    <span class="k">if</span> (gcv_ready()) {
+        gcv_read(0, &amp;on);
+        gcv_read(4, &amp;move_x);
+        gcv_read(8, &amp;press);
+        quiet = 0;
+    } <span class="k">else</span> <span class="k">if</span> (quiet &lt; 300) {
+        quiet = quiet + 1;          <span class="c">// main runs once a millisecond</span>
+    }
+    <span class="k">if</span> (on == 1.0 &amp;&amp; quiet &lt; 300) {
+        set_val(STICK_1_X, clamp(get_actual(STICK_1_X) + move_x, -100.0, 100.0));
+        <span class="k">if</span> (press &gt; 0.5) set_val(BUTTON_16, 100.0);
+    }
+}</pre>
+<p>You need this only if your script has no such count yet.</p>
+<h2 id="t2py">Python with t2py</h2>
+<p class="codename">titan_t2py.py</p><pre tabindex="0" role="region" aria-label="Code: titan_t2py.py" data-copy data-file="titan_t2py.py"><span class="k">import</span> math
+<span class="k">import</span> time
+
+<span class="k">import</span> t2py
+
+t2 = t2py.Titan2()
+<span class="k">if</span> not t2.connect():
+    <span class="k">raise</span> SystemExit(<span class="s">"</span><span class="s">no device</span><span class="s">"</span>)
+start = time.time()
+<span class="k">while</span> time.time() - start &lt; 4:
+    t = time.time() - start
+    t2.sendgvc([1, 40 * math.sin(t * 2), 1 <span class="k">if</span> t &gt; 2 <span class="k">else</span> 0])      <span class="c"># on, move, press</span>
+t2.sendgvc([0, 0, 0])                                             <span class="c"># off: the script keeps the last numbers</span>
+t2.disconnect()
+print(<span class="s">"</span><span class="s">done</span><span class="s">"</span>)</pre>
+<p><strong>Change nothing.</strong> Start it through our helper. If your program sends no last &quot;off&quot; frame today, <a href="#end">add one</a>.</p>
+<pre tabindex="0" role="region" aria-label="Code: sh" data-copy>python -m exo.shim titan_t2py.py</pre>
+<p><strong>Or change one line</strong>, then start it as always:</p>
+<pre tabindex="0" role="region" aria-label="Code: python" data-copy><span class="k">from</span> exo <span class="k">import</span> t2py                 <span class="c"># was: import t2py</span></pre>
+<ul>
+<li><code>Titan2()</code>, <code>connect</code>, <code>sendgvc</code>, <code>disconnect</code> and the 20 ms pause work as before.</li>
+<li><code>connect()</code> also asks the player to sign in when that is needed. Call <code>t2py.init(&quot;com.yourname.yourapp&quot;, &quot;Your App&quot;)</code> first if you want your own name there.</li>
+<li><code>upload()</code> uploads nothing, as in t2py 0.1.1. Use <code>t2py.client().install_gpc(source, 1)</code>.</li>
+<li><code>t2py.last_error()</code> says why <code>connect()</code> gave <code>False</code>.</li>
+</ul>
+<p><strong>Check:</strong> <code>python -m exo.t2py_check titan_t2py.py</code> lists every line that runs on one of the two devices only.</p>
+<h2 id="python-hid">Python with hidapi or pywinusb</h2>
+<p class="codename">titan_hid.py</p><pre tabindex="0" role="region" aria-label="Code: titan_hid.py" data-copy data-file="titan_hid.py"><span class="k">import</span> struct
+<span class="k">import</span> time
+
+<span class="k">import</span> hid
+
+VID, PID = 0x0000, 0x0000            <span class="c"># your device's own IDs</span>
+
+
+<span class="k">def</span> report(values):                  <span class="c"># the 65 bytes your device takes</span>
+    data = <span class="s">b</span><span class="s">"</span><span class="s">"</span>.join(struct.pack(<span class="s">"</span><span class="s">&gt;i</span><span class="s">"</span>, round(v * 65536)) <span class="k">for</span> v in values)
+    <span class="k">return</span> bytes([0, 0x60, 0, 48, 0]) + data.ljust(48, <span class="s">b</span><span class="s">"</span><span class="s">\0</span><span class="s">"</span>) + bytes(12)
+
+
+dev = hid.device()
+dev.open(VID, PID)
+<span class="k">for</span> n in range(240):
+    dev.write(report([1, n % 50, 1 <span class="k">if</span> n &gt; 120 <span class="k">else</span> 0]))           <span class="c"># on, move, press</span>
+    time.sleep(1 / 60)
+dev.write(report([0, 0, 0]))         <span class="c"># off</span>
+dev.close()
+print(<span class="s">"</span><span class="s">done</span><span class="s">"</span>)</pre>
+<p><strong>Change nothing.</strong> Two settings say where your numbers are, and the helper does the rest. The helper accepts whatever IDs your program asks for.</p>
+<pre tabindex="0" role="region" aria-label="Code: sh" data-copy>set EXO_HID_PAYLOAD_OFFSET=5
+set EXO_HID_PAYLOAD_LENGTH=48
+python -m exo.shim titan_hid.py</pre>
+<p><strong>Or change how it opens:</strong></p>
+<pre tabindex="0" role="region" aria-label="Code: python" data-copy><span class="k">import</span> exo
+
+dev = exo.hidbridge.open(<span class="s">"</span><span class="s">com.yourname.yourapp</span><span class="s">"</span>, <span class="s">"</span><span class="s">Your App</span><span class="s">"</span>, payload_offset=5, payload_length=48)</pre>
+<p><code>dev.write(report)</code>, <code>dev.read(64, 100)</code> and <code>dev.close()</code> stay. <code>write</code> gives -1 when it could not send: <code>dev.last_error</code> has the sentence for the player. On an object from <code>hid.device()</code> it is <code>dev.error()</code>, as in hidapi. With <code>pywinusb</code> the helper works the same way: <code>HidDeviceFilter</code>, <code>find_output_reports</code>, <code>set_raw_data</code> and <code>send</code> all reach the EXO.</p>
+<h2 id="cpp">C and C++</h2>
+<p>Six places, and one last &quot;off&quot; frame if your program <a href="#end">sends none</a>. They are marked <code>EXO</code> here; the rest is the program as it was.</p>
+<p class="codename">titan_hid.cpp</p><pre tabindex="0" role="region" aria-label="Code: titan_hid.cpp" data-copy data-file="titan_hid.cpp"><span class="k">#</span><span class="k">include</span> <span class="s">&lt;windows.h&gt;</span>
+<span class="k">#</span><span class="k">define EXO_HID_COMPAT_PAYLOAD_OFFSET 5          </span><span class="c">// EXO 1: where your numbers start</span>
+<span class="k">#</span><span class="k">define EXO_HID_COMPAT_PAYLOAD_LENGTH 48         </span><span class="c">// EXO 2: how many bytes they are</span>
+<span class="k">#</span><span class="k">define EXO_HID_COMPAT_APP_ID "com.yourname.yourapp"   </span><span class="c">// EXO 3: your program's id, for ever</span>
+<span class="k">#</span><span class="k">include</span> <span class="s">"exo_hid_compat.h"</span><span class="c">                      // EXO 4: after windows.h, before hidsdi.h</span>
+<span class="k">#</span><span class="k">include</span> <span class="s">&lt;setupapi.h&gt;</span>
+<span class="k">#</span><span class="k">include</span> <span class="s">&lt;hidsdi.h&gt;</span>
+<span class="k">#</span><span class="k">include</span> <span class="s">&lt;cmath&gt;</span>
+<span class="k">#</span><span class="k">include</span> <span class="s">&lt;cstdint&gt;</span>
+<span class="k">#</span><span class="k">include</span> <span class="s">&lt;cstdio&gt;</span>
+<span class="k">#</span><span class="k">include</span> <span class="s">&lt;initializer_list&gt;</span>
+<span class="k">#</span><span class="k">include</span> <span class="s">&lt;vector&gt;</span>
+
+<span class="k">static</span> <span class="k">const</span> USHORT VID = 0x0000, PID = 0x0000;  <span class="c">// your device's own IDs</span>
+
+<span class="k">static</span> HANDLE open_device()
+{
+    GUID guid;
+    HidD_GetHidGuid(&amp;guid);
+    HDEVINFO set = SetupDiGetClassDevsW(&amp;guid, nullptr, nullptr, DIGCF_PRESENT | DIGCF_DEVICEINTERFACE);
+    SP_DEVICE_INTERFACE_DATA item;
+    item.cbSize = <span class="k">sizeof</span> item;
+    HANDLE found = INVALID_HANDLE_VALUE;
+    <span class="k">for</span> (DWORD i = 0; found == INVALID_HANDLE_VALUE
+                      &amp;&amp; SetupDiEnumDeviceInterfaces(set, nullptr, &amp;guid, i, &amp;item); i++) {
+        DWORD size = 0;
+        SetupDiGetDeviceInterfaceDetailW(set, &amp;item, nullptr, 0, &amp;size, nullptr);
+        std::vector&lt;<span class="k">char</span>&gt; room(size);
+        <span class="k">auto</span> detail = <span class="k">reinterpret_cast</span>&lt;SP_DEVICE_INTERFACE_DETAIL_DATA_W*&gt;(room.data());
+        detail-&gt;cbSize = <span class="k">sizeof</span> *detail;
+        <span class="k">if</span> (!SetupDiGetDeviceInterfaceDetailW(set, &amp;item, detail, size, nullptr, nullptr)) <span class="k">continue</span>;
+        HANDLE h = CreateFileW(detail-&gt;DevicePath, GENERIC_READ | GENERIC_WRITE,
+                               FILE_SHARE_READ | FILE_SHARE_WRITE, nullptr, OPEN_EXISTING, 0, nullptr);
+        <span class="k">if</span> (h == INVALID_HANDLE_VALUE) <span class="k">continue</span>;
+        HIDD_ATTRIBUTES a;
+        a.Size = <span class="k">sizeof</span> a;
+        <span class="k">if</span> ((HidD_GetAttributes(h, &amp;a) &amp;&amp; a.VendorID == VID &amp;&amp; a.ProductID == PID)
+            || exo_hid_compat_is_exo(h))         <span class="c">// EXO 5: take the EXO too</span>
+            found = h;
+        <span class="k">else</span>
+            CloseHandle(h);
+    }
+    SetupDiDestroyDeviceInfoList(set);
+    <span class="k">return</span> found;
+}
+
+<span class="k">static</span> <span class="k">bool</span> send(HANDLE h, std::initializer_list&lt;<span class="k">double</span>&gt; values)
+{
+    <span class="k">uint8_t</span> report[65] = {0, 0x60, 0, 48, 0};    <span class="c">// the 65 bytes your device takes</span>
+    <span class="k">int</span> at = 5;
+    <span class="k">for</span> (<span class="k">double</span> v : values) {
+        <span class="k">auto</span> x = <span class="k">static_cast</span>&lt;<span class="k">uint32_t</span>&gt;(<span class="k">static_cast</span>&lt;<span class="k">int32_t</span>&gt;(std::lround(v * 65536)));
+        <span class="k">for</span> (<span class="k">int</span> shift = 24; shift &gt;= 0; shift -= 8) report[at++] = <span class="k">static_cast</span>&lt;<span class="k">uint8_t</span>&gt;(x &gt;&gt; shift);
+    }
+    DWORD n = 0;
+    <span class="k">return</span> WriteFile(h, report, <span class="k">sizeof</span> report, &amp;n, nullptr) != 0;
+}
+
+<span class="k">int</span> main()
+{
+    HANDLE h = open_device();
+    <span class="k">if</span> (h == INVALID_HANDLE_VALUE) { std::puts(<span class="s">"</span><span class="s">no device</span><span class="s">"</span>); <span class="k">return</span> 1; }
+    <span class="k">if</span> (exo_hid_compat_is_exo(h) &amp;&amp; !exo_hid_compat_handle(h)) {     <span class="c">// EXO 6: the player signs in here</span>
+        std::puts(exo_last_error());             <span class="c">// the sentence for the player</span>
+        <span class="k">return</span> 1;
+    }
+    <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; 240; i++) {
+        <span class="k">if</span> (!send(h, {1, <span class="k">double</span>(i % 50), i &gt; 120 ? 1.0 : 0.0})) <span class="k">break</span>;    <span class="c">// on, move, press</span>
+        Sleep(16);
+    }
+    send(h, {0, 0, 0});                          <span class="c">// off</span>
+    CloseHandle(h);
+    std::puts(<span class="s">"</span><span class="s">done</span><span class="s">"</span>);
+    <span class="k">return</span> 0;
+}</pre>
+<pre tabindex="0" role="region" aria-label="Code: sh" data-copy>cl /std:c++17 /EHsc titan_hid.cpp /I include lib\x64\exo.lib setupapi.lib hid.lib
+zig c++ -std=c++17 titan_hid.cpp -I include lib/x64/exo.lib -lsetupapi -lhid -o titan_hid.exe</pre>
+<p>Then put <code>exo.dll</code> beside the .exe: the one from <code>lib\x64</code> for a 64-bit program, from <code>lib\x86</code> for a 32-bit one.</p>
+<ul>
+<li>The EXO is one more device in your search. It has vendor ID 0, product ID 0 and the name &quot;ZeroStick EXO&quot;. It never uses another maker's IDs, so your own check needs the <code>||</code> part.</li>
+<li>Overlapped reads and writes, <code>CancelIo</code> and events work too. <a href="/pages/developers?view=devnext-porting#compat">The details</a></li>
+<li>Your program still drives the device it drives today.</li>
+<li><code>exo_hid_compat_handle(h)</code> starts the session and asks the player to sign in when that is needed. It gives NULL when that did not work, or when another program has the EXO. Then <code>exo_last_error()</code> is the sentence to show. Without this line the first <code>WriteFile</code> does the same and fails.</li>
+<li><strong>No device found?</strong> When EXO Connect is not running, the EXO is not in the search. Say both things to the player: &quot;Plug in your device. For an EXO, EXO Connect must be running.&quot; <code>exo_hid_compat_present()</code> tells the two apart.</li>
+<li>Your search opens every HID device of the PC for a moment, as it did before.</li>
+</ul>
+<h2 id="hidapi">C and C++ with HIDAPI</h2>
+<p>HIDAPI is built into your program or beside it and talks to Windows by itself, so the header above cannot reach it. Give its five calls their EXO names:</p>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>HIDAPI</th>
+<th>EXO (<code>exo_hid.h</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hid_open(vid, pid, NULL)</code></td>
+<td><code>exo_hid_open(&quot;com.yourname.yourapp&quot;, &quot;Your App&quot;, &amp;dev)</code>, then <code>exo_hid_set_payload(dev, 5, 48)</code></td>
+</tr>
+<tr>
+<td><code>hid_write(dev, report, 65)</code></td>
+<td><code>exo_hid_write(dev, report, 65)</code></td>
+</tr>
+<tr>
+<td><code>hid_read_timeout(dev, in, 64, ms)</code></td>
+<td><code>exo_hid_read(dev, in, 64, ms)</code></td>
+</tr>
+<tr>
+<td><code>hid_error(dev)</code></td>
+<td><code>exo_last_error()</code></td>
+</tr>
+<tr>
+<td><code>hid_close(dev)</code></td>
+<td><code>exo_hid_close(dev)</code></td>
+</tr>
+</tbody>
+</table></div>
+<p class="codename">titan_hidapi.c</p><pre tabindex="0" role="region" aria-label="Code: titan_hidapi.c" data-copy data-file="titan_hidapi.c"><span class="k">#</span><span class="k">include</span> <span class="s">&lt;stdio.h&gt;</span>
+<span class="k">#</span><span class="k">include</span> <span class="s">&lt;windows.h&gt;</span>
+<span class="k">#</span><span class="k">include</span> <span class="s">"exo_hid.h"</span><span class="c">                                       /* was: hidapi.h */</span>
+
+<span class="k">int</span> main(<span class="k">void</span>)
+{
+    <span class="k">unsigned</span> <span class="k">char</span> report[65] = {0, 0x60, 0, 48, 0}, in[64];
+    exo_hid *dev = NULL;                                   <span class="c">/* was: hid_device * */</span>
+    <span class="k">int</span> i;
+
+    <span class="k">if</span> (exo_hid_open(<span class="s">"</span><span class="s">com.example.mytool</span><span class="s">"</span>, <span class="s">"</span><span class="s">My Tool</span><span class="s">"</span>, &amp;dev) != EXO_OK) {
+        puts(exo_last_error());
+        <span class="k">return</span> 1;
+    }
+    exo_hid_set_payload(dev, 5, 48);                       <span class="c">/* where your numbers are */</span>
+    <span class="k">for</span> (i = 0; i &lt; 240; i++) {
+        report[6] = 1;                                     <span class="c">/* on, as a 32-bit number times 65536 */</span>
+        report[10] = (<span class="k">unsigned</span> <span class="k">char</span>)(i % 50);              <span class="c">/* move */</span>
+        report[14] = i &gt; 120;                              <span class="c">/* press */</span>
+        <span class="k">if</span> (exo_hid_write(dev, report, <span class="k">sizeof</span> report) &lt; 0) { puts(exo_last_error()); <span class="k">break</span>; }
+        exo_hid_read(dev, in, <span class="k">sizeof</span> in, 16);              <span class="c">/* the player's controls, when you want them */</span>
+    }
+    report[6] = 0;                                         <span class="c">/* off */</span>
+    exo_hid_write(dev, report, <span class="k">sizeof</span> report);
+    exo_hid_close(dev);
+    puts(<span class="s">"</span><span class="s">done</span><span class="s">"</span>);
+    <span class="k">return</span> 0;
+}</pre>
+<h2 id="csharp">C#</h2>
+<p>Most C# programs keep the device in a small class. Its inside changes, the rest of the program does not. This one drives the EXO only. <a href="#both">Keep both devices</a> is further down.</p>
+<p class="codename">titan_hid.cs</p><pre tabindex="0" role="region" aria-label="Code: titan_hid.cs" data-copy data-file="titan_hid.cs"><span class="k">using</span> System;
+<span class="k">using</span> System.Threading;
+<span class="k">using</span> ZeroStick.Exo;
+
+<span class="k">class</span> DeviceLink : IDisposable                   <span class="c">// the same class, with a new inside</span>
+{
+    <span class="k">readonly</span> HidAdapter dev;                     <span class="c">// was: a SafeFileHandle from CreateFile</span>
+
+    <span class="k">public</span> DeviceLink()
+    {
+        dev = <span class="k">new</span> HidAdapter(<span class="s">"com.example.mytool"</span>, <span class="s">"My Tool"</span>);
+        dev.SetPayload(5, 48);                   <span class="c">// where your numbers are</span>
+    }
+
+    <span class="k">public</span> <span class="k">void</span> Write(<span class="k">byte</span>[] report) { dev.Write(report); }        <span class="c">// was: WriteFile</span>
+    <span class="k">public</span> <span class="k">void</span> Dispose() { dev.Dispose(); }                       <span class="c">// was: CloseHandle</span>
+}
+
+<span class="k">static</span> <span class="k">class</span> Program                             <span class="c">// unchanged from here on</span>
+{
+    <span class="k">static</span> <span class="k">byte</span>[] Report(<span class="k">params</span> <span class="k">double</span>[] values)
+    {
+        <span class="k">var</span> r = <span class="k">new</span> <span class="k">byte</span>[65];
+        r[1] = 0x60;
+        r[3] = 48;
+        <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; values.Length; i++)
+        {
+            <span class="k">int</span> x = (<span class="k">int</span>)Math.Round(values[i] * 65536);
+            <span class="k">for</span> (<span class="k">int</span> b = 0; b &lt; 4; b++) r[5 + i * 4 + b] = (<span class="k">byte</span>)(x &gt;&gt; (24 - 8 * b));
+        }
+        <span class="k">return</span> r;
+    }
+
+    <span class="k">static</span> <span class="k">int</span> Main()
+    {
+        <span class="k">try</span>
+        {
+            <span class="k">using</span> (<span class="k">var</span> link = <span class="k">new</span> DeviceLink())
+            {
+                <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; 240; i++)
+                {
+                    link.Write(Report(1, i % 50, i &gt; 120 ? 1 : 0));    <span class="c">// on, move, press</span>
+                    Thread.Sleep(16);
+                }
+                link.Write(Report(0, 0, 0));     <span class="c">// off</span>
+            }
+        }
+        <span class="k">catch</span> (ExoException e) { Console.WriteLine(e.Message); <span class="k">return</span> 1; }
+        Console.WriteLine(<span class="s">"done"</span>);
+        <span class="k">return</span> 0;
+    }
+}</pre>
+<p>Add <code>ZeroStick.Exo.dll</code> to your project and put <code>exo.dll</code> beside your program. Libraries such as HidLibrary and HidSharp call Windows themselves: replace your use of them by <code>HidAdapter</code> in the same way. <code>dev.Read(buffer, ms)</code> fills your 64 bytes and gives 0 when nothing came in time.</p>
+<p>Starting fresh, or happy to drop the report? <code>Titan2</code> has the shape of t2py: <a href="/pages/developers?view=devnext-porting#t2py">t2py in C#</a>.</p>
+<h2 id="gcv">A Computer Vision script</h2>
+<p class="codename">titan_worker.py</p><pre tabindex="0" role="region" aria-label="Code: titan_worker.py" data-copy data-file="titan_worker.py"><span class="k">import</span> struct
+
+<span class="k">import</span> cv2
+<span class="k">import</span> numpy <span class="k">as</span> np
+
+
+<span class="k">class</span> GCVWorker:
+    <span class="k">def</span> __init__(self, width, height):
+        self.middle = width / 2
+
+    <span class="k">def</span> __del__(self):
+        <span class="k">pass</span>
+
+    <span class="k">def</span> process(self, frame):
+        red = cv2.inRange(frame, np.array([0, 0, 180]), np.array([90, 90, 255]))
+        m = cv2.moments(red, <span class="k">True</span>)
+        <span class="k">if</span> m[<span class="s">"</span><span class="s">m00</span><span class="s">"</span>] &lt; 1:
+            <span class="k">return</span> (frame, struct.pack(<span class="s">"</span><span class="s">&gt;3i</span><span class="s">"</span>, 0, 0, 0))            <span class="c"># nothing seen: off</span>
+        x = max(-100, min(100, m[<span class="s">"</span><span class="s">m10</span><span class="s">"</span>] / m[<span class="s">"</span><span class="s">m00</span><span class="s">"</span>] - self.middle))
+        <span class="k">return</span> (frame, struct.pack(<span class="s">"</span><span class="s">&gt;3i</span><span class="s">"</span>, 65536, int(x * 65536), 0))</pre>
+<p>Nothing changes in it. Three ways to run it:</p>
+<ol>
+<li><strong>EXO Studio:</strong> open the file in Vision and press Send and run.</li>
+<li><strong>No code:</strong> <code>python -m exo.gcv_host titan_worker.py</code></li>
+<li><strong>Your own program:</strong> one new file beside it.</li>
+</ol>
+<p class="codename">titan_run.py</p><pre tabindex="0" role="region" aria-label="Code: titan_run.py" data-copy data-file="titan_run.py"><span class="k">import</span> exo
+<span class="k">from</span> titan_worker <span class="k">import</span> GCVWorker           <span class="c"># your worker, unchanged</span>
+
+c = exo.connect(<span class="s">"</span><span class="s">com.example.mytool</span><span class="s">"</span>, app_name=<span class="s">"</span><span class="s">My Tool</span><span class="s">"</span>)
+ready = exo.ensure_ready(c)
+<span class="k">if</span> not ready:
+    <span class="k">raise</span> SystemExit(ready.message)
+c.start()
+c.install_gpc(open(<span class="s">"</span><span class="s">titan_receiver.gpc</span><span class="s">"</span>).read(), 1)
+<span class="k">try</span>:
+    exo.run_gcv(GCVWorker, client=c, capture={<span class="s">"</span><span class="s">device</span><span class="s">"</span>: 0})        <span class="c"># 0 = your first capture device</span>
+<span class="k">except</span> KeyboardInterrupt:           <span class="c"># Ctrl+C ends it</span>
+    <span class="k">pass</span>
+c.close()</pre>
+<p>The last two open your capture card with OpenCV: <code>pip install numpy opencv-python</code>.</p>
+<h2 id="test">See it work</h2>
+<p>No EXO needed. Two windows, in the folder of your program:</p>
+<pre tabindex="0" role="region" aria-label="Code: sh" data-copy>exo-sim --start-runtime --script titan_receiver.gpc</pre>
+<pre tabindex="0" role="region" aria-label="Code: sh" data-copy>python -m exo.shim titan_t2py.py</pre>
+<p>exo-sim prints what the console would get. <code>(player 0)</code> is what the player's own controller does at that moment:</p>
+<pre class="out" tabindex="0" role="region" aria-label="What it prints">[SIM    14.2s] slot 1 'titan_receiver.gpc' running | CV 50/s | feedback 60/s | console gets: BUTTON_16 100 (player 0), STICK_1_X 39.83 (player 0)</pre>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>You see</th>
+<th>It means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CV 50/s</code> and the stick moves</td>
+<td>done</td>
+</tr>
+<tr>
+<td><code>CV 50/s</code> and a stick at 100 all the time</td>
+<td>your numbers are not where the script reads them. <a href="#trap">Set offset 5 and length 48</a></td>
+</tr>
+<tr>
+<td><code>CV 50/s</code> and <code>nothing pressed</code>, or a button that only shows now and then</td>
+<td>look at three things: offset 5 and length 48; <code>set_val</code> <a href="#script">in every pass</a>, not only inside <code>if (gcv_ready())</code>; and does the script wait for a button the player holds? Then start exo-sim <a href="/pages/developers?view=devnext-test-without-exo#player">with a pretend player</a></td>
+</tr>
+<tr>
+<td><code>CV 0/s</code></td>
+<td>your program is not sending. Read its error</td>
+</tr>
+<tr>
+<td><code>no script running</code></td>
+<td>the script is not on the EXO. <code>--script</code>, or <code>install_gpc</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="both">One program for both devices</h2>
+<p>Ask once at the start. <code>is_present()</code> is quick and asks the player for nothing.</p>
+<pre tabindex="0" role="region" aria-label="Code: python" data-copy><span class="k">import</span> exo
+
+<span class="k">if</span> exo.is_present():
+    <span class="k">from</span> exo <span class="k">import</span> t2py
+<span class="k">else</span>:
+    <span class="k">import</span> t2py</pre>
+<p>In C and C++ the lines above already do it: your program finds either device. With both plugged in, it takes the one your search meets first. The EXO is the last in the list.</p>
+<p>In C#, keep your class and ask once which device is there:</p>
+<pre tabindex="0" role="region" aria-label="Code: csharp" data-copy>HidAdapter exo;                                   <span class="c">// null: the device you drive today</span>
+
+<span class="k">public</span> <span class="k">bool</span> Open()
+{
+    <span class="k">if</span> (Exo.IsPresent())
+    {
+        link = <span class="k">new</span> HidAdapter(<span class="s">"com.yourname.yourapp"</span>, <span class="s">"Your App"</span>);    <span class="c">// an ExoException has the sentence for the player</span>
+        link.SetPayload(5, 48);
+        <span class="k">return</span> <span class="k">true</span>;
+    }
+    <span class="k">return</span> OpenMyDevice();                        <span class="c">// your code from today</span>
+}
+
+<span class="k">public</span> <span class="k">void</span> Write(<span class="k">byte</span>[] report)
+{
+    <span class="k">if</span> (link != <span class="k">null</span>) link.Write(report); <span class="k">else</span> WriteToMyDevice(report);
+}</pre>
+<h2 id="cannot">What cannot work</h2>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>You have</th>
+<th>Why</th>
+<th>Instead</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a finished .exe and no source</td>
+<td>there is nothing to change it with</td>
+<td>the person who wrote it builds it again</td>
+</tr>
+<tr>
+<td>a compiled script</td>
+<td>it was compiled for another device</td>
+<td>the <code>.gpc</code> source</td>
+</tr>
+<tr>
+<td>a program that uploads scripts or changes settings through its own reports</td>
+<td>only your numbers are taken out of a report</td>
+<td><code>install_gpc</code></td>
+</tr>
+<tr>
+<td>a reader that knows the places in the input report</td>
+<td>the 64 bytes have <a href="/pages/developers?view=devnext-porting#read-back">the EXO's own places</a></td>
+<td>change the positions, nothing else</td>
+</tr>
+<tr>
+<td>a plugin that runs inside another maker's desktop tool</td>
+<td>it needs that tool</td>
+<td>a script in EXO Studio, or your own program</td>
+</tr>
+<tr>
+<td>feature reports, HID usages</td>
+<td>the EXO's entry has none</td>
+<td>output reports</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="different">What behaves differently</h2>
+<ul>
+<li><strong>One program at a time.</strong> A second one is told who has the EXO.</li>
+<li><strong>At most one frame each millisecond.</strong> Faster loops are slowed to that.</li>
+<li><strong>The last numbers stay.</strong> When your program stops sending, <code>gcv_read</code> keeps its last values, so a script can go on pressing. Send a last frame that says &quot;off&quot;, or count the time since <code>gcv_ready()</code> in the script.</li>
+<li><strong>The player may have to sign in</strong>, once on each PC. The SDK asks.</li>
+</ul>
+<p>Next: <a href="/pages/developers?view=devnext-packaging">pack it for your players</a>.</p>
+<nav class="prevnext" aria-label="Previous and next page"><a class="pn prev" href="/pages/developers?view=devnext-road"><small>Previous</small>The whole way</a><a class="pn next" href="/pages/developers?view=devnext-quickstart"><small>Next</small>Your first program</a></nav></div></div>{% endraw %}

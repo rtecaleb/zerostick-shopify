@@ -1,0 +1,14 @@
+{
+  "layout": "zs-devnext",
+  "sections": {
+    "main": {
+      "type": "zs-dn-docs",
+      "settings": {
+        "doc": "quickstart"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

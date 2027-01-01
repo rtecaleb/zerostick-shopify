@@ -1,0 +1,182 @@
+{% raw %}<div class="wrap wide doc"><aside><details class="sidenav" open><summary>Developer pages</summary><nav aria-label="Developer pages"><ul class="top"><li><b>Start here</b><ul><li><a href="/pages/developers?view=devnext-home">Overview</a></li><li><a href="/pages/developers?view=devnext-road">The whole way</a></li><li><a href="/pages/developers?view=devnext-titan-two">Move your GPC program</a></li><li><a href="/pages/developers?view=devnext-quickstart">Your first program</a></li><li><a href="/pages/developers?view=devnext-tutorial">A complete program</a></li><li><a href="/pages/developers?view=devnext-test-without-exo">Test without an EXO</a></li><li><a href="/pages/developers?view=devnext-ai">Let your AI do it</a></li></ul></li><li><b>Build</b><ul><li><a href="/pages/developers?view=devnext-sign-in">Player sign-in</a></li><li><a href="/pages/developers?view=devnext-capture-cv">Scripts and computer vision</a></li><li><a href="/pages/developers?view=devnext-add-exo">Add EXO to your program</a></li><li><a href="/pages/developers?view=devnext-porting">Porting in detail</a></li><li><a href="/pages/developers?view=devnext-testing">Errors and reconnecting</a></li><li><a href="/pages/developers?view=devnext-packaging">Packaging and publishing</a></li></ul></li><li><b>Reference</b><ul><li><a href="/pages/developers?view=devnext-limits" aria-current="page">Limits and timing</a></li><li><a href="/pages/developers?view=devnext-api-python">Python</a></li><li><a href="/pages/developers?view=devnext-api-js">JavaScript</a></li><li><a href="/pages/developers?view=devnext-api-c">C</a></li><li><a href="/pages/developers?view=devnext-api-cpp">C++</a></li><li><a href="/pages/developers?view=devnext-api-csharp">C#</a></li><li><a href="/pages/developers?view=devnext-api-gpc-gcv">GPC and GCV</a></li><li><a href="/pages/developers?view=devnext-calls">Every call</a></li><li><a href="/pages/developers?view=devnext-messages">The messages</a></li></ul></li><li><b>More</b><ul><li><a href="/pages/developers?view=devnext-downloads">Downloads</a></li><li><a href="/pages/developers?view=devnext-support">Support</a></li><li><a href="/pages/trusted-developers">Independent developers</a></li></ul></li></ul></nav></details></aside><div id="top" class="prose"><p class="crumb"><a href="/pages/developers?view=devnext-home">Developers</a></p><h1>Limits and timing</h1><p class="lead">Every number that can stop your program, in one place.</p><nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#sending">Sending</a></li><li><a href="#reading">Reading back</a></li><li><a href="#scripts">Scripts</a></li><li><a href="#time">Time</a></li><li><a href="#names">Names and places</a></li></ul></nav><h2 id="sending">Sending</h2>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>What</th>
+<th>Limit</th>
+<th>What happens beyond it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>vision data, one frame</td>
+<td>255 bytes</td>
+<td>the rest is cut</td>
+</tr>
+<tr>
+<td>a <code>t2py</code> frame</td>
+<td>12 numbers, 48 bytes</td>
+<td>more numbers are ignored</td>
+</tr>
+<tr>
+<td>frames a second, <code>t2py</code> and the HID calls</td>
+<td>1000</td>
+<td>the call waits for its millisecond</td>
+</tr>
+<tr>
+<td>what the EXO's cable carries</td>
+<td>about 1100 frames of 48 bytes a second, or 250 of 255 bytes</td>
+<td>the newest go, older ones are left out</td>
+</tr>
+<tr>
+<td><code>send_input</code></td>
+<td>lasts 100 ms</td>
+<td>the controls let go. Send again about every 20 ms</td>
+</tr>
+<tr>
+<td>controls</td>
+<td>42, numbers 0 to 41</td>
+<td><code>bad_request</code></td>
+</tr>
+<tr>
+<td>buttons and triggers</td>
+<td>0 to 100</td>
+<td></td>
+</tr>
+<tr>
+<td>sticks</td>
+<td>-100 to 100, down and right are plus</td>
+<td></td>
+</tr>
+<tr>
+<td>keyboard and mouse, one frame</td>
+<td>42 bytes</td>
+<td><code>bad_request</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="reading">Reading back</h2>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>What</th>
+<th>Limit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>controller state</td>
+<td>one for the data you send, at most every 7 ms. None while you send nothing</td>
+</tr>
+<tr>
+<td>reports that wait for a slow reader, HID calls</td>
+<td>32, then the oldest go</td>
+</tr>
+<tr>
+<td>the HID report</td>
+<td>64 bytes, <a href="/pages/developers?view=devnext-porting#read-back">these places</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="scripts">Scripts</h2>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>What</th>
+<th>Limit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>slots</td>
+<td>8 in every config of the player</td>
+</tr>
+<tr>
+<td><code>main</code></td>
+<td>once a millisecond</td>
+</tr>
+<tr>
+<td>memory of a running script</td>
+<td>24 KB for variables, stacks and screen</td>
+</tr>
+<tr>
+<td>a compiled script</td>
+<td>1 MB</td>
+</tr>
+<tr>
+<td>numbers in memory that outlives the power (<code>pmem</code>)</td>
+<td>128 bytes for each slot</td>
+</tr>
+<tr>
+<td>all configs of the player together</td>
+<td>6 MB</td>
+</tr>
+<tr>
+<td><code>wait</code> in a combo</td>
+<td><code>wait(0)</code> is one pass</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="time">Time</h2>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>What</th>
+<th>How long</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a call waits for its answer</td>
+<td>5 seconds, unless you say otherwise</td>
+</tr>
+<tr>
+<td><code>ensure_ready</code> waits for the player</td>
+<td>up to 15 minutes, unless you say otherwise</td>
+</tr>
+<tr>
+<td><code>install_gpc</code></td>
+<td>about a second. The same script again: nothing is written</td>
+</tr>
+<tr>
+<td>your program stops or crashes</td>
+<td>the EXO lets go of what it held with <code>send_input</code> by itself. A script keeps its last numbers, unless it <a href="/pages/developers?view=devnext-titan-two#end">counts the time</a></td>
+</tr>
+<tr>
+<td>connect again after <code>closed</code></td>
+<td>about once a second, never without a pause</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="names">Names and places</h2>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>What</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>your app id</td>
+<td>1 to 64 letters, digits, <code>.</code>, <code>_</code>, <code>-</code>. Names that start with <code>com.zerostick.</code> are ours</td>
+</tr>
+<tr>
+<td>the EXO in a HID list</td>
+<td>vendor ID 0, product ID 0, &quot;ZeroStick EXO&quot;. It exists inside your program only</td>
+</tr>
+<tr>
+<td>EXO Connect listens on</td>
+<td><code>ws://127.0.0.1:47821</code>, programs on the same PC only. It may move to another port; the SDK finds it</td>
+</tr>
+<tr>
+<td>programs that drive the EXO at the same time</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Windows</td>
+<td>10 and 11</td>
+</tr>
+</tbody>
+</table></div>
+<nav class="prevnext" aria-label="Previous and next page"><a class="pn prev" href="/pages/developers?view=devnext-packaging"><small>Previous</small>Packaging and publishing</a><a class="pn next" href="/pages/developers?view=devnext-api-python"><small>Next</small>Python</a></nav></div></div>{% endraw %}

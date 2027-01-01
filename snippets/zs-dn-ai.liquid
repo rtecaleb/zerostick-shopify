@@ -1,0 +1,49 @@
+{% raw %}<div class="wrap wide doc"><aside><details class="sidenav" open><summary>Developer pages</summary><nav aria-label="Developer pages"><ul class="top"><li><b>Start here</b><ul><li><a href="/pages/developers?view=devnext-home">Overview</a></li><li><a href="/pages/developers?view=devnext-road">The whole way</a></li><li><a href="/pages/developers?view=devnext-titan-two">Move your GPC program</a></li><li><a href="/pages/developers?view=devnext-quickstart">Your first program</a></li><li><a href="/pages/developers?view=devnext-tutorial">A complete program</a></li><li><a href="/pages/developers?view=devnext-test-without-exo">Test without an EXO</a></li><li><a href="/pages/developers?view=devnext-ai" aria-current="page">Let your AI do it</a></li></ul></li><li><b>Build</b><ul><li><a href="/pages/developers?view=devnext-sign-in">Player sign-in</a></li><li><a href="/pages/developers?view=devnext-capture-cv">Scripts and computer vision</a></li><li><a href="/pages/developers?view=devnext-add-exo">Add EXO to your program</a></li><li><a href="/pages/developers?view=devnext-porting">Porting in detail</a></li><li><a href="/pages/developers?view=devnext-testing">Errors and reconnecting</a></li><li><a href="/pages/developers?view=devnext-packaging">Packaging and publishing</a></li></ul></li><li><b>Reference</b><ul><li><a href="/pages/developers?view=devnext-limits">Limits and timing</a></li><li><a href="/pages/developers?view=devnext-api-python">Python</a></li><li><a href="/pages/developers?view=devnext-api-js">JavaScript</a></li><li><a href="/pages/developers?view=devnext-api-c">C</a></li><li><a href="/pages/developers?view=devnext-api-cpp">C++</a></li><li><a href="/pages/developers?view=devnext-api-csharp">C#</a></li><li><a href="/pages/developers?view=devnext-api-gpc-gcv">GPC and GCV</a></li><li><a href="/pages/developers?view=devnext-calls">Every call</a></li><li><a href="/pages/developers?view=devnext-messages">The messages</a></li></ul></li><li><b>More</b><ul><li><a href="/pages/developers?view=devnext-downloads">Downloads</a></li><li><a href="/pages/developers?view=devnext-support">Support</a></li><li><a href="/pages/trusted-developers">Independent developers</a></li></ul></li></ul></nav></details></aside><div id="top" class="prose"><p class="crumb"><a href="/pages/developers?view=devnext-home">Developers</a></p><h1>Let your AI do it</h1><p class="lead">One file holds everything an AI needs to move your program to the EXO, or to write a new one. Give it the file, your code and the order below.</p><nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#file">1. Take the file</a></li><li><a href="#order">2. Give it to your AI</a></li><li><a href="#proof">3. What it has to show you</a></li><li><a href="#private">What to keep to yourself</a></li></ul></nav><h2 id="file">1. Take the file</h2>
+<p class="cta"><a class="btn primary" href="{% endraw %}{{ 'zs-dn-EXO-Developer-Guide.pdf' | asset_url }}{% raw %}" download>The developer guide (PDF)</a></p>
+<p>Give your AI the PDF. It holds every page of this guide.</p>
+<h2 id="order">2. Give it to your AI</h2>
+<p>Put the file and your program in one folder and open it in your AI's coding tool, or add both to a chat. Then send this:</p>
+<p class="codename">what you tell your AI</p><pre tabindex="0" role="region" aria-label="Code: what you tell your AI" data-copy data-file="what you tell your AI">You are helping a developer make a PC program work with the ZeroStick EXO. Everything you need is in this file: "EXO Developer Guide". Work from it alone. What is not in it does not exist: do not guess the name of a call, an option or a file.
+
+DO THIS, IN THIS ORDER
+1. Read the developer's program. Find three places: where it opens its device, where it builds the bytes it sends, where it closes the device. Find its .gpc script too.
+2. Say in one line which kind of program it is, and take its row from the table "What do you have to change?" on the page "Move your GPC program". A new program: start from "Your first program".
+3. Look at the bytes it sends. Does it build a 65-byte report that starts with 0, 0x60, 0, 48, 0? Then its numbers start at byte 5 and are 48 bytes long: set offset 5 and length 48. Forget this and no error comes: nothing moves, or a stick goes to its end. A program that calls t2py itself needs no such setting.
+4. Change only what opens, writes to, reads from and closes the device. Keep its capture code, its vision code, its packing code, its threads, its windows and its .gpc script as they are. One exception: a script that writes set_val only inside "if (gcv_ready())" must write it in every pass of main. Keep the way to the device it drives today, unless the developer says otherwise.
+5. Choose an app id such as com.theirname.theirapp and tell the developer to keep it for ever.
+6. Before the first start, call ensure_ready (or what the page for the language says in its place; with exo_hid_compat.h it is exo_hid_compat_handle) and show its message when the player is not ready.
+7. At the end, send one last frame of numbers that means "off", then close. The script keeps the last numbers it got, also when the program is killed: tell the developer, and offer the script with the time count from "When your program ends".
+   Decide who puts the script on the EXO: the program with install_gpc(source, 0), or the player once. Say which.
+8. Build it. Run it against the simulated EXO:
+     exo-sim --start-runtime --script THEIR_SCRIPT.gpc
+   Does the script wait for a button the player holds? Add --input with a file that holds it ("Pretend to be the player").
+   and the program in a second window. Use --seconds 30 to let exo-sim end by itself.
+9. Go through the check list. Fix and repeat until every line is true.
+
+NEVER
+- Never write another maker's vendor or product IDs for the EXO. Its entry has vendor ID 0 and product ID 0, and is_exo finds it.
+- Never ask for, read or store a player's password or sign-in. Never work around a sign-in.
+- Never open a serial port or a USB device to reach the EXO. The SDK does that.
+- Never catch an error and hide it. Show the player the message.
+- Never say it works when you have not seen it in exo-sim's output. Say what you could not try.
+
+CHECK LIST: show the developer the proof for each line
+[ ] The program builds, or starts, without an error.
+[ ] exo-sim printed "CV" above 0/s while it ran (a program that sends numbers to a script).
+[ ] exo-sim printed the button or stick you expected after "console gets:".
+[ ] After the program ended, exo-sim printed "nothing pressed", or only what the pretend player holds.
+[ ] A button that is held shows in every line of exo-sim, not in some: set_val is written in every pass of main.
+[ ] The .gpc script is unchanged, or you named the line and why.
+[ ] exo-gpc THEIR_SCRIPT.gpc --check --report shows no errors.
+[ ] Every call you used is on the page "Every call".
+[ ] The program still drives the device it drove before, or the developer said that it need not.
+[ ] You listed each line you changed, and each thing nobody has tried yet, above all a real EXO with a console.</pre>
+<h2 id="proof">3. What it has to show you</h2>
+<p>Do not take &quot;it should work&quot; for an answer. Ask for the lines exo-sim printed while your program ran: <code>CV</code> above 0, and the button or stick you expect after <code>console gets</code>.</p>
+<p>An AI in a chat cannot run programs. It gives you the changed files and two commands. Run them and paste what you see.</p>
+<h2 id="private">What to keep to yourself</h2>
+<ul>
+<li>Passwords, keys and the names of your players do not belong in an AI chat.</li>
+<li>Read what it changed before you ship it. Your program stays your responsibility.</li>
+</ul>
+<nav class="prevnext" aria-label="Previous and next page"><a class="pn prev" href="/pages/developers?view=devnext-test-without-exo"><small>Previous</small>Test without an EXO</a><a class="pn next" href="/pages/developers?view=devnext-sign-in"><small>Next</small>Player sign-in</a></nav></div></div>{% endraw %}

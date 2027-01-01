@@ -1,0 +1,515 @@
+{% raw %}<div class="wrap wide doc"><aside><details class="sidenav" open><summary>Developer pages</summary><nav aria-label="Developer pages"><ul class="top"><li><b>Start here</b><ul><li><a href="/pages/developers?view=devnext-home">Overview</a></li><li><a href="/pages/developers?view=devnext-road">The whole way</a></li><li><a href="/pages/developers?view=devnext-titan-two">Move your GPC program</a></li><li><a href="/pages/developers?view=devnext-quickstart">Your first program</a></li><li><a href="/pages/developers?view=devnext-tutorial">A complete program</a></li><li><a href="/pages/developers?view=devnext-test-without-exo">Test without an EXO</a></li><li><a href="/pages/developers?view=devnext-ai">Let your AI do it</a></li></ul></li><li><b>Build</b><ul><li><a href="/pages/developers?view=devnext-sign-in">Player sign-in</a></li><li><a href="/pages/developers?view=devnext-capture-cv">Scripts and computer vision</a></li><li><a href="/pages/developers?view=devnext-add-exo">Add EXO to your program</a></li><li><a href="/pages/developers?view=devnext-porting">Porting in detail</a></li><li><a href="/pages/developers?view=devnext-testing">Errors and reconnecting</a></li><li><a href="/pages/developers?view=devnext-packaging">Packaging and publishing</a></li></ul></li><li><b>Reference</b><ul><li><a href="/pages/developers?view=devnext-limits">Limits and timing</a></li><li><a href="/pages/developers?view=devnext-api-python">Python</a></li><li><a href="/pages/developers?view=devnext-api-js">JavaScript</a></li><li><a href="/pages/developers?view=devnext-api-c">C</a></li><li><a href="/pages/developers?view=devnext-api-cpp">C++</a></li><li><a href="/pages/developers?view=devnext-api-csharp">C#</a></li><li><a href="/pages/developers?view=devnext-api-gpc-gcv">GPC and GCV</a></li><li><a href="/pages/developers?view=devnext-calls">Every call</a></li><li><a href="/pages/developers?view=devnext-messages" aria-current="page">The messages</a></li></ul></li><li><b>More</b><ul><li><a href="/pages/developers?view=devnext-downloads">Downloads</a></li><li><a href="/pages/developers?view=devnext-support">Support</a></li><li><a href="/pages/trusted-developers">Independent developers</a></li></ul></li></ul></nav></details></aside><div id="top" class="prose"><p class="crumb"><a href="/pages/developers?view=devnext-home">Developers</a></p><h1>The messages behind the SDKs</h1><p class="lead">Every SDK talks to EXO Connect with these. You need them only when your language has no SDK of ours, or for the rare call an SDK has no name for.</p><nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#connect">Connect</a></li><li><a href="#the-messages">The messages</a></li><li><a href="#hello-comes-first">hello comes first</a></li><li><a href="#the-operations">The operations</a></li><li><a href="#the-events">The events</a></li><li><a href="#status">status</a></li><li><a href="#keyboard-and-mouse-input-kmg">Keyboard and mouse: input.kmg</a></li><li><a href="#pictures">Pictures</a></li><li><a href="#what-stays-the-same">What stays the same</a></li></ul></nav><p>Every SDK talks to EXO Connect on the same PC with the messages on this page.
+You need them only when your language has no SDK of ours, or for the rare call an
+SDK has no name for: <code>call(op, args)</code> sends any of them.</p>
+<h2 id="connect">Connect</h2>
+<p>EXO Connect is a WebSocket server on this PC: <code>ws://127.0.0.1:47821/</code>. When
+that port was taken, it uses another one. Look in this order:</p>
+<ol>
+<li>the environment variable <code>EXO_RUNTIME_PORT</code></li>
+<li><code>port</code> in <code>%LOCALAPPDATA%\ZeroStick\EXO Runtime\runtime.json</code></li>
+<li>47821</li>
+</ol>
+<p>It answers this PC only. A web page may connect when it comes from <code>localhost</code>;
+others are turned away.</p>
+<h2 id="the-messages">The messages</h2>
+<p>Text messages are JSON.</p>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>kind</th>
+<th>looks like</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>request, you to EXO Connect</td>
+<td><code>{&quot;id&quot;: 7, &quot;op&quot;: &quot;session.start&quot;, &quot;args&quot;: {}}</code></td>
+</tr>
+<tr>
+<td>its answer</td>
+<td><code>{&quot;id&quot;: 7, &quot;ok&quot;: true, &quot;result&quot;: {}}</code></td>
+</tr>
+<tr>
+<td>or an error</td>
+<td><code>{&quot;id&quot;: 7, &quot;ok&quot;: false, &quot;error&quot;: {&quot;code&quot;: &quot;aux_busy&quot;, &quot;message&quot;: &quot;...&quot;, &quot;fix&quot;: &quot;...&quot;, &quot;data&quot;: {}}}</code></td>
+</tr>
+<tr>
+<td>something you send often, with no answer</td>
+<td><code>{&quot;op&quot;: &quot;input.send&quot;, &quot;args&quot;: {&quot;controls&quot;: {&quot;15&quot;: 100}}}</code></td>
+</tr>
+<tr>
+<td>an event, EXO Connect to you</td>
+<td><code>{&quot;event&quot;: &quot;status&quot;, &quot;data&quot;: {}}</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>id</code> is a number you choose; the answer has the same one. <code>code</code> is for your
+program, <code>message</code> says what happened, <code>fix</code> what to do about it
+(<a href="/pages/developers?view=devnext-testing">more</a>). When a message without an answer fails, an <code>error</code> event
+says so, at most once a second.</p>
+<p>A whole program, in Node 22 without any SDK. It holds Cross / A for one second:</p>
+<pre tabindex="0" role="region" aria-label="Code: js" data-copy><span class="k">const</span> ws = new WebSocket(<span class="s">"ws://127.0.0.1:"</span> + (process.env.EXO_RUNTIME_PORT || 47821));
+<span class="k">const</span> waiting = new Map();
+<span class="k">let</span> n = 0;
+
+ws.onmessage = (m) =&gt; {
+  <span class="k">const</span> msg = JSON.parse(m.data);
+  <span class="k">if</span> (msg.event) <span class="k">return</span>;                          <span class="c">// an event: not needed here</span>
+  <span class="k">const</span> { yes, no } = waiting.get(msg.id);
+  waiting.delete(msg.id);
+  msg.ok ? yes(msg.result) : no(new Error(msg.error.message));
+};
+<span class="k">const</span> ask = (op, args = {}) =&gt; new Promise((yes, no) =&gt; {
+  waiting.set(++n, { yes, no });
+  ws.send(JSON.stringify({ id: n, op, args }));
+});
+<span class="k">const</span> tell = (op, args) =&gt; ws.send(JSON.stringify({ op, args }));
+
+<span class="k">await</span> new Promise((yes, no) =&gt; { ws.onopen = yes; ws.onerror = () =&gt; no(new Error(<span class="s">"EXO Connect is not running"</span>)); });
+<span class="k">await</span> ask(<span class="s">"hello"</span>, { api: 1, app_id: <span class="s">"com.example.raw"</span>, app_name: <span class="s">"Raw messages"</span> });
+<span class="k">await</span> ask(<span class="s">"session.start"</span>);                       <span class="c">// sign_in_required until the player has signed in</span>
+<span class="k">for</span> (<span class="k">let</span> i = 0; i &lt; 50; i++) {
+  tell(<span class="s">"input.send"</span>, { controls: { 15: 100 } });  <span class="c">// lasts 100 ms: keep sending</span>
+  <span class="k">await</span> new Promise((r) =&gt; setTimeout(r, 20));
+}
+<span class="k">await</span> ask(<span class="s">"input.release"</span>);
+<span class="k">await</span> ask(<span class="s">"session.stop"</span>);
+ws.close();</pre>
+<h2 id="hello-comes-first">hello comes first</h2>
+<p><code>{&quot;op&quot;: &quot;hello&quot;, &quot;args&quot;: {&quot;api&quot;: 1, &quot;app_id&quot;: &quot;com.example.tool&quot;, &quot;app_name&quot;: &quot;My Tool&quot;, &quot;app_version&quot;: &quot;1.2&quot;, &quot;sdk&quot;: &quot;mylang/1.0&quot;}}</code></p>
+<ul>
+<li><code>api</code> is 1. Another number answers <code>api_mismatch</code>.</li>
+<li><code>app_id</code>: 1 to 64 letters, digits, <code>.</code>, <code>_</code> or <code>-</code>, yours, the same for ever. It
+is only counted, and your id for each player is made from it
+(<a href="/pages/developers?view=devnext-sign-in">more</a>). Names that start with <code>com.zerostick.</code> are ours.</li>
+<li><code>program</code>, optional: the full path of your program's file, when an interpreter runs
+it. EXO Connect looks for its script beside it.</li>
+</ul>
+<p>The answer has <code>runtime</code> (its version), <code>api</code>, <code>conn</code> (your connection's number),
+<code>simulated</code> (true with <code>exo-sim</code>), <code>core</code>, <code>link</code>, <code>account</code>, <code>subscription</code> and
+<code>capabilities</code>: the names of every operation you may use. Look there before you use
+one that came later.</p>
+<h2 id="the-operations">The operations</h2>
+<p><strong>The EXO</strong></p>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>op</th>
+<th>args</th>
+<th>answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>status.get</code></td>
+<td></td>
+<td>see &quot;status&quot; below</td>
+</tr>
+<tr>
+<td><code>session.start</code></td>
+<td></td>
+<td>you have the EXO: <code>session_id</code>, <code>join_token</code>, <code>subscription</code>. Errors: <code>sign_in_required</code>, <code>link_unavailable</code> (no EXO), <code>aux_busy</code> (<code>data.owner</code> has it)</td>
+</tr>
+<tr>
+<td><code>session.join</code></td>
+<td><code>token</code></td>
+<td>help a program that has it, with its <code>join_token</code></td>
+</tr>
+<tr>
+<td><code>session.stop</code></td>
+<td></td>
+<td>everything is let go. <code>stopped</code></td>
+</tr>
+<tr>
+<td><code>seat.request</code></td>
+<td><code>reason</code></td>
+<td>ask politely for the EXO. <code>{&quot;free&quot;: true}</code>, <code>{&quot;yours&quot;: true}</code> or <code>{&quot;asked&quot;: &quot;My Tool&quot;}</code>. The other program decides</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Input. No answer, except <code>input.release</code></strong></p>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>op</th>
+<th>args</th>
+<th>what it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>input.send</code></td>
+<td><code>controls</code>: <code>{&quot;15&quot;: 100, &quot;23&quot;: -40}</code>, or <code>values</code>: a list of up to 42</td>
+<td>control numbers and values as in GPC scripts (<a href="/pages/developers?view=devnext-api-gpc-gcv">more</a>). Controls you do not name are let go. Lasts 100 ms: send it again, about every 20 ms</td>
+</tr>
+<tr>
+<td><code>input.release</code></td>
+<td></td>
+<td>let go of everything</td>
+</tr>
+<tr>
+<td><code>gcv.data</code></td>
+<td><code>data</code>: up to 255 bytes in base64, <code>valid</code></td>
+<td>one frame of vision data for the GPC script. <code>&quot;valid&quot;: false</code> means &quot;nothing this frame&quot;</td>
+</tr>
+<tr>
+<td><code>input.kmg</code></td>
+<td><code>frame</code>: 42 bytes in base64</td>
+<td>the PC's keyboard and mouse, below</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>GPC scripts</strong></p>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>op</th>
+<th>args</th>
+<th>answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gpc.install</code></td>
+<td><code>source</code> or <code>compiled</code> (base64), <code>slot</code> 1 to 8, <code>name</code>, <code>run</code>, <code>dialect</code></td>
+<td>the script goes into the slot of the player's active config, then runs. <code>slot</code>, <code>name</code>, <code>config</code>, <code>running</code>, <code>kept</code>, <code>storage</code>, <code>report</code>; <code>replaced</code> when another script was in the slot (<code>copy</code> is where EXO Connect kept it); <code>unchanged</code> when it was the same script. About a second. <strong><code>slot</code> 0 is the Program slot</strong>, below</td>
+</tr>
+<tr>
+<td><code>gpc.compile</code></td>
+<td><code>source</code>, <code>dialect</code></td>
+<td><code>compiled</code> (base64), <code>bytes</code>, <code>report</code>. Needs no EXO and no sign-in</td>
+</tr>
+<tr>
+<td><code>gpc.slot</code></td>
+<td><code>slot</code>: 1 to 8, 0 stops</td>
+<td>runs the script in the slot</td>
+</tr>
+<tr>
+<td><code>gpc.stop</code></td>
+<td></td>
+<td>the same as slot 0</td>
+</tr>
+<tr>
+<td><code>gpc.status</code></td>
+<td></td>
+<td>which script runs</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>dialect</code> is <code>auto</code>, <code>t2</code>, <code>gpc32</code> or <code>gpc1</code> (<a href="/pages/developers?view=devnext-packaging">more</a>). A mistake
+in the script is <code>compile_error</code> with <code>line</code>, <code>col</code> and <code>message</code> in <code>data</code>.</p>
+<p><strong>The Program slot.</strong> <code>gpc.install</code> with <code>slot</code> 0 puts your script into the one slot that belongs to PC programs,
+never into one of the player's without asking. The first time, and when your script changes, EXO Connect asks the player with one
+click; the answer comes after it, <code>not_allowed</code> for &quot;Not now&quot;. When your session ends the script stops and what ran
+before runs again. A program that sends <code>gcv.data</code> with no script that reads it gets the same without a call: the
+Runtime takes <code>exo-program.gpc</code> from beside the program.</p>
+<p><strong>Read the controller</strong></p>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>op</th>
+<th>args</th>
+<th>answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>feedback.subscribe</code></td>
+<td><code>on</code></td>
+<td>from now on you get <code>feedback</code> events. The EXO answers the data you send with <code>gcv.data</code>; nothing comes while you send none</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Ask the EXO itself</strong></p>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>op</th>
+<th>args</th>
+<th>answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>core.request</code></td>
+<td><code>method</code>, <code>path</code>, <code>body</code>, <code>timeout</code> in seconds, <code>rid</code> (any id of yours)</td>
+<td>at once <code>{&quot;rid&quot;, &quot;queued&quot;}</code>. The EXO's answer comes as a <code>core.reply</code> event with your <code>rid</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>A program may read: <code>GET /status</code>, <code>/gpc/status</code>, <code>/gpc/vars</code>, <code>/gpc/combos</code>,
+<code>/gpc/screen</code>, <code>/gpc/values</code>. With a session it may choose the script:
+<code>POST /gpc/slot</code> with <code>{&quot;slot&quot;: 1}</code>, and <code>POST /gpc/reset</code>. Anything else is
+<code>not_allowed</code>: updates, configs and settings belong to the player.</p>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>path</th>
+<th>what the EXO answers, in <code>b.data</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/status</code></td>
+<td>its version, the player's config, what is plugged in</td>
+</tr>
+<tr>
+<td><code>/gpc/status</code></td>
+<td><code>active</code>, the slot; <code>state</code>: <code>running</code>, <code>off</code>, <code>halted</code>, <code>refused</code>, <code>paused</code> or <code>fault</code>; <code>fault</code>, why it stopped; <code>slots</code>, what is in each</td>
+</tr>
+<tr>
+<td><code>/gpc/vars?from=0&amp;count=64</code></td>
+<td>the script's variables as numbers, in the order it declares them (<code>values</code>, <code>total</code>), and <code>trace</code>: <code>TRACE_1</code> to <code>TRACE_6</code></td>
+</tr>
+<tr>
+<td><code>/gpc/combos</code></td>
+<td>the combos that run at this moment: <code>k</code> is the combo's number in the script, <code>leftMs</code> the time left in its step</td>
+</tr>
+<tr>
+<td><code>/gpc/screen</code></td>
+<td>the script's 128 x 64 screen: <code>fb</code>, 1024 bytes in base64, and <code>version</code>. With <code>?since=</code> and that number: <code>unchanged</code> when nothing was drawn</td>
+</tr>
+<tr>
+<td><code>/gpc/values?slot=1</code></td>
+<td>what the script saved</td>
+</tr>
+</tbody>
+</table></div>
+<p>A script with an endless loop, for example, is stopped. <code>install_gpc</code> tells you
+when that happens at once. Later, ask why:</p>
+<pre tabindex="0" role="region" aria-label="Code: python" data-copy><span class="k">import</span> exo
+
+<span class="k">with</span> exo.connect(<span class="s">"</span><span class="s">com.example.mytool</span><span class="s">"</span>, app_name=<span class="s">"</span><span class="s">My Tool</span><span class="s">"</span>) <span class="k">as</span> c:
+    g = c.core_request(<span class="s">"</span><span class="s">GET</span><span class="s">"</span>, <span class="s">"</span><span class="s">/gpc/status</span><span class="s">"</span>)[<span class="s">"</span><span class="s">b</span><span class="s">"</span>][<span class="s">"</span><span class="s">data</span><span class="s">"</span>]
+    <span class="k">if</span> g[<span class="s">"</span><span class="s">fault</span><span class="s">"</span>]:
+        print(<span class="s">"</span><span class="s">slot </span><span class="s">%d</span><span class="s"> stopped at line </span><span class="s">%d</span><span class="s">: </span><span class="s">%s</span><span class="s">"</span> % (g[<span class="s">"</span><span class="s">active</span><span class="s">"</span>], g[<span class="s">"</span><span class="s">fault</span><span class="s">"</span>][<span class="s">"</span><span class="s">line</span><span class="s">"</span>], g[<span class="s">"</span><span class="s">fault</span><span class="s">"</span>][<span class="s">"</span><span class="s">text</span><span class="s">"</span>]))
+    <span class="k">else</span>:
+        print(<span class="s">"</span><span class="s">slot </span><span class="s">%d</span><span class="s">: </span><span class="s">%s</span><span class="s">"</span> % (g[<span class="s">"</span><span class="s">active</span><span class="s">"</span>], g[<span class="s">"</span><span class="s">state</span><span class="s">"</span>]))</pre>
+<p><strong>The player's account</strong> (<a href="/pages/developers?view=devnext-sign-in">more</a>)</p>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>op</th>
+<th>args</th>
+<th>answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>account.status</code></td>
+<td></td>
+<td><code>account</code> (with <code>required</code>: does a player have to sign in now?), <code>subscription</code>, and <code>ready</code> with <code>ready</code>, <code>state</code> and <code>message</code></td>
+</tr>
+<tr>
+<td><code>account.sign_in</code></td>
+<td><code>open_browser</code>, <code>keep</code> (<code>false</code>: do not save it on this PC)</td>
+<td>starts the sign-in: <code>state</code> <code>waiting</code> with <code>user_code</code> and <code>verification_uri</code>, or <code>signed_in</code>. How it ends comes as an <code>account</code> event</td>
+</tr>
+<tr>
+<td><code>account.id</code></td>
+<td></td>
+<td><code>signed_in</code> and <code>account_id</code>, your id for this player</td>
+</tr>
+<tr>
+<td><code>account.sign_out</code></td>
+<td></td>
+<td>signed out on this PC. <code>aux_busy</code> while another program uses the EXO</td>
+</tr>
+<tr>
+<td><code>account.check</code></td>
+<td><code>retry</code></td>
+<td>look at the account again now</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Pictures.</strong> EXO Connect opens no capture card: <code>capture.open</code> answers
+<code>capture_unavailable</code>, and your program opens the card itself.</p>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>op</th>
+<th>args</th>
+<th>answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>capture.open</code>, <code>capture.close</code>, <code>capture.status</code></td>
+<td><code>device</code>, <code>width</code>, <code>height</code>, <code>fps</code></td>
+<td>the state of the card, with <code>ring</code> when pictures come through shared memory</td>
+</tr>
+<tr>
+<td><code>frames.subscribe</code></td>
+<td><code>on</code></td>
+<td>a <code>frame</code> event for each new picture</td>
+</tr>
+<tr>
+<td><code>frame.get</code></td>
+<td></td>
+<td>the newest picture as one binary message, then this answer</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>GCV workers</strong></p>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>op</th>
+<th>args</th>
+<th>answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gcv.host</code></td>
+<td><code>path</code>, <code>python</code></td>
+<td>EXO Connect runs a GCV worker file inside your session. Only for programs on this PC, not web pages. <code>hosted</code></td>
+</tr>
+<tr>
+<td><code>gcv.unhost</code></td>
+<td><code>hosted</code></td>
+<td>stops it</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="the-events">The events</h2>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>event</th>
+<th>when, and what is in it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>status</code></td>
+<td>the EXO comes or goes, a session starts or ends. See &quot;status&quot; below</td>
+</tr>
+<tr>
+<td><code>account</code></td>
+<td>the sign-in changes: <code>state</code> is <code>waiting</code> (with <code>user_code</code>, <code>verification_uri</code>), <code>signed_in</code>, <code>cancelled</code>, <code>expired</code>, <code>signed_out</code> or <code>error</code>; <code>message</code></td>
+</tr>
+<tr>
+<td><code>subscription</code></td>
+<td><code>state</code>, <code>message</code> (empty: nothing to show), <code>actions</code>, <code>renew_url</code></td>
+</tr>
+<tr>
+<td><code>session.ended</code></td>
+<td><code>session_id</code> and <code>reason</code></td>
+</tr>
+<tr>
+<td><code>seat.requested</code></td>
+<td>another program asks for the EXO: <code>app_name</code>, <code>reason</code>. Stop your session or do nothing</td>
+</tr>
+<tr>
+<td><code>link.connected</code>, <code>link.disconnected</code></td>
+<td>the cable. You keep your session; EXO Connect connects again by itself</td>
+</tr>
+<tr>
+<td><code>feedback</code></td>
+<td><code>actual</code>: what the player does, <code>val</code>: what the console gets, 42 values each; <code>led</code>, <code>led_rgb</code>, <code>ffb</code> (rumble), <code>texts</code> (the script's <code>printf</code>), <code>seq</code> (0 to 255), <code>t_ns</code></td>
+</tr>
+<tr>
+<td><code>core.reply</code></td>
+<td>the answer to <code>core.request</code>: <code>rid</code>, and <code>reply</code> with <code>s</code> (a status, 200 is fine) and <code>b</code>, or <code>error</code> and <code>code</code></td>
+</tr>
+<tr>
+<td><code>frame</code></td>
+<td><code>seq</code>, <code>t_ns</code>, <code>width</code>, <code>height</code>, <code>channels</code></td>
+</tr>
+<tr>
+<td><code>gcv.host.exit</code></td>
+<td>a hosted worker ended: <code>script</code>, <code>code</code>, <code>output</code></td>
+</tr>
+<tr>
+<td><code>error</code></td>
+<td>a message without an answer failed: <code>code</code>, <code>message</code>, <code>data</code></td>
+</tr>
+<tr>
+<td><code>runtime.exiting</code></td>
+<td>EXO Connect closes, for an update</td>
+</tr>
+</tbody>
+</table></div>
+<p>Read your socket all the time. When you fall far behind, <code>feedback</code> and <code>frame</code>
+events are dropped for you; everything else keeps its order.</p>
+<h2 id="status">status</h2>
+<pre tabindex="0" role="region" aria-label="Code: json" data-copy>{
+  "runtime": <span class="s">"1.0.0rc11"</span>,
+  "api": 1,
+  "simulated": <span class="k">false</span>,
+  "link": {"connected": <span class="k">true</span>, "error": <span class="s">""</span>},
+  "core": {"fw": <span class="s">"1.4.0"</span>, "features": [<span class="s">"aux"</span>, <span class="s">"gcv"</span>, <span class="s">"pcInput"</span>]},
+  "session": {"session_id": <span class="s">"0eb391059b4207f9"</span>, "app_id": <span class="s">"com.example.tool"</span>, "app_name": <span class="s">"My Tool"</span>, "started": 1797988797.7, "members": 1},
+  "subscription": {"state": <span class="s">"not_required"</span>, "message": <span class="s">""</span>},
+  "capture": {"open": <span class="k">false</span>, "available": <span class="k">false</span>},
+  "program_script": <span class="k">null</span>,
+  "clients": 1
+}</pre>
+<p><code>program_script</code> is <code>{&quot;program&quot;, &quot;script&quot;, &quot;slot&quot;}</code> while a program's own script runs, else
+<code>null</code>. <code>link.connected</code> is the cable. <code>session</code> is <code>null</code> when nobody has the EXO. There
+is more in each part than shown here; what is not on this page may change.</p>
+<h2 id="keyboard-and-mouse-input-kmg">Keyboard and mouse: input.kmg</h2>
+<p>42 bytes, little-endian:</p>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>byte</th>
+<th>what</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>2</td>
+</tr>
+<tr>
+<td>1</td>
+<td>a counter, 0 to 255</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1 while the keyboard and mouse are used, 0 to let go of everything</td>
+</tr>
+<tr>
+<td>3 to 34</td>
+<td>one bit for each key, by its USB number: key <code>k</code> is bit <code>k % 8</code> of byte <code>3 + k / 8</code> (rounded down)</td>
+</tr>
+<tr>
+<td>35</td>
+<td>mouse buttons: bit 0 left, 1 right, 2 middle, 3 back, 4 forward</td>
+</tr>
+<tr>
+<td>36 to 39</td>
+<td>how far the mouse moved in all, right and down, as two 16-bit numbers that wrap around</td>
+</tr>
+<tr>
+<td>40</td>
+<td>the wheel, in all, wraps around</td>
+</tr>
+<tr>
+<td>41</td>
+<td>the sideways wheel</td>
+</tr>
+</tbody>
+</table></div>
+<p>Send it when something changes, and at least every 50 ms while a key is held: like
+<code>input.send</code> it lasts 100 ms. The EXO takes at most 500 a second. What the keys and
+the mouse do is the player's own setup on the EXO.</p>
+<h2 id="pictures">Pictures</h2>
+<p><code>frame.get</code> sends one binary message first: <code>EXFR</code>, then the number of the picture
+(64 bits), its time in nanoseconds (64 bits), width, height and channels (32 bits
+each), then the pixels: rows of blue, green, red. All little-endian.</p>
+<p><code>ring</code> in the answer of <code>capture.open</code> names a shared memory with the newest
+pictures, for programs that can read it: <code>shm_name</code>, <code>slots</code>, <code>slot_bytes</code>, <code>layout</code>
+<code>EXOF/1</code>. It starts with 64 bytes (<code>EXOF</code>, version, slots, slot_bytes as 32-bit
+numbers, the newest picture's number as 64-bit). Picture <code>n</code> is in slot <code>n % slots</code>.
+Each slot starts with 64 bytes: the number times two (64 bits, odd while it is being
+written), the time (64 bits), width, height, channels, size (32 bits each); then the
+pixels. When the first number changed while you copied, take the next picture.</p>
+<h2 id="what-stays-the-same">What stays the same</h2>
+<p><code>api</code> stays 1 while we only add things: ignore fields and events you do not know
+(<a href="/pages/developers?view=devnext-packaging">more</a>).</p>
+<p>No operation can switch off, wipe or update an EXO, and none refuses a program for
+who made it.</p>
+<nav class="prevnext" aria-label="Previous and next page"><a class="pn prev" href="/pages/developers?view=devnext-calls"><small>Previous</small>Every call</a><a class="pn next" href="/pages/developers?view=devnext-downloads"><small>Next</small>Downloads</a></nav></div></div>{% endraw %}
