@@ -113,9 +113,9 @@ const VIEWS=[
 const HUES=[['violet','Violet','#b08cff'],['blue0','Original light blue','#8fc6ff'],['logo','Logo blue','#288cdf'],['cool','Cool blue','#6f9bff'],['cyan','Cyan','#3fd9ff'],['teal','Teal','#2fd6c8'],['green','Green','#5fdc7c'],['lime','Lime','#b8f23c'],
  ['yellow','Yellow','#ffe54d'],['gold','Gold','#ffc02e'],['orange','Orange','#ff9130'],['coral','Coral','#ff7a59'],['red','Red','#ff4a40'],['pink','Pink','#ff6fb5'],['magenta','Magenta','#e94dff'],['purple','Purple','#a64dff']];
 // WHERE THE FILES ARE: the only place to change when the page moves to another host. See PUBLISH.md.
-const ZSB='{% endraw %}{{ 'zs-box2-box.json' | asset_url | split: 'zs-box2-box.json' | first }}{% raw %}',ZSV='?v=2';const WHERE={box:ZSB+'zs-box2-box.json'+ZSV,img:name=>ZSB+'zs-box2-'+name+ZSV};
+const ZSB='{% endraw %}{{ 'zs-box2-box.json' | asset_url | split: 'zs-box2-box.json' | first }}{% raw %}',ZSV='?v=3';const WHERE={box:ZSB+'zs-box2-box.json'+ZSV,img:name=>ZSB+'zs-box2-'+name+ZSV};
 // Box designs, in button order. Only the ones with finished pictures are in READY: [bytes, bytes for phones].
-const READY=/*READY*/{"mix":[1913577,1310358],"p2":[1747562,1212872],"claude":[2023197,1390665],"psych":[2017247,1385615]};
+const READY=/*READY*/{"mix":[2013039,1362206],"p2":[1747562,1212872],"claude":[2023197,1390665],"psych":[2017247,1385615]};
 const DESIGNS=[['mix','The mix'],['p2','My pick'],['claude','Your pick'],['psych','Psychologist pick']].filter(d=>READY[d[0]]);
 const PLACES=['lid','back','left','right','link','rte','code'];
 const SMALL=Math.min(screen.width,screen.height)<700?'-s':'';
