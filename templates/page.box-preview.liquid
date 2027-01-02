@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ZS EXO box in 3D</title>
-<meta name="claude:search" content="A 3D view of the ZS EXO product box that fills the screen, with buttons to switch between the box designs: The mix, My pick, Your pick and Psychologist pick. Drag to spin, pinch to zoom. Print file shows the flat print sheet with cut and fold lines. The menu closes, lifts or opens the lid, shows the front, back, inside, the 08_922 stamp or the RTE logo and date, changes the accent color, and lists the 3D model credits.">
+<meta name="claude:search" content="A 3D view of the ZS EXO product box that fills the screen, with buttons to switch between the box designs: The mix, The mix with more text, My pick, Your pick and Psychologist pick. Drag to spin, pinch to zoom. Print file shows the flat print sheet with cut and fold lines. The menu closes, lifts or opens the lid, shows the front, back, inside, the 08_922 stamp or the RTE logo and date, changes the accent color, and lists the 3D model credits.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&family=Inter:wght@500;600&display=swap">
 <style>
 :root{color-scheme:dark}
@@ -22,12 +22,13 @@ nav[hidden]{display:none}
 #bar{position:absolute;left:0;right:0;bottom:max(12px,env(safe-area-inset-bottom));display:flex;justify-content:center;pointer-events:none}
 #bar button{pointer-events:auto;min-width:112px;border-radius:22px;background:#04060b}
 #bar{gap:10px}
-#design{display:grid;grid-template-columns:repeat(4,auto);gap:6px;width:100%;max-width:680px;margin:0 auto;padding:0 12px}
+#design{display:grid;grid-template-columns:repeat(5,auto);gap:6px;width:100%;max-width:860px;margin:0 auto;padding:0 12px}
 #design button{background:#04060b;padding:6px 10px;white-space:nowrap}
 body:not(.on) #design{position:absolute;z-index:1;left:0;right:0;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 54px);width:fit-content}
-.on #design{background:#04060b;max-width:none;padding-top:10px;justify-content:center;grid-template-columns:repeat(4,minmax(0,165px))}
-@media(min-width:700px){body:not(.on) #design{right:auto;margin:0;padding:0 0 0 16px;bottom:max(12px,env(safe-area-inset-bottom))}}
-@media(max-width:560px){#design,.on #design{grid-template-columns:repeat(2,minmax(0,1fr))}body:not(.on) #design{width:100%}}
+.on #design{background:#04060b;max-width:none;padding-top:10px;justify-content:center;grid-template-columns:repeat(5,minmax(0,165px))}
+@media(min-width:1000px){body:not(.on) #design{right:auto;margin:0;padding:0 0 0 16px;bottom:max(12px,env(safe-area-inset-bottom))}}
+@media(max-width:760px){#design,.on #design{grid-template-columns:repeat(2,minmax(0,1fr))}body:not(.on) #design{width:100%}}
+@media(max-width:760px){#design button:last-child{grid-column:1/-1}}
 #design button[aria-pressed=true]{border-color:#f5f8ff;background:#2a3a52;box-shadow:inset 0 0 0 1px #f5f8ff}
 #design button[aria-busy=true]{opacity:.6}
 [hidden]{display:none!important}
@@ -113,13 +114,13 @@ const VIEWS=[
 const HUES=[['violet','Violet','#b08cff'],['blue0','Original light blue','#8fc6ff'],['logo','Logo blue','#288cdf'],['cool','Cool blue','#6f9bff'],['cyan','Cyan','#3fd9ff'],['teal','Teal','#2fd6c8'],['green','Green','#5fdc7c'],['lime','Lime','#b8f23c'],
  ['yellow','Yellow','#ffe54d'],['gold','Gold','#ffc02e'],['orange','Orange','#ff9130'],['coral','Coral','#ff7a59'],['red','Red','#ff4a40'],['pink','Pink','#ff6fb5'],['magenta','Magenta','#e94dff'],['purple','Purple','#a64dff']];
 // WHERE THE FILES ARE: the only place to change when the page moves to another host. See PUBLISH.md.
-const ZSB='{% endraw %}{{ 'zs-box2-box.json' | asset_url | split: 'zs-box2-box.json' | first }}{% raw %}',ZSV='?v=3';const WHERE={box:ZSB+'zs-box2-box.json'+ZSV,img:name=>ZSB+'zs-box2-'+name+ZSV};
+const ZSB='{% endraw %}{{ 'zs-box2-box.json' | asset_url | split: 'zs-box2-box.json' | first }}{% raw %}',ZSV='?v=4';const WHERE={box:ZSB+'zs-box2-box.json'+ZSV,img:name=>ZSB+'zs-box2-'+name+ZSV};
 // Box designs, in button order. Only the ones with finished pictures are in READY: [bytes, bytes for phones].
-const READY=/*READY*/{"mix":[2013039,1362206],"p2":[1747562,1212872],"claude":[2023197,1390665],"psych":[2017247,1385615]};
-const DESIGNS=[['mix','The mix'],['p2','My pick'],['claude','Your pick'],['psych','Psychologist pick']].filter(d=>READY[d[0]]);
+const READY=/*READY*/{"mix":[1994966,1378867],"mix2":[2155322,1480470],"p2":[1747562,1212872],"claude":[2023197,1390665],"psych":[2017247,1385615]};
+const DESIGNS=[['mix','The mix'],['mix2','The mix, more text'],['p2','My pick'],['claude','Your pick'],['psych','Psychologist pick']].filter(d=>READY[d[0]]);
 const PLACES=['lid','back','left','right','link','rte','code'];
 const SMALL=Math.min(screen.width,screen.height)<700?'-s':'';
-const TINTED=/*TINTED*/['mix','p2','claude','psych'];
+const TINTED=/*TINTED*/['mix','mix2','p2','claude','psych'];
 let used=[],design=DESIGNS[0][0],shown='',mats={},tone='#b08cff';
 const files={},maps={};
 const getPic=async f=>{const r=await fetch(f);if(!r.ok)throw Error(f+' '+r.status);return r.blob()};
