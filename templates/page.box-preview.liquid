@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ZS EXO box in 3D</title>
-<meta name="claude:search" content="A 3D view of the ZS EXO product box that fills the screen, with buttons to switch between the box designs: The mix, The mix with more text, My pick, Your pick and Psychologist pick. Drag to spin, pinch to zoom. Print file shows the flat print sheet with cut and fold lines. The menu closes, lifts or opens the lid, shows the front, back, inside, the 08_922 stamp or the RTE logo and date, changes the accent color, and lists the 3D model credits.">
+<meta name="claude:search" content="A 3D view of the ZS EXO product box that fills the screen, with buttons to switch between the box designs: The mix, The mix with more text, My pick, Your pick and Psychologist pick. Drag to spin, pinch to zoom. Print file shows the flat print sheet with cut and fold lines. The menu closes, lifts or opens the lid, shows the front, back, inside or the RTE logo and date, changes the accent color, and lists the 3D model credits.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&family=Inter:wght@500;600&display=swap">
 <style>
 :root{color-scheme:dark}
@@ -49,7 +49,7 @@ dialog li{padding:8px 0;border-top:1px solid #253247}dialog a{color:#9cc8ff;padd
 .on #hname{display:inline}
 nav>div{display:grid;gap:8px;width:100%;max-width:680px}
 #lid{grid-template-columns:repeat(3,minmax(0,1fr))}
-#view{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+#view{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 #view button{padding:6px 2px}
 button{min-height:44px;padding:6px 8px;border:1px solid #3b4a60;border-radius:12px;background:#121924;color:inherit;font:inherit;font-size:15px;cursor:pointer;touch-action:manipulation}
 #hue{grid-template-columns:repeat(8,minmax(0,1fr));gap:0}
@@ -107,7 +107,6 @@ const VIEWS=[
  ['front','Front',{lid:0,at:[0,18,0],az:0,el:58,w:192,h:150}],
  ['back','Back',{lid:0,at:[0,15,0],az:180,el:-86,w:190,h:158}],
  ['inside','Inside',{lid:100,at:[0,58,-22],az:0,el:42,w:195,h:232}],
- ['code','08_922',{lid:100,at:[77.4,24.5,-48.4],az:-90,el:17,w:34,h:26}],
  ['rte','RTE',{lid:100,at:[-77.4,22.5,-44],az:90,el:17,w:42,h:30}]
 ];
 // Accent colors to try. The box is printed with the first one; the others are drawn over it on screen only.
