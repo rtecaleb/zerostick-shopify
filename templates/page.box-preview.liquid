@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ZS EXO box in 3D</title>
-<meta name="claude:search" content="A 3D view of the ZS EXO product box that fills the screen. Drag to spin, pinch to zoom. A Print file button switches to the flat print sheet with cut and fold lines. One Menu button opens the controls: close, lift or open the lid, see the front, back, inside or the 08_922 stamp, and try the violet words in any other accent color. Dark box on a slate background. Also a packaging mockup or 3D product viewer.">
+<meta name="claude:search" content="A 3D view of the ZS EXO product box that fills the screen, with buttons to switch between the box designs: The mix, My pick, Your pick and Psychologist pick. Drag to spin, pinch to zoom. Print file shows the flat print sheet with cut and fold lines. The menu closes, lifts or opens the lid, shows the front, back, inside, the 08_922 stamp or the RTE logo and date, changes the accent color, and lists the 3D model credits.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&family=Inter:wght@500;600&display=swap">
 <style>
 :root{color-scheme:dark}
@@ -22,6 +22,21 @@ nav[hidden]{display:none}
 #bar{position:absolute;left:0;right:0;bottom:max(12px,env(safe-area-inset-bottom));display:flex;justify-content:center;pointer-events:none}
 #bar button{pointer-events:auto;min-width:112px;border-radius:22px;background:#04060b}
 #bar{gap:10px}
+#design{display:grid;grid-template-columns:repeat(4,auto);gap:6px;width:100%;max-width:680px;margin:0 auto;padding:0 12px}
+#design button{background:#04060b;padding:6px 10px;white-space:nowrap}
+body:not(.on) #design{position:absolute;z-index:1;left:0;right:0;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 54px);width:fit-content}
+.on #design{background:#04060b;max-width:none;padding-top:10px;justify-content:center;grid-template-columns:repeat(4,minmax(0,165px))}
+@media(min-width:700px){body:not(.on) #design{right:auto;margin:0;padding:0 0 0 16px;bottom:max(12px,env(safe-area-inset-bottom))}}
+@media(max-width:560px){#design,.on #design{grid-template-columns:repeat(2,minmax(0,1fr))}body:not(.on) #design{width:100%}}
+#design button[aria-pressed=true]{border-color:#f5f8ff;background:#2a3a52;box-shadow:inset 0 0 0 1px #f5f8ff}
+#design button[aria-busy=true]{opacity:.6}
+[hidden]{display:none!important}
+#more{display:flex!important;justify-content:center}
+#more button{border:0;background:none;font-size:14px;color:#b9c4d4;text-decoration:underline;text-underline-offset:3px;padding:6px 14px}
+dialog{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:18px;border:1px solid #3b4a60;border-radius:16px;background:#0b111b;color:#f5f8ff;font-weight:500;font-size:15px}
+dialog::backdrop{background:#000a}
+dialog h2{margin:0 0 8px;font-size:20px}dialog p,dialog ul{margin:0 0 12px}dialog ul{padding:0;list-style:none}
+dialog li{padding:8px 0;border-top:1px solid #253247}dialog a{color:#9cc8ff;padding:12px 0}dialog li{line-height:1.9}dialog button{min-width:112px}
 #key{position:absolute;z-index:1;left:50%;top:10px;transform:translateX(-50%);margin:0;padding:6px 14px;border-radius:16px;background:#04060b;font-size:14px;white-space:nowrap;pointer-events:none}
 @media(min-width:700px){body:not(.on) #bar{left:auto;right:16px}#key{left:16px;transform:none}}
 #key[hidden]{display:none}
@@ -33,7 +48,8 @@ nav[hidden]{display:none}
 .on #hname{display:inline}
 nav>div{display:grid;gap:8px;width:100%;max-width:680px}
 #lid{grid-template-columns:repeat(3,minmax(0,1fr))}
-#view{grid-template-columns:repeat(4,minmax(0,1fr))}
+#view{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+#view button{padding:6px 2px}
 button{min-height:44px;padding:6px 8px;border:1px solid #3b4a60;border-radius:12px;background:#121924;color:inherit;font:inherit;font-size:15px;cursor:pointer;touch-action:manipulation}
 #hue{grid-template-columns:repeat(8,minmax(0,1fr));gap:0}
 #hue button{border:0;background:none;padding:0;display:grid;place-items:center}
@@ -55,13 +71,28 @@ button:focus-visible{outline:3px solid #f5f8ff;outline-offset:2px}
 <body class="on">
 <h1>ZS EXO box</h1>
 <main id="stage"><p id="key" hidden><i></i>Red: cut <i></i>Yellow: fold</p><div id="msg" role="status">Loading the box…</div></main>
+<div id="design" role="group" aria-label="Box design"></div>
 <div id="bar"><button type="button" id="menu" aria-expanded="true" aria-controls="panel">Hide menu</button><button type="button" id="flat">Print file</button><span id="hname"></span></div>
 <nav id="panel" aria-label="Box views and colors">
 <div id="lid" role="group" aria-label="Lid"></div>
 <div id="view" role="group" aria-label="Look at"></div>
 <div id="hue" role="group" aria-label="Accent color"></div>
 <div id="any"><input id="slide" type="range" min="0" max="359" value="259" aria-label="Slide to any color"><label id="mine"><input id="pick" type="color" value="#b08cff"><i></i>Pick any color</label></div>
+<div id="more"><button type="button" id="cred">3D model credits</button></div>
 </nav>
+<dialog id="credits" aria-labelledby="ch"><h2 id="ch">3D model credits</h2>
+<p>Some pictures on the ZeroStick EXO box show our own demo game, EXO Training Ground. These 3D models in it were made by other people. Thank you.</p>
+<p>All of them are licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>. The makers of these models do not endorse ZeroStick.</p>
+<ul>
+<li>KESTREL, the rifle: <a href="https://sketchfab.com/3d-models/slr-ar-15-429b6ef8516b46dca8992e78c4bf7a55" target="_blank" rel="noopener">SLR AR-15</a> by AlexFinsher</li>
+<li>VOLT-9, the submachine gun: <a href="https://sketchfab.com/3d-models/cz-scorpion-evo3-a1-479b255cf4a247449945894ef4870541" target="_blank" rel="noopener">CZ Scorpion Evo3 A1</a> by AlexFinsher</li>
+<li>MOTH-44, the pistol: <a href="https://sketchfab.com/3d-models/sig-sauer-handgun-60a8cea2656640f3b4e0968650a2167b" target="_blank" rel="noopener">SIG Sauer Handgun</a> by Lagsalot</li>
+<li>The gloved hands: <a href="https://sketchfab.com/3d-models/fps-arms-9452ce4cddde4110a4fd73e555a8e412" target="_blank" rel="noopener">Fps arms</a> by bumstrum (DJMaesen)</li>
+<li>How the hands bend and hold: <a href="https://sketchfab.com/3d-models/fps-arms-remington-shotgun-e68ef617fe8a48cca8610d016ffd5881" target="_blank" rel="noopener">FPS Arms remington (shotgun)</a> by ccransh</li>
+</ul>
+<p>What we changed. Guns: cut into moving parts, painted again, all names and logos removed, the original sights replaced with our own, and animations added. Hands: painted again, bare wrists changed to knitted cuffs, and posed again for each gun.</p>
+<p>The licensed models are provided as they are, without warranties, as the licence says. The room, the targets, the sights and the controller in the pictures are our own work.</p>
+<form method="dialog"><button>Close</button></form></dialog>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
@@ -72,26 +103,55 @@ const $=i=>document.getElementById(i),msg=$('msg'),D=Math.PI/180;
 const LIDS=[['closed','Closed',0],['lifting','Lifting the lid',35],['open','Open',100]];
 // at: point looked at. az: 0 = from the front, 90 = from the right. el: height angle. w,h: area that must fit.
 const VIEWS=[
- ['front','Front',{lid:0,at:[0,13,0],az:0,el:58,w:180,h:135}],
- ['back','Back',{lid:0,at:[0,10,0],az:180,el:-86,w:176,h:150}],
- ['inside','Inside',{lid:100,at:[0,52,-20],az:0,el:42,w:185,h:215}],
- ['code','08_922',{lid:100,at:[76,13,-46],az:-90,el:33,w:54,h:44}]
+ ['front','Front',{lid:0,at:[0,18,0],az:0,el:58,w:192,h:150}],
+ ['back','Back',{lid:0,at:[0,15,0],az:180,el:-86,w:190,h:158}],
+ ['inside','Inside',{lid:100,at:[0,58,-22],az:0,el:42,w:195,h:232}],
+ ['code','08_922',{lid:100,at:[77.4,24.5,-48.4],az:-90,el:17,w:34,h:26}],
+ ['rte','RTE',{lid:100,at:[-77.4,22.5,-44],az:90,el:17,w:42,h:30}]
 ];
 // Accent colors to try. The box is printed with the first one; the others are drawn over it on screen only.
 const HUES=[['violet','Violet','#b08cff'],['blue0','Original light blue','#8fc6ff'],['logo','Logo blue','#288cdf'],['cool','Cool blue','#6f9bff'],['cyan','Cyan','#3fd9ff'],['teal','Teal','#2fd6c8'],['green','Green','#5fdc7c'],['lime','Lime','#b8f23c'],
  ['yellow','Yellow','#ffe54d'],['gold','Gold','#ffc02e'],['orange','Orange','#ff9130'],['coral','Coral','#ff7a59'],['red','Red','#ff4a40'],['pink','Pink','#ff6fb5'],['magenta','Magenta','#e94dff'],['purple','Purple','#a64dff']];
+// WHERE THE FILES ARE: the only place to change when the page moves to another host. See PUBLISH.md.
+const ZSB='{% endraw %}{{ 'zs-box2-box.json' | asset_url | split: 'zs-box2-box.json' | first }}{% raw %}',ZSV='?v=1';const WHERE={box:ZSB+'zs-box2-box.json'+ZSV,img:name=>ZSB+'zs-box2-'+name+ZSV};
+// Box designs, in button order. Only the ones with finished pictures are in READY: [bytes, bytes for phones].
+const READY=/*READY*/{"mix":[1913577,1310358],"p2":[1747562,1212872],"claude":[2023197,1390665],"psych":[1990145,1370277]};
+const DESIGNS=[['mix','The mix'],['p2','My pick'],['claude','Your pick'],['psych','Psychologist pick']].filter(d=>READY[d[0]]);
+const PLACES=['lid','back','left','right','link','rte','code'];
+const SMALL=Math.min(screen.width,screen.height)<700?'-s':'';
+const TINTED=/*TINTED*/['mix','p2','claude','psych'];
+let used=[],design=DESIGNS[0][0],shown='',mats={},tone='#b08cff';
+const files={},maps={};
+const getPic=async f=>{const r=await fetch(f);if(!r.ok)throw Error(f+' '+r.status);return r.blob()};
+// Pictures are fetched once; they only take up graphics memory from the first time a design is looked at.
+const fetchDesign=id=>files[id]||(files[id]=Promise.all(PLACES.map(p=>getPic(WHERE.img(`${id}-${p}${SMALL}.jpg`)))).catch(e=>{delete files[id];throw e}));
+const toMap=async b=>{const u=URL.createObjectURL(b),im=new Image();im.src=u;try{await im.decode()}finally{URL.revokeObjectURL(u)}
+  const t=new THREE.Texture(im);t.encoding=THREE.sRGBEncoding;t.flipY=false;t.anisotropy=ren.capabilities.getMaxAnisotropy();t.needsUpdate=true;return t};
+const mapsOf=id=>maps[id]||(maps[id]=fetchDesign(id).then(b=>Promise.all(b.map(toMap))).then(async a=>{for(const t of a){ren.initTexture(t);await new Promise(r=>setTimeout(r))}return a}).catch(e=>{delete maps[id];throw e}));
+const useAccent=()=>{const on=TINTED.includes(design);$('hue').hidden=$('any').hidden=$('hname').hidden=!on;accent.value.set(...rgb(on?tone:'#b08cff'));dirty=true};
+async function choose(id){
+  design=id;const b=$('b-'+id);b.setAttribute('aria-busy','true');
+  try{
+    const a=await mapsOf(id);if(design!==id)return;
+    PLACES.forEach((p,i)=>{mats[p].map=a[i]});shown=id;mark(DESIGNS,id);useAccent();
+    used=[id,...used.filter(u=>u!==id)];if(SMALL)for(const u of used.splice(2)){const old=maps[u];delete maps[u];if(old)old.then(l=>l.forEach(t=>t.dispose()),()=>{})} // phones keep two designs in graphics memory
+    if(S.on){await sheetOf(id)}
+    msg.textContent='';
+  }catch(e){console.error(e);if(design===id&&shown){design=shown;msg.textContent='That design could not load. Press its button again.';setTimeout(()=>{msg.textContent=''},4000)}else if(!shown)throw e}
+  finally{b.removeAttribute('aria-busy');dirty=true}
+}
 const accent={value:new THREE.Vector3(176/255,140/255,1)};
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
 // Violet is the only print color with more red than green and more blue than red, so that is how it is found.
-const tint=m=>{if(!m.map)return;m.onBeforeCompile=s=>{s.uniforms.accent=accent;s.fragmentShader='uniform vec3 accent;\n'+s.fragmentShader.replace('#include <map_fragment>',`
+const tint=m=>{m.onBeforeCompile=s=>{s.uniforms.accent=accent;s.fragmentShader='uniform vec3 accent;\n'+s.fragmentShader.replace('#include <map_fragment>',`
   vec4 tx=texture2D(map,vUv);
   float a=clamp((tx.r-tx.g)*7.0833,0.,1.)*smoothstep(0.,.06,tx.b-tx.r);
   tx.rgb=clamp(tx.rgb+a*(accent-vec3(.6902,.549,1.)),0.,1.);
   diffuseColor*=mapTexelToLinear(tx);`)}};
-function paint(name,hex,first){accent.value.set(...rgb(hex));const h=HUES.find(h=>h[2]===hex);mark(HUES,h?h[0]:'');$('hname').textContent=(h?h[1]:name)+' '+hex;$('pick').value=hex;$('mine').style.setProperty('--c',hex);dirty=true;
+function paint(name,hex,first){tone=hex;const h=HUES.find(h=>h[2]===hex);mark(HUES,h?h[0]:'');$('hname').textContent=(h?h[1]:name)+' '+hex;$('pick').value=hex;$('mine').style.setProperty('--c',hex);useAccent();
   if(!first){try{localStorage.setItem('zs-accent',hex)}catch(e){}if(lidNode&&lidTo!==0&&!S.on)look(VIEWS.find(v=>v[0]==='front'))}}
 const hsl=h=>{const f=n=>{const k=(n+h/30)%12,v=.66-.34*Math.max(-1,Math.min(k-3,9-k,1));return Math.round(v*255).toString(16).padStart(2,'0')};return '#'+f(0)+f(8)+f(4)};
-const LIFT=['','',{lid:35,at:[0,42,5],az:0,el:36,w:212,h:185}];
+const LIFT=['','',{lid:35,at:[0,50,5],az:0,el:34,w:222,h:205}];
 const row=(id,list,fn)=>{$(id).innerHTML=list.map(b=>`<button type="button" id="b-${b[0]}" aria-pressed="false">${b[1]}</button>`).join('');list.forEach(b=>$('b-'+b[0]).onclick=()=>fn(b))};
 const mark=(list,on)=>list.forEach(b=>$('b-'+b[0]).setAttribute('aria-pressed',b[0]===on));
 let cur=null,lidNow=0,lidTo=0,go=null,lidNode=null,dirty=true,cam,ctl,ren,scene;
@@ -107,30 +167,40 @@ function look(v,jump){
   setLid(o.lid);if(jump)lidNow=lidTo;mark(VIEWS,v[0]);dirty=true;
 }
 $('menu').onclick=()=>{const on=document.body.classList.toggle('on');$('panel').hidden=!on;$('menu').setAttribute('aria-expanded',on);$('menu').textContent=on?'Hide menu':'Menu'};
+row('design',DESIGNS,d=>lidNode&&shown&&choose(d[0]));
+$('cred').onclick=()=>$('credits').showModal();$('credits').onclick=e=>{if(e.target===$('credits'))$('credits').close()};
 row('lid',LIDS,l=>{if(!lidNode)return;if(cur)look(l[2]===0?VIEWS[0]:l[2]===35?LIFT:VIEWS.find(v=>v[0]==='inside'));else setLid(l[2])});
 row('view',VIEWS,v=>lidNode&&look(v));
 $('hue').innerHTML=HUES.map(h=>`<button type="button" id="b-${h[0]}" aria-pressed="false" aria-label="${h[1]}" title="${h[1]}"><i style="--c:${h[2]}"></i></button>`).join('');
 HUES.forEach(h=>$('b-'+h[0]).onclick=()=>paint(h[1],h[2]));
 $('slide').oninput=e=>paint('Your color',hsl(+e.target.value));
 $('pick').oninput=e=>paint('Your color',e.target.value.toLowerCase());
-const size=()=>{const r=$('stage').getBoundingClientRect();if(!r.width||!r.height)return;const f=a=>Math.max(1,1.35/a),k=f(r.width/r.height)/f(cam.aspect);if(!cur&&lidNode&&ctl)cam.position.sub(ctl.target).multiplyScalar(k).add(ctl.target);ren.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;cam.updateProjectionMatrix();dirty=true;if(cur&&lidNode)look(cur,true);if(S.cam){S.cam.aspect=cam.aspect;S.cam.updateProjectionMatrix();if(S.on&&!S.moved)fitSheet()}};
+// With the menu closed the buttons float over the picture: the box is fitted into the part above them.
+const pad=()=>document.body.classList.contains('on')?0:Math.max(0,$('stage').getBoundingClientRect().bottom-$('design').getBoundingClientRect().top+6);
+const lens=(c,w,h)=>{const p=Math.min(pad(),h*.45);c.aspect=w/(h-p);c.setViewOffset(w,h-p,0,0,w,h)};
+const size=()=>{const r=$('stage').getBoundingClientRect();if(!r.width||!r.height)return;
+  const f=a=>Math.max(1,1.35/a),old=cam.aspect;lens(cam,r.width,r.height);
+  if(!cur&&lidNode&&ctl)cam.position.sub(ctl.target).multiplyScalar(f(cam.aspect)/f(old)).add(ctl.target);
+  ren.setSize(r.width,r.height,false);dirty=true;if(cur&&lidNode)look(cur,true);
+  if(S.cam){lens(S.cam,r.width,r.height);if(S.on&&!S.moved)fitSheet()}};
 // The print file: the flat sheet with its lines, on its own board, moved with one finger and zoomed with two.
-const S={w:297.42,h:383.9,on:false};
-function fitSheet(){const t=Math.tan(S.cam.fov*D/2);S.cam.position.set(0,0,Math.max(S.h/2/t*(innerWidth<700&&!document.body.classList.contains('on')?1.3:1.05),S.w/2/(t*S.cam.aspect)*1.04));S.moved=false;S.ctl.target.set(0,0,0);dirty=true}
+const S={w:353.6,h:431.3,on:false};
+function fitSheet(){const t=Math.tan(S.cam.fov*D/2);S.cam.position.set(0,0,Math.max(S.h/2/t*(innerWidth<700?1.18:1.05),S.w/2/(t*S.cam.aspect)*1.04));S.moved=false;S.ctl.target.set(0,0,0);dirty=true}
+async function sheetOf(id){
+  if(!S.maps[id]){msg.textContent='Loading the print file…';const t=await toMap(await getPic(WHERE.img(`${id}-sheet.jpg`)));t.flipY=true;S.maps[id]=t}
+  if(design!==id)return;
+  for(const k in S.maps)if(k!==id){S.maps[k].dispose();delete S.maps[k]}
+  S.mat.map=S.maps[id];msg.textContent='';dirty=true;
+}
 async function openSheet(){
   if(!S.scene){
-    msg.textContent='Loading the print file…';
-    const r=await fetch('{% endraw %}{{ 'zs-box-preview-sheet.jpg' | asset_url }}{% raw %}');if(!r.ok)throw Error('file '+r.status);
-    const u=URL.createObjectURL(await r.blob()),im=new Image();im.src=u;await im.decode();
-    const map=new THREE.Texture(im);map.encoding=THREE.sRGBEncoding;map.anisotropy=ren.capabilities.getMaxAnisotropy();map.needsUpdate=true;
-    const mat=new THREE.MeshBasicMaterial({map});tint(mat);
-    S.h=S.w*im.naturalHeight/im.naturalWidth;S.scene=new THREE.Scene();S.scene.add(new THREE.Mesh(new THREE.PlaneGeometry(S.w,S.h),mat));
+    S.maps={};S.mat=new THREE.MeshBasicMaterial({map:new THREE.Texture()});tint(S.mat);
+    S.scene=new THREE.Scene();S.scene.add(new THREE.Mesh(new THREE.PlaneGeometry(S.w,S.h),S.mat));
     S.cam=new THREE.PerspectiveCamera(35,cam.aspect,1,4000);
-    S.ctl=new THREE.OrbitControls(S.cam,ren.domElement);Object.assign(S.ctl,{enableRotate:false,screenSpacePanning:true,minDistance:25,maxDistance:1500,enabled:false});
+    S.ctl=new THREE.OrbitControls(S.cam,ren.domElement);Object.assign(S.ctl,{enableRotate:false,screenSpacePanning:true,minDistance:25,maxDistance:1700,enabled:false});
     S.ctl.mouseButtons.LEFT=THREE.MOUSE.PAN;S.ctl.touches={ONE:THREE.TOUCH.PAN,TWO:THREE.TOUCH.DOLLY_PAN};S.ctl.addEventListener('change',()=>dirty=true);S.ctl.addEventListener('start',()=>S.moved=true);
-    msg.textContent='';
   }
-  fitSheet();
+  await sheetOf(design);fitSheet();
 }
 $('flat').onclick=async()=>{
   if(!lidNode||S.busy)return;S.busy=true;
@@ -150,14 +220,24 @@ function tick(now){
   }
   if(lidNow!==lidTo){const s=still.matches?999:(lidNow<22?240:110)*dt;lidNow=Math.abs(lidTo-lidNow)<=s?lidTo:lidNow+Math.sign(lidTo-lidNow)*s;dirty=true}
   (S.on?S.ctl:ctl).update();
-  if(dirty){lidNode.rotation.x=LIDSIGN*lidNow*D;ren.render(S.on?S.scene:scene,S.on?S.cam:cam);dirty=false}
+  if(dirty){lidNode.rotation.x=LIDSIGN*lidNow*D;flap.rotation.x=BEND*flapAt(lidNow)*D;ren.render(S.on?S.scene:scene,S.on?S.cam:cam);dirty=false}
 }
-const LIDSIGN=-1,BYTES=/*BYTES*/5129262;
+// Near the closed position the front flap bends inwards a little, as on a real box, so it passes the front wall.
+const flapAt=a=>10*Math.min(1,a/3.5,Math.max(0,(30-a)/12));
+let flap;
+const LIDSIGN=-1,BEND=1,BYTES=/*BYTES*/186330;
+// The first design is fetched here with a counter, so the wait can be seen.
+async function fetchBytes(id){
+  const all=READY[id][SMALL?1:0]+BYTES;let n=0;
+  const one=async p=>{const r=await fetch(WHERE.img(`${id}-${p}${SMALL}.jpg`));if(!r.ok)throw Error(p+' '+r.status);const parts=[],rd=r.body.getReader();
+    for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;msg.textContent=`Loading the box… ${(n/1e6).toFixed(1)} of ${(all/1e6).toFixed(1)} MB`}
+    return new Blob(parts,{type:'image/jpeg'})};
+  files[id]=Promise.all(PLACES.map(one));return files[id];
+}
 async function load(){
-  const r=await fetch('{% endraw %}{{ 'zs-box-preview.json' | asset_url }}{% raw %}');if(!r.ok)throw Error('file '+r.status);
-  const parts=[],rd=r.body.getReader();let n=0;
-  for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;msg.textContent=`Loading the box… ${(n/1e6).toFixed(1)} of ${(BYTES/1e6).toFixed(1)} MB`}
-  const text=await new Blob(parts).text();
+  const first=fetchBytes(design);
+  const r=await fetch(WHERE.box);if(!r.ok)throw Error('file '+r.status);
+  const text=await r.text();await first;
   self.createImageBitmap=undefined; // makes the loader read the pictures as plain images; its other way is blocked on the shared page
   const g=await new Promise((ok,no)=>new THREE.GLTFLoader().parse(text,'',ok,no));
   ren=new THREE.WebGLRenderer({antialias:true,alpha:true});ren.setPixelRatio(Math.min(devicePixelRatio||1,2.5));ren.outputEncoding=THREE.sRGBEncoding;
@@ -167,14 +247,15 @@ async function load(){
   scene.add(new THREE.HemisphereLight(0xffffff,0xb9c2cf,.8));
   const sun=new THREE.DirectionalLight(0xffffff,.26);sun.position.set(-200,500,350);scene.add(sun);
   g.scene.scale.setScalar(1000);scene.add(g.scene);
-  const an=ren.capabilities.getMaxAnisotropy();
-  g.scene.traverse(o=>{if(o.isMesh)[].concat(o.material).forEach(m=>{if(m.map)m.map.anisotropy=an;tint(m)})});
-  lidNode=g.scene.getObjectByName('LID');if(!lidNode)throw Error('lid missing');
+  g.scene.traverse(o=>{if(o.isMesh)mats[o.material.name]=o.material});
+  const blank=new THREE.DataTexture(new Uint8Array([4,6,11,255]),1,1,THREE.RGBAFormat);PLACES.forEach(p=>{if(!mats[p])throw Error(p+' missing');mats[p].map=blank;tint(mats[p])});
+  lidNode=g.scene.getObjectByName('LID');flap=g.scene.getObjectByName('FLAP');if(!lidNode||!flap)throw Error('lid missing');
   ctl=new THREE.OrbitControls(cam,ren.domElement);ctl.enableDamping=!still.matches;ctl.dampingFactor=.09;ctl.minDistance=18;ctl.maxDistance=1100;
   ctl.addEventListener('change',()=>dirty=true);ctl.addEventListener('start',()=>{go=null;cur=null;mark(VIEWS,'')});
   size();const ro=new ResizeObserver(size);ro.observe($('stage'));
   {let k;try{k=localStorage.getItem('zs-accent')}catch(e){}paint('Your color',/^#[0-9a-f]{6}$/.test(k)?k:HUES[0][2],true)}
-  msg.textContent='';look(byHash()||VIEWS.find(v=>v[0]==='front'),true);addEventListener('hashchange',()=>{const v=byHash();if(v)look(v)});requestAnimationFrame(tick);
+  await choose(design);look(byHash()||VIEWS.find(v=>v[0]==='front'),true);addEventListener('hashchange',()=>{const v=byHash();if(v)look(v)});requestAnimationFrame(tick);
+  setTimeout(async()=>{for(const d of DESIGNS)try{await fetchDesign(d[0])}catch(e){}},1200); // the other designs, after the first one shows
 }
 load().catch(e=>{console.error(e);msg.textContent='The 3D box could not load here. Close the page and open the link again.'});
 }
